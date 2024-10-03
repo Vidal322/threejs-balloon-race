@@ -3,8 +3,8 @@
 ## Group T0xG0y
 | Name             | Number    | E-Mail             |
 | ---------------- | --------- | ------------------ |
-| John Doe         | 201901010 | ...                |
-| Jane Doe         | 201901011 | ...                |
+| Inês Almeida         | 202004513 | 202004513@up.pt                |
+| Pedro Vidal Marcelino     | 202108754 | up202108754@up.pt                |
 
 ----
 
