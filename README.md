@@ -3,7 +3,7 @@
 ## Group T0xG0y
 | Name             | Number    | E-Mail             |
 | ---------------- | --------- | ------------------ |
-| Inês Almeida         | 202004513 | 202004513@up.pt                |
+| Inês Almeida         | 202004513 | up202004513@up.pt                |
 | Pedro Vidal Marcelino     | 202108754 | up202108754@up.pt                |
 
 ----
