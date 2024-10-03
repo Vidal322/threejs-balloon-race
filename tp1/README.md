@@ -1,11 +1,11 @@
 # SGI 2024/2025 - TP1
 
-## Group: T0xG0y
+## Group: T05G09
 
 | Name             | Number    | E-Mail             |
 | ---------------- | --------- | ------------------ |
-| John Doe         | 201901010 | ...                |
-| Jane Doe         | 201901011 | ...                |
+| Inês Almeida         | 202004513 | up202004513@up.pt                |
+| Pedro Vidal Marcelino     | 202108754 | up202108754@up.pt                |
 
 ----
 ## Project information
