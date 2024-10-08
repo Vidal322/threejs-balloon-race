@@ -10,6 +10,24 @@
 ----
 ## Project information
 
+- **Title:** TP1 - ThreeJS Basics 
+
+#### Cameras
+
+The project implements the following cameras:
+- Perspective Camera
+- Orthographic Camera
+
+Each of these cameras have to be defined and initialized in the `createCamera()` function which is run before rendering the scene. Each requires a different set of parameters to be defined:
+- Perspective Camera: `fov`, `aspect`, `near`, `far`
+- Orthographic Camera: `left`, `right`, `top`, `bottom`, `near`, `far`
+
+The main difference in between these two cameras is the way they project the scene. The perspective camera projects the scene in a way that objects that are further away appear smaller since we're seeing the scene in a frustrum, whereas the orthographic camera projects the scene in a way that objects that are further away appear the same size as objects that are closer.
+
+#### Geometric Transformations
+
+
+
 - (items describing main strong points)
 - Scene
   - (Brief description of the created scene)

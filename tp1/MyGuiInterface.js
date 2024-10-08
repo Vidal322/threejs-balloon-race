@@ -44,6 +44,14 @@ class MyGuiInterface  {
             'specular color': this.contents.specularPlaneColor,
         };
 
+        // add a folder to the gui interface to test geometries
+        const geometriesFolder = this.datgui.addFolder('Geometries')
+        geometriesFolder.add(this.contents, 'circleEnabled', false).name("circle Enabled");
+        geometriesFolder.add(this.contents, 'sphereEnabled', false).name("sphere Enabled");
+        geometriesFolder.add(this.contents, 'cylinderEnabled', false).name("cylinder Enabled");
+        geometriesFolder.add(this.contents, 'coneEnabled', false).name("cone Enabled");
+        geometriesFolder.add(this.contents, 'polyhedronEnabled', false).name("polyhedron Enabled");
+
         // adds a folder to the gui interface for the plane
         const planeFolder = this.datgui.addFolder( 'Plane' );
         planeFolder.addColor( data, 'diffuse color' ).onChange( (value) => { this.contents.updateDiffusePlaneColor(value) } );

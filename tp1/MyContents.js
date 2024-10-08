@@ -17,9 +17,31 @@ class MyContents  {
         // box related attributes
         this.boxMesh = null
         this.boxMeshSize = 1.0
-        this.boxEnabled = true
+        this.boxEnabled = false
         this.lastBoxEnabled = null
         this.boxDisplacement = new THREE.Vector3(0,2,0)
+
+        //Primitives related attributes
+        this.circleMesh = null
+        this.circleEnabled = false
+        this.lastCircleEnabled = null
+
+        this.sphereMesh = null
+        this.sphereEnabled = false
+        this.lastSphereEnabled = null
+
+        this.cylinderMesh = null
+        this.cylinderEnabled = false
+        this.lastCylinderEnabled = null
+
+        this.coneMesh = null
+        this.coneEnabled = false
+        this.lastConeEnabled = null
+        
+        this.polyhedronMesh = null
+        this.polyhedronEnabled = false
+        this.lastPolyhedronEnabled = null
+    
 
         // plane related attributes
         this.diffusePlaneColor = "#00ffff"
@@ -39,10 +61,74 @@ class MyContents  {
         // Create a Cube Mesh with basic material
         let box = new THREE.BoxGeometry(  this.boxMeshSize,  this.boxMeshSize,  this.boxMeshSize );
         this.boxMesh = new THREE.Mesh( box, boxMaterial );
-        this.boxMesh.rotation.x = -Math.PI / 2;
-        this.boxMesh.position.y = this.boxDisplacement.y;
     }
 
+    buildPrimitives() {
+        this.buildCircle()
+        this.buildSphere()
+        this.buildCylinder()
+        this.buildCone()
+        this.buildPolyhedron()
+    }
+
+    buildCircle() {
+        let circleMaterial = new THREE.MeshPhongMaterial({ color: "#ffff77",
+            specular: "#000000", emissive: "#000000", shininess: 90 })
+        
+        // Create a Circle Mesh with basic material
+        let circle = new THREE.CircleGeometry( this.boxMeshSize, 32, Math.PI / 4, Math.PI / 2);
+        this.circleMesh = new THREE.Mesh( circle, circleMaterial );
+    }
+
+    buildSphere() {
+        let sphereMaterial = new THREE.MeshPhongMaterial({ color: "#ffff77",
+            specular: "#000000", emissive: "#000000", shininess: 90 })
+        
+        // Create a Sphere Mesh with basic material
+        let sphere = new THREE.SphereGeometry( this.boxMeshSize, 16, 16);
+        this.sphereMesh = new THREE.Mesh( sphere, sphereMaterial );
+    }
+
+    buildCylinder() {
+        let cylinderMaterial = new THREE.MeshPhongMaterial({ color: "#ffff77",
+            specular: "#000000", emissive: "#000000", shininess: 90 })
+
+        // Create a Cylinder Mesh with basic material
+        let cylinder  = new THREE.CylinderGeometry( this.boxMeshSize, this.boxMeshSize, this.boxMeshSize + 1, 32 );
+        this.cylinderMesh = new THREE.Mesh( cylinder, cylinderMaterial );
+
+    }
+
+    buildCone() {
+        let coneMaterial = new THREE.MeshPhongMaterial({ color: "#ffff77",
+            specular: "#000000", emissive: "#000000", shininess: 90 })
+
+        // Create a Cone Mesh with basic material
+        let cone = new THREE.ConeGeometry( this.boxMeshSize, this.boxMeshSize + 1, 32 );
+        this.coneMesh = new THREE.Mesh( cone, coneMaterial );
+    }
+
+    buildPolyhedron() {
+        let polyhedronMaterial = new THREE.MeshPhongMaterial({ color: "#ffff77",
+            specular: "#000000", emissive: "#000000", shininess: 90 })
+
+            const vertices = [
+                1, 1, 1,
+                -1, -1, 1,
+                -1, 1, -1,
+                1, -1, -1
+             ]
+             const indices = [
+                2, 1, 0,
+                0, 3, 2,
+                1, 3, 0,
+                2, 3, 1
+             ]
+
+        // Create a Polyhedron Mesh with basic material
+        let polyhedron = new THREE.PolyhedronGeometry(vertices, indices, 1);
+        this.polyhedronMesh = new THREE.Mesh( polyhedron, polyhedronMaterial );
+    }
     /**
      * initializes the contents
      */
@@ -70,7 +156,8 @@ class MyContents  {
         this.app.scene.add( ambientLight );
 
         this.buildBox()
-        
+
+        this.buildPrimitives()
         // Create a Plane Mesh with basic material
         
         let plane = new THREE.PlaneGeometry( 10, 10 );
@@ -135,6 +222,73 @@ class MyContents  {
         }
     }
 
+    updatePrimitivesIfRequired() {
+        this.updateCircleIfRequired()
+        this.updateSphereIfRequired()
+        this.updateCylinderIfRequired()
+        this.updateConeIfRequired()
+        this.updatePolyhedronIfRequired()
+    }
+
+    updateCircleIfRequired() {
+        if (this.circleEnabled !== this.lastCircleEnabled) {
+            this.lastCircleEnabled = this.circleEnabled
+            if (this.circleEnabled) {
+                this.app.scene.add(this.circleMesh)
+            }
+            else {
+                this.app.scene.remove(this.circleMesh)
+            }
+        }
+    }
+
+    updateSphereIfRequired() {
+        if (this.sphereEnabled !== this.lastSphereEnabled) {
+            this.lastSphereEnabled = this.sphereEnabled
+            if (this.sphereEnabled) {
+                this.app.scene.add(this.sphereMesh)
+            }
+            else {
+                this.app.scene.remove(this.sphereMesh)
+            }
+        }
+    }
+
+    updateCylinderIfRequired() {
+        if (this.cylinderEnabled !== this.lastCylinderEnabled) {
+            this.lastCylinderEnabled = this.cylinderEnabled
+            if (this.cylinderEnabled) {
+                this.app.scene.add(this.cylinderMesh)
+            }
+            else {
+                this.app.scene.remove(this.cylinderMesh)
+            }
+        }
+    }
+
+    updateConeIfRequired() {
+        if (this.coneEnabled !== this.lastConeEnabled) {
+            this.lastConeEnabled = this.coneEnabled
+            if (this.coneEnabled) {
+                this.app.scene.add(this.coneMesh)
+            }
+            else {
+                this.app.scene.remove(this.coneMesh)
+            }
+        }
+    }
+
+    updatePolyhedronIfRequired() {
+        if (this.polyhedronEnabled !== this.lastPolyhedronEnabled) {
+            this.lastPolyhedronEnabled = this.polyhedronEnabled
+            if (this.polyhedronEnabled) {
+                this.app.scene.add(this.polyhedronMesh)
+            }
+            else {
+                this.app.scene.remove(this.polyhedronMesh)
+            }
+        }
+    }
     /**
      * updates the contents
      * this method is called from the render method of the app
@@ -143,6 +297,28 @@ class MyContents  {
     update() {
         // check if box mesh needs to be updated
         this.updateBoxIfRequired()
+
+        this.updatePrimitivesIfRequired()
+        
+        this.circleMesh.position.x = this.boxDisplacement.x
+        this.circleMesh.position.y = this.boxDisplacement.y
+        this.circleMesh.position.z = this.boxDisplacement.z
+        
+        this.sphereMesh.position.x = this.boxDisplacement.x
+        this.sphereMesh.position.y = this.boxDisplacement.y
+        this.sphereMesh.position.z = this.boxDisplacement.z
+
+        this.cylinderMesh.position.x = this.boxDisplacement.x
+        this.cylinderMesh.position.y = this.boxDisplacement.y
+        this.cylinderMesh.position.z = this.boxDisplacement.z
+
+        this.coneMesh.position.x = this.boxDisplacement.x
+        this.coneMesh.position.y = this.boxDisplacement.y
+        this.coneMesh.position.z = this.boxDisplacement.z
+
+        this.polyhedronMesh.position.x = this.boxDisplacement.x
+        this.polyhedronMesh.position.y = this.boxDisplacement.y
+        this.polyhedronMesh.position.z = this.boxDisplacement.z
 
         // sets the box mesh position based on the displacement vector
         this.boxMesh.position.x = this.boxDisplacement.x
