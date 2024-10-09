@@ -41,10 +41,11 @@ class MyContents  {
         this.polyhedronMesh = null
         this.polyhedronEnabled = false
         this.lastPolyhedronEnabled = null
-    
+
+        this.walls = null;
 
         // plane related attributes
-        this.diffusePlaneColor = "#00ffff"
+        this.diffusePlaneColor = "#D2B48C"
         this.specularPlaneColor = "#777777"
         this.planeShininess = 30
         this.planeMaterial = new THREE.MeshPhongMaterial({ color: this.diffusePlaneColor, 
@@ -132,6 +133,34 @@ class MyContents  {
         let polyhedron = new THREE.PolyhedronGeometry(vertices, indices, 1);
         this.polyhedronMesh = new THREE.Mesh( polyhedron, polyhedronMaterial );
     }
+
+    buildWalls() {
+        let wallMaterial = new THREE.MeshPhongMaterial({ color: "f5f5f5", specular: "#777777", shininess: 30});
+    
+        this.walls = new THREE.Group();
+    
+        let wallGeometry = new THREE.PlaneGeometry(10, 10);
+    
+        let wall1 = new THREE.Mesh(wallGeometry, wallMaterial); // Front wall
+        let wall2 = new THREE.Mesh(wallGeometry, wallMaterial); // Back wall
+        let wall3 = new THREE.Mesh(wallGeometry, wallMaterial); // Left wall
+        let wall4 = new THREE.Mesh(wallGeometry, wallMaterial); // Right wall
+    
+        wall1.position.set(0, 5, -5);  
+        wall2.position.set(0, 5, 5);   
+        wall3.position.set(-5, 5, 0);  
+        wall3.rotation.y = Math.PI / 2; 
+        wall4.position.set(5, 5, 0);   
+        wall4.rotation.y = -Math.PI / 2; 
+    
+        this.walls.add(wall1);
+        this.walls.add(wall2);
+        this.walls.add(wall3);
+        this.walls.add(wall4);
+    
+        this.app.scene.add(this.walls);
+    }
+    
     /**
      * initializes the contents
      */
@@ -161,6 +190,9 @@ class MyContents  {
         this.buildBox()
 
         this.buildPrimitives()
+
+        this.buildWalls();
+
         // Create a Plane Mesh with basic material
         
         let plane = new THREE.PlaneGeometry( 10, 10 );
