@@ -43,6 +43,22 @@ class MyContents  {
         this.lastPolyhedronEnabled = null
     
 
+        // room related attributes
+
+        this.roomSceneEnabled = true
+        this.lastRoomSceneEnabled = null
+        this.roomSize = 15
+
+        this.floorMesh = null
+        this.floorEnabled = true
+        this.lastFloorEnabled = null
+        
+        this.wallMesh = null
+        this.wallsEnabled = true
+        this.lastWallsEnabled = null
+        this.walls = []
+
+
         // plane related attributes
         this.diffusePlaneColor = "#00ffff"
         this.specularPlaneColor = "#777777"
@@ -129,6 +145,60 @@ class MyContents  {
         let polyhedron = new THREE.PolyhedronGeometry(vertices, indices, 1);
         this.polyhedronMesh = new THREE.Mesh( polyhedron, polyhedronMaterial );
     }
+
+
+    buildFloor() {
+        let plane = new THREE.PlaneGeometry(this.roomSize, this.roomSize);
+        this.planeMaterial.side = THREE.DoubleSide
+        this.floorMesh = new THREE.Mesh( plane, this.planeMaterial );
+        this.floorMesh.rotation.x = -Math.PI / 2;
+        //this.app.scene.add( this.planeMesh );
+    }
+    
+
+    buildWalls() {
+        let wallMaterial = new THREE.MeshPhongMaterial({ color: "#ffff77",
+            specular: "#000000", emissive: "#000000", shininess: 90 })
+        let wall = new THREE.PlaneGeometry( this.roomSize,this.roomSize / 3);
+        wallMaterial.side = THREE.DoubleSide
+
+        for (let i = 0; i < 2; i++) {
+            for (let j = 0; j < 2; j++) {
+                let wallMesh = new THREE.Mesh(wall, wallMaterial)
+                wallMesh.rotation.y = i * Math.PI/2
+
+                wallMesh.position.y = this.roomSize / 6
+
+                if (i == 0) {
+                    wallMesh.position.z = - this.roomSize / 2 + this.roomSize * j
+                }
+                else {
+                    wallMesh.position.x = - this.roomSize / 2 + this.roomSize * j
+                }
+                this.walls.push(wallMesh)
+            }
+        }
+    
+        
+    }
+
+    // buildTable() {
+    //     this.buildTableLegs();
+    //     this.buildTableTop();
+    // }
+
+    
+
+    buildRoom() {
+        this.buildFloor();
+        this.buildWalls();
+    //     this.buildTable();
+    //     this.buildPlate();
+    //     this.buildCake();
+    //     this.buildCandle();
+    //     this.buildFlame();
+    }
+
     /**
      * initializes the contents
      */
@@ -158,13 +228,15 @@ class MyContents  {
         this.buildBox()
 
         this.buildPrimitives()
+
+        this.buildRoom()
         // Create a Plane Mesh with basic material
         
         let plane = new THREE.PlaneGeometry( 10, 10 );
         this.planeMesh = new THREE.Mesh( plane, this.planeMaterial );
         this.planeMesh.rotation.x = -Math.PI / 2;
         this.planeMesh.position.y = -0;
-        this.app.scene.add( this.planeMesh );
+        //this.app.scene.add( this.planeMesh );
     }
     
     /**
@@ -289,6 +361,60 @@ class MyContents  {
             }
         }
     }
+
+
+    updateFloorIfRequired() {
+        if (this.floorEnabled !== this.lastFloorEnabled) {
+            this.lastFloorEnabled = this.floorEnabled
+            if (this.floorEnabled) {
+                this.app.scene.add(this.floorMesh)
+            }
+            else {
+                this.app.scene.remove(this.floorMesh)
+            }
+        }
+    }
+    
+    updateWallsIfRequired() {
+        if (this.wallsEnabled !== this.walllsEnabled) {
+            this.lastWallsEnabled = this.wallsEnabled
+            if (this.wallsEnabled) {
+                for (let i = 0; i < this.walls.length; i++) {
+                    this.app.scene.add(this.walls[i])
+                }
+            }  
+            else {
+                for (let i = 0; i < this.walls.length; i++) {
+                    this.app.scene.remove(this.walls[i])
+                }
+            }
+        }
+    }
+
+
+
+    updateRoom() {
+        if (this.roomSceneEnabled !== this.lastRoomSceneEnabled) {
+            this.lastRoomSceneEnabled = this.roomSceneEnabled
+            if (this.roomSceneEnabled) {
+                this.floorEnabled = true
+                this.wallsEnabled = true
+            }
+            else {
+                this.floorEnabled = false
+                this.wallsEnabled = false
+            }
+        }
+        this.updateFloorIfRequired()
+        this.updateWallsIfRequired()
+    }
+
+
+
+
+
+
+
     /**
      * updates the contents
      * this method is called from the render method of the app
@@ -299,31 +425,13 @@ class MyContents  {
         this.updateBoxIfRequired()
 
         this.updatePrimitivesIfRequired()
+
+        this.updateRoom()
         
-        this.circleMesh.position.x = this.boxDisplacement.x
-        this.circleMesh.position.y = this.boxDisplacement.y
-        this.circleMesh.position.z = this.boxDisplacement.z
-        
-        this.sphereMesh.position.x = this.boxDisplacement.x
-        this.sphereMesh.position.y = this.boxDisplacement.y
-        this.sphereMesh.position.z = this.boxDisplacement.z
-
-        this.cylinderMesh.position.x = this.boxDisplacement.x
-        this.cylinderMesh.position.y = this.boxDisplacement.y
-        this.cylinderMesh.position.z = this.boxDisplacement.z
-
-        this.coneMesh.position.x = this.boxDisplacement.x
-        this.coneMesh.position.y = this.boxDisplacement.y
-        this.coneMesh.position.z = this.boxDisplacement.z
-
-        this.polyhedronMesh.position.x = this.boxDisplacement.x
-        this.polyhedronMesh.position.y = this.boxDisplacement.y
-        this.polyhedronMesh.position.z = this.boxDisplacement.z
-
         // sets the box mesh position based on the displacement vector
-        this.boxMesh.position.x = this.boxDisplacement.x
-        this.boxMesh.position.y = this.boxDisplacement.y
-        this.boxMesh.position.z = this.boxDisplacement.z
+        // this.boxMesh.position.x = this.boxDisplacement.x
+        // this.boxMesh.position.y = this.boxDisplacement.y
+        // this.boxMesh.position.z = this.boxDisplacement.z
         
     }
 
