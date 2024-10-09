@@ -235,65 +235,112 @@ class MyContents  {
     }
     
     buildArmchair() {
-        // Create a group to hold the entire armchair
         let armchair = new THREE.Group();
     
         // ------ Seat ------ //
         let seatMaterial = new THREE.MeshPhongMaterial({ color: "#A52A2A", specular: "#555555", shininess: 50 });  // Brown color for the seat
-        let seatGeometry = new THREE.BoxGeometry(1.5, 0.5, 1.5);  // Width, Height, Depth for the seat
+        let seatGeometry = new THREE.BoxGeometry(1.5, 0.5, 1.5);  // Width, Height, Depth 
         let seat = new THREE.Mesh(seatGeometry, seatMaterial);
-        seat.position.set(0, 0.25, 0);  // Position the seat just above the ground
+        seat.position.set(0, 0.25, 0);  
         armchair.add(seat);
     
         // ------ Backrest ------ //
         let backrestMaterial = new THREE.MeshPhongMaterial({ color: "#A52A2A", specular: "#555555", shininess: 50 });  // Same brown color for the backrest
-        let backrestGeometry = new THREE.BoxGeometry(1.5, 1.5, 0.2);  // Width, Height, Depth for the backrest
+        let backrestGeometry = new THREE.BoxGeometry(1.5, 1.5, 0.2);  
         let backrest = new THREE.Mesh(backrestGeometry, backrestMaterial);
-        backrest.position.set(0, 0.75, -0.65);  // Position the backrest behind the seat
+        backrest.position.set(0, 0.75, -0.65);  
         armchair.add(backrest);
     
         // ------ Left Armrest ------ //
-        let armrestMaterial = new THREE.MeshPhongMaterial({ color: "#A52A2A", specular: "#555555", shininess: 50 });  // Brown color for the armrests
-        let armrestGeometry = new THREE.BoxGeometry(0.2, 0.6, 1.5);  // Width, Height, Depth for the armrests
+        let armrestMaterial = new THREE.MeshPhongMaterial({ color: "#A52A2A", specular: "#555555", shininess: 50 });  
+        let armrestGeometry = new THREE.BoxGeometry(0.2, 0.6, 1.5); 
         let leftArmrest = new THREE.Mesh(armrestGeometry, armrestMaterial);
-        leftArmrest.position.set(-0.85, 0.5, 0);  // Position the left armrest
+        leftArmrest.position.set(-0.85, 0.5, 0);  
         armchair.add(leftArmrest);
     
         // ------ Right Armrest ------ //
-        let rightArmrest = new THREE.Mesh(armrestGeometry, armrestMaterial);  // Reuse the same geometry and material for the right armrest
-        rightArmrest.position.set(0.85, 0.5, 0);  // Position the right armrest
+        let rightArmrest = new THREE.Mesh(armrestGeometry, armrestMaterial);  
+        rightArmrest.position.set(0.85, 0.5, 0);  
         armchair.add(rightArmrest);
     
-        // ------ Positioning and Rotation ------ //
-        // Assuming the floor is PlaneGeometry(10, 10)
-        // Let's position the armchair in the corner of the room (for example, in the back-right corner)
-        armchair.position.set(-3.5, 0, -3.5);  // Positioning it near one corner
-        armchair.rotation.y = Math.PI / 5;  // Rotating the armchair by 45 degrees to face towards the center of the room
+        armchair.position.set(-3.5, 0, -3.5);  
+        armchair.rotation.y = Math.PI / 5;  
     
-        // ------ Add the armchair to the scene ------ //
         this.app.scene.add(armchair);
     }
 
     buildRug() {
-        // ------ Rug Material ------ //
+
         let rugMaterial = new THREE.MeshPhongMaterial({ 
-            color: "#F5F5DC",  // Light beige color (almost white with a beige tone)
+            color: "#F5F5DC",  
             specular: "#AAAAAA", 
             shininess: 10 
         });
     
-        // ------ Rug Geometry (with minimal thickness) ------ //
-        let rugGeometry = new THREE.BoxGeometry(5.5, 0.05, 4.5);  // Width, minimal height (thickness), and depth for the rug
+        let rugGeometry = new THREE.BoxGeometry(5.5, 0.05, 4.5);  
         let rug = new THREE.Mesh(rugGeometry, rugMaterial);
     
-        // ------ Positioning ------ //
-        rug.position.set(0, 0.025, 0);  // Position the rug just slightly above the floor to avoid z-fighting
+        rug.position.set(0, 0.025, 0);  
     
-        // ------ Add the rug to the scene ------ //
         this.app.scene.add(rug);
     }
     
-   
+    buildChairs() {
+
+        let chairs = new THREE.Group();
+    
+        let chairMaterial = new THREE.MeshPhongMaterial({ color: "#B5A191", specular: "#555555", shininess: 50 });  // Brown color
+        let seatGeometry = new THREE.BoxGeometry(1, 0.2, 1);  
+        let backrestGeometry = new THREE.BoxGeometry(1, 1, 0.1);  
+        let legGeometry = new THREE.CylinderGeometry(0.05, 0.05, 0.6);  
+    
+        function createChair(x, z, rotation) {
+            let chair = new THREE.Group();
+    
+            // Seat
+            let seat = new THREE.Mesh(seatGeometry, chairMaterial);
+            seat.position.set(0, 0.4, 0);  
+            chair.add(seat);
+    
+            // Backrest
+            let backrest = new THREE.Mesh(backrestGeometry, chairMaterial);
+            backrest.position.set(0, 0.8, -0.45); 
+            chair.add(backrest);
+    
+            // Four legs
+            let leg1 = new THREE.Mesh(legGeometry, chairMaterial); leg1.position.set(0.4, 0.15, 0.4);
+            let leg2 = new THREE.Mesh(legGeometry, chairMaterial); leg2.position.set(0.4, 0.15, -0.4);
+            let leg3 = new THREE.Mesh(legGeometry, chairMaterial); leg3.position.set(-0.4, 0.15, 0.4);
+            let leg4 = new THREE.Mesh(legGeometry, chairMaterial); leg4.position.set(-0.4, 0.15, -0.4);
+            chair.add(leg1);
+            chair.add(leg2);
+            chair.add(leg3);
+            chair.add(leg4);
+    
+            chair.position.set(x, 0.2, z); 
+            chair.rotation.y = rotation; 
+    
+            return chair;
+        }
+    
+        let chair1 = createChair(0.6, 1, Math.PI);  
+        let chair2 = createChair(-0.6, 1, Math.PI);  
+    
+        let chair3 = createChair(0.6, -1, 0);  
+        let chair4 = createChair(-0.6, -1, 0);  
+    
+        chairs.add(chair1);
+        chairs.add(chair2);
+        chairs.add(chair3);
+        chairs.add(chair4);
+    
+        this.app.scene.add(chairs);
+    }
+    
+    
+    
+    
+    
     
     /**
      * initializes the contents
@@ -332,6 +379,8 @@ class MyContents  {
         this.buildArmchair();
 
         this.buildRug();
+
+        this.buildChairs();
 
         // Create a Plane Mesh with basic material
         
