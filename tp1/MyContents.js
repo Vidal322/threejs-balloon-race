@@ -44,6 +44,8 @@ class MyContents  {
 
         this.walls = null;
 
+        this.table = null;
+
         // plane related attributes
         this.diffusePlaneColor = "#D2B48C"
         this.specularPlaneColor = "#777777"
@@ -160,6 +162,75 @@ class MyContents  {
     
         this.app.scene.add(this.walls);
     }
+
+    buildTable() {
+
+        this.table = new THREE.Group();
+    
+        let tabletopMaterial = new THREE.MeshPhongMaterial({ 
+            color: "#B5A191",   
+            specular: "#555555", 
+            shininess: 50 
+        });
+        let tabletopGeometry = new THREE.BoxGeometry(3, 0.2, 2);  // Width, Height, Depth
+        let tabletop = new THREE.Mesh(tabletopGeometry, tabletopMaterial);
+        tabletop.position.set(0, 1, 0);  
+    
+        let legMaterial = new THREE.MeshPhongMaterial({ color: "#B5A191", specular: "#555555", shininess: 30 });
+        let legGeometry = new THREE.CylinderGeometry(0.1, 0.1, 1);  // RadiusTop, RadiusBottom, Height
+    
+        // Four legs positioned at the corners of the tabletop
+        let leg1 = new THREE.Mesh(legGeometry, legMaterial); leg1.position.set(1.3, 0.5, 0.8);
+        let leg2 = new THREE.Mesh(legGeometry, legMaterial); leg2.position.set(1.3, 0.5, -0.8);
+        let leg3 = new THREE.Mesh(legGeometry, legMaterial); leg3.position.set(-1.3, 0.5, 0.8);
+        let leg4 = new THREE.Mesh(legGeometry, legMaterial); leg4.position.set(-1.3, 0.5, -0.8);
+    
+        this.table.add(tabletop);
+        this.table.add(leg1);
+        this.table.add(leg2);
+        this.table.add(leg3);
+        this.table.add(leg4);
+    
+        this.app.scene.add(this.table);
+    
+        // ------ Add a Plate on the Table ------ //
+        let plateMaterial = new THREE.MeshPhongMaterial({ color: "#FFFFFF", specular: "#AAAAAA", shininess: 100 });
+        let plateGeometry = new THREE.CylinderGeometry(0.5, 0.5, 0.05, 32);  
+        let plate = new THREE.Mesh(plateGeometry, plateMaterial);
+        plate.position.set(0, 1.15, 0); 
+        this.app.scene.add(plate);
+    
+        // ------ Add a Cake with a Missing Slice on the Plate ------ //
+        let cakeMaterial = new THREE.MeshPhongMaterial({ color: "#C2571A", specular: "#555555", shininess: 50 });
+    
+        const cakeShape = new THREE.Shape();
+        cakeShape.moveTo(0, 0);
+        cakeShape.absarc(0, 0, 0.4, 0, Math.PI * 1.75, false); 
+        cakeShape.lineTo(0, 0);
+    
+        const cakeGeometry = new THREE.ExtrudeGeometry(cakeShape, { depth: 0.35, bevelEnabled: false }); 
+        let cake = new THREE.Mesh(cakeGeometry, cakeMaterial);
+        cake.rotation.x = -Math.PI / 2;  
+        cake.position.set(0, 1.175, 0); 
+        this.app.scene.add(cake);
+    
+        // ------ Add a Candle in the Middle of the Cake ------ //
+        let candleMaterial = new THREE.MeshPhongMaterial({ color: "#FFD700" });  
+        let candleGeometry = new THREE.CylinderGeometry(0.02, 0.01, 0.1, 32);  
+        let candle = new THREE.Mesh(candleGeometry, candleMaterial);
+        candle.position.set(0, 1.55, 0);  
+        this.app.scene.add(candle);
+
+
+        // ------ Add a Flame on Top of the Wick ------ //
+        let flameMaterial = new THREE.MeshPhongMaterial({ color: "#FFA500" });  
+        let flameGeometry = new THREE.ConeGeometry(0.02, 0.15, 32);  
+        let flame = new THREE.Mesh(flameGeometry, flameMaterial);
+        flame.position.set(0, 1.68, 0);  
+        this.app.scene.add(flame);
+    }
+    
+    
     
     /**
      * initializes the contents
@@ -192,6 +263,8 @@ class MyContents  {
         this.buildPrimitives()
 
         this.buildWalls();
+
+        this.buildTable();
 
         // Create a Plane Mesh with basic material
         
