@@ -226,7 +226,7 @@ class MyContents  {
         this.app.scene.add(candle);
 
 
-        // ------ Add a Flame on Top of the Wick ------ //
+        // ------ Add a Flame on Top of the Candle ------ //
         let flameMaterial = new THREE.MeshPhongMaterial({ color: "#FFA500" });  
         let flameGeometry = new THREE.ConeGeometry(0.02, 0.15, 32);  
         let flame = new THREE.Mesh(flameGeometry, flameMaterial);
@@ -238,21 +238,21 @@ class MyContents  {
         let armchair = new THREE.Group();
     
         // ------ Seat ------ //
-        let seatMaterial = new THREE.MeshPhongMaterial({ color: "#A52A2A", specular: "#555555", shininess: 50 });  // Brown color for the seat
+        let seatMaterial = new THREE.MeshPhongMaterial({ color: "#9A867D", specular: "#555555", shininess: 50 });  
         let seatGeometry = new THREE.BoxGeometry(1.5, 0.5, 1.5);  // Width, Height, Depth 
         let seat = new THREE.Mesh(seatGeometry, seatMaterial);
         seat.position.set(0, 0.25, 0);  
         armchair.add(seat);
     
         // ------ Backrest ------ //
-        let backrestMaterial = new THREE.MeshPhongMaterial({ color: "#A52A2A", specular: "#555555", shininess: 50 });  // Same brown color for the backrest
+        let backrestMaterial = new THREE.MeshPhongMaterial({ color: "#9A867D", specular: "#555555", shininess: 50 });  
         let backrestGeometry = new THREE.BoxGeometry(1.5, 1.5, 0.2);  
         let backrest = new THREE.Mesh(backrestGeometry, backrestMaterial);
         backrest.position.set(0, 0.75, -0.65);  
         armchair.add(backrest);
     
         // ------ Left Armrest ------ //
-        let armrestMaterial = new THREE.MeshPhongMaterial({ color: "#A52A2A", specular: "#555555", shininess: 50 });  
+        let armrestMaterial = new THREE.MeshPhongMaterial({ color: "#9A867D", specular: "#555555", shininess: 50 });  
         let armrestGeometry = new THREE.BoxGeometry(0.2, 0.6, 1.5); 
         let leftArmrest = new THREE.Mesh(armrestGeometry, armrestMaterial);
         leftArmrest.position.set(-0.85, 0.5, 0);  
@@ -289,7 +289,7 @@ class MyContents  {
 
         let chairs = new THREE.Group();
     
-        let chairMaterial = new THREE.MeshPhongMaterial({ color: "#B5A191", specular: "#555555", shininess: 50 });  // Brown color
+        let chairMaterial = new THREE.MeshPhongMaterial({ color: "#B5A191", specular: "#555555", shininess: 50 });  
         let seatGeometry = new THREE.BoxGeometry(1, 0.2, 1);  
         let backrestGeometry = new THREE.BoxGeometry(1, 1, 0.1);  
         let legGeometry = new THREE.CylinderGeometry(0.05, 0.05, 0.6);  
@@ -336,9 +336,191 @@ class MyContents  {
     
         this.app.scene.add(chairs);
     }
+
+    buildShelves() {
+
+        let shelves = new THREE.Group();
     
+        let shelfMaterial = new THREE.MeshPhongMaterial({ color: "#d2b48c", specular: "#555555", shininess: 50 }); 
+        let shelfGeometry = new THREE.BoxGeometry(0.4, 0.1, 2.5);  
     
+        const createShelf = (yPosition) => {
+            let shelf = new THREE.Mesh(shelfGeometry, shelfMaterial);
+            shelf.position.set(-4.8, yPosition, 0);  
+            return shelf;
+        };
     
+        let shelf1 = createShelf(4.2);    // Top shelf
+        let shelf2 = createShelf(3.2);   // Middle shelf
+        let shelf3 = createShelf(2.2);  // Bottom shelf
+    
+        shelves.add(shelf1);
+        shelves.add(shelf2);
+        shelves.add(shelf3);
+    
+        this.app.scene.add(shelves);
+    
+        // ------ Decorations ------ //
+    
+        // Function to create multiple spheres
+        const createSpheres = (count, positions) => {
+            let sphereMaterial = new THREE.MeshPhongMaterial({ color: "#FFD700", specular: "#AAAAAA", shininess: 50 });  // Gold color
+            let sphereGeometry = new THREE.SphereGeometry(0.2, 32, 32); 
+            let spheres = new THREE.Group();
+    
+            for (let i = 0; i < count; i++) {
+                let sphere = new THREE.Mesh(sphereGeometry, sphereMaterial);
+                let pos = positions[i];
+                sphere.position.set(pos.x, pos.y, pos.z);  // Set positions for each sphere
+                spheres.add(sphere);
+            }
+            this.app.scene.add(spheres);
+        };
+    
+        // Function to create multiple books
+        const createBooks = (count, positions) => {
+            let bookMaterial = new THREE.MeshPhongMaterial({ color: "#6E3D2E", specular: "#555555", shininess: 30 });  // Brownish color
+            let bookGeometry = new THREE.BoxGeometry(0.2, 0.55, 0.15);  
+            let books = new THREE.Group();
+    
+            for (let i = 0; i < count; i++) {
+                let book = new THREE.Mesh(bookGeometry, bookMaterial);
+                let pos = positions[i];
+                book.position.set(pos.x, pos.y, pos.z);
+                if (pos.rotation) {
+                    book.rotation.set(pos.rotation.x, pos.rotation.y, pos.rotation.z);  // Set rotation if available
+                }
+                books.add(book);
+            }
+            this.app.scene.add(books);
+        };
+    
+        // Function to create multiple boxes
+        const createBoxes = (count, positions) => {
+            let boxMaterial = new THREE.MeshPhongMaterial({ color: "#703B1F", specular: "#555555", shininess: 50 });  // Dark brown boxes
+            let boxGeometry = new THREE.BoxGeometry(0.4, 0.3, 0.8);  
+            let boxes = new THREE.Group();
+    
+            for (let i = 0; i < count; i++) {
+                let box = new THREE.Mesh(boxGeometry, boxMaterial);
+                let pos = positions[i];
+                box.position.set(pos.x, pos.y, pos.z);  
+                boxes.add(box);
+            }
+            this.app.scene.add(boxes);
+        };
+    
+        // ------ Create decorations on the shelves ------ //
+    
+        // ---- Top Shelf ----
+        createBoxes(2, [
+            { x: -4.8, y: 4.45, z: 0.65 },     // First box
+            { x: -4.8, y: 4.45, z: -0.65 }     // Second box
+        ]);
+    
+        // ---- Middle Shelf ----
+        createSpheres(1, [
+            { x: -4.8, y: 3.4, z: 0.55},   
+        ]);
+    
+        createBooks(3, [
+            { x: -4.8, y: 3.5, z: -0.9 },   
+            { x: -4.8, y: 3.5, z: -0.69},
+            { x: -4.8, y: 3.5, z: -0.48, rotation: { x: 160, y: 0, z: 0 } },   
+        ]);
+    
+        // ---- Bottom Shelf ----
+
+        createBooks(9, [
+            { x: -4.8, y: 2.5, z: 0 },   
+            { x: -4.8, y: 2.5, z: -0.21 },
+            { x: -4.8, y: 2.5, z: -0.42 },
+            { x: -4.8, y: 2.5, z: 0.21 },
+            { x: -4.8, y: 2.5, z: 0.42 },
+            { x: -4.8, y: 2.5, z: 0.63 },
+            { x: -4.8, y: 2.5, z: 0.84 },
+            { x: -4.8, y: 2.5, z: -0.63 },
+            { x: -4.8, y: 2.5, z: -0.84, rotation: { x: -160, y: 0, z: 0 } },
+        ]);
+    }
+    
+    buildPlant() {
+
+        let plant = new THREE.Group();
+    
+        // ------ Pot ------ //
+        let potMaterial = new THREE.MeshPhongMaterial({ color: "#F5F5DC", specular: "#555555", shininess: 50 }); 
+        let potGeometry = new THREE.CylinderGeometry(0.3,0.3, 1, 32); 
+        let pot = new THREE.Mesh(potGeometry, potMaterial);
+        pot.position.set(0, 0.2, 0); 
+        plant.add(pot);
+    
+        // ------ Leaves ------ //
+        let leafMaterial = new THREE.MeshPhongMaterial({ color: "#228B22", specular: "#555555", shininess: 30 });  
+        let leafGeometry = new THREE.ConeGeometry(0.1, 1.5, 32);  
+    
+        // Function to create multiple leaves
+        function createLeaves(count, positions) {
+            let leaves = new THREE.Group();
+            for (let i = 0; i < count; i++) {
+                let leaf = new THREE.Mesh(leafGeometry, leafMaterial);
+                let pos = positions[i];
+                leaf.position.set(pos.x, pos.y, pos.z);  // Set positions for each leaf
+                leaf.rotation.set(pos.rotation.x, pos.rotation.y, pos.rotation.z);  // Set rotation for each leaf
+                leaves.add(leaf);
+            }
+            return leaves;
+        }
+    
+        let leaves = createLeaves(7, [
+            { x: -0.2, y: 1, z: 0.15, rotation: { x: 0, y: 0, z: Math.PI / 9 } },
+            { x: 0.2, y: 1, z: 0.1, rotation: { x: 0, y: 0, z: -Math.PI / 8 } },
+            { x: 0, y: 1, z: 0, rotation: { x: 0, y: 0, z: 0 } },
+            { x: -0.2, y: 1, z: -0.15, rotation: { x: 0, y: 0, z: Math.PI / 9 } },
+            { x: 0.2, y: 1, z: -0.1, rotation: { x: 0, y: 0, z: -Math.PI / 8 } },
+            { x: 0, y: 1, z: -0.2, rotation: { x: -Math.PI / 8, y: 0, z: 0 } },
+            { x: -0.2, y: 1, z: -0.02, rotation: { x: 0, y: 0, z: Math.PI / 8 } }
+        ]);
+    
+        plant.add(leaves);
+
+        plant.position.set(-1.8, 0, -4.2);
+    
+        this.app.scene.add(plant);
+    }    
+
+    buildDoor() {
+
+        let door = new THREE.Group();
+    
+        // ------ Door Panel ------ //
+        let doorMaterial = new THREE.MeshPhongMaterial({ color: "#d2b48c", specular: "#555555", shininess: 50 }); 
+        let doorGeometry = new THREE.BoxGeometry(0.1, 2.5, 1.2); 
+        let doorPanel = new THREE.Mesh(doorGeometry, doorMaterial);
+        doorPanel.position.set(0, 1.25, 0);  
+    
+        // ------ Trim  ------ //
+        let trimMaterial = new THREE.MeshPhongMaterial({ color: "#d2b48c", specular: "#555555", shininess: 50 });
+        let trimGeometry = new THREE.BoxGeometry(0.15, 0.2, 1.2);  
+        let bottomTrim = new THREE.Mesh(trimGeometry, trimMaterial);
+        bottomTrim.position.set(0, 0.1, 0);  
+    
+        // ------ Doorknob  ------ //
+        let knobMaterial = new THREE.MeshPhongMaterial({ color: "#d2b48c", specular: "#AAAAAA", shininess: 100 });  
+        let knobGeometry = new THREE.SphereGeometry(0.08, 32, 32);  
+        let knob = new THREE.Mesh(knobGeometry, knobMaterial);
+        knob.position.set(0, 1, 0.5);  
+    
+        door.add(doorPanel);
+        door.add(bottomTrim);
+        door.add(knob);
+
+        door.position.set(2, 0, -4.95);  
+        door.rotation.y = Math.PI/2;
+        door.scale.set(1.5,1.5,1.3)  
+        
+        this.app.scene.add(door);
+    }
     
     
     
@@ -381,6 +563,12 @@ class MyContents  {
         this.buildRug();
 
         this.buildChairs();
+
+        this.buildShelves();
+
+        this.buildPlant();
+
+        this.buildDoor();
 
         // Create a Plane Mesh with basic material
         
