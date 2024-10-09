@@ -60,7 +60,10 @@ class MyContents  {
 
         // Create a Cube Mesh with basic material
         let box = new THREE.BoxGeometry(  this.boxMeshSize,  this.boxMeshSize,  this.boxMeshSize );
-        this.boxMesh = new THREE.Mesh( box, boxMaterial );
+        this.boxMesh = new THREE.Mesh( box, boxMaterial );  
+        this.boxMesh.position.set(0, 2, 0);  
+        this.boxMesh.scale.set(1, 1, 2);       
+        this.boxMesh.rotation.set(0, 0, 0);         
     }
 
     buildPrimitives() {
@@ -323,7 +326,7 @@ class MyContents  {
         // sets the box mesh position based on the displacement vector
         this.boxMesh.position.x = this.boxDisplacement.x
         this.boxMesh.position.y = this.boxDisplacement.y
-        this.boxMesh.position.z = this.boxDisplacement.z
+        //this.boxMesh.position.z = this.boxDisplacement.z
         
     }
 
