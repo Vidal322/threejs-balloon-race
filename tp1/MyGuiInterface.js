@@ -67,11 +67,6 @@ class MyGuiInterface  {
         cameraFolder.add(this.app.activeCamera.position, 'x', 0, 10).name("x coord")
         cameraFolder.close()
 
-        const roomSceneFolder = this.datgui.addFolder('Room Scene')
-        roomSceneFolder.add(this.contents, 'roomSceneEnabled', true).name("enabled");
-        roomSceneFolder.add(this.contents, 'floorEnabled', true).name("floor enabled");
-        roomSceneFolder.add(this.contents, 'wallsEnabled', true).name('walls enabled')
-
     }
 }
 

@@ -26,7 +26,11 @@ The main difference in between these two cameras is the way they project the sce
 
 #### Geometric Transformations
 
+- Changing the execution order of rotation and translation seems to not produce any noticeable differences. This happens because translation and rotation are independent of each other in the global space. This independence means that:
+  - **Rotation** only affects the object's orientation, without altering its position in space.
+  - **Translation** only changes the object's position, without affecting its orientation.
 
+- Similarly, changing the execution order of scaling and translation also shows no visible difference. Scaling changes the object's size, while translation adjusts its position. Since these operations don't influence each other, the order in which they are applied doesn’t affect the outcome.
 
 - (items describing main strong points)
 - Scene

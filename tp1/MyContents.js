@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { MyAxis } from './MyAxis.js';
+import { RoomBuilder } from './RoomBuilder.js';
 
 /**
  *  This class contains the contents of out application
@@ -41,26 +42,11 @@ class MyContents  {
         this.polyhedronMesh = null
         this.polyhedronEnabled = false
         this.lastPolyhedronEnabled = null
-    
 
-        // room related attributes
-
-        this.roomSceneEnabled = true
-        this.lastRoomSceneEnabled = null
-        this.roomSize = 15
-
-        this.floorMesh = null
-        this.floorEnabled = true
-        this.lastFloorEnabled = null
-        
-        this.wallMesh = null
-        this.wallsEnabled = true
-        this.lastWallsEnabled = null
-        this.walls = []
-
+        this.roomBuilder = new RoomBuilder(this.app)
 
         // plane related attributes
-        this.diffusePlaneColor = "#00ffff"
+        this.diffusePlaneColor = "#D2B48C"
         this.specularPlaneColor = "#777777"
         this.planeShininess = 30
         this.planeMaterial = new THREE.MeshPhongMaterial({ color: this.diffusePlaneColor, 
@@ -75,8 +61,11 @@ class MyContents  {
         specular: "#000000", emissive: "#000000", shininess: 90 })
 
         // Create a Cube Mesh with basic material
-        let box = new THREE.BoxGeometry(  this.boxMeshSize,  this.boxMeshSize,  this.boxMeshSize );
-        this.boxMesh = new THREE.Mesh( box, boxMaterial );
+        let box = new THREE.BoxGeometry(this.boxMeshSize,  this.boxMeshSize,  this.boxMeshSize );
+        this.boxMesh = new THREE.Mesh( box, boxMaterial );  
+        this.boxMesh.position.set(0, 2, 0);  
+        this.boxMesh.scale.set(1, 1, 2);       
+        this.boxMesh.rotation.set(0, 0, 0);         
     }
 
     buildPrimitives() {
@@ -92,7 +81,7 @@ class MyContents  {
             specular: "#000000", emissive: "#000000", shininess: 90 })
         
         // Create a Circle Mesh with basic material
-        let circle = new THREE.CircleGeometry( this.boxMeshSize, 32, Math.PI / 4, Math.PI / 2);
+        let circle = new THREE.CircleGeometry( this.boxMeshSize, 32);
         this.circleMesh = new THREE.Mesh( circle, circleMaterial );
     }
 
@@ -146,59 +135,6 @@ class MyContents  {
         this.polyhedronMesh = new THREE.Mesh( polyhedron, polyhedronMaterial );
     }
 
-
-    buildFloor() {
-        let plane = new THREE.PlaneGeometry(this.roomSize, this.roomSize);
-        this.planeMaterial.side = THREE.DoubleSide
-        this.floorMesh = new THREE.Mesh( plane, this.planeMaterial );
-        this.floorMesh.rotation.x = -Math.PI / 2;
-        //this.app.scene.add( this.planeMesh );
-    }
-    
-
-    buildWalls() {
-        let wallMaterial = new THREE.MeshPhongMaterial({ color: "#ffff77",
-            specular: "#000000", emissive: "#000000", shininess: 90 })
-        let wall = new THREE.PlaneGeometry( this.roomSize,this.roomSize / 3);
-        wallMaterial.side = THREE.DoubleSide
-
-        for (let i = 0; i < 2; i++) {
-            for (let j = 0; j < 2; j++) {
-                let wallMesh = new THREE.Mesh(wall, wallMaterial)
-                wallMesh.rotation.y = i * Math.PI/2
-
-                wallMesh.position.y = this.roomSize / 6
-
-                if (i == 0) {
-                    wallMesh.position.z = - this.roomSize / 2 + this.roomSize * j
-                }
-                else {
-                    wallMesh.position.x = - this.roomSize / 2 + this.roomSize * j
-                }
-                this.walls.push(wallMesh)
-            }
-        }
-    
-        
-    }
-
-    // buildTable() {
-    //     this.buildTableLegs();
-    //     this.buildTableTop();
-    // }
-
-    
-
-    buildRoom() {
-        this.buildFloor();
-        this.buildWalls();
-    //     this.buildTable();
-    //     this.buildPlate();
-    //     this.buildCake();
-    //     this.buildCandle();
-    //     this.buildFlame();
-    }
-
     /**
      * initializes the contents
      */
@@ -229,14 +165,16 @@ class MyContents  {
 
         this.buildPrimitives()
 
-        this.buildRoom()
+        this.roomBuilder.build()
+
+
         // Create a Plane Mesh with basic material
         
         let plane = new THREE.PlaneGeometry( 10, 10 );
         this.planeMesh = new THREE.Mesh( plane, this.planeMaterial );
         this.planeMesh.rotation.x = -Math.PI / 2;
         this.planeMesh.position.y = -0;
-        //this.app.scene.add( this.planeMesh );
+        this.app.scene.add( this.planeMesh );
     }
     
     /**
@@ -362,59 +300,6 @@ class MyContents  {
         }
     }
 
-
-    updateFloorIfRequired() {
-        if (this.floorEnabled !== this.lastFloorEnabled) {
-            this.lastFloorEnabled = this.floorEnabled
-            if (this.floorEnabled) {
-                this.app.scene.add(this.floorMesh)
-            }
-            else {
-                this.app.scene.remove(this.floorMesh)
-            }
-        }
-    }
-    
-    updateWallsIfRequired() {
-        if (this.wallsEnabled !== this.walllsEnabled) {
-            this.lastWallsEnabled = this.wallsEnabled
-            if (this.wallsEnabled) {
-                for (let i = 0; i < this.walls.length; i++) {
-                    this.app.scene.add(this.walls[i])
-                }
-            }  
-            else {
-                for (let i = 0; i < this.walls.length; i++) {
-                    this.app.scene.remove(this.walls[i])
-                }
-            }
-        }
-    }
-
-
-
-    updateRoom() {
-        if (this.roomSceneEnabled !== this.lastRoomSceneEnabled) {
-            this.lastRoomSceneEnabled = this.roomSceneEnabled
-            if (this.roomSceneEnabled) {
-                this.floorEnabled = true
-                this.wallsEnabled = true
-            }
-            else {
-                this.floorEnabled = false
-                this.wallsEnabled = false
-            }
-        }
-        this.updateFloorIfRequired()
-        this.updateWallsIfRequired()
-    }
-
-
-
-
-
-
-
     /**
      * updates the contents
      * this method is called from the render method of the app
@@ -425,13 +310,11 @@ class MyContents  {
         this.updateBoxIfRequired()
 
         this.updatePrimitivesIfRequired()
-
-        this.updateRoom()
         
         // sets the box mesh position based on the displacement vector
-        // this.boxMesh.position.x = this.boxDisplacement.x
-        // this.boxMesh.position.y = this.boxDisplacement.y
-        // this.boxMesh.position.z = this.boxDisplacement.z
+        this.boxMesh.position.x = this.boxDisplacement.x
+        this.boxMesh.position.y = this.boxDisplacement.y
+        this.boxMesh.position.z = this.boxDisplacement.z
         
     }
 
