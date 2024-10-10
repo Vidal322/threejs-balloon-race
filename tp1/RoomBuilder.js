@@ -1,7 +1,7 @@
 import * as THREE from 'three';
-import { MyAxis } from './MyAxis.js';
 
-
+// RoomBuilder.js
+// This class is responsible for building the room scene and its objects
 export class RoomBuilder {  
 
     constructor(app) {
@@ -14,6 +14,9 @@ export class RoomBuilder {
         this.armchair = null;
     }
 
+    /**
+     * Wrapper function to build each of the room's objects
+     */
     build() {
         this.buildWalls();
         this.buildTable();
@@ -25,6 +28,10 @@ export class RoomBuilder {
         this.buildDoor();
     }
 
+    /**
+     * builds the walls mesh with an assigned material 
+     * and adds them to the scene with the correct position and rotation
+     */
     buildWalls() {
         let wallMaterial = new THREE.MeshPhongMaterial({ color: "f5f5f5", specular: "#777777", shininess: 30});
     
@@ -52,6 +59,11 @@ export class RoomBuilder {
         this.app.scene.add(this.walls);
     }
     
+
+    /**
+     * builds the table mesh with an assigned material
+     * and adds it to the scene with the correct position and rotation
+     */
     buildTable() {
 
         this.table = new THREE.Group();
@@ -118,6 +130,11 @@ export class RoomBuilder {
         this.app.scene.add(flame);
     }
     
+
+    /**
+     * builds the armchair mesh with an assigned material
+     * and adds it to the scene with the correct position and rotation
+     */
     buildArmchair() {
         let armchair = new THREE.Group();
     
@@ -153,6 +170,11 @@ export class RoomBuilder {
         this.app.scene.add(armchair);
     }
 
+
+    /**
+     * builds the rug mesh with an assigned material
+     * and adds it to the scene with the correct position
+     */
     buildRug() {
 
         let rugMaterial = new THREE.MeshPhongMaterial({ 
@@ -168,7 +190,11 @@ export class RoomBuilder {
     
         this.app.scene.add(rug);
     }
-    
+
+    /**
+     * builds the chairs mesh with an assigned material
+     * and adds them to the scene with the correct position and rotation
+     */
     buildChairs() {
 
         let chairs = new THREE.Group();
@@ -221,6 +247,10 @@ export class RoomBuilder {
         this.app.scene.add(chairs);
     }
 
+    /**
+     * builds the shelves mesh with an assigned material
+     * and adds them to the scene with the correct position and rotation
+     */
     buildShelves() {
 
         let shelves = new THREE.Group();
@@ -328,6 +358,11 @@ export class RoomBuilder {
         ]);
     }
     
+
+    /**
+     * builds the plant mesh with an assigned material
+     * and adds it to the scene with the correct position and rotation
+     */
     buildPlant() {
 
         let plant = new THREE.Group();
@@ -372,7 +407,11 @@ export class RoomBuilder {
     
         this.app.scene.add(plant);
     }    
-
+    
+    /**
+     * builds the door mesh with an assigned material
+     * and adds it to the scene with the correct position and rotation
+     */
     buildDoor() {
 
         let door = new THREE.Group();

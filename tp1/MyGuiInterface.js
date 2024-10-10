@@ -29,9 +29,9 @@ class MyGuiInterface  {
      * Initialize the gui interface
      */
     init() {
+
         // add a folder to the gui interface for the box
         const boxFolder = this.datgui.addFolder( 'Box' );
-        // note that we are using a property from the contents object 
         boxFolder.add(this.contents, 'boxMeshSize', 0, 10).name("size").onChange( () => { this.contents.rebuildBox() } );
         boxFolder.add(this.contents, 'boxEnabled', true).name("enabled");
         boxFolder.add(this.contents.boxDisplacement, 'x', -5, 5)
@@ -46,11 +46,11 @@ class MyGuiInterface  {
 
         // add a folder to the gui interface to test geometries
         const geometriesFolder = this.datgui.addFolder('Geometries')
-        geometriesFolder.add(this.contents, 'circleEnabled', false).name("circle Enabled");
-        geometriesFolder.add(this.contents, 'sphereEnabled', false).name("sphere Enabled");
-        geometriesFolder.add(this.contents, 'cylinderEnabled', false).name("cylinder Enabled");
-        geometriesFolder.add(this.contents, 'coneEnabled', false).name("cone Enabled");
-        geometriesFolder.add(this.contents, 'polyhedronEnabled', false).name("polyhedron Enabled");
+        geometriesFolder.add(this.contents.primitiveBuilder, 'circleEnabled', false).name("circle Enabled");
+        geometriesFolder.add(this.contents.primitiveBuilder, 'sphereEnabled', false).name("sphere Enabled");
+        geometriesFolder.add(this.contents.primitiveBuilder, 'cylinderEnabled', false).name("cylinder Enabled");
+        geometriesFolder.add(this.contents.primitiveBuilder, 'coneEnabled', false).name("cone Enabled");
+        geometriesFolder.add(this.contents.primitiveBuilder, 'polyhedronEnabled', false).name("polyhedron Enabled");
         geometriesFolder.close()
 
         // adds a folder to the gui interface for the plane
@@ -63,7 +63,6 @@ class MyGuiInterface  {
         // adds a folder to the gui interface for the camera
         const cameraFolder = this.datgui.addFolder('Camera')
         cameraFolder.add(this.app, 'activeCameraName', [ 'Perspective', 'Perspective2', 'Left', 'Top', 'Front', 'Right', 'Back'] ).name("active camera");
-        // note that we are using a property from the app 
         cameraFolder.add(this.app.activeCamera.position, 'x', 0, 10).name("x coord")
         cameraFolder.close()
 
