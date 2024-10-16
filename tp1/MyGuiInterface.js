@@ -1,6 +1,7 @@
 import { GUI } from 'three/addons/libs/lil-gui.module.min.js';
 import { MyApp } from './MyApp.js';
 import { MyContents } from './MyContents.js';
+import * as THREE from 'three';
 
 /**
     This class customizes the gui interface for the app
@@ -57,6 +58,48 @@ class MyGuiInterface  {
         // note that we are using a property from the app 
         cameraFolder.add(this.app.activeCamera.position, 'x', 0, 10).name("x coord")
         cameraFolder.open()
+
+        // adds a folder to the gui interface for the spotLight
+        const spotLightFolder = this.datgui.addFolder('SpotLight');
+
+        spotLightFolder.addColor(this.contents.spotLight, 'color').name('color');
+
+        spotLightFolder.add(this.contents.spotLight, 'intensity', 0, 40).name("intensity (cd)").onChange((value) => {
+            this.contents.spotLight.intensity = value;
+        });
+
+        spotLightFolder.add(this.contents.spotLight, 'distance', 0, 20).name("distance").onChange((value) => {
+            this.contents.spotLight.distance = value;
+        });
+
+        // convert angle from radius to degrees
+        const spotAngle = { angleInDegrees: THREE.MathUtils.radToDeg(this.contents.spotLight.angle) }; // Current angle in degrees
+        spotLightFolder.add(spotAngle, 'angleInDegrees', 0, 90).name("angle (degrees)").onChange((value) => {
+            this.contents.spotLight.angle = THREE.MathUtils.degToRad(value); // Convert to radians
+        });
+
+        spotLightFolder.add(this.contents.spotLight, 'penumbra', 0, 1).name("penumbra").onChange((value) => {
+            this.contents.spotLight.penumbra = value;
+        });
+        spotLightFolder.add(this.contents.spotLight, 'decay', 0, 2).name("decay").onChange((value) => {
+            this.contents.spotLight.decay = value;
+        });
+
+        spotLightFolder.add(this.contents.spotLight.position, 'x', -10, 10).name("position X").onChange((value) => {
+            this.contents.spotLight.position.x = value;
+        });
+        spotLightFolder.add(this.contents.spotLight.position, 'y', 0, 10).name("position Y").onChange((value) => {
+            this.contents.spotLight.position.y = value;
+        });
+
+        spotLightFolder.add(this.contents.spotLight.target.position, 'x', -10, 10).name("target X").onChange((value) => {
+            this.contents.spotLight.target.position.x = value;
+        });
+        spotLightFolder.add(this.contents.spotLight.target.position, 'y', -10, 10).name("target Y").onChange((value) => {
+            this.contents.spotLight.target.position.y = value;
+        });
+
+        spotLightFolder.open();
     }
 }
 

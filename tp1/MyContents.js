@@ -27,6 +27,8 @@ class MyContents  {
         this.planeShininess = 30
         this.planeMaterial = new THREE.MeshPhongMaterial({ color: this.diffusePlaneColor, 
             specular: this.specularPlaneColor, emissive: "#000000", shininess: this.planeShininess })
+
+        this.spotLight = null;
     }
 
     /**
@@ -56,20 +58,52 @@ class MyContents  {
         }
 
         // add a point light on top of the model
-        const pointLight = new THREE.PointLight( 0xffffff, 500, 0 );
-        pointLight.position.set( 0, 20, 0 );
-        this.app.scene.add( pointLight );
+        // const pointLight = new THREE.PointLight( 0xffffff, 500, 0 );
+        // pointLight.position.set( 0, 20, 0 );
+        // this.app.scene.add( pointLight );
 
         // add a point light helper for the previous point light
-        const sphereSize = 0.5;
-        const pointLightHelper = new THREE.PointLightHelper( pointLight, sphereSize );
-        this.app.scene.add( pointLightHelper );
+        // const sphereSize = 0.5;
+        // const pointLightHelper = new THREE.PointLightHelper( pointLight, sphereSize );
+        // this.app.scene.add( pointLightHelper );
+
+        // create the spot light 
+        this.spotLight = new THREE.SpotLight(0xffffff, 15, 8, THREE.MathUtils.degToRad(35), 0, 0);
+
+        // set its position to (2, 5, 1)
+        this.spotLight.position.set(2, 5, 1);
+
+        // create a target object and set its position (1, 0, 1)
+        const targetObject = new THREE.Object3D();
+        targetObject.position.set(1, 0.1, 1); 
+
+        this.app.scene.add(targetObject);
+
+        this.spotLight.target = targetObject;
+
+        this.app.scene.add(this.spotLight);
+
+        const spotLightHelper = new THREE.SpotLightHelper(this.spotLight);
+        this.app.scene.add(spotLightHelper);
+
+        // // create a white directional light with intensity 1 cd
+        // const light2 = new THREE.DirectionalLight(0xffffff, 8);
+
+        // // set its position to (0, 10, 0)
+        // light2.position.set(-5, 10, -2);
+
+        // this.app.scene.add(light2);
+
+        // const lightHelper = new THREE.DirectionalLightHelper(light2, 5);
+        // this.app.scene.add(lightHelper);
+
 
         // add an ambient light
-        const ambientLight = new THREE.AmbientLight( 0x555555 );
+        const ambientLight = new THREE.AmbientLight( 0x555555 , 4);
         this.app.scene.add( ambientLight );
 
         this.buildBox()
+        //light2.target = this.boxMesh;
         
         // Create a Plane Mesh with basic material
         
