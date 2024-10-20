@@ -100,6 +100,49 @@ class MyGuiInterface  {
         });
 
         spotLightFolder.open();
+        
+
+
+        // Texture folder
+        const textureFolder = this.datgui.addFolder('Texture');
+
+        const wrappingModes = {
+            'Clamp': THREE.ClampToEdgeWrapping,
+            'Repeat': THREE.RepeatWrapping,
+            'Mirror Repeat': THREE.MirroredRepeatWrapping
+        };
+
+        textureFolder.add(this.contents.planeTexture, 'wrapS', wrappingModes).name('Wrapping mode U').onChange((value) => {
+            this.contents.planeTexture.wrapS = value;
+            this.contents.planeTexture.needsUpdate = true;
+        });
+
+        textureFolder.add(this.contents.planeTexture, 'wrapT', wrappingModes).name('Wrapping mode V').onChange((value) => {
+            this.contents.planeTexture.wrapT = value;
+            this.contents.planeTexture.needsUpdate = true;
+        });
+
+        textureFolder.add(this.contents.planeTexture.repeat, 'x', 0, 10).name('Repeat U').onChange(() => {
+            this.contents.planeTexture.needsUpdate = true;
+        });
+
+        textureFolder.add(this.contents.planeTexture.repeat, 'y', 0, 10).name('Repeat V').onChange(() => {
+            this.contents.planeTexture.needsUpdate = true;
+        });
+
+        textureFolder.add(this.contents.planeTexture.offset, 'x', 0, 1).name('Offset U').onChange(() => {
+            this.contents.planeTexture.needsUpdate = true;
+        });
+
+        textureFolder.add(this.contents.planeTexture.offset, 'y', 0, 1).name('Offset V').onChange(() => {
+            this.contents.planeTexture.needsUpdate = true;
+        });
+
+        textureFolder.add(this.contents.planeTexture, 'rotation', 0, Math.PI * 2).name('Rotation').onChange(() => {
+            this.contents.planeTexture.needsUpdate = true;
+        });
+
+        textureFolder.open();
     }
 }
 
