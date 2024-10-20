@@ -26,6 +26,25 @@ export class RoomBuilder {
         this.buildShelves();
         this.buildPlant();
         this.buildDoor();
+        this.buildPaintings();
+        this.buildWindowLandscape();
+        this.addCakeSpotlight();
+    }
+    
+    /**
+     * Adds a spotlight highlighting the cake on the table
+     */
+    addCakeSpotlight() {
+        const spotlight = new THREE.SpotLight(0xffffff, 50);
+        spotlight.position.set(0, 3, 0);
+        spotlight.angle = Math.PI / 8;
+        spotlight.penumbra = 0.2;
+        spotlight.decay = 2;
+        spotlight.distance = 5;
+
+        spotlight.target.position.set(0, 1.15, 0); // Target the cake on the table
+        this.app.scene.add(spotlight.target);
+        this.app.scene.add(spotlight);
     }
 
     /**
@@ -33,7 +52,8 @@ export class RoomBuilder {
      * and adds them to the scene with the correct position and rotation
      */
     buildWalls() {
-        let wallMaterial = new THREE.MeshPhongMaterial({ color: "f5f5f5", specular: "#777777", shininess: 30});
+        let wallTexture = new THREE.TextureLoader().load('textures/wall_texture.png');
+        let wallMaterial = new THREE.MeshPhongMaterial({ color: "f5f5f5", specular: "#777777", shininess: 30, map: wallTexture});
     
         this.walls = new THREE.Group();
     
@@ -45,7 +65,8 @@ export class RoomBuilder {
         let wall4 = new THREE.Mesh(wallGeometry, wallMaterial); // Right wall
     
         wall1.position.set(0, 3, -5);  
-        wall2.position.set(0, 3, 5);   
+        wall2.position.set(0, 3, 5);
+        wall2.rotation.y = Math.PI;
         wall3.position.set(-5, 3, 0);  
         wall3.rotation.y = Math.PI / 2; 
         wall4.position.set(5, 3, 0);   
@@ -69,16 +90,20 @@ export class RoomBuilder {
         this.table = new THREE.Group();
     
 
+        let woodTexture = new THREE.TextureLoader().load('textures/wood_texture.jpeg');
         let tabletopMaterial = new THREE.MeshPhongMaterial({ 
-            color: "#d2b48c", //B5A191   
+            color: "#d2b48c", 
             specular: "#555555", 
-            shininess: 50 
+            shininess: 50, 
+            map: woodTexture 
         });
+
+
         let tabletopGeometry = new THREE.BoxGeometry(3, 0.2, 2);  // Width, Height, Depth
         let tabletop = new THREE.Mesh(tabletopGeometry, tabletopMaterial);
         tabletop.position.set(0, 1, 0);  
     
-        let legMaterial = new THREE.MeshPhongMaterial({ color: "#d2b48c", specular: "#555555", shininess: 30 });
+        let legMaterial = new THREE.MeshPhongMaterial({ color: "#d2b48c", specular: "#ffffff", shininess: 100 });
         let legGeometry = new THREE.CylinderGeometry(0.1, 0.1, 1);  // RadiusTop, RadiusBottom, Height
     
         // Four legs positioned at the corners of the tabletop
@@ -90,6 +115,8 @@ export class RoomBuilder {
         this.table.add(tabletop);
         this.table.add(leg1);
         this.table.add(leg2);
+        this.table.add(leg3);
+        this.table.add(leg4);
     
         this.app.scene.add(this.table);
     
@@ -444,5 +471,109 @@ export class RoomBuilder {
         
         this.app.scene.add(door);
     }
+
+
+
+    /**
+     * builds the paintings mesh with an assigned material
+     * and adds them to the scene with the correct position and rotation
+     */
+    buildPaintings() {
+        let paintings = new THREE.Group();
+
+        let painting1 = this.createPainting(-4.8, 3.5, 2.5);  
+        let painting2 = this.createPainting(-4.8, 3.5, -2.5);  
+
+        paintings.add(painting1);
+        paintings.add(painting2);
+
+        this.app.scene.add(paintings);
+    }
+
+    createPainting(x, y, z) {
+        let paintingGroup = new THREE.Group();
+
+        // Initialize size variables
+        const frameThickness = 0.1;
+        const frameHeight = 1.2;
+        const frameWidth = 1.2;
+        const paintingThickness = 0.05;
+        const paintingHeight = 1.1;
+        const paintingWidth = 1.1;
+
+        let paintingTexture1 = new THREE.TextureLoader().load('textures/pedro_vidal.jpg');
+        paintingTexture1.repeat.set(0.5, 0.5);
+        paintingTexture1.offset.set(0.25, 0.40); 
+
+        let paintingTexture2 = new THREE.TextureLoader().load('textures/painting2.jpg');
+        let frameMaterial = new THREE.MeshPhongMaterial({ color: "#8B4513", specular: "#555555", shininess: 50 }); 
+        let paintingMaterial = new THREE.MeshPhongMaterial({ color: "#FFFFFF", specular: "#AAAAAA", shininess: 100 });
+
+        let frameGeometry = new THREE.BoxGeometry(frameThickness, frameHeight, frameWidth);  
+        let paintingGeometry = new THREE.BoxGeometry(paintingThickness, paintingHeight, paintingWidth);  
+        
+        paintingMaterial.map = (x === -4.8 && z === 2.5) ? paintingTexture1 : paintingTexture2;
+
+        let frame = new THREE.Mesh(frameGeometry, frameMaterial);
+        frame.position.set(0, 0, 0);
+
+        let painting = new THREE.Mesh(paintingGeometry, paintingMaterial);
+        painting.position.set(frameThickness / 2, 0, 0);
+
+        paintingGroup.add(frame);
+        paintingGroup.add(painting);
+        paintingGroup.position.set(x, y, z);
+
+        // Add spotlight for the painting
+        const spotlight = new THREE.SpotLight(0xffffff, 20);
+        spotlight.position.set(x, y + 2, z + 1);
+        spotlight.angle = Math.PI / 6;
+        spotlight.penumbra = 0.2;
+        spotlight.decay = 2;
+        spotlight.distance = 5;
+
+        spotlight.target.position.set(x, y, z);
+        this.app.scene.add(spotlight.target);
+        this.app.scene.add(spotlight);
+
+        return paintingGroup;
+    }
+
+    /**
+     * builds a landscape in a "window" on another wall
+     * and adds it to the scene with the correct position and rotation
+     */
+    buildWindowLandscape() {
+        let windowGroup = new THREE.Group();
+
+        // Initialize size variables
+        const frameThickness = 0.1;
+        const frameHeight = 2;
+        const frameWidth = 3;
+        const landscapeThickness = 0.05;
+        const landscapeHeight = 1.9;
+        const landscapeWidth = 2.9;
+
+        let landscapeTexture = new THREE.TextureLoader().load('textures/landscape.jpeg');
+        let frameMaterial = new THREE.MeshPhongMaterial({ color: "#8B4513", specular: "#555555", shininess: 50 }); 
+        let landscapeMaterial = new THREE.MeshPhongMaterial({ color: "#FFFFFF", specular: "#FFFFFF", shininess: 100, map: landscapeTexture });
+
+        let frameGeometry = new THREE.BoxGeometry(frameThickness, frameHeight, frameWidth);  
+        let landscapeGeometry = new THREE.BoxGeometry(landscapeThickness, landscapeHeight, landscapeWidth);  
+
+        let frame = new THREE.Mesh(frameGeometry, frameMaterial);
+        frame.position.set(0, 0, 0);
+
+        let landscape = new THREE.Mesh(landscapeGeometry, landscapeMaterial);
+        landscape.position.set(frameThickness / 2, 0, 0);
+
+        windowGroup.add(frame);
+        windowGroup.add(landscape);
+        windowGroup.position.set(-2, 3, -5.05);  // Position by the door
+        windowGroup.rotation.y = -Math.PI / 2;
+
+        this.app.scene.add(windowGroup);
+    }
+
 
 }
