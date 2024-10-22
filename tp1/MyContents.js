@@ -1,34 +1,53 @@
 import * as THREE from 'three';
-
 import { MyAxis } from './MyAxis.js';
+import { MyNurbsBuilder } from './MyNurbsBuilder.js';
 
-
+/**
+ *  This class contains the contents of our application
+ */
 class MyContents  {
 
+    /**
+       Constructs the object
+       @param {MyApp} app The application object
+    */
     constructor(app) {
-
         this.app = app
-
         this.axis = null
 
+        const map = new THREE.TextureLoader().load( 'textures/uv_grid_opengl.jpg' );
+        map.wrapS = map.wrapT = THREE.RepeatWrapping;
+        map.anisotropy = 16;
+        map.colorSpace = THREE.SRGBColorSpace;
+
+        this.material = new THREE.MeshLambertMaterial({
+            map: map,
+            side: THREE.DoubleSide,
+            transparent: true, opacity: 0.90 
+        });
+
+        this.builder = new MyNurbsBuilder();
+        this.meshes = [];
+
+        this.samplesU = 6; // maximum defined in MyGuiInterface
+        this.samplesV = 6; // maximum defined in MyGuiInterface
+
+        this.init();
+        this.createNurbsSurfaces();
+        this.createNurbsSurfaces_2();  
+        this.createNurbsSurfaces_3();  
     }
 
-
+    /**
+     * Initializes the contents
+     */
     init() {
-
-
         // create once
-
         if (this.axis === null) {
-
             // create and attach the axis to the scene
-
-            this.axis = new MyAxis(this)
-
-            this.app.scene.add(this.axis)
-
+            this.axis = new MyAxis(this);
+            this.app.scene.add(this.axis);
         }
-
 
         // variables to hold the curves
 
@@ -44,7 +63,6 @@ class MyContents  {
 
         this.numberOfSamples = 20
 
-
         // hull material and geometry
 
         this.hullMaterial =
@@ -54,14 +72,23 @@ class MyContents  {
                     opacity: 0.50, transparent: true} );
 
         this.hullCatmullRom = null;
+    
+        // add a point light on top of the model
+        const pointLight = new THREE.PointLight( 0xffffff, 1000, 0 );
+        pointLight.position.set( 0, 20, 20 );
+        this.app.scene.add( pointLight );
 
-        // curve recomputation
+        // add a point light helper for the previous point light
+        const sphereSize = 0.5;
+        const pointLightHelper = new THREE.PointLightHelper( pointLight, sphereSize );
+        this.app.scene.add( pointLightHelper );
+
+        // add an ambient light
+        const ambientLight = new THREE.AmbientLight( 0x555555 );
+        this.app.scene.add( ambientLight );
 
         this.recompute();
-
     }
-
-
 
     // Deletes the contents of the line if it exists and recreates them
 
@@ -85,7 +112,6 @@ class MyContents  {
         this.initCatmullRomCurve();
 
     }
-
 
     drawHull(position, points) {
 
@@ -276,23 +302,229 @@ class MyContents  {
         console.log("Curva Catmull-Rom adicionada à cena.");
     }
 
-    
-
     /**
-
-     * updates the contents
-
-     * this method is called from the render method of the app
-
-     *
-
+     * Removes (if existing) and recreates the NURBS surfaces
      */
+    createNurbsSurfaces() {  
+        // are there any meshes to remove?
+        if (this.meshes !== null) {
+            // traverse mesh array
+            for (let i = 0; i < this.meshes.length; i++) {
+                // remove all meshes from the scene
+                this.app.scene.remove(this.meshes[i]);
+            }
+            this.meshes = []; // empty the array  
+        }
 
-    update() {    
+        // declare local variables
+        let controlPoints;
+        let surfaceData;
+        let mesh;
+        let orderU = 1;
+        let orderV = 1;
 
+        // build NURB #1
+        controlPoints = [
+            // U = 0
+            [ // V = ​​0..1;
+                [-2.0, -2.0, 0.0, 3 ],
+                [-2.0,  2.0, 0.0, 1 ]
+            ],
+            // U = 1
+            [ // V = ​​0..1
+                [ 2.0, -2.0, 0.0, 1 ],
+                [ 2.0,  2.0, 0.0, 1 ]                                                 
+            ]
+        ];
+
+        surfaceData = this.builder.build(
+            controlPoints, orderU, orderV, this.samplesU, this.samplesV, this.material
+        );  
+
+        mesh = new THREE.Mesh(surfaceData, this.material);
+        mesh.rotation.x = 0;
+        mesh.rotation.y = 0;
+        mesh.rotation.z = 0;
+        mesh.scale.set( 1, 1, 1 );
+        mesh.position.set( -4, 3, 0 );
+        this.app.scene.add(mesh);
+        this.meshes.push(mesh);
     }
 
-}
+    createNurbsSurfaces_2() {  
+        // are there any meshes to remove?
+        if (this.meshes !== null) {
+            // traverse mesh array
+            for (let i = 0; i < this.meshes.length; i++) {
+                // remove all meshes from the scene
+                this.app.scene.remove(this.meshes[i]);
+            }
+            this.meshes = []; // empty the array  
+        }
+    
+        // declare local variables
+        let controlPoints;
+        let surfaceData;
+        let mesh;
+        let orderU = 2;
+        let orderV = 1;
+    
+        // build NURB #2
+        controlPoints = [
+            // U = 0
+            [ // V = ​​0..1
+                [-1.5, -1.5, 0.0, 1 ],
+                [-1.5,  1.5, 0.0, 1 ]
+            ],
+            // U = 1
+            [ // V = ​​0..1
+                [ 0, -1.5, 3.0, 1 ],
+                [ 0,  1.5, 3.0, 1 ]                                                 
+            ],
+            // U = 2
+            [ // V = ​​0..1
+                [ 1.5, -1.5, 0.0, 1 ],
+                [ 1.5,  1.5, 0.0, 10 ]                                                 
+            ]
+        ];
+    
+        surfaceData = this.builder.build(
+            controlPoints, orderU, orderV, this.samplesU, this.samplesV, this.material
+        );  
+    
+        mesh = new THREE.Mesh(surfaceData, this.material);
+        mesh.rotation.x = 0;
+        mesh.rotation.y = 0;
+        mesh.rotation.z = 0;
+        mesh.scale.set( 1, 1, 1 );
+        mesh.position.set( 4, 3, 0 );
+        this.app.scene.add(mesh);
+    }
 
+    createNurbsSurfaces_3() {  
+        // are there any meshes to remove?
+        if (this.meshes !== null) {
+            // traverse mesh array
+            for (let i = 0; i < this.meshes.length; i++) {
+                // remove all meshes from the scene
+                this.app.scene.remove(this.meshes[i]);
+            }
+            this.meshes = []; // empty the array  
+        }
+    
+        // declare local variables
+        let controlPoints;
+        let surfaceData;
+        let mesh;
+        let orderU = 2;
+        let orderV = 3;
+    
+        // build NURB #2
+        controlPoints = [
+             // U = 0
+                [ // V = ​​0..3;
+                    [ -1.5, -1.5, 0.0, 1 ],
+                    [ -2.0, -2.0, 2.0, 1 ],
+                    [ -2.0,  2.0, 2.0, 1 ],
+                    [ -1.5,  1.5, 0.0, 1 ]
+                ],
+
+            // U = 1
+                [ // V = ​​0..3
+                    [ 0.0,  0.0, 3.0, 1 ],
+                    [ 0.0, -2.0, 3.0, 1 ],
+                    [ 0.0,  2.0, 3.0, 1 ],
+                    [ 0.0,  0.0, 3.0, 1 ]        
+                ],
+
+            // U = 2
+                [ // V = ​​0..3
+                    [ 1.5, -1.5, 0.0, 1 ],
+                    [ 2.0, -2.0, 2.0, 1 ],
+                    [ 2.0,  2.0, 2.0, 1 ],
+                    [ 1.5,  1.5, 0.0, 1]
+                ]
+            
+        ];
+    
+        surfaceData = this.builder.build(
+            controlPoints, orderU, orderV, this.samplesU, this.samplesV, this.material
+        );  
+    
+        mesh = new THREE.Mesh(surfaceData, this.material);
+        mesh.rotation.x = 0;
+        mesh.rotation.y = 0;
+        mesh.rotation.z = 0;
+        mesh.scale.set( 1, 1, 1 );
+        mesh.position.set( 0, 0, 0 );
+        this.app.scene.add(mesh);
+    }
+
+    createNurbsSurfaces_3() {  
+        // are there any meshes to remove?
+        if (this.meshes !== null) {
+            // traverse mesh array
+            for (let i = 0; i < this.meshes.length; i++) {
+                // remove all meshes from the scene
+                this.app.scene.remove(this.meshes[i]);
+            }
+            this.meshes = []; // empty the array  
+        }
+    
+        // declare local variables
+        let controlPoints;
+        let surfaceData;
+        let mesh;
+        let orderU = 3;
+        let orderV = 2;
+    
+        // build NURB #2
+        controlPoints = [
+                [ // V = ​​0..2;
+                    [ -2.0, -2.0, 1.0, 1 ],
+                    [  0, -2.0, 0, 1 ],
+                    [ 2.0, -2.0, -1.0, 1 ]
+                ],
+            // U = 1
+                [ // V = ​​0..2
+                    [  -2.0, -1.0, -2.0, 1 ],
+                    [ 0, -1.0, -1.0, 1  ],
+                    [ 2.0, -1.0, 2.0, 1 ]
+                ],
+            // U = 2
+                [ // V = ​​0..2
+                    [ -2.0, 1.0, 5.0, 1 ],
+                    [  0, 1.0, 1.5, 1 ],
+                    [ 2.0, 1.0, -5.0, 1 ]
+                ],
+            
+            // U = 3
+                [ // V = ​​0..2
+                    [ -2.0, 2.0, -1.0, 1 ],
+                    [ 0, 2.0, 0, 1  ],
+                    [  2.0, 2.0, 1.0, 1 ]
+                ]    
+        ];
+        surfaceData = this.builder.build(
+            controlPoints, orderU, orderV, this.samplesU, this.samplesV, this.material
+        );  
+    
+        mesh = new THREE.Mesh(surfaceData, this.material);
+        mesh.rotation.x = 0;
+        mesh.rotation.y = 0;
+        mesh.rotation.z = 0;
+        mesh.scale.set( 1, 1, 1 );
+        mesh.position.set( 4, -3, 0 );
+        this.app.scene.add(mesh);
+    }
+    
+    /**
+     * Updates the contents
+     * This method is called from the render method of the app
+     */
+    update() {
+        // logic to update the contents goes here
+    }
+}
 
 export { MyContents };

@@ -24,6 +24,23 @@ When the number of samples is reduced to 4, the Catmull-Rom curve resembles a po
 
 In conclusion, while the number of control points influences the overall shape of the curve, the number of samples directly affects the curve's smoothness — more samples result in a more fluid interpolation.
 
+## Curved surfaces
+
+### First Surface 
+
+The set of control points is defining a flat surface. The resulting geometry is a simple flat rectangle, which will not show noticeable changes regardless of the number of samples. When you increase the number of samples, the flat surface continues to look the same because there is no curvature to interpolate.
+
+When varying the weight of the point U,V=(0,0) to 5, 3, and 0.2, we observed that as the weight increased, the control point gained more influence over the shape of the surface, causing it to be "pulled" toward that point, resulting in greater deformation. With a weight of 5, the surface was visibly attracted to the point, creating a more pronounced curvature; with a weight of 3, the influence was less intense but still noticeable. However, with weights below 1, such as 0.2, the surface appeared to be "pushed away" from the point, as the "pull" exerted by the point was weaker. Repeating the test with other points yielded similar results: higher weights pulled the surface closer to the point, while lower weights, especially between 0 and 1, resulted in a surface that was farther away and smoother around the point.
+
+The degree of a NURBS curve is the number of control points it interpolates minus 1. The order of a curve is the degree of the curve plus 1. Therefore, if the order of a curve is 1 (as it is currently in this.orderU and this.orderV), the degree of the curve will be 0, which means the curve will be linear.
+
+### Second Surface
+
+The second surface has an order of U=2 and V=1, meaning it has a quadratic curve in the U direction. With this setup, we can now observe noticeable differences when changing the number of samples. Increasing the number of samples allows for a smoother surface, especially in the
+U direction, where the quadratic curve becomes more refined with higher sampling.
+
+If the weight of the last control point [1.5, 1.5, 0.0] is increased to 10, the corresponding vertex on the surface will be the one located near these coordinates. This vertex will be strongly pulled toward the point [1.5, 1.5, 0.0], deforming the surface around that area and creating a more pronounced curvature around this point.
+
 - (items describing main strong points)
 - Scene
   - (Brief description of the created scene)
