@@ -36,6 +36,37 @@ class MyContents  {
             specular: this.specularPlaneColor, emissive: "#000000", shininess: this.planeShininess })
     }
 
+    createArc(radius, startAngle, endAngle, positionX, positionY, positionZ) {
+        const material = new THREE.MeshBasicMaterial({ color: 0x000000 });
+        const curve = new THREE.ArcCurve(0, 0, radius, startAngle, endAngle, false);
+        const points = curve.getPoints(50);
+        
+        const wheel3DCurve = new THREE.CatmullRomCurve3(
+            points.map(p => new THREE.Vector3(p.x, p.y, 0))
+        );
+        
+        const tubeGeometry = new THREE.TubeGeometry(wheel3DCurve, 64, 0.1, 8, false);
+        
+        const mesh = new THREE.Mesh(tubeGeometry, material);
+        
+        mesh.position.set(positionX, positionY, positionZ);
+        
+        this.app.scene.add(mesh);
+    }
+
+    beetleShape() {
+        const material = new THREE.MeshBasicMaterial({ color: 0x000000 });
+        
+        this.createArc(0.6, Math.PI, 2 * Math.PI, 0, 2, 4.9);  // Left wheel
+        this.createArc(0.6, Math.PI, 2 * Math.PI, 2, 2, 4.9);  // Right wheel
+        this.createArc(1.6, Math.PI/2, Math.PI, 1, 2, 4.9);
+        this.createArc(0.8, 0, Math.PI/2, 1, 2.8, 4.9); 
+        this.createArc(0.8, 0, Math.PI/2, 1.8, 2, 4.9); 
+
+        this.app.scene.add(top);
+    }
+    
+
     /**
      * builds the box mesh with material assigned
      */
@@ -92,6 +123,7 @@ class MyContents  {
         this.planeMesh.rotation.x = -Math.PI / 2;
         this.planeMesh.position.y = -0;
         this.app.scene.add( this.planeMesh );
+        this.beetleShape();
     }
     
     /**
