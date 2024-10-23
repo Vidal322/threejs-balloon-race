@@ -114,58 +114,53 @@ class MyContents  {
     }
     
     createNewspaperSurface() {  
-        // are there any meshes to remove?
+
         if (this.meshes !== null) {
-            // traverse mesh array
             for (let i = 0; i < this.meshes.length; i++) {
-                // remove all meshes from the scene
                 this.app.scene.remove(this.meshes[i]);
             }
-            this.meshes = []; // empty the array  
+            this.meshes = [];
         }
 
-        // declare local variables
-        let controlPoints;
+        let controlPoints = [];
         let surfaceData;
         let mesh;
-        let orderU = 2;
+        let orderU = 3; 
         let orderV = 1;
     
-        // build NURB #2
-        controlPoints = [
-            // U = 0
-            [ // V = ​​0..1
-                [-1.5, -1.5, 0.0, 1 ],
-                [-1.5,  1.5, 0.0, 1 ]
-            ],
-            // U = 1
-            [ // V = ​​0..1
-                [ 0, -1.5, 3.0, 10 ],
-                [ 0,  1.5, 3.0, 10 ]                                                 
-            ],
-            // U = 2
-            [ // V = ​​0..1
-                [ 1.5, -1.5, 0.0, 10 ],
-                [ 1.5,  1.5, 0.0, 10 ]                                                 
-            ]
-        ];
-
-
-
+        let initialRadius = 0.5;  
+        let height = 0.1;   
+        let turns = 6.8;    
+        let segments = 50; 
+        let width = 2.0;   
+        let expansion = 0.05; 
+    
+        for (let i = 0; i <= segments; i++) {
+            let angle = (i / segments) * turns * Math.PI * 5;  
+            let radius = initialRadius + i * expansion;  
+    
+            let x = Math.cos(angle) * radius;
+            let y = Math.sin(angle) * radius;
+            let z = i * height; 
+    
+            controlPoints.push([
+                [x, y, z, 1],          
+                [x, y, z + width, 1]    
+            ]);
+        }
+    
         surfaceData = this.builder.build(
             controlPoints, orderU, orderV, this.samplesU, this.samplesV, this.material
-        );  
-
-        mesh = new THREE.Mesh(surfaceData, this.material);
-        mesh.rotation.x = 180;
-        mesh.rotation.y = 180;
-        mesh.rotation.z = 180;
-        mesh.scale.set( 0.2, 0.2, 0.2 );
-        mesh.position.set( -3.8, 1, -3.3 );
-        this.app.scene.add(mesh);
-        this.meshes.push(mesh);
-    }
+        );
     
+        mesh = new THREE.Mesh(surfaceData, this.material);
+        mesh.scale.set(0.5, 0.5, 0.5);  
+        mesh.position.set(-2.8, 1, -4.1); 
+        mesh.rotation.set(Math.PI / 6, -Math.PI / 6, 0);  
+        this.app.scene.add(mesh);
+    
+        this.meshes.push(mesh); 
+    }
 
     /**
      * builds the box mesh with material assigned
@@ -181,7 +176,6 @@ class MyContents  {
         this.boxMesh.scale.set(1, 1, 2);       
         this.boxMesh.rotation.set(0, 0, 0);         
     }
-
 
     /**
      * initializes the contents
