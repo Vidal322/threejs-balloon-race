@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { MyAxis } from './MyAxis.js';
 import { RoomBuilder } from './RoomBuilder.js';
 import { PrimitiveBuilder} from './PrimitiveBuilder.js';
+import { MyNurbsBuilder } from './MyNurbsBuilder.js';
 
 /**
  *  This class contains the contents of out application
@@ -34,6 +35,24 @@ class MyContents  {
         this.planeShininess = 30
         this.planeMaterial = new THREE.MeshPhongMaterial({ color: this.diffusePlaneColor, 
             specular: this.specularPlaneColor, emissive: "#000000", shininess: this.planeShininess })
+        
+        const map = new THREE.TextureLoader().load( 'textures/newspaper.jpeg' );
+        map.wrapS = map.wrapT = THREE.RepeatWrapping;
+        map.anisotropy = 16;
+        map.colorSpace = THREE.SRGBColorSpace;
+
+        this.material = new THREE.MeshLambertMaterial({
+            map: map,
+            side: THREE.DoubleSide
+        });
+
+
+        this.builder = new MyNurbsBuilder();
+        this.meshes = [];
+
+        this.samplesU = 6; // maximum defined in MyGuiInterface
+        this.samplesV = 6; // maximum defined in MyGuiInterface
+    
     }
 
     createArc(radius, startAngle, endAngle, positionX, positionY, positionZ) {
@@ -64,6 +83,87 @@ class MyContents  {
         this.createArc(0.8, 0, Math.PI/2, 1.8, 2, 4.9); 
 
         this.app.scene.add(top);
+    }
+
+    spiralSpring() {
+        const material = new THREE.MeshBasicMaterial({ color: 0x000000 });  // Cor azul para a mola
+    
+        const radius = 0.05; 
+        const tubeRadius = 0.01;  
+        const height = 0.2;  
+        const turns = 6;  
+        const segments = 200;  
+    
+        this.springCurve = new THREE.CatmullRomCurve3(
+            Array.from({ length: segments + 1 }, (_, i) => {
+                const angle = i / segments * turns * 2 * Math.PI;  
+                const x = Math.cos(angle) * radius;
+                const y = (i / segments) * height;
+                const z = Math.sin(angle) * radius;
+                return new THREE.Vector3(x, y, z);
+            })
+        );
+    
+        const springGeometry = new THREE.TubeGeometry(this.springCurve, segments, tubeRadius, 8, false);
+
+        const springMesh = new THREE.Mesh(springGeometry, material);
+    
+        springMesh.position.set(-1, 1.05, -0.6);  
+    
+        this.app.scene.add(springMesh);
+    }
+    
+    createNewspaperSurface() {  
+        // are there any meshes to remove?
+        if (this.meshes !== null) {
+            // traverse mesh array
+            for (let i = 0; i < this.meshes.length; i++) {
+                // remove all meshes from the scene
+                this.app.scene.remove(this.meshes[i]);
+            }
+            this.meshes = []; // empty the array  
+        }
+
+        // declare local variables
+        let controlPoints;
+        let surfaceData;
+        let mesh;
+        let orderU = 2;
+        let orderV = 1;
+    
+        // build NURB #2
+        controlPoints = [
+            // U = 0
+            [ // V = ​​0..1
+                [-1.5, -1.5, 0.0, 1 ],
+                [-1.5,  1.5, 0.0, 1 ]
+            ],
+            // U = 1
+            [ // V = ​​0..1
+                [ 0, -1.5, 3.0, 10 ],
+                [ 0,  1.5, 3.0, 10 ]                                                 
+            ],
+            // U = 2
+            [ // V = ​​0..1
+                [ 1.5, -1.5, 0.0, 10 ],
+                [ 1.5,  1.5, 0.0, 10 ]                                                 
+            ]
+        ];
+
+
+
+        surfaceData = this.builder.build(
+            controlPoints, orderU, orderV, this.samplesU, this.samplesV, this.material
+        );  
+
+        mesh = new THREE.Mesh(surfaceData, this.material);
+        mesh.rotation.x = 180;
+        mesh.rotation.y = 180;
+        mesh.rotation.z = 180;
+        mesh.scale.set( 0.2, 0.2, 0.2 );
+        mesh.position.set( -3.8, 1, -3.3 );
+        this.app.scene.add(mesh);
+        this.meshes.push(mesh);
     }
     
 
@@ -124,6 +224,8 @@ class MyContents  {
         this.planeMesh.position.y = -0;
         this.app.scene.add( this.planeMesh );
         this.beetleShape();
+        this.spiralSpring();
+        this.createNewspaperSurface();
     }
     
     /**
