@@ -163,27 +163,26 @@ class MyContents  {
     }
 
     createJar() {
-        this.createHalfJar_1();  // Cria o corpo do jarro
-        this.createHalfJar_2();   // Cria a parte superior do jarro
+        this.createHalfJar_1();  
+        this.createHalfJar_2();   
     }
 
     createHalfJar_1() {
 
-        // Definindo os pontos de controle da parte inferior do jarro
         const controlPoints = [
             // U = 0 (base do jarro)
             [
-                [0, 0, 0, 1],    // Ponto na base
-                [0, 1, 0, 1],    // Ponto elevado
-                [0, 2, 0, 1],    // Curva média
-                [0, 3, 0, 1]     // Curvatura próxima ao topo
+                [0, 0, 0, 1],    
+                [0, 1, 0, 1],    
+                [0, 2, 0, 1],    
+                [0, 3, 0, 1]     
             ],
             // U = 1 (parte média)
             [
-                [-0.5, 0, 0.5, 1],  // Base média do jarro
-                [-0.5, 1, 0.5, 1],  // Elevação na parte média
-                [-1, 2, 0.5, 1],  // Curvatura média
-                [-1, 3, 0.5, 1]   // Ponto curvado no topo
+                [-0.5, 0, 0.5, 1],  
+                [-0.5, 1, 0.5, 1],  
+                [-1, 2, 0.5, 1],  
+                [-1, 3, 0.5, 1]   
             ],
 
             [
@@ -212,21 +211,20 @@ class MyContents  {
 
     createHalfJar_2() {
     
-        // Definindo os pontos de controle da parte inferior do jarro
         const controlPoints = [
             // U = 0 (base do jarro)
             [
-                [0, 0, 0, 1],    // Ponto na base
-                [0, 1, 0, 1],    // Ponto elevado
-                [0, 2, 0, 1],    // Curva média
-                [0, 3, 0, 1]     // Curvatura próxima ao topo
+                [0, 0, 0, 1],    
+                [0, 1, 0, 1],    
+                [0, 2, 0, 1],    
+                [0, 3, 0, 1]     
             ],
             // U = 1 (parte média)
             [
-                [0.5, 0, 0.5, 1],  // Base média do jarro
-                [0.5, 1, 0.5, 1],  // Elevação na parte média
-                [1, 2, 0.5, 1],  // Curvatura média
-                [1, 3, 0.5, 1]   // Ponto curvado no topo
+                [0.5, 0, 0.5, 1], 
+                [0.5, 1, 0.5, 1],  
+                [1, 2, 0.5, 1],  
+                [1, 3, 0.5, 1]   
             ],
 
             [
@@ -251,6 +249,70 @@ class MyContents  {
         mesh.scale.set(0.1, 0.1, 0.1);    
         this.app.scene.add(mesh);
         this.meshes.push(mesh);
+    }
+
+    createFlowerCenter() {
+        const geometry = new THREE.CircleGeometry(0.015, 32);  
+        const material = new THREE.MeshBasicMaterial({ color: 0xffff00 , side: THREE.DoubleSide});  
+        const circle = new THREE.Mesh(geometry, material);
+        circle.position.set(1.1, 1.4, 0.05);  
+        this.app.scene.add(circle);
+    }
+
+    createPetals() {
+        const material = new THREE.MeshBasicMaterial({ color: 0xff0000, side: THREE.DoubleSide });  
+        
+        const petalGeometry = new THREE.BufferGeometry();
+
+        const vertices = new Float32Array([
+            0, 0, 0,   
+            0.01, 0.03, 0,  
+            0.02, 0, 0   
+        ]);
+        
+        petalGeometry.setAttribute('position', new THREE.BufferAttribute(vertices, 3));
+        
+        const numPetals = 6;  
+        const radius = 0.05; 
+
+        for (let i = 0; i < numPetals; i++) {
+            const petal = new THREE.Mesh(petalGeometry, material);
+            
+            const angle = (i / numPetals) * 2 * Math.PI; 
+            const x = Math.cos(angle) * radius;  
+            const y = Math.sin(angle) * radius;  
+            
+            petal.position.set(1.1 + x, 1.4 + y, 0.05);  
+
+            petal.rotation.z = angle + Math.PI / 2;
+
+            this.app.scene.add(petal);
+        }
+    }
+        
+    
+    createStem() {
+        const material = new THREE.LineBasicMaterial({ color: 0x008000 }); 
+
+        const curve = new THREE.CatmullRomCurve3([
+            new THREE.Vector3(0, 0, 0),   
+            new THREE.Vector3(0.05, 0.5, 0), 
+            new THREE.Vector3(0.1, 0.4, 0)
+        ]);
+
+        const points = curve.getPoints(50);  
+        const geometry = new THREE.BufferGeometry().setFromPoints(points);
+
+        const stem = new THREE.Line(geometry, material);
+        stem.position.set(1,1,0.05);
+        this.app.scene.add(stem);
+    }
+    
+
+    createFlower() {
+        this.createFlowerCenter();  
+        this.createPetals();        
+        this.createStem();         
     }
 
     /**
@@ -312,6 +374,7 @@ class MyContents  {
         this.spiralSpring();
         this.createNewspaperSurface();
         this.createJar();
+        this.createFlower();
     }
     
     /**
