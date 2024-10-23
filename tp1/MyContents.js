@@ -49,7 +49,14 @@ class MyContents  {
         });
 
         this.newspaperTexture = textureLoader.load('textures/newspaper.jpeg');  
-        this.newspaperMaterial = new THREE.MeshPhongMaterial({ map: this.newspaperTexture });
+        this.newspaperTexture.wrapS = this.newspaperTexture.wrapT = THREE.RepeatWrapping;
+        this.newspaperTexture.anisotropy = 16;
+        this.newspaperTexture.colorSpace = THREE.SRGBColorSpace;
+        
+        this.newspaperMaterial = new THREE.MeshLambertMaterial({
+            map: this.newspaperTexture,
+            side: THREE.DoubleSide
+        });
 
         this.builder = new MyNurbsBuilder();
         this.meshes = [];
