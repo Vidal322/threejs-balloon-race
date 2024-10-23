@@ -47,7 +47,7 @@ class MyContents  {
             map: this.jarTexture,
             side: THREE.DoubleSide
         });
-        
+
         this.newspaperTexture = textureLoader.load('textures/newspaper.jpeg');  
         this.newspaperMaterial = new THREE.MeshPhongMaterial({ map: this.newspaperTexture });
 
@@ -207,8 +207,8 @@ class MyContents  {
         );
     
         const mesh = new THREE.Mesh(surfaceData, this.jarMaterial);
-        mesh.position.set(1, 1, 0);  
-        mesh.scale.set(0.1, 0.1, 0.1);    
+        mesh.position.set(-4.8, 2.2, -0.7);  
+        mesh.scale.set(0.2, 0.2, 0.2);    
         this.app.scene.add(mesh);
         this.meshes.push(mesh);
     }
@@ -249,17 +249,17 @@ class MyContents  {
         );
     
         const mesh = new THREE.Mesh(surfaceData, this.jarMaterial);
-        mesh.position.set(1, 1, 0);  
-        mesh.scale.set(0.1, 0.1, 0.1);    
+        mesh.position.set(-4.8, 2.2, -0.7);  
+        mesh.scale.set(0.2, 0.2, 0.2);    
         this.app.scene.add(mesh);
         this.meshes.push(mesh);
     }
 
     createFlowerCenter() {
-        const geometry = new THREE.CircleGeometry(0.015, 32);  
+        const geometry = new THREE.CircleGeometry(0.03, 32);  
         const material = new THREE.MeshBasicMaterial({ color: 0xffff00 , side: THREE.DoubleSide});  
         const circle = new THREE.Mesh(geometry, material);
-        circle.position.set(1.1, 1.4, 0.05);  
+        circle.position.set(-4.7, 2.9, -0.67);  
         this.app.scene.add(circle);
     }
 
@@ -277,7 +277,7 @@ class MyContents  {
         petalGeometry.setAttribute('position', new THREE.BufferAttribute(vertices, 3));
         
         const numPetals = 6;  
-        const radius = 0.05; 
+        const radius = 0.1; 
 
         for (let i = 0; i < numPetals; i++) {
             const petal = new THREE.Mesh(petalGeometry, material);
@@ -286,7 +286,8 @@ class MyContents  {
             const x = Math.cos(angle) * radius;  
             const y = Math.sin(angle) * radius;  
             
-            petal.position.set(1.1 + x, 1.4 + y, 0.05);  
+            petal.position.set(-4.7 + x, 2.9 + y, -0.67); 
+            petal.scale.set(2,2,2);  
 
             petal.rotation.z = angle + Math.PI / 2;
 
@@ -300,15 +301,15 @@ class MyContents  {
 
         const curve = new THREE.CatmullRomCurve3([
             new THREE.Vector3(0, 0, 0),   
-            new THREE.Vector3(0.05, 0.5, 0), 
-            new THREE.Vector3(0.1, 0.4, 0)
+            new THREE.Vector3(0.05, 0.8, 0), 
+            new THREE.Vector3(0.1, 0.7, 0)
         ]);
 
         const points = curve.getPoints(50);  
         const geometry = new THREE.BufferGeometry().setFromPoints(points);
 
         const stem = new THREE.Line(geometry, material);
-        stem.position.set(1,1,0.05);
+        stem.position.set(-4.8, 2.2, -0.67);  
         this.app.scene.add(stem);
     }
     
