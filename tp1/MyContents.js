@@ -162,6 +162,97 @@ class MyContents  {
         this.meshes.push(mesh); 
     }
 
+    createJar() {
+        this.createHalfJar_1();  // Cria o corpo do jarro
+        this.createHalfJar_2();   // Cria a parte superior do jarro
+    }
+
+    createHalfJar_1() {
+
+        // Definindo os pontos de controle da parte inferior do jarro
+        const controlPoints = [
+            // U = 0 (base do jarro)
+            [
+                [0, 0, 0, 1],    // Ponto na base
+                [0, 1, 0, 1],    // Ponto elevado
+                [0, 2, 0, 1],    // Curva média
+                [0, 3, 0, 1]     // Curvatura próxima ao topo
+            ],
+            // U = 1 (parte média)
+            [
+                [-0.5, 0, 0.5, 1],  // Base média do jarro
+                [-0.5, 1, 0.5, 1],  // Elevação na parte média
+                [-1, 2, 0.5, 1],  // Curvatura média
+                [-1, 3, 0.5, 1]   // Ponto curvado no topo
+            ],
+
+            [
+                [0, 0, 1, 1],  
+                [0, 1, 1, 1],  
+                [0, 2, 1, 1],  
+                [0, 3, 1, 1]   
+            ]
+        ];
+
+        const orderU = 2;  
+        const orderV = 3;  
+        const samplesU = this.samplesU; 
+        const samplesV = this.samplesV; 
+
+        const surfaceData = this.builder.build(
+            controlPoints, orderU, orderV, samplesU, samplesV, this.material
+        );
+    
+        const mesh = new THREE.Mesh(surfaceData, this.material);
+        mesh.position.set(1, 1, 0);  
+        mesh.scale.set(0.1, 0.1, 0.1);    
+        this.app.scene.add(mesh);
+        this.meshes.push(mesh);
+    }
+
+    createHalfJar_2() {
+    
+        // Definindo os pontos de controle da parte inferior do jarro
+        const controlPoints = [
+            // U = 0 (base do jarro)
+            [
+                [0, 0, 0, 1],    // Ponto na base
+                [0, 1, 0, 1],    // Ponto elevado
+                [0, 2, 0, 1],    // Curva média
+                [0, 3, 0, 1]     // Curvatura próxima ao topo
+            ],
+            // U = 1 (parte média)
+            [
+                [0.5, 0, 0.5, 1],  // Base média do jarro
+                [0.5, 1, 0.5, 1],  // Elevação na parte média
+                [1, 2, 0.5, 1],  // Curvatura média
+                [1, 3, 0.5, 1]   // Ponto curvado no topo
+            ],
+
+            [
+                [0, 0, 1, 1],  
+                [0, 1, 1, 1],  
+                [0, 2, 1, 1],  
+                [0, 3, 1, 1]   
+            ]
+        ];
+
+        const orderU = 2;  
+        const orderV = 3;  
+        const samplesU = this.samplesU; 
+        const samplesV = this.samplesV; 
+
+        const surfaceData = this.builder.build(
+            controlPoints, orderU, orderV, samplesU, samplesV, this.material
+        );
+    
+        const mesh = new THREE.Mesh(surfaceData, this.material);
+        mesh.position.set(1, 1, 0);  
+        mesh.scale.set(0.1, 0.1, 0.1);    
+        this.app.scene.add(mesh);
+        this.meshes.push(mesh);
+    }
+
     /**
      * builds the box mesh with material assigned
      */
@@ -220,6 +311,7 @@ class MyContents  {
         this.beetleShape();
         this.spiralSpring();
         this.createNewspaperSurface();
+        this.createJar();
     }
     
     /**
