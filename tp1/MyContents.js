@@ -35,17 +35,21 @@ class MyContents  {
         this.planeShininess = 30
         this.planeMaterial = new THREE.MeshPhongMaterial({ color: this.diffusePlaneColor, 
             specular: this.specularPlaneColor, emissive: "#000000", shininess: this.planeShininess })
-        
-        const map = new THREE.TextureLoader().load( 'textures/newspaper.jpeg' );
-        map.wrapS = map.wrapT = THREE.RepeatWrapping;
-        map.anisotropy = 16;
-        map.colorSpace = THREE.SRGBColorSpace;
 
-        this.material = new THREE.MeshLambertMaterial({
-            map: map,
+        const textureLoader = new THREE.TextureLoader();
+
+        this.jarTexture = textureLoader.load('textures/jar.jpeg'); 
+        this.jarTexture.wrapS = this.jarTexture.wrapT = THREE.RepeatWrapping;
+        this.jarTexture.anisotropy = 16;
+        this.jarTexture.colorSpace = THREE.SRGBColorSpace;
+        
+        this.jarMaterial = new THREE.MeshLambertMaterial({
+            map: this.jarTexture,
             side: THREE.DoubleSide
         });
-
+        
+        this.newspaperTexture = textureLoader.load('textures/newspaper.jpeg');  
+        this.newspaperMaterial = new THREE.MeshPhongMaterial({ map: this.newspaperTexture });
 
         this.builder = new MyNurbsBuilder();
         this.meshes = [];
@@ -150,10 +154,10 @@ class MyContents  {
         }
     
         surfaceData = this.builder.build(
-            controlPoints, orderU, orderV, this.samplesU, this.samplesV, this.material
+            controlPoints, orderU, orderV, this.samplesU, this.samplesV, this.newspaperMaterial
         );
     
-        mesh = new THREE.Mesh(surfaceData, this.material);
+        mesh = new THREE.Mesh(surfaceData, this.newspaperMaterial);
         mesh.scale.set(0.5, 0.5, 0.5);  
         mesh.position.set(-2.8, 1, -4.1); 
         mesh.rotation.set(Math.PI / 6, -Math.PI / 6, 0);  
@@ -199,10 +203,10 @@ class MyContents  {
         const samplesV = this.samplesV; 
 
         const surfaceData = this.builder.build(
-            controlPoints, orderU, orderV, samplesU, samplesV, this.material
+            controlPoints, orderU, orderV, samplesU, samplesV, this.jarMaterial
         );
     
-        const mesh = new THREE.Mesh(surfaceData, this.material);
+        const mesh = new THREE.Mesh(surfaceData, this.jarMaterial);
         mesh.position.set(1, 1, 0);  
         mesh.scale.set(0.1, 0.1, 0.1);    
         this.app.scene.add(mesh);
@@ -241,10 +245,10 @@ class MyContents  {
         const samplesV = this.samplesV; 
 
         const surfaceData = this.builder.build(
-            controlPoints, orderU, orderV, samplesU, samplesV, this.material
+            controlPoints, orderU, orderV, samplesU, samplesV, this.jarMaterial
         );
     
-        const mesh = new THREE.Mesh(surfaceData, this.material);
+        const mesh = new THREE.Mesh(surfaceData, this.jarMaterial);
         mesh.position.set(1, 1, 0);  
         mesh.scale.set(0.1, 0.1, 0.1);    
         this.app.scene.add(mesh);
