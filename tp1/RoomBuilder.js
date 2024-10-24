@@ -339,11 +339,11 @@ export class RoomBuilder {
         let shelves = new THREE.Group();
     
         let shelfMaterial = new THREE.MeshPhongMaterial({ color: "#d2b48c", specular: "#555555", shininess: 50 }); 
-        let shelfGeometry = new THREE.BoxGeometry(0.4, 0.1, 2.5);  
+        let shelfGeometry = new THREE.BoxGeometry(0.6, 0.1, 2.5);  
     
         const createShelf = (yPosition) => {
             let shelf = new THREE.Mesh(shelfGeometry, shelfMaterial);
-            shelf.position.set(-4.8, yPosition, 0);  
+            shelf.position.set(-4.7, yPosition, 0);  
             return shelf;
         };
     
@@ -377,7 +377,7 @@ export class RoomBuilder {
         // Function to create multiple books
         const createBooks = (count, positions) => {
             let bookMaterial = new THREE.MeshPhongMaterial({ color: "#6E3D2E", specular: "#555555", shininess: 30 });  // Brownish color
-            let bookGeometry = new THREE.BoxGeometry(0.2, 0.55, 0.15);  
+            let bookGeometry = new THREE.BoxGeometry(0.5, 0.75, 0.15);  
             let books = new THREE.Group();
     
             for (let i = 0; i < count; i++) {
@@ -411,8 +411,8 @@ export class RoomBuilder {
     
         // ---- Top Shelf ----
         createBoxes(2, [
-            { x: -4.8, y: 4.45, z: 0.65 },     // First box
-            { x: -4.8, y: 4.45, z: -0.65 }     // Second box
+            { x: -4.7, y: 4.4, z: 0.65 },     // First box
+            { x: -4.7, y: 4.4, z: -0.65 }     // Second box
         ]);
     
         // ---- Middle Shelf ----
@@ -421,20 +421,20 @@ export class RoomBuilder {
         ]);
     
         createBooks(3, [
-            { x: -4.8, y: 3.5, z: -0.9 },   
-            { x: -4.8, y: 3.5, z: -0.69},
-            { x: -4.8, y: 3.5, z: -0.48, rotation: { x: 160, y: 0, z: 0 } },   
+            { x: -4.7, y: 3.5, z: -0.9 },   
+            { x: -4.7, y: 3.5, z: -0.69},
+            { x: -4.7, y: 3.5, z: -0.48, rotation: { x: 160, y: 0, z: 0 } },   
         ]);
     
         // ---- Bottom Shelf ----
 
         createBooks(6, [
-            { x: -4.8, y: 2.5, z: 0 },   
-            { x: -4.8, y: 2.5, z: 0.21 },
-            { x: -4.8, y: 2.5, z: 0.42 },
-            { x: -4.8, y: 2.5, z: 0.63 },
-            { x: -4.8, y: 2.5, z: 0.84 },
-            { x: -4.8, y: 2.5, z: -0.21, rotation: { x: -160, y: 0, z: 0 } },
+            { x: -4.7, y: 2.5, z: 0 },   
+            { x: -4.7, y: 2.5, z: 0.21 },
+            { x: -4.7, y: 2.5, z: 0.42 },
+            { x: -4.7, y: 2.5, z: 0.63 },
+            { x: -4.7, y: 2.5, z: 0.84 },
+            { x: -4.7, y: 2.5, z: -0.21, rotation: { x: -160, y: 0, z: 0 } },
         ]);
     }
     
@@ -840,7 +840,7 @@ export class RoomBuilder {
         );
     
         const mesh = new THREE.Mesh(surfaceData, jarMaterial);
-        mesh.position.set(-4.8, 2.2, -0.85);  
+        mesh.position.set(-4.7, 2.2, -0.85);  
         mesh.scale.set(0.2, 0.2, 0.2);    
         this.app.scene.add(mesh);
     }
@@ -881,7 +881,7 @@ export class RoomBuilder {
         );
     
         const mesh = new THREE.Mesh(surfaceData, jarMaterial);
-        mesh.position.set(-4.8, 2.2, -0.85);  
+        mesh.position.set(-4.7, 2.2, -0.85);  
         mesh.scale.set(0.2, 0.2, 0.2);    
         this.app.scene.add(mesh);
     }
@@ -891,7 +891,7 @@ export class RoomBuilder {
         const geometry = new THREE.CircleGeometry(0.03, 32);  
         const material = new THREE.MeshBasicMaterial({ color: 0xffff00 , side: THREE.DoubleSide});  
         const circle = new THREE.Mesh(geometry, material);
-        circle.position.set(-4.65, 2.9, -0.82);  
+        circle.position.set(-4.55, 2.9, -0.82);  
         this.app.scene.add(circle);
     }
 
@@ -917,7 +917,7 @@ export class RoomBuilder {
             const x = Math.cos(angle) * radius;  
             const y = Math.sin(angle) * radius; 
             
-            petal.position.set(-4.65 + x, 2.9 + y, -0.82);  
+            petal.position.set(-4.55 + x, 2.9 + y, -0.82);  
             petal.rotation.z = angle + Math.PI / 2;  
             
             this.app.scene.add(petal);  
@@ -938,7 +938,7 @@ export class RoomBuilder {
     
         const stem = new THREE.Mesh(tubeGeometry, material);  
     
-        stem.position.set(-4.8, 2.2, -0.82);  
+        stem.position.set(-4.7, 2.2, -0.82);  
         this.app.scene.add(stem);  
     }
     
