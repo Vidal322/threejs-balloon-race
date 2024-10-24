@@ -7,7 +7,7 @@ import { MyNurbsBuilder } from './MyNurbsBuilder.js';
 /**
  *  This class contains the contents of out application
  */
-class MyContents  {
+class MyContents  {  // TODO: Change Plane to RoomBuilder and remove from GUI
 
     /**
        constructs the object
@@ -16,14 +16,6 @@ class MyContents  {
     constructor(app) {
         this.app = app
         this.axis = null
-
-        // box related attributes
-        this.boxMesh = null
-        this.boxMeshSize = 1.0
-        this.boxEnabled = false
-        this.lastBoxEnabled = null
-        this.boxDisplacement = new THREE.Vector3(0,2,0)
-
     
         this.primitiveBuilder = new PrimitiveBuilder(this.app);
 
@@ -35,28 +27,8 @@ class MyContents  {
         this.planeShininess = 30
         this.planeMaterial = new THREE.MeshPhongMaterial({ color: this.diffusePlaneColor, 
             specular: this.specularPlaneColor, emissive: "#000000", shininess: this.planeShininess })
-
-
-        this.builder = new MyNurbsBuilder();
-    
     }
 
-
-    
-    /**
-     * builds the box mesh with material assigned
-     */
-    buildBox() {    
-        let boxMaterial = new THREE.MeshPhongMaterial({ color: "#ffff77", 
-        specular: "#000000", emissive: "#000000", shininess: 90 })
-
-        // Create a Cube Mesh with basic material
-        let box = new THREE.BoxGeometry(this.boxMeshSize,  this.boxMeshSize,  this.boxMeshSize );
-        this.boxMesh = new THREE.Mesh( box, boxMaterial );  
-        this.boxMesh.position.set(0, 2, 0);  
-        this.boxMesh.scale.set(1, 1, 2);       
-        this.boxMesh.rotation.set(0, 0, 0);         
-    }
 
     /**
      * initializes the contents
@@ -69,7 +41,21 @@ class MyContents  {
             this.axis = new MyAxis(this)
             this.app.scene.add(this.axis)
         }
-
+        this.addLights();
+       
+        // Create a Plane Mesh with basic material
+        
+        let plane = new THREE.PlaneGeometry( 10, 10 );
+        this.planeMesh = new THREE.Mesh( plane, this.planeMaterial );
+        this.planeMesh.rotation.x = -Math.PI / 2;
+        this.planeMesh.position.y = -0;
+        this.app.scene.add( this.planeMesh );
+    }
+    
+    /**
+     * Add Lights to the scene
+     */
+    addLights() {
         // add a point light on top of the model
         const pointLight = new THREE.PointLight( 0xffffff, 400, 0 );
         pointLight.position.set( 0, 20, 0 );
@@ -84,20 +70,11 @@ class MyContents  {
         const ambientLight = new THREE.AmbientLight( 0x555555, 3 );
         this.app.scene.add( ambientLight );
 
-        this.buildBox()
-
         this.primitiveBuilder.build()
 
         this.roomBuilder.build()
 
-
-        // Create a Plane Mesh with basic material
         
-        let plane = new THREE.PlaneGeometry( 10, 10 );
-        this.planeMesh = new THREE.Mesh( plane, this.planeMaterial );
-        this.planeMesh.rotation.x = -Math.PI / 2;
-        this.planeMesh.position.y = -0;
-        this.app.scene.add( this.planeMesh );
     }
     
     /**
@@ -125,36 +102,7 @@ class MyContents  {
         this.planeMaterial.shininess = this.planeShininess
     }
     
-    /**
-     * rebuilds the box mesh if required
-     * this method is called from the gui interface
-     */
-    rebuildBox() {
-        // remove boxMesh if exists
-        if (this.boxMesh !== undefined && this.boxMesh !== null) {  
-            this.app.scene.remove(this.boxMesh)
-        }
-        this.buildBox();
-        this.lastBoxEnabled = null
-    }
     
-    /**
-     * updates the box mesh if required
-     * this method is called from the render method of the app
-     * updates are trigered by boxEnabled property changes
-     */
-    updateBoxIfRequired() {
-        if (this.boxEnabled !== this.lastBoxEnabled) {
-            this.lastBoxEnabled = this.boxEnabled
-            if (this.boxEnabled) {
-                this.app.scene.add(this.boxMesh)
-            }
-            else {
-                this.app.scene.remove(this.boxMesh)
-            }
-        }
-    }
-
 
     /**
      * updates the contents
@@ -162,15 +110,8 @@ class MyContents  {
      * 
      */
     update() {
-        // check if box mesh needs to be updated
-        this.updateBoxIfRequired()
 
         this.primitiveBuilder.updateIfRequired()
-        
-        // sets the box mesh position based on the displacement vector
-        this.boxMesh.position.x = this.boxDisplacement.x
-        this.boxMesh.position.y = this.boxDisplacement.y
-        this.boxMesh.position.z = this.boxDisplacement.z
         
     }
 

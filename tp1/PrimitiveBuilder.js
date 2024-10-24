@@ -25,6 +25,30 @@ export class PrimitiveBuilder {
         this.polyhedronMesh = null
         this.polyhedronEnabled = false
         this.lastPolyhedronEnabled = null
+
+        // box related attributes
+        this.boxMesh = null
+        this.boxEnabled = false
+        this.lastBoxEnabled = null
+        this.boxMeshSize = 1.0
+        this.boxDisplacement = new THREE.Vector3(0,2,0)
+        
+    }
+
+
+    /**
+     * builds the box mesh with material assigned
+     */
+    buildBox() {    
+        let boxMaterial = new THREE.MeshPhongMaterial({ color: "#ffff77", 
+        specular: "#000000", emissive: "#000000", shininess: 90 })
+
+        // Create a Cube Mesh with basic material
+        let box = new THREE.BoxGeometry(this.boxMeshSize,  this.boxMeshSize,  this.boxMeshSize );
+        this.boxMesh = new THREE.Mesh( box, boxMaterial );  
+        this.boxMesh.position.set(0, 2, 0);  
+        this.boxMesh.scale.set(1, 1, 2);       
+        this.boxMesh.rotation.set(0, 0, 0);         
     }
 
 
@@ -99,22 +123,43 @@ export class PrimitiveBuilder {
      * wrapper function to build all primitives
      */
     build() {
-        this.buildCircle()
-        this.buildSphere()
-        this.buildCylinder()
-        this.buildCone()
-        this.buildPolyhedron()
+        this.buildCircle();
+        this.buildSphere();
+        this.buildCylinder();
+        this.buildCone();
+        this.buildPolyhedron();
+        this.buildBox();
     }
 
     /**
      * wrapper function to update all primitives if required by GUI checkboxes
      */
     updateIfRequired() {
-        this.updateCircleIfRequired()
-        this.updateSphereIfRequired()
-        this.updateCylinderIfRequired()
-        this.updateConeIfRequired()
-        this.updatePolyhedronIfRequired()
+        this.updateCircleIfRequired();
+        this.updateSphereIfRequired();
+        this.updateCylinderIfRequired();
+        this.updateConeIfRequired();
+        this.updatePolyhedronIfRequired();
+        this.updateBoxIfRequired();
+    }
+
+
+
+    /**
+     * updates the box mesh if required
+     * this method is called from the render method of the app
+     * updates are trigered by boxEnabled property changes
+     */
+    updateBoxIfRequired() {
+        if (this.boxEnabled !== this.lastBoxEnabled) {
+            this.lastBoxEnabled = this.boxEnabled
+            if (this.boxEnabled) {
+                this.app.scene.add(this.boxMesh)
+            }
+            else {
+                this.app.scene.remove(this.boxMesh)
+            }
+        }
     }
 
     /**

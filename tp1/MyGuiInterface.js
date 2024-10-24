@@ -29,15 +29,6 @@ class MyGuiInterface  {
      * Initialize the gui interface
      */
     init() {
-
-        // add a folder to the gui interface for the box
-        const boxFolder = this.datgui.addFolder( 'Box' );
-        boxFolder.add(this.contents, 'boxMeshSize', 0, 10).name("size").onChange( () => { this.contents.rebuildBox() } );
-        boxFolder.add(this.contents, 'boxEnabled', true).name("enabled");
-        boxFolder.add(this.contents.boxDisplacement, 'x', -5, 5)
-        boxFolder.add(this.contents.boxDisplacement, 'y', -5, 5)
-        boxFolder.add(this.contents.boxDisplacement, 'z', -5, 5)
-        boxFolder.close()
         
         const data = {  
             'diffuse color': this.contents.diffusePlaneColor,
@@ -51,6 +42,7 @@ class MyGuiInterface  {
         geometriesFolder.add(this.contents.primitiveBuilder, 'cylinderEnabled', false).name("cylinder Enabled");
         geometriesFolder.add(this.contents.primitiveBuilder, 'coneEnabled', false).name("cone Enabled");
         geometriesFolder.add(this.contents.primitiveBuilder, 'polyhedronEnabled', false).name("polyhedron Enabled");
+        geometriesFolder.add(this.contents.primitiveBuilder, 'boxEnabled', false).name('box Enabled')
         geometriesFolder.close()
 
         // adds a folder to the gui interface for the plane
