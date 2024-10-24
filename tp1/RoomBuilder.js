@@ -33,6 +33,7 @@ export class RoomBuilder {
         this.buildBeetleShape();
         this.buildSpiralSpring();
         this.buildNewspaper();
+        this.buildJar();
     }
     
     /**
@@ -742,7 +743,107 @@ export class RoomBuilder {
         newspaperMesh.position.set(-2.8, 1, -4.1); 
         newspaperMesh.rotation.set(Math.PI / 6, -Math.PI / 6, 0);  
         this.app.scene.add(newspaperMesh);
+
+    }
+
+
+    buildJar() {
+        let jarTexture = new THREE.TextureLoader().load('textures/jar.jpeg'); 
+        jarTexture.wrapS = jarTexture.wrapT = THREE.RepeatWrapping;
+        jarTexture.anisotropy = 16;
+        jarTexture.colorSpace = THREE.SRGBColorSpace;
+        
+        let jarMaterial = new THREE.MeshLambertMaterial({
+            map: jarTexture,
+            side: THREE.DoubleSide
+        });
+
+
+        this.buildHalfJar_1(jarMaterial);  
+        this.buildHalfJar_2(jarMaterial);   
+    }
+
+    buildHalfJar_1(jarMaterial) {
+
+        
+        const controlPoints = [
+            // U = 0 (base do jarro)
+            [
+                [0, 0, 0, 1],    
+                [0, 1, 0, 1],    
+                [0, 2, 0, 1],    
+                [0, 3, 0, 1]     
+            ],
+            // U = 1 (parte média)
+            [
+                [-0.5, 0, 0.5, 1],  
+                [-0.5, 1, 0.5, 1],  
+                [-1, 2, 0.5, 1],  
+                [-1, 3, 0.5, 1]   
+            ],
+
+            [
+                [0, 0, 1, 1],  
+                [0, 1, 1, 1],  
+                [0, 2, 1, 1],  
+                [0, 3, 1, 1]   
+            ]
+        ];
+
+        const orderU = 2;  
+        const orderV = 3;  
+        const samplesU = this.samplesU; 
+        const samplesV = this.samplesV; 
+
+        const surfaceData = this.builder.build(
+            controlPoints, orderU, orderV, samplesU, samplesV, jarMaterial
+        );
     
+        const mesh = new THREE.Mesh(surfaceData, jarMaterial);
+        mesh.position.set(-4.8, 2.2, -0.85);  
+        mesh.scale.set(0.2, 0.2, 0.2);    
+        this.app.scene.add(mesh);
+    }
+
+    buildHalfJar_2(jarMaterial) {
+    
+        const controlPoints = [
+            // U = 0 (base do jarro)
+            [
+                [0, 0, 0, 1],    
+                [0, 1, 0, 1],    
+                [0, 2, 0, 1],    
+                [0, 3, 0, 1]     
+            ],
+            // U = 1 (parte média)
+            [
+                [0.5, 0, 0.5, 1], 
+                [0.5, 1, 0.5, 1],  
+                [1, 2, 0.5, 1],  
+                [1, 3, 0.5, 1]   
+            ],
+
+            [
+                [0, 0, 1, 1],  
+                [0, 1, 1, 1],  
+                [0, 2, 1, 1],  
+                [0, 3, 1, 1]   
+            ]
+        ];
+
+        const orderU = 2;  
+        const orderV = 3;  
+        const samplesU = this.samplesU; 
+        const samplesV = this.samplesV; 
+
+        const surfaceData = this.builder.build(
+            controlPoints, orderU, orderV, samplesU, samplesV, jarMaterial
+        );
+    
+        const mesh = new THREE.Mesh(surfaceData, jarMaterial);
+        mesh.position.set(-4.8, 2.2, -0.85);  
+        mesh.scale.set(0.2, 0.2, 0.2);    
+        this.app.scene.add(mesh);
     }
 
 }

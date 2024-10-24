@@ -29,8 +29,6 @@ class MyContents  {
 
         this.roomBuilder = new RoomBuilder(this.app)  
         
-        const textureLoader = new THREE.TextureLoader();
-
         // plane related attributes
         this.diffusePlaneColor = "#D2B48C"
         this.specularPlaneColor = "#777777"
@@ -38,19 +36,8 @@ class MyContents  {
         this.planeMaterial = new THREE.MeshPhongMaterial({ color: this.diffusePlaneColor, 
             specular: this.specularPlaneColor, emissive: "#000000", shininess: this.planeShininess })
 
-        this.jarTexture = textureLoader.load('textures/jar.jpeg'); 
-        this.jarTexture.wrapS = this.jarTexture.wrapT = THREE.RepeatWrapping;
-        this.jarTexture.anisotropy = 16;
-        this.jarTexture.colorSpace = THREE.SRGBColorSpace;
-        
-        this.jarMaterial = new THREE.MeshLambertMaterial({
-            map: this.jarTexture,
-            side: THREE.DoubleSide
-        });
-
 
         this.builder = new MyNurbsBuilder();
-        this.meshes = [];
 
         this.samplesU = 6; // maximum defined in MyGuiInterface
         this.samplesV = 6; // maximum defined in MyGuiInterface
@@ -59,96 +46,7 @@ class MyContents  {
 
 
     
-    
 
-    createJar() {
-        this.createHalfJar_1();  
-        this.createHalfJar_2();   
-    }
-
-    createHalfJar_1() {
-
-        const controlPoints = [
-            // U = 0 (base do jarro)
-            [
-                [0, 0, 0, 1],    
-                [0, 1, 0, 1],    
-                [0, 2, 0, 1],    
-                [0, 3, 0, 1]     
-            ],
-            // U = 1 (parte média)
-            [
-                [-0.5, 0, 0.5, 1],  
-                [-0.5, 1, 0.5, 1],  
-                [-1, 2, 0.5, 1],  
-                [-1, 3, 0.5, 1]   
-            ],
-
-            [
-                [0, 0, 1, 1],  
-                [0, 1, 1, 1],  
-                [0, 2, 1, 1],  
-                [0, 3, 1, 1]   
-            ]
-        ];
-
-        const orderU = 2;  
-        const orderV = 3;  
-        const samplesU = this.samplesU; 
-        const samplesV = this.samplesV; 
-
-        const surfaceData = this.builder.build(
-            controlPoints, orderU, orderV, samplesU, samplesV, this.jarMaterial
-        );
-    
-        const mesh = new THREE.Mesh(surfaceData, this.jarMaterial);
-        mesh.position.set(-4.8, 2.2, -0.85);  
-        mesh.scale.set(0.2, 0.2, 0.2);    
-        this.app.scene.add(mesh);
-        this.meshes.push(mesh);
-    }
-
-    createHalfJar_2() {
-    
-        const controlPoints = [
-            // U = 0 (base do jarro)
-            [
-                [0, 0, 0, 1],    
-                [0, 1, 0, 1],    
-                [0, 2, 0, 1],    
-                [0, 3, 0, 1]     
-            ],
-            // U = 1 (parte média)
-            [
-                [0.5, 0, 0.5, 1], 
-                [0.5, 1, 0.5, 1],  
-                [1, 2, 0.5, 1],  
-                [1, 3, 0.5, 1]   
-            ],
-
-            [
-                [0, 0, 1, 1],  
-                [0, 1, 1, 1],  
-                [0, 2, 1, 1],  
-                [0, 3, 1, 1]   
-            ]
-        ];
-
-        const orderU = 2;  
-        const orderV = 3;  
-        const samplesU = this.samplesU; 
-        const samplesV = this.samplesV; 
-
-        const surfaceData = this.builder.build(
-            controlPoints, orderU, orderV, samplesU, samplesV, this.jarMaterial
-        );
-    
-        const mesh = new THREE.Mesh(surfaceData, this.jarMaterial);
-        mesh.position.set(-4.8, 2.2, -0.85);  
-        mesh.scale.set(0.2, 0.2, 0.2);    
-        this.app.scene.add(mesh);
-        this.meshes.push(mesh);
-    }
 
     createFlowerCenter() {
         const geometry = new THREE.CircleGeometry(0.03, 32);  
@@ -267,7 +165,6 @@ class MyContents  {
         this.planeMesh.rotation.x = -Math.PI / 2;
         this.planeMesh.position.y = -0;
         this.app.scene.add( this.planeMesh );
-        this.createJar();
         this.createFlower();
     }
     
