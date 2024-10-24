@@ -558,7 +558,7 @@ export class RoomBuilder {
         paintingTexture1.offset.set(0.25, 0.40); 
 
         let paintingTexture2 = new THREE.TextureLoader().load('textures/painting2.jpg');
-        let frameMaterial = new THREE.MeshPhongMaterial({ color: "#8B4513", specular: "#555555", shininess: 50 }); 
+        let frameMaterial = new THREE.MeshPhongMaterial({ color: "#D2B48C", specular: "#555555", shininess: 50 }); 
         let paintingMaterial = new THREE.MeshPhongMaterial({ color: "#FFFFFF", specular: "#AAAAAA", shininess: 100 });
 
         let frameGeometry = new THREE.BoxGeometry(frameThickness, frameHeight, frameWidth);  
@@ -608,8 +608,9 @@ export class RoomBuilder {
         const landscapeWidth = 4.4;
 
         let landscapeTexture = new THREE.TextureLoader().load('textures/landscape.jpeg');
-        let frameMaterial = new THREE.MeshPhongMaterial({ color: "#8B4513", specular: "#555555", shininess: 50 }); 
-        let landscapeMaterial = new THREE.MeshPhongMaterial({ color: "#FFFFFF", specular: "#FFFFFF", shininess: 100, map: landscapeTexture });
+
+        let frameMaterial = new THREE.MeshStandardMaterial({ color: "#D2B48C", roughness: 0.7, metalness: 0.2 });
+        let landscapeMaterial = new THREE.MeshStandardMaterial({ map: landscapeTexture });
 
         let frameGeometry = new THREE.BoxGeometry(frameThickness, frameHeight, frameWidth);  
         let landscapeGeometry = new THREE.BoxGeometry(landscapeThickness, landscapeHeight, landscapeWidth);  
@@ -622,14 +623,21 @@ export class RoomBuilder {
 
         windowGroup.add(frame);
         windowGroup.add(landscape);
-        windowGroup.position.set(0, 3.3, 5.05);  // Position by the door
-        windowGroup.rotation.y = -3*Math.PI / 2;
-
+        
+        windowGroup.position.set(0, 3.3, 5.05); 
+        windowGroup.rotation.y = -3 * Math.PI / 2;
+        
         this.app.scene.add(windowGroup);
+    
+        const rectLight = new THREE.RectAreaLight(0xffffff, 5, landscapeWidth, landscapeHeight);
+        
+        rectLight.position.set(0, 0, -0.3);
+        rectLight.lookAt(0, 0, 0); 
+    
+        this.app.scene.add(rectLight);
     }
-
-
-
+    
+    
     buildArc(radius, startAngle, endAngle, positionX, positionY, positionZ) {
         const material = new THREE.MeshBasicMaterial({ color: 0x000000 });
         
@@ -918,11 +926,11 @@ export class RoomBuilder {
     
         let curtainsMaterial = new THREE.MeshLambertMaterial({
             map: curtainsTexture,
-            opacity: 0.7, // Opacidade baixa
-            transparent: true, // Habilita a transparência
-            side: THREE.DoubleSide, // Renderiza os dois lados
-            depthWrite: false, // Desabilita o depthWrite para transparência
-            blending: THREE.NormalBlending // Mistura normal para transparência
+            opacity: 0.7, 
+            transparent: true, 
+            side: THREE.DoubleSide, 
+            depthWrite: false,
+            blending: THREE.NormalBlending 
         });
     
         this.createCurtain(-2, 0.2, 4.8, 1, 0, curtainsMaterial);
@@ -999,18 +1007,13 @@ export class RoomBuilder {
         });
 
         const geometry = new THREE.CylinderGeometry(radius, radius, length, 32);
-        
-        // Criar o mesh do cilindro (haste)
+
         const rod = new THREE.Mesh(geometry, material);
-    
-        // Rotacionar o cilindro para que fique na horizontal
+
         rod.rotation.z = Math.PI / 2;
-    
-        // Posicionar a haste
+
         rod.position.set(positionX, positionY, positionZ);
-    
-        // Adicionar a haste à cena
+
         this.app.scene.add(rod);
     }
-    
 }
