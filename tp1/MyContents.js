@@ -38,78 +38,11 @@ class MyContents  {
 
 
         this.builder = new MyNurbsBuilder();
-
-        this.samplesU = 6; // maximum defined in MyGuiInterface
-        this.samplesV = 6; // maximum defined in MyGuiInterface
     
     }
 
 
     
-
-
-    createFlowerCenter() {
-        const geometry = new THREE.CircleGeometry(0.03, 32);  
-        const material = new THREE.MeshBasicMaterial({ color: 0xffff00 , side: THREE.DoubleSide});  
-        const circle = new THREE.Mesh(geometry, material);
-        circle.position.set(-4.65, 2.9, -0.82);  
-        this.app.scene.add(circle);
-    }
-
-    createPetals() {
-        const material = new THREE.MeshBasicMaterial({ color: 0xff0000, side: THREE.DoubleSide });  // Cor vermelha para as pétalas
-        const petalShape = new THREE.Shape();
-        
-        petalShape.moveTo(0, 0);  
-        petalShape.quadraticCurveTo(0.5, 1, 0, 1);  
-        petalShape.quadraticCurveTo(-0.5, 1, 0, 0);  
-                
-        const geometry = new THREE.ShapeGeometry(petalShape);
-        
-        const numPetals = 6;
-        const radius = 0.13; 
-
-        for (let i = 0; i < numPetals; i++) {
-            const petal = new THREE.Mesh(geometry, material);
-
-            petal.scale.set(0.1, 0.1, 0.1);  
-            
-            const angle = (i / numPetals) * 2 * Math.PI; 
-            const x = Math.cos(angle) * radius;  
-            const y = Math.sin(angle) * radius; 
-            
-            petal.position.set(-4.65 + x, 2.9 + y, -0.82);  
-            petal.rotation.z = angle + Math.PI / 2;  
-            
-            this.app.scene.add(petal);  
-        }
-    }
-    
-
-    createStem() {
-        const material = new THREE.MeshBasicMaterial({ color: 0x008000 });  
-    
-        const curve = new THREE.CatmullRomCurve3([
-            new THREE.Vector3(0, 0, 0),   
-            new THREE.Vector3(0.05, 0.8, 0), 
-            new THREE.Vector3(0.15, 0.7, 0)
-        ]);
-    
-        const tubeGeometry = new THREE.TubeGeometry(curve, 64, 0.01, 8, false); 
-    
-        const stem = new THREE.Mesh(tubeGeometry, material);  
-    
-        stem.position.set(-4.8, 2.2, -0.82);  
-        this.app.scene.add(stem);  
-    }
-    
-    
-    createFlower() {
-        this.createFlowerCenter();  
-        this.createPetals();        
-        this.createStem();         
-    }
-
     /**
      * builds the box mesh with material assigned
      */
@@ -165,7 +98,6 @@ class MyContents  {
         this.planeMesh.rotation.x = -Math.PI / 2;
         this.planeMesh.position.y = -0;
         this.app.scene.add( this.planeMesh );
-        this.createFlower();
     }
     
     /**
