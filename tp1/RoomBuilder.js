@@ -558,7 +558,7 @@ export class RoomBuilder {
         paintingTexture1.repeat.set(0.5, 0.5);
         paintingTexture1.offset.set(0.25, 0.40); 
 
-        let paintingTexture2 = new THREE.TextureLoader().load('textures/ines_almeida.jpg');
+        let paintingTexture2 = new THREE.TextureLoader().load('textures/painting2.jpg');
         let frameMaterial = new THREE.MeshPhongMaterial({ color: "#D2B48C", specular: "#555555", shininess: 50 }); 
         let paintingMaterial = new THREE.MeshPhongMaterial({ color: "#FFFFFF", specular: "#AAAAAA", shininess: 100 });
 
