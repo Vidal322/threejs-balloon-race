@@ -465,7 +465,7 @@ export class RoomBuilder {
         door.add(bottomTrim);
         door.add(knob);
 
-        door.position.set(2, 0, -4.95);  
+        door.position.set(2.6, 0, -4.95);  
         door.rotation.y = Math.PI/2;
         door.scale.set(1.5,1.5,1.3)  
         
@@ -481,8 +481,8 @@ export class RoomBuilder {
     buildPaintings() {
         let paintings = new THREE.Group();
 
-        let painting1 = this.createPainting(-4.8, 3.5, 2.5);  
-        let painting2 = this.createPainting(-4.8, 3.5, -2.5);  
+        let painting1 = this.createPainting(-2.7, 3.5, -4.8);  
+        let painting2 = this.createPainting(0, 3.5, -4.8);  
 
         paintings.add(painting1);
         paintings.add(painting2);
@@ -512,17 +512,18 @@ export class RoomBuilder {
         let frameGeometry = new THREE.BoxGeometry(frameThickness, frameHeight, frameWidth);  
         let paintingGeometry = new THREE.BoxGeometry(paintingThickness, paintingHeight, paintingWidth);  
         
-        paintingMaterial.map = (x === -4.8 && z === 2.5) ? paintingTexture1 : paintingTexture2;
+        paintingMaterial.map = (x === -2.7 && z === 4.8) ? paintingTexture1 : paintingTexture2;
 
         let frame = new THREE.Mesh(frameGeometry, frameMaterial);
         frame.position.set(0, 0, 0);
-
+        
         let painting = new THREE.Mesh(paintingGeometry, paintingMaterial);
         painting.position.set(frameThickness / 2, 0, 0);
 
         paintingGroup.add(frame);
         paintingGroup.add(painting);
         paintingGroup.position.set(x, y, z);
+        paintingGroup.rotation.set(0, 3*Math.PI/2, 0);
 
         // Add spotlight for the painting
         const spotlight = new THREE.SpotLight(0xffffff, 20);
@@ -548,11 +549,11 @@ export class RoomBuilder {
 
         // Initialize size variables
         const frameThickness = 0.1;
-        const frameHeight = 2;
-        const frameWidth = 3;
+        const frameHeight = 2.5;
+        const frameWidth = 3.5;
         const landscapeThickness = 0.05;
-        const landscapeHeight = 1.9;
-        const landscapeWidth = 2.9;
+        const landscapeHeight = 2.4;
+        const landscapeWidth = 3.4;
 
         let landscapeTexture = new THREE.TextureLoader().load('textures/landscape.jpeg');
         let frameMaterial = new THREE.MeshPhongMaterial({ color: "#8B4513", specular: "#555555", shininess: 50 }); 
@@ -569,11 +570,9 @@ export class RoomBuilder {
 
         windowGroup.add(frame);
         windowGroup.add(landscape);
-        windowGroup.position.set(-2, 3, -5.05);  // Position by the door
-        windowGroup.rotation.y = -Math.PI / 2;
+        windowGroup.position.set(0, 3.3, 5.05);  // Position by the door
+        windowGroup.rotation.y = -3*Math.PI / 2;
 
         this.app.scene.add(windowGroup);
     }
-
-
 }
