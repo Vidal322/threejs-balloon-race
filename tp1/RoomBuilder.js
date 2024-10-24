@@ -417,7 +417,7 @@ export class RoomBuilder {
     
         // ---- Middle Shelf ----
         createSpheres(1, [
-            { x: -4.8, y: 3.4, z: 0.55},   
+            { x: -4.7, y: 3.4, z: 0.55},   
         ]);
     
         createBooks(3, [
