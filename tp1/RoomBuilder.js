@@ -35,7 +35,7 @@ export class RoomBuilder {
      * Adds a spotlight highlighting the cake on the table
      */
     addCakeSpotlight() {
-        const spotlight = new THREE.SpotLight(0xffffff, 50);
+        const spotlight = new THREE.SpotLight(0xffffff, 1.5);
         spotlight.position.set(0, 3, 0);
         spotlight.angle = Math.PI / 8;
         spotlight.penumbra = 0.2;
@@ -64,8 +64,8 @@ export class RoomBuilder {
     
         let wall1 = new THREE.Mesh(wallGeometry, wallMaterial); // Front wall
         let wall2 = new THREE.Mesh(wallGeometry, wallMaterial1); // Back wall
-        let wall3 = new THREE.Mesh(wallGeometry, wallMaterial); // Left wall
-        let wall4 = new THREE.Mesh(wallGeometry, wallMaterial); // Right wall
+        let wall3 = wall1.clone() // Left wall
+        let wall4 = wall1.clone()// Right wall
     
         wall1.position.set(0, 3, -5);  
         wall2.position.set(0, 3, 5);
@@ -95,9 +95,9 @@ export class RoomBuilder {
 
         let woodTexture = new THREE.TextureLoader().load('textures/wood_texture.jpeg');
         let tabletopMaterial = new THREE.MeshPhongMaterial({ 
-            color: "#d2b48c", 
-            specular: "#555555", 
-            shininess: 50, 
+            color: "#87563b", 
+            specular: "#111111", 
+            shininess: 2, 
             map: woodTexture 
         });
 
@@ -106,14 +106,14 @@ export class RoomBuilder {
         let tabletop = new THREE.Mesh(tabletopGeometry, tabletopMaterial);
         tabletop.position.set(0, 1, 0);  
     
-        let legMaterial = new THREE.MeshPhongMaterial({ color: "#d2b48c", specular: "#ffffff", shininess: 100 });
+        let legMaterial = new THREE.MeshPhongMaterial({ color: "#d2b48c", specular: "#ffffff", shininess: 1, map: woodTexture });
         let legGeometry = new THREE.CylinderGeometry(0.1, 0.1, 1);  // RadiusTop, RadiusBottom, Height
     
         // Four legs positioned at the corners of the tabletop
         let leg1 = new THREE.Mesh(legGeometry, legMaterial); leg1.position.set(1.3, 0.5, 0.8);
-        let leg2 = new THREE.Mesh(legGeometry, legMaterial); leg2.position.set(1.3, 0.5, -0.8);
-        let leg3 = new THREE.Mesh(legGeometry, legMaterial); leg3.position.set(-1.3, 0.5, 0.8);
-        let leg4 = new THREE.Mesh(legGeometry, legMaterial); leg4.position.set(-1.3, 0.5, -0.8);
+        let leg2 = leg1.clone(); leg2.position.set(1.3, 0.5, -0.8);
+        let leg3 = leg1.clone(); leg3.position.set(-1.3, 0.5, 0.8);
+        let leg4 = leg1.clone(); leg4.position.set(-1.3, 0.5, -0.8);
     
         this.table.add(tabletop);
         this.table.add(leg1);
@@ -124,43 +124,87 @@ export class RoomBuilder {
         this.app.scene.add(this.table);
     
         // ------ Add a Plate on the Table ------ //
-        let plateMaterial = new THREE.MeshPhongMaterial({ color: "#FFFFFF", specular: "#AAAAAA", shininess: 100 });
-        let plateGeometry = new THREE.CylinderGeometry(0.5, 0.5, 0.05, 32);  
-        let plate = new THREE.Mesh(plateGeometry, plateMaterial);
-        plate.position.set(0, 1.15, 0); 
-        this.app.scene.add(plate);
-    
+        this.buildPlate(0, 1.12, 0);
+
         // ------ Add a Cake with a Missing Slice on the Plate ------ //
-        let cakeMaterial = new THREE.MeshPhongMaterial({ color: "#C2571A", specular: "#555555", shininess: 50 });
-    
-        const cakeShape = new THREE.Shape();
-        cakeShape.moveTo(0, 0);
-        cakeShape.absarc(0, 0, 0.4, 0, Math.PI * 1.75, false); 
-        cakeShape.lineTo(0, 0);
-    
-        const cakeGeometry = new THREE.ExtrudeGeometry(cakeShape, { depth: 0.35, bevelEnabled: false }); 
-        let cake = new THREE.Mesh(cakeGeometry, cakeMaterial);
-        cake.rotation.x = -Math.PI / 2;  
-        cake.position.set(0, 1.175, 0); 
-        this.app.scene.add(cake);
+        this.buildCake(0, 1.35, 0);
     
         // ------ Add a Candle in the Middle of the Cake ------ //
+        this.buildCandle(0, 1.55,0);
+
+        // ------ Add a Flame on Top of the Candle ------ //
+        this.buildFlame(0,1.67, 0);
+    }
+    
+    buildPlate(x,y,z) {
+        let plateMaterial = new THREE.MeshPhongMaterial({ color: "#FFFFFF", specular: "#222222", shininess: 100 });
+        
+        // Main part of the plate
+        let plateGeometry = new THREE.CylinderGeometry(0.5, 0.5, 0.05, 32);  
+        let plate = new THREE.Mesh(plateGeometry, plateMaterial);
+        plate.position.set(x, y, z); 
+        this.app.scene.add(plate);
+
+        // Raised border of the plate
+        let borderGeometry = new THREE.CylinderGeometry(0.55, 0.55, 0.02, 32);  
+        let border = new THREE.Mesh(borderGeometry, plateMaterial);
+        border.position.set(x, y + 0.035, z);  // Slightly higher than the main part
+        this.app.scene.add(border);
+    }
+
+    buildCake(x,y,z) { // TODO: Make sideCakeSlice position and rotation depend on sliceAngle and not be hardcoded
+
+        let cakeRadius = 0.5;
+        let cakeHeight = 0.35;
+        let cakeAngle = Math.PI * 7/4;
+        let sliceAngle = 2 * Math.PI - cakeAngle;
+
+        let cakeTexture = new THREE.TextureLoader().load('textures/cake_texture.jpg');
+        cakeTexture.wrapS = THREE.RepeatWrapping;
+        cakeTexture.wrapT = THREE.RepeatWrapping;
+        cakeTexture.repeat.set(1, 1);
+        let cakeMaterial = new THREE.MeshPhongMaterial({ color: "#672f0a", shininess: 1, map: cakeTexture });
+        const cakeGeometry = new THREE.CylinderGeometry(cakeRadius, cakeRadius, cakeHeight, 32, 1, false, 0, cakeAngle);
+
+    
+        let cake = new THREE.Mesh(cakeGeometry, cakeMaterial);
+        cake.position.set(x,y,z); 
+        this.app.scene.add(cake);
+
+        // 2 planes on the side of the slice to add a different texture
+        let sideCakeTexture = new THREE.TextureLoader().load('textures/side_cake_texture.jpeg')
+        const sideCakeSliceMaterial = new THREE.MeshPhongMaterial({color: "#a97b4c", shininess: 1, map: sideCakeTexture});
+        const sideCakeSliceGeometry = new THREE.PlaneGeometry(cakeRadius, cakeHeight, 1, 1);
+        const sideCakeSlice1 = new THREE.Mesh(sideCakeSliceGeometry, sideCakeSliceMaterial);
+        sideCakeSlice1.position.set(x,y,z + cakeRadius / 2);
+        sideCakeSlice1.rotation.y = -sliceAngle * 2 //Math.PI/2;
+
+        const sideCakeSlice2 = sideCakeSlice1.clone();
+        sideCakeSlice2.position.set(x - Math.sin(sliceAngle) * cakeRadius /2,y,z + Math.cos(sliceAngle) * cakeRadius /2);
+        sideCakeSlice2.rotation.y = sliceAngle;
+
+
+        this.app.scene.add(sideCakeSlice1);
+        this.app.scene.add(sideCakeSlice2);
+
+    }
+
+    buildCandle(x,y,z) {
         let candleMaterial = new THREE.MeshPhongMaterial({ color: "#FFD700" });  
         let candleGeometry = new THREE.CylinderGeometry(0.02, 0.01, 0.1, 32);  
         let candle = new THREE.Mesh(candleGeometry, candleMaterial);
-        candle.position.set(0, 1.55, 0);  
+        candle.position.set(x, y, z);  
         this.app.scene.add(candle);
 
+    }
 
-        // ------ Add a Flame on Top of the Candle ------ //
+    buildFlame(x,y,z) {
         let flameMaterial = new THREE.MeshPhongMaterial({ color: "#FFA500" });  
         let flameGeometry = new THREE.ConeGeometry(0.02, 0.15, 32);  
         let flame = new THREE.Mesh(flameGeometry, flameMaterial);
         flame.position.set(0, 1.68, 0);  
         this.app.scene.add(flame);
     }
-    
-
     /**
      * builds the armchair mesh with an assigned material
      * and adds it to the scene with the correct position and rotation
