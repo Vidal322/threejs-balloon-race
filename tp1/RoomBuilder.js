@@ -35,6 +35,8 @@ export class RoomBuilder {
         this.buildNewspaper();
         this.buildJar();
         this.buildFlower();
+        this.buildCurtains();
+        this.buildCurtainRod(0,5.3,4.8,7.5,0.05);
     }
     
     /**
@@ -101,7 +103,7 @@ export class RoomBuilder {
 
         let woodTexture = new THREE.TextureLoader().load('textures/wood_texture.jpeg');
         let tabletopMaterial = new THREE.MeshPhongMaterial({ 
-            color: "#87563b", 
+            color: "#D2B48C", 
             specular: "#111111", 
             shininess: 2, 
             map: woodTexture 
@@ -599,11 +601,11 @@ export class RoomBuilder {
 
         // Initialize size variables
         const frameThickness = 0.1;
-        const frameHeight = 2.5;
-        const frameWidth = 3.5;
+        const frameHeight = 3.5;
+        const frameWidth = 4.5;
         const landscapeThickness = 0.05;
-        const landscapeHeight = 2.4;
-        const landscapeWidth = 3.4;
+        const landscapeHeight = 3.4;
+        const landscapeWidth = 4.4;
 
         let landscapeTexture = new THREE.TextureLoader().load('textures/landscape.jpeg');
         let frameMaterial = new THREE.MeshPhongMaterial({ color: "#8B4513", specular: "#555555", shininess: 50 }); 
@@ -651,18 +653,15 @@ export class RoomBuilder {
     
 
     buildBeetleShape() {
-        const material = new THREE.MeshBasicMaterial({ color: 0x000000 });
+        const material = new THREE.MeshBasicMaterial({ color: 0x000000});
 
         const geometry = new THREE.BoxGeometry(1, 1, 1);  
-        const top = new THREE.Mesh(geometry, material);  
 
         this.buildArc(0.3, 0, Math.PI, 4.9, 2, 0); 
         this.buildArc(0.3, 0, Math.PI, 4.9, 2, 1);  
         this.buildArc(0.8, 0, Math.PI/2, 4.9, 2, 0.5);
         this.buildArc(0.4, Math.PI/2, Math.PI, 4.9, 2.4, 0.5); 
         this.buildArc(0.4, Math.PI/2, Math.PI, 4.9, 2, 0.9); 
-        
-        this.app.scene.add(top);
     }
 
 
@@ -910,5 +909,108 @@ export class RoomBuilder {
         this.buildStem();         
     }
 
+    buildCurtains() {
+        // Definir a textura e o material fora do createCurtain
+        let curtainsTexture = new THREE.TextureLoader().load('textures/curtains.jpg'); 
+        curtainsTexture.wrapS = curtainsTexture.wrapT = THREE.RepeatWrapping;
+        curtainsTexture.anisotropy = 16;
+        curtainsTexture.colorSpace = THREE.SRGBColorSpace;
+    
+        let curtainsMaterial = new THREE.MeshLambertMaterial({
+            map: curtainsTexture,
+            opacity: 0.7, // Opacidade baixa
+            transparent: true, // Habilita a transparência
+            side: THREE.DoubleSide, // Renderiza os dois lados
+            depthWrite: false, // Desabilita o depthWrite para transparência
+            blending: THREE.NormalBlending // Mistura normal para transparência
+        });
+    
+        this.createCurtain(-2, 0.2, 4.8, 1, 0, curtainsMaterial);
+        this.createCurtain(-2.4, 0.2, 4.8, 1, 0, curtainsMaterial);
+        this.createCurtain(-2.8, 0.2, 4.8, 1, 0, curtainsMaterial);
+        this.createCurtain(-3.2, 0.2, 4.8, 1, 0, curtainsMaterial);
+        this.createCurtain(-3.6, 0.2, 4.8, 1, 0, curtainsMaterial);
+        this.createCurtain(1.7, 0.2, 4.8, 1, 0, curtainsMaterial);
+        this.createCurtain(2.1, 0.2, 4.8, 1, 0, curtainsMaterial);
+        this.createCurtain(2.5, 0.2, 4.8, 1, 0, curtainsMaterial);
+        this.createCurtain(2.9, 0.2, 4.8, 1, 0, curtainsMaterial);
+        this.createCurtain(3.3, 0.2, 4.8, 1, 0, curtainsMaterial);
+    }
+    
+    createCurtain(positionX, positionY, positionZ, scale = 1, rotationY = 0, material) {
+        const controlPoints = [
+            // U = 0 (base do jarro)
+            [
+                [0, 0, 0, 1],
+                [0, 1.7, 0, 1],
+                [0, 3.4, 0, 1],
+                [0, 5.1, 0, 1]
+            ],
+            // U = 1 (parte média)
+            [
+                [0.1, 0, 0.3, 1],
+                [0.1, 1.7, 0.3, 1],
+                [0.1, 3.5, 0.3, 1],
+                [0.1, 5.1, 0.3, 1]
+            ],
+            [
+                [0.2, 0, 0, 1],
+                [0.2, 1.7, 0, 1],
+                [0.2, 3.5, 0, 1],
+                [0.2, 5.1, 0, 1]
+            ],
+            [
+                [0.3, 0, -0.3, 1],
+                [0.3, 1.7, -0.3, 1],
+                [0.3, 3.4, -0.3, 1],
+                [0.3, 5.1, -0.3, 1]
+            ],
+            [
+                [0.4, 0, 0, 1],
+                [0.4, 1.7, 0, 1],
+                [0.4, 3.4, 0, 1],
+                [0.4, 5.2, 0, 1]
+            ]
+        ];
+        const orderU = 4;
+        const orderV = 3;
+        const samplesU = this.samplesU;
+        const samplesV = this.samplesV;
+        
+        const surfaceData = this.builder.build(
+            controlPoints, orderU, orderV, samplesU, samplesV, material
+        );
+        
+        const curtainMesh = new THREE.Mesh(surfaceData, material);
+        curtainMesh.position.set(positionX, positionY, positionZ);
+        curtainMesh.scale.set(scale, scale, scale);
+        curtainMesh.rotation.y = rotationY;
+        this.app.scene.add(curtainMesh);
+    }
 
+    buildCurtainRod(positionX, positionY, positionZ, length = 5, radius = 0.05) {
+
+        let woodTexture = new THREE.TextureLoader().load('textures/wood_texture.jpeg');
+        let material = new THREE.MeshPhongMaterial({ 
+            color: "#D2B48C", 
+            specular: "#111111", 
+            shininess: 2, 
+            map: woodTexture 
+        });
+
+        const geometry = new THREE.CylinderGeometry(radius, radius, length, 32);
+        
+        // Criar o mesh do cilindro (haste)
+        const rod = new THREE.Mesh(geometry, material);
+    
+        // Rotacionar o cilindro para que fique na horizontal
+        rod.rotation.z = Math.PI / 2;
+    
+        // Posicionar a haste
+        rod.position.set(positionX, positionY, positionZ);
+    
+        // Adicionar a haste à cena
+        this.app.scene.add(rod);
+    }
+    
 }
