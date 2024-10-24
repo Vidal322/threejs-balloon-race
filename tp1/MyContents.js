@@ -68,6 +68,7 @@ class MyContents  {
 
     createArc(radius, startAngle, endAngle, positionX, positionY, positionZ) {
         const material = new THREE.MeshBasicMaterial({ color: 0x000000 });
+        
         const curve = new THREE.ArcCurve(0, 0, radius, startAngle, endAngle, false);
         const points = curve.getPoints(50);
         
@@ -75,28 +76,29 @@ class MyContents  {
             points.map(p => new THREE.Vector3(p.x, p.y, 0))
         );
         
-        const tubeGeometry = new THREE.TubeGeometry(wheel3DCurve, 64, 0.1, 8, false);
+        const tubeGeometry = new THREE.TubeGeometry(wheel3DCurve, 64, 0.05, 8, false);
         
         const mesh = new THREE.Mesh(tubeGeometry, material);
         
         mesh.position.set(positionX, positionY, positionZ);
-
+    
         mesh.rotation.set(0, Math.PI / 2, 0);
         
         this.app.scene.add(mesh);
     }
+    
 
     beetleShape() {
         const material = new THREE.MeshBasicMaterial({ color: 0x000000 });
 
-        const geometry = new THREE.BoxGeometry(1, 1, 1);  // Exemplo de geometria (você pode substituir por qualquer outra)
-        const top = new THREE.Mesh(geometry, material);  // Cria o objeto top com geometria e material
+        const geometry = new THREE.BoxGeometry(1, 1, 1);  
+        const top = new THREE.Mesh(geometry, material);  
 
-        this.createArc(0.6, Math.PI, 2 * Math.PI, 4.9, 2, 0);  // Left wheel
-        this.createArc(0.6, Math.PI, 2 * Math.PI, 4.9, 2, 2);  // Right wheel
-        this.createArc(1.6, Math.PI/2, Math.PI, 4.9, 2, 1);
-        this.createArc(0.8, 0, Math.PI/2, 4.9, 2.8, 1); 
-        this.createArc(0.8, 0, Math.PI/2, 4.9, 2, 0.2); 
+        this.createArc(0.3, 0, Math.PI, 4.9, 2, 0); 
+        this.createArc(0.3, 0, Math.PI, 4.9, 2, 1);  
+        this.createArc(0.8, 0, Math.PI/2, 4.9, 2, 0.5);
+        this.createArc(0.4, Math.PI/2, Math.PI, 4.9, 2.4, 0.5); 
+        this.createArc(0.4, Math.PI/2, Math.PI, 4.9, 2, 0.9); 
         
         this.app.scene.add(top);
     }
@@ -271,61 +273,58 @@ class MyContents  {
         const geometry = new THREE.CircleGeometry(0.03, 32);  
         const material = new THREE.MeshBasicMaterial({ color: 0xffff00 , side: THREE.DoubleSide});  
         const circle = new THREE.Mesh(geometry, material);
-        circle.position.set(-4.7, 2.9, -0.67);  
+        circle.position.set(-4.65, 2.9, -0.67);  
         this.app.scene.add(circle);
     }
 
     createPetals() {
-        const material = new THREE.MeshBasicMaterial({ color: 0xff0000, side: THREE.DoubleSide });  
+        const material = new THREE.MeshBasicMaterial({ color: 0xff0000, side: THREE.DoubleSide });  // Cor vermelha para as pétalas
+        const petalShape = new THREE.Shape();
         
-        const petalGeometry = new THREE.BufferGeometry();
-
-        const vertices = new Float32Array([
-            0, 0, 0,   
-            0.01, 0.03, 0,  
-            0.02, 0, 0   
-        ]);
+        petalShape.moveTo(0, 0);  
+        petalShape.quadraticCurveTo(0.5, 1, 0, 1);  
+        petalShape.quadraticCurveTo(-0.5, 1, 0, 0);  
+                
+        const geometry = new THREE.ShapeGeometry(petalShape);
         
-        petalGeometry.setAttribute('position', new THREE.BufferAttribute(vertices, 3));
-        
-        const numPetals = 6;  
-        const radius = 0.1; 
+        const numPetals = 6;
+        const radius = 0.13; 
 
         for (let i = 0; i < numPetals; i++) {
-            const petal = new THREE.Mesh(petalGeometry, material);
+            const petal = new THREE.Mesh(geometry, material);
+
+            petal.scale.set(0.1, 0.1, 0.1);  
             
             const angle = (i / numPetals) * 2 * Math.PI; 
             const x = Math.cos(angle) * radius;  
-            const y = Math.sin(angle) * radius;  
+            const y = Math.sin(angle) * radius; 
             
-            petal.position.set(-4.7 + x, 2.9 + y, -0.67); 
-            petal.scale.set(2,2,2);  
-
-            petal.rotation.z = angle + Math.PI / 2;
-
-            this.app.scene.add(petal);
+            petal.position.set(-4.65 + x, 2.9 + y, -0.67);  
+            petal.rotation.z = angle + Math.PI / 2;  
+            
+            this.app.scene.add(petal);  
         }
     }
-        
     
-    createStem() {
-        const material = new THREE.LineBasicMaterial({ color: 0x008000 }); 
 
+    createStem() {
+        const material = new THREE.MeshBasicMaterial({ color: 0x008000 });  
+    
         const curve = new THREE.CatmullRomCurve3([
             new THREE.Vector3(0, 0, 0),   
             new THREE.Vector3(0.05, 0.8, 0), 
-            new THREE.Vector3(0.1, 0.7, 0)
+            new THREE.Vector3(0.15, 0.7, 0)
         ]);
-
-        const points = curve.getPoints(50);  
-        const geometry = new THREE.BufferGeometry().setFromPoints(points);
-
-        const stem = new THREE.Line(geometry, material);
+    
+        const tubeGeometry = new THREE.TubeGeometry(curve, 64, 0.01, 8, false); 
+    
+        const stem = new THREE.Mesh(tubeGeometry, material);  
+    
         stem.position.set(-4.8, 2.2, -0.67);  
-        this.app.scene.add(stem);
+        this.app.scene.add(stem);  
     }
     
-
+    
     createFlower() {
         this.createFlowerCenter();  
         this.createPetals();        
