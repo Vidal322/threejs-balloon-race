@@ -48,15 +48,6 @@ class MyContents  {
             side: THREE.DoubleSide
         });
 
-        this.newspaperTexture = textureLoader.load('textures/newspaper.jpeg');  
-        this.newspaperTexture.wrapS = this.newspaperTexture.wrapT = THREE.RepeatWrapping;
-        this.newspaperTexture.anisotropy = 16;
-        this.newspaperTexture.colorSpace = THREE.SRGBColorSpace;
-        
-        this.newspaperMaterial = new THREE.MeshLambertMaterial({
-            map: this.newspaperTexture,
-            side: THREE.DoubleSide
-        });
 
         this.builder = new MyNurbsBuilder();
         this.meshes = [];
@@ -66,119 +57,9 @@ class MyContents  {
     
     }
 
-    createArc(radius, startAngle, endAngle, positionX, positionY, positionZ) {
-        const material = new THREE.MeshBasicMaterial({ color: 0x000000 });
-        
-        const curve = new THREE.ArcCurve(0, 0, radius, startAngle, endAngle, false);
-        const points = curve.getPoints(50);
-        
-        const wheel3DCurve = new THREE.CatmullRomCurve3(
-            points.map(p => new THREE.Vector3(p.x, p.y, 0))
-        );
-        
-        const tubeGeometry = new THREE.TubeGeometry(wheel3DCurve, 64, 0.05, 8, false);
-        
-        const mesh = new THREE.Mesh(tubeGeometry, material);
-        
-        mesh.position.set(positionX, positionY, positionZ);
-    
-        mesh.rotation.set(0, Math.PI / 2, 0);
-        
-        this.app.scene.add(mesh);
-    }
-    
 
-    beetleShape() {
-        const material = new THREE.MeshBasicMaterial({ color: 0x000000 });
-
-        const geometry = new THREE.BoxGeometry(1, 1, 1);  
-        const top = new THREE.Mesh(geometry, material);  
-
-        this.createArc(0.3, 0, Math.PI, 4.9, 2, 0); 
-        this.createArc(0.3, 0, Math.PI, 4.9, 2, 1);  
-        this.createArc(0.8, 0, Math.PI/2, 4.9, 2, 0.5);
-        this.createArc(0.4, Math.PI/2, Math.PI, 4.9, 2.4, 0.5); 
-        this.createArc(0.4, Math.PI/2, Math.PI, 4.9, 2, 0.9); 
-        
-        this.app.scene.add(top);
-    }
-        
-    spiralSpring() {
-        const material = new THREE.MeshBasicMaterial({ color: 0x000000 });  // Cor azul para a mola
     
-        const radius = 0.05; 
-        const tubeRadius = 0.01;  
-        const height = 0.2;  
-        const turns = 6;  
-        const segments = 200;  
     
-        this.springCurve = new THREE.CatmullRomCurve3(
-            Array.from({ length: segments + 1 }, (_, i) => {
-                const angle = i / segments * turns * 2 * Math.PI;  
-                const x = Math.cos(angle) * radius;
-                const y = (i / segments) * height;
-                const z = Math.sin(angle) * radius;
-                return new THREE.Vector3(x, y, z);
-            })
-        );
-    
-        const springGeometry = new THREE.TubeGeometry(this.springCurve, segments, tubeRadius, 8, false);
-
-        const springMesh = new THREE.Mesh(springGeometry, material);
-    
-        springMesh.position.set(-1, 1.05, -0.6);  
-    
-        this.app.scene.add(springMesh);
-    }
-    
-    createNewspaperSurface() {  
-
-        if (this.meshes !== null) {
-            for (let i = 0; i < this.meshes.length; i++) {
-                this.app.scene.remove(this.meshes[i]);
-            }
-            this.meshes = [];
-        }
-
-        let controlPoints = [];
-        let surfaceData;
-        let mesh;
-        let orderU = 3; 
-        let orderV = 1;
-    
-        let initialRadius = 0.5;  
-        let height = 0.1;   
-        let turns = 6.8;    
-        let segments = 50; 
-        let width = 2.0;   
-        let expansion = 0.05; 
-    
-        for (let i = 0; i <= segments; i++) {
-            let angle = (i / segments) * turns * Math.PI * 5;  
-            let radius = initialRadius + i * expansion;  
-    
-            let x = Math.cos(angle) * radius;
-            let y = Math.sin(angle) * radius;
-            let z = i * height; 
-    
-            controlPoints.push([
-                [x, y, z, 1],          
-                [x, y, z + width, 1]    
-            ]);
-        }
-    
-        surfaceData = this.builder.build(
-            controlPoints, orderU, orderV, this.samplesU, this.samplesV, this.newspaperMaterial
-        );
-    
-        mesh = new THREE.Mesh(surfaceData, this.newspaperMaterial);
-        mesh.scale.set(0.5, 0.5, 0.5);  
-        mesh.position.set(-2.8, 1, -4.1); 
-        mesh.rotation.set(Math.PI / 6, -Math.PI / 6, 0);  
-        this.app.scene.add(mesh);
-    
-        this.meshes.push(mesh); 
-    }
 
     createJar() {
         this.createHalfJar_1();  
@@ -386,9 +267,6 @@ class MyContents  {
         this.planeMesh.rotation.x = -Math.PI / 2;
         this.planeMesh.position.y = -0;
         this.app.scene.add( this.planeMesh );
-        this.beetleShape();
-        this.spiralSpring();
-        this.createNewspaperSurface();
         this.createJar();
         this.createFlower();
     }
