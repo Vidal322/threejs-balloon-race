@@ -27,7 +27,9 @@ class MyContents  {
     
         this.primitiveBuilder = new PrimitiveBuilder(this.app);
 
-        this.roomBuilder = new RoomBuilder(this.app)        
+        this.roomBuilder = new RoomBuilder(this.app)  
+        
+        const textureLoader = new THREE.TextureLoader();
 
         // plane related attributes
         this.diffusePlaneColor = "#D2B48C"
@@ -35,8 +37,6 @@ class MyContents  {
         this.planeShininess = 30
         this.planeMaterial = new THREE.MeshPhongMaterial({ color: this.diffusePlaneColor, 
             specular: this.specularPlaneColor, emissive: "#000000", shininess: this.planeShininess })
-
-        const textureLoader = new THREE.TextureLoader();
 
         this.jarTexture = textureLoader.load('textures/jar.jpeg'); 
         this.jarTexture.wrapS = this.jarTexture.wrapT = THREE.RepeatWrapping;
@@ -80,22 +80,27 @@ class MyContents  {
         const mesh = new THREE.Mesh(tubeGeometry, material);
         
         mesh.position.set(positionX, positionY, positionZ);
+
+        mesh.rotation.set(0, Math.PI / 2, 0);
         
         this.app.scene.add(mesh);
     }
 
     beetleShape() {
         const material = new THREE.MeshBasicMaterial({ color: 0x000000 });
-        
-        this.createArc(0.6, Math.PI, 2 * Math.PI, 0, 2, 4.9);  // Left wheel
-        this.createArc(0.6, Math.PI, 2 * Math.PI, 2, 2, 4.9);  // Right wheel
-        this.createArc(1.6, Math.PI/2, Math.PI, 1, 2, 4.9);
-        this.createArc(0.8, 0, Math.PI/2, 1, 2.8, 4.9); 
-        this.createArc(0.8, 0, Math.PI/2, 1.8, 2, 4.9); 
 
+        const geometry = new THREE.BoxGeometry(1, 1, 1);  // Exemplo de geometria (você pode substituir por qualquer outra)
+        const top = new THREE.Mesh(geometry, material);  // Cria o objeto top com geometria e material
+
+        this.createArc(0.6, Math.PI, 2 * Math.PI, 4.9, 2, 0);  // Left wheel
+        this.createArc(0.6, Math.PI, 2 * Math.PI, 4.9, 2, 2);  // Right wheel
+        this.createArc(1.6, Math.PI/2, Math.PI, 4.9, 2, 1);
+        this.createArc(0.8, 0, Math.PI/2, 4.9, 2.8, 1); 
+        this.createArc(0.8, 0, Math.PI/2, 4.9, 2, 0.2); 
+        
         this.app.scene.add(top);
     }
-
+        
     spiralSpring() {
         const material = new THREE.MeshBasicMaterial({ color: 0x000000 });  // Cor azul para a mola
     

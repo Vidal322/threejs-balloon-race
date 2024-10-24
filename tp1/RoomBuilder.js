@@ -54,13 +54,16 @@ export class RoomBuilder {
     buildWalls() {
         let wallTexture = new THREE.TextureLoader().load('textures/wall_texture.png');
         let wallMaterial = new THREE.MeshPhongMaterial({ color: "f5f5f5", specular: "#777777", shininess: 30, map: wallTexture});
+
+        let wallTexture1 = new THREE.TextureLoader().load('textures/wall1.jpg');
+        let wallMaterial1 = new THREE.MeshPhongMaterial({ color: "f5f5f5", specular: "#777777", shininess: 30, map: wallTexture1});
     
         this.walls = new THREE.Group();
     
         let wallGeometry = new THREE.PlaneGeometry(10,6);
     
         let wall1 = new THREE.Mesh(wallGeometry, wallMaterial); // Front wall
-        let wall2 = new THREE.Mesh(wallGeometry, wallMaterial); // Back wall
+        let wall2 = new THREE.Mesh(wallGeometry, wallMaterial1); // Back wall
         let wall3 = new THREE.Mesh(wallGeometry, wallMaterial); // Left wall
         let wall4 = new THREE.Mesh(wallGeometry, wallMaterial); // Right wall
     
