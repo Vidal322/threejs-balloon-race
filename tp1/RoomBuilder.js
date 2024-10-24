@@ -356,7 +356,7 @@ export class RoomBuilder {
         shelves.add(shelf3);
     
         this.app.scene.add(shelves);
-    
+
         // ------ Decorations ------ //
     
         // Function to create multiple spheres
@@ -580,7 +580,7 @@ export class RoomBuilder {
 
         // Add spotlight for the painting
         const spotlight = new THREE.SpotLight(0xffffff, 20);
-        spotlight.position.set(x, y + 2, z + 1);
+        spotlight.position.set(x, y + 2.8, z + 1);
         spotlight.angle = Math.PI / 6;
         spotlight.penumbra = 0.2;
         spotlight.decay = 2;
