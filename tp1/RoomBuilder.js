@@ -451,7 +451,7 @@ export class RoomBuilder {
         let potMaterial = new THREE.MeshPhongMaterial({ color: "#F5F5DC", specular: "#555555", shininess: 50 }); 
         let potGeometry = new THREE.CylinderGeometry(0.3,0.3, 1, 32); 
         let pot = new THREE.Mesh(potGeometry, potMaterial);
-        pot.position.set(0, 0.2, 0); 
+        pot.position.set(0, 0.5, 0); 
         plant.add(pot);
     
         // ------ Leaves ------ //
@@ -472,13 +472,13 @@ export class RoomBuilder {
         }
     
         let leaves = createLeaves(7, [
-            { x: -0.2, y: 1, z: 0.15, rotation: { x: 0, y: 0, z: Math.PI / 9 } },
-            { x: 0.2, y: 1, z: 0.1, rotation: { x: 0, y: 0, z: -Math.PI / 8 } },
-            { x: 0, y: 1, z: 0, rotation: { x: 0, y: 0, z: 0 } },
-            { x: -0.2, y: 1, z: -0.15, rotation: { x: 0, y: 0, z: Math.PI / 9 } },
-            { x: 0.2, y: 1, z: -0.1, rotation: { x: 0, y: 0, z: -Math.PI / 8 } },
-            { x: 0, y: 1, z: -0.2, rotation: { x: -Math.PI / 8, y: 0, z: 0 } },
-            { x: -0.2, y: 1, z: -0.02, rotation: { x: 0, y: 0, z: Math.PI / 8 } }
+            { x: -0.2, y: 1.3, z: 0.15, rotation: { x: 0, y: 0, z: Math.PI / 9 } },
+            { x: 0.2, y: 1.3, z: 0.1, rotation: { x: 0, y: 0, z: -Math.PI / 8 } },
+            { x: 0, y: 1.3, z: 0, rotation: { x: 0, y: 0, z: 0 } },
+            { x: -0.2, y: 1.3, z: -0.15, rotation: { x: 0, y: 0, z: Math.PI / 9 } },
+            { x: 0.2, y: 1.3, z: -0.1, rotation: { x: 0, y: 0, z: -Math.PI / 8 } },
+            { x: 0, y: 1.3, z: -0.2, rotation: { x: -Math.PI / 8, y: 0, z: 0 } },
+            { x: -0.2, y: 1.3, z: -0.02, rotation: { x: 0, y: 0, z: Math.PI / 8 } }
         ]);
     
         plant.add(leaves);
