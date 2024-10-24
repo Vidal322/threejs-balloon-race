@@ -534,8 +534,8 @@ export class RoomBuilder {
     buildPaintings() {
         let paintings = new THREE.Group();
 
-        let painting1 = this.createPainting(-2.7, 3.5, -4.8);  
-        let painting2 = this.createPainting(0, 3.5, -4.8);  
+        let painting1 = this.createPainting(-2.7, 3.5, -4.9);  
+        let painting2 = this.createPainting(0, 3.5, -4.9);  
 
         paintings.add(painting1);
         paintings.add(painting2);
@@ -558,7 +558,7 @@ export class RoomBuilder {
         paintingTexture1.repeat.set(0.5, 0.5);
         paintingTexture1.offset.set(0.25, 0.40); 
 
-        let paintingTexture2 = new THREE.TextureLoader().load('textures/painting2.jpg');
+        let paintingTexture2 = new THREE.TextureLoader().load('textures/ines_almeida.jpg');
         let frameMaterial = new THREE.MeshPhongMaterial({ color: "#D2B48C", specular: "#555555", shininess: 50 }); 
         let paintingMaterial = new THREE.MeshPhongMaterial({ color: "#FFFFFF", specular: "#AAAAAA", shininess: 100 });
 
