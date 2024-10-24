@@ -37,6 +37,7 @@ export class RoomBuilder {
         this.buildFlower();
         this.buildCurtains();
         this.buildCurtainRod(0,5.3,4.8,7.5,0.05);
+        this.buildBeetlePainting();
     }
     
     /**
@@ -636,6 +637,39 @@ export class RoomBuilder {
     
         this.app.scene.add(rectLight);
     }
+
+    buildBeetlePainting() {
+        let paintingGroup = new THREE.Group();
+
+        // Initialize size variables
+        const frameThickness = 0.1;
+        const frameHeight = 2.5;
+        const frameWidth = 2;
+        const landscapeThickness = 0.05;
+        const landscapeHeight = 2.4;
+        const landscapeWidth = 1.9;
+
+        let landscapeTexture = new THREE.TextureLoader().load('textures/beetle_painting.jpg');
+
+        let frameMaterial = new THREE.MeshStandardMaterial({ color: "#D2B48C", roughness: 0.7, metalness: 0.2 });
+        let landscapeMaterial = new THREE.MeshStandardMaterial({ map: landscapeTexture });
+
+        let frameGeometry = new THREE.BoxGeometry(frameThickness, frameHeight, frameWidth);  
+        let landscapeGeometry = new THREE.BoxGeometry(landscapeThickness, landscapeHeight, landscapeWidth);  
+
+        let frame = new THREE.Mesh(frameGeometry, frameMaterial);
+        frame.position.set(0, 0, 0);
+
+        let landscape = new THREE.Mesh(landscapeGeometry, landscapeMaterial);
+        landscape.position.set(frameThickness / 2, 0, 0);
+
+        paintingGroup.add(frame);
+        paintingGroup.add(landscape);
+        
+        paintingGroup.position.set(-4.95, 3.3, 3); 
+        
+        this.app.scene.add(paintingGroup);
+    }
     
     
     buildArc(radius, startAngle, endAngle, positionX, positionY, positionZ) {
@@ -663,13 +697,11 @@ export class RoomBuilder {
     buildBeetleShape() {
         const material = new THREE.MeshBasicMaterial({ color: 0x000000});
 
-        const geometry = new THREE.BoxGeometry(1, 1, 1);  
-
-        this.buildArc(0.3, 0, Math.PI, 4.9, 2, 0); 
-        this.buildArc(0.3, 0, Math.PI, 4.9, 2, 1);  
-        this.buildArc(0.8, 0, Math.PI/2, 4.9, 2, 0.5);
-        this.buildArc(0.4, Math.PI/2, Math.PI, 4.9, 2.4, 0.5); 
-        this.buildArc(0.4, Math.PI/2, Math.PI, 4.9, 2, 0.9); 
+        this.buildArc(0.3, 0, Math.PI, -4.9, 3, 2.5); 
+        this.buildArc(0.3, 0, Math.PI, -4.9, 3, 3.5);  
+        this.buildArc(0.8, 0, Math.PI/2, -4.9, 3, 3);
+        this.buildArc(0.4, Math.PI/2, Math.PI, -4.9, 3.4, 3); 
+        this.buildArc(0.4, Math.PI/2, Math.PI, -4.9, 3, 3.4); 
     }
 
 
