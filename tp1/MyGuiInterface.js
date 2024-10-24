@@ -64,6 +64,10 @@ class MyGuiInterface  {
         lightFolder.add(this.contents.light2.position, 'x', -50, 50).name('Light 2 X');
         lightFolder.add(this.contents.light2.position, 'y', -50, 50).name('Light 2 Y');
         lightFolder.add(this.contents.light2.position, 'z', -50, 50).name('Light 2 Z');
+
+        // Add toggles to enable/disable light sources
+        lightFolder.add(this.contents.light1, 'visible').name('Light 1 Enabled');
+        lightFolder.add(this.contents.light2, 'visible').name('Light 2 Enabled');
         lightFolder.open();
 
         // Camera Folder
@@ -73,6 +77,13 @@ class MyGuiInterface  {
         cameraFolder.add(this.app.activeCamera.position, 'y', 0, 10).name('Camera Y');
         cameraFolder.add(this.app.activeCamera.position, 'z', 0, 10).name('Camera Z');
         cameraFolder.open();
+
+        // Polygons Control
+        const polygonFolder = this.datgui.addFolder('Polygon');
+        polygonFolder.add(this.contents, 'nbrPolyg', 10, 1000).name('Number of Polygons').onChange((value) => {
+            this.contents.updatePolygons(value);
+        });
+        polygonFolder.open();
     }
 }
 

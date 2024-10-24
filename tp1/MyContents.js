@@ -28,7 +28,7 @@ class MyContents  {
                     emissive: "#000000", shininess: this.shininessFloor })
 
         this.mapSize = 4096
-        this.nbrPolyg = 10
+        this.nbrPolyg = 50
         this.volumeDimX = 10
         this.volumeDimY = 10
         this.volumeDimZ = 10
@@ -49,7 +49,6 @@ class MyContents  {
             this.app.scene.add(this.axis)
         }
 
-        // creates a directional light
         this.light1 = new THREE.DirectionalLight( 0xffffff, 1.5 );
         this.light1.position.set( 0, 25, 0 );
         this.light1.castShadow = true;
@@ -57,16 +56,17 @@ class MyContents  {
         this.light1.shadow.mapSize.height = this.mapSize;
         this.light1.shadow.camera.near = 0.5;
         this.light1.shadow.camera.far = 100;
-        this.light1.shadow.camera.left = -15;
-        this.light1.shadow.camera.right = 15;
-        this.light1.shadow.camera.bottom = -15;
-        this.light1.shadow.camera.top = 15;
+        this.light1.shadow.camera.left = -3;
+        this.light1.shadow.camera.right = 3;
+        this.light1.shadow.camera.bottom = -3;
+        this.light1.shadow.camera.top = 3;
         this.app.scene.add( this.light1 );
 
         // creates a helper for the light
-        const helper1 = new THREE.DirectionalLightHelper( this.light1, 5 );
-        this.app.scene.add( helper1 );
 
+        const helper1 = new THREE.DirectionalLightHelper( this.light1, 5 );
+
+        this.app.scene.add( helper1 );
         // creates a point light
         this.light2 = new THREE.PointLight( 0xffffff, 1.5, 0, 0 );
         this.light2.position.set( 7, 15, 7 );
@@ -75,7 +75,7 @@ class MyContents  {
         this.light2.shadow.mapSize.height = this.mapSize;
         this.light2.shadow.camera.near = 0.5;
         this.light2.shadow.camera.far = 100;
-        this.app.scene.add( this.light2 );
+        //this.app.scene.add( this.light2 );
 
         // creates a helper for the light
         const helper2 = new THREE.PointLightHelper( this.light2, 1 );
@@ -91,6 +91,7 @@ class MyContents  {
         this.buildVolume()
 
     }
+
 
 
     buildFloatingBox() {
@@ -112,9 +113,9 @@ class MyContents  {
     buildFloor() {    
 
         // Create a plane Mesh with basic material
-        var floor = new THREE.PlaneGeometry( 30, 30 );
+        var floor = new THREE.BoxGeometry( 30, 0.1, 30 );
         let mesh = new THREE.Mesh( floor, this.floorMaterial );
-        mesh.rotation.x = - Math.PI / 2;
+        //mesh.rotation.x = - Math.PI / 2;
         mesh.position.y = 0
 
         // cast and receives shadows
@@ -181,16 +182,16 @@ class MyContents  {
 
     }
 
+
+    updatePolygons(value) {
+        this.nbrPolyg = value;
+    }
+
     /**
-
      * updates the contents
-
      * this method is called from the render method of the app
-
      *
-
      */
-
     update() {
 
        
