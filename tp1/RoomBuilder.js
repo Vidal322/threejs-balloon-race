@@ -624,7 +624,7 @@ export class RoomBuilder {
         windowGroup.add(frame);
         windowGroup.add(landscape);
         
-        windowGroup.position.set(0, 3.3, 5.05); 
+        windowGroup.position.set(0, 3.3, 4.95); 
         windowGroup.rotation.y = -3 * Math.PI / 2;
         
         this.app.scene.add(windowGroup);
@@ -933,16 +933,16 @@ export class RoomBuilder {
             blending: THREE.NormalBlending 
         });
     
-        this.createCurtain(-2, 0.2, 4.8, 1, 0, curtainsMaterial);
-        this.createCurtain(-2.4, 0.2, 4.8, 1, 0, curtainsMaterial);
-        this.createCurtain(-2.8, 0.2, 4.8, 1, 0, curtainsMaterial);
-        this.createCurtain(-3.2, 0.2, 4.8, 1, 0, curtainsMaterial);
-        this.createCurtain(-3.6, 0.2, 4.8, 1, 0, curtainsMaterial);
-        this.createCurtain(1.7, 0.2, 4.8, 1, 0, curtainsMaterial);
-        this.createCurtain(2.1, 0.2, 4.8, 1, 0, curtainsMaterial);
-        this.createCurtain(2.5, 0.2, 4.8, 1, 0, curtainsMaterial);
-        this.createCurtain(2.9, 0.2, 4.8, 1, 0, curtainsMaterial);
-        this.createCurtain(3.3, 0.2, 4.8, 1, 0, curtainsMaterial);
+        this.createCurtain(-2, 0.2, 4.75, 1, 0, curtainsMaterial);
+        this.createCurtain(-2.4, 0.2, 4.75, 1, 0, curtainsMaterial);
+        this.createCurtain(-2.8, 0.2, 4.75, 1, 0, curtainsMaterial);
+        this.createCurtain(-3.2, 0.2, 4.75, 1, 0, curtainsMaterial);
+        this.createCurtain(-3.6, 0.2, 4.75, 1, 0, curtainsMaterial);
+        this.createCurtain(1.7, 0.2, 4.75, 1, 0, curtainsMaterial);
+        this.createCurtain(2.1, 0.2, 4.75, 1, 0, curtainsMaterial);
+        this.createCurtain(2.5, 0.2, 4.75, 1, 0, curtainsMaterial);
+        this.createCurtain(2.9, 0.2, 4.75, 1, 0, curtainsMaterial);
+        this.createCurtain(3.3, 0.2, 4.75, 1, 0, curtainsMaterial);
     }
     
     createCurtain(positionX, positionY, positionZ, scale = 1, rotationY = 0, material) {
