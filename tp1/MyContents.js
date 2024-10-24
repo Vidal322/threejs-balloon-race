@@ -221,7 +221,7 @@ class MyContents  {
         );
     
         const mesh = new THREE.Mesh(surfaceData, this.jarMaterial);
-        mesh.position.set(-4.8, 2.2, -0.7);  
+        mesh.position.set(-4.8, 2.2, -0.85);  
         mesh.scale.set(0.2, 0.2, 0.2);    
         this.app.scene.add(mesh);
         this.meshes.push(mesh);
@@ -263,7 +263,7 @@ class MyContents  {
         );
     
         const mesh = new THREE.Mesh(surfaceData, this.jarMaterial);
-        mesh.position.set(-4.8, 2.2, -0.7);  
+        mesh.position.set(-4.8, 2.2, -0.85);  
         mesh.scale.set(0.2, 0.2, 0.2);    
         this.app.scene.add(mesh);
         this.meshes.push(mesh);
@@ -273,7 +273,7 @@ class MyContents  {
         const geometry = new THREE.CircleGeometry(0.03, 32);  
         const material = new THREE.MeshBasicMaterial({ color: 0xffff00 , side: THREE.DoubleSide});  
         const circle = new THREE.Mesh(geometry, material);
-        circle.position.set(-4.65, 2.9, -0.67);  
+        circle.position.set(-4.65, 2.9, -0.82);  
         this.app.scene.add(circle);
     }
 
@@ -299,7 +299,7 @@ class MyContents  {
             const x = Math.cos(angle) * radius;  
             const y = Math.sin(angle) * radius; 
             
-            petal.position.set(-4.65 + x, 2.9 + y, -0.67);  
+            petal.position.set(-4.65 + x, 2.9 + y, -0.82);  
             petal.rotation.z = angle + Math.PI / 2;  
             
             this.app.scene.add(petal);  
@@ -320,7 +320,7 @@ class MyContents  {
     
         const stem = new THREE.Mesh(tubeGeometry, material);  
     
-        stem.position.set(-4.8, 2.2, -0.67);  
+        stem.position.set(-4.8, 2.2, -0.82);  
         this.app.scene.add(stem);  
     }
     
