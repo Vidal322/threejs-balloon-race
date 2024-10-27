@@ -35,8 +35,23 @@ export class RoomBuilder {
         this.buildNewspaper();
         this.buildJar();
         this.buildFlower();
+        this.buildFloor();
     }
     
+    buildFloor() {
+        // plane related attributes
+
+        let planeMaterial = new THREE.MeshPhongMaterial({ color: "#D2B48C", 
+            specular: "#777777", emissive: "#000000", shininess: 30 })
+
+        // Create a Plane Mesh with basic material
+        let plane = new THREE.PlaneGeometry( 10, 10 );
+        let planeMesh = new THREE.Mesh( plane, planeMaterial );
+        planeMesh.rotation.x = -Math.PI / 2;
+        planeMesh.position.y = -0;
+        this.app.scene.add( planeMesh );
+    }
+
     /**
      * Adds a spotlight highlighting the cake on the table
      */
@@ -162,7 +177,7 @@ export class RoomBuilder {
 
         let cakeRadius = 0.5;
         let cakeHeight = 0.35;
-        let cakeAngle = Math.PI * 7/4;
+        let cakeAngle = Math.PI * 5/4;
         let sliceAngle = 2 * Math.PI - cakeAngle;
 
         let cakeTexture = new THREE.TextureLoader().load('textures/cake_texture.jpg');
@@ -179,11 +194,11 @@ export class RoomBuilder {
 
         // 2 planes on the side of the slice to add a different texture
         let sideCakeTexture = new THREE.TextureLoader().load('textures/side_cake_texture.jpeg')
-        const sideCakeSliceMaterial = new THREE.MeshPhongMaterial({color: "#a97b4c", shininess: 1, map: sideCakeTexture});
+        const sideCakeSliceMaterial = new THREE.MeshPhongMaterial({color: "#a97b4c", shininess: 1, map: sideCakeTexture, side:THREE.DoubleSide});
         const sideCakeSliceGeometry = new THREE.PlaneGeometry(cakeRadius, cakeHeight, 1, 1);
         const sideCakeSlice1 = new THREE.Mesh(sideCakeSliceGeometry, sideCakeSliceMaterial);
         sideCakeSlice1.position.set(x,y,z + cakeRadius / 2);
-        sideCakeSlice1.rotation.y = -sliceAngle * 2 //Math.PI/2;
+        sideCakeSlice1.rotation.y = -Math.PI/2; // hardcoded mas acho que é suposto
 
         const sideCakeSlice2 = sideCakeSlice1.clone();
         sideCakeSlice2.position.set(x - Math.sin(sliceAngle) * cakeRadius /2,y,z + Math.cos(sliceAngle) * cakeRadius /2);
@@ -532,7 +547,7 @@ export class RoomBuilder {
         let paintings = new THREE.Group();
 
         let painting1 = this.createPainting(-2.7, 3.5, -4.8);  
-        let painting2 = this.createPainting(0, 3.5, -4.8);  
+        let painting2 = this.createPainting(0, 3.5, -4.8);
 
         paintings.add(painting1);
         paintings.add(painting2);
@@ -553,16 +568,16 @@ export class RoomBuilder {
 
         let paintingTexture1 = new THREE.TextureLoader().load('textures/pedro_vidal.jpg');
         paintingTexture1.repeat.set(0.5, 0.5);
-        paintingTexture1.offset.set(0.25, 0.40); 
+        paintingTexture1.offset.set(0.25, 0.40);
 
         let paintingTexture2 = new THREE.TextureLoader().load('textures/painting2.jpg');
-        let frameMaterial = new THREE.MeshPhongMaterial({ color: "#8B4513", specular: "#555555", shininess: 50 }); 
+        let frameMaterial  = new THREE.MeshPhongMaterial({ color: "#8B4513", specular: "#555555", shininess: 50 }); 
         let paintingMaterial = new THREE.MeshPhongMaterial({ color: "#FFFFFF", specular: "#AAAAAA", shininess: 100 });
 
         let frameGeometry = new THREE.BoxGeometry(frameThickness, frameHeight, frameWidth);  
         let paintingGeometry = new THREE.BoxGeometry(paintingThickness, paintingHeight, paintingWidth);  
         
-        paintingMaterial.map = (x === -2.7 && z === 4.8) ? paintingTexture1 : paintingTexture2;
+        paintingMaterial.map = (z === -2.7 && z === 4.8) ? paintingTexture1 : paintingTexture2;
 
         let frame = new THREE.Mesh(frameGeometry, frameMaterial);
         frame.position.set(0, 0, 0);

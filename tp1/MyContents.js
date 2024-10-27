@@ -12,7 +12,7 @@ class MyContents  {  // TODO: Change Plane to RoomBuilder and remove from GUI
     /**
        constructs the object
        @param {MyApp} app The application object
-    */ 
+    */
     constructor(app) {
         this.app = app
         this.axis = null
@@ -21,12 +21,6 @@ class MyContents  {  // TODO: Change Plane to RoomBuilder and remove from GUI
 
         this.roomBuilder = new RoomBuilder(this.app)  
         
-        // plane related attributes
-        this.diffusePlaneColor = "#D2B48C"
-        this.specularPlaneColor = "#777777"
-        this.planeShininess = 30
-        this.planeMaterial = new THREE.MeshPhongMaterial({ color: this.diffusePlaneColor, 
-            specular: this.specularPlaneColor, emissive: "#000000", shininess: this.planeShininess })
     }
 
 
@@ -43,13 +37,6 @@ class MyContents  {  // TODO: Change Plane to RoomBuilder and remove from GUI
         }
         this.addLights();
        
-        // Create a Plane Mesh with basic material
-        
-        let plane = new THREE.PlaneGeometry( 10, 10 );
-        this.planeMesh = new THREE.Mesh( plane, this.planeMaterial );
-        this.planeMesh.rotation.x = -Math.PI / 2;
-        this.planeMesh.position.y = -0;
-        this.app.scene.add( this.planeMesh );
     }
     
     /**
@@ -75,34 +62,7 @@ class MyContents  {  // TODO: Change Plane to RoomBuilder and remove from GUI
         this.roomBuilder.build()
 
         
-    }
-    
-    /**
-     * updates the diffuse plane color and the material
-     * @param {THREE.Color} value 
-     */
-    updateDiffusePlaneColor(value) {
-        this.diffusePlaneColor = value
-        this.planeMaterial.color.set(this.diffusePlaneColor)
-    }
-    /**
-     * updates the specular plane color and the material
-     * @param {THREE.Color} value 
-     */
-    updateSpecularPlaneColor(value) {
-        this.specularPlaneColor = value
-        this.planeMaterial.specular.set(this.specularPlaneColor)
-    }
-    /**
-     * updates the plane shininess and the material
-     * @param {number} value 
-     */
-    updatePlaneShininess(value) {
-        this.planeShininess = value
-        this.planeMaterial.shininess = this.planeShininess
-    }
-    
-    
+    }   
 
     /**
      * updates the contents

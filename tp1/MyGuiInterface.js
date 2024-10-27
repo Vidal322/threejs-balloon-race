@@ -30,11 +30,6 @@ class MyGuiInterface  {
      */
     init() {
         
-        const data = {  
-            'diffuse color': this.contents.diffusePlaneColor,
-            'specular color': this.contents.specularPlaneColor,
-        };
-
         // add a folder to the gui interface to test geometries
         const geometriesFolder = this.datgui.addFolder('Geometries')
         geometriesFolder.add(this.contents.primitiveBuilder, 'circleEnabled', false).name("circle Enabled");
@@ -44,13 +39,6 @@ class MyGuiInterface  {
         geometriesFolder.add(this.contents.primitiveBuilder, 'polyhedronEnabled', false).name("polyhedron Enabled");
         geometriesFolder.add(this.contents.primitiveBuilder, 'boxEnabled', false).name('box Enabled')
         geometriesFolder.close()
-
-        // adds a folder to the gui interface for the plane
-        const planeFolder = this.datgui.addFolder( 'Plane' );
-        planeFolder.addColor( data, 'diffuse color' ).onChange( (value) => { this.contents.updateDiffusePlaneColor(value) } );
-        planeFolder.addColor( data, 'specular color' ).onChange( (value) => { this.contents.updateSpecularPlaneColor(value) } );
-        planeFolder.add(this.contents, 'planeShininess', 0, 1000).name("shininess").onChange( (value) => { this.contents.updatePlaneShininess(value) } );
-        planeFolder.close();
 
         // adds a folder to the gui interface for the camera
         const cameraFolder = this.datgui.addFolder('Camera')
