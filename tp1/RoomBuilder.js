@@ -293,8 +293,11 @@ export class RoomBuilder {
     buildChairs() {
 
         let chairs = new THREE.Group();
-    
-        let chairMaterial = new THREE.MeshPhongMaterial({ color: "#B5A191", specular: "#555555", shininess: 50 });  
+        
+        let legsTexture = new THREE.TextureLoader().load('textures/wood_texture.jpeg');
+        let legsMaterial = new THREE.MeshPhongMaterial({ color: "#d2b48c", specular: "#555555", shininess: 50, map: legsTexture });     
+        let chairTexture = new THREE.TextureLoader().load('textures/fabric.jpeg');
+        let chairMaterial = new THREE.MeshPhongMaterial({ color: "#B5A191", specular: "#555555", shininess: 50, map: chairTexture });  
         let seatGeometry = new THREE.BoxGeometry(1, 0.2, 1);  
         let backrestGeometry = new THREE.BoxGeometry(1, 1, 0.1);  
         let legGeometry = new THREE.CylinderGeometry(0.05, 0.05, 0.6);  
@@ -313,10 +316,10 @@ export class RoomBuilder {
             chair.add(backrest);
     
             // Four legs
-            let leg1 = new THREE.Mesh(legGeometry, chairMaterial); leg1.position.set(0.4, 0.15, 0.4);
-            let leg2 = new THREE.Mesh(legGeometry, chairMaterial); leg2.position.set(0.4, 0.15, -0.4);
-            let leg3 = new THREE.Mesh(legGeometry, chairMaterial); leg3.position.set(-0.4, 0.15, 0.4);
-            let leg4 = new THREE.Mesh(legGeometry, chairMaterial); leg4.position.set(-0.4, 0.15, -0.4);
+            let leg1 = new THREE.Mesh(legGeometry, legsMaterial); leg1.position.set(0.4, 0.15, 0.4);
+            let leg2 = leg1.clone(); leg2.position.set(0.4, 0.15, -0.4);
+            let leg3 = leg1.clone(); leg3.position.set(-0.4, 0.15, 0.4);
+            let leg4 = leg1.clone(); leg4.position.set(-0.4, 0.15, -0.4);
             chair.add(leg1);
             chair.add(leg2);
             chair.add(leg3);
