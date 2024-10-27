@@ -39,12 +39,10 @@ export class RoomBuilder {
     }
     
     buildFloor() {
-        // plane related attributes
-
+        let planeTexture = new THREE.TextureLoader().load("textures/floor_texture.jpg")
         let planeMaterial = new THREE.MeshPhongMaterial({ color: "#D2B48C", 
-            specular: "#777777", emissive: "#000000", shininess: 30 })
+            specular: "#777777", shininess: 10, map: planeTexture})
 
-        // Create a Plane Mesh with basic material
         let plane = new THREE.PlaneGeometry( 10, 10 );
         let planeMesh = new THREE.Mesh( plane, planeMaterial );
         planeMesh.rotation.x = -Math.PI / 2;
