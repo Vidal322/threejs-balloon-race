@@ -74,10 +74,10 @@ export class RoomBuilder {
      */
     buildWalls() {
         let wallTexture = new THREE.TextureLoader().load('textures/wall_texture.png');
-        let wallMaterial = new THREE.MeshPhongMaterial({ color: "f5f5f5", specular: "#777777", shininess: 30, map: wallTexture});
+        let wallMaterial = new THREE.MeshPhongMaterial({ color: 0xf5f5f5, specular: 0x777777, shininess: 30, map: wallTexture });
 
         let wallTexture1 = new THREE.TextureLoader().load('textures/wall1.jpg');
-        let wallMaterial1 = new THREE.MeshPhongMaterial({ color: "f5f5f5", specular: "#777777", shininess: 30, map: wallTexture1});
+        let wallMaterial1 = new THREE.MeshPhongMaterial({ color: 0xf5f5f5, specular: 0x777777, shininess: 30, map: wallTexture1 });
     
         this.walls = new THREE.Group();
     
@@ -272,10 +272,12 @@ export class RoomBuilder {
      */
     buildRug() {
 
+        let rugTexture = new THREE.TextureLoader().load("textures/rug.jpeg");
         let rugMaterial = new THREE.MeshPhongMaterial({ 
             color: "#F5F5DC",  
             specular: "#AAAAAA", 
-            shininess: 10 
+            shininess: 10,
+            map: rugTexture
         });
     
         let rugGeometry = new THREE.BoxGeometry(5.5, 0.05, 4.5);  
@@ -685,10 +687,14 @@ export class RoomBuilder {
 
 
     buildSpiralSpring() {
-        const material = new THREE.MeshBasicMaterial({ color: 0x000000 });  // Cor azul para a mola
     
         const radius = 0.05; 
         const tubeRadius = 0.01;  
+        const material = new THREE.MeshStandardMaterial({ 
+            color: 0x888888, 
+            metalness: 0.8, 
+            roughness: 0.2 
+        }); 
         const height = 0.2;  
         const turns = 6;  
         const segments = 200;  
@@ -707,8 +713,8 @@ export class RoomBuilder {
 
         const springMesh = new THREE.Mesh(springGeometry, material);
     
-        springMesh.position.set(-1, 1.05, -0.6);  
-    
+        springMesh.position.set(-1, 1.15, -0.6);  
+        springMesh.rotation.z = Math.PI / 2;
         this.app.scene.add(springMesh);
     }
     
