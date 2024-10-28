@@ -36,6 +36,9 @@ export class RoomBuilder {
         this.buildJar();
         this.buildFlower();
         this.buildFloor();
+        this.buildCurtains();
+        this.buildCurtainRod(0,5.3,4.8,7.5,0.05);
+        this.buildBeetlePainting();
     }
     
     buildFloor() {
@@ -114,7 +117,7 @@ export class RoomBuilder {
 
         let woodTexture = new THREE.TextureLoader().load('textures/wood_texture.jpeg');
         let tabletopMaterial = new THREE.MeshPhongMaterial({ 
-            color: "#87563b", 
+            color: "#D2B48C", 
             specular: "#111111", 
             shininess: 2, 
             map: woodTexture 
@@ -354,11 +357,11 @@ export class RoomBuilder {
         let shelves = new THREE.Group();
     
         let shelfMaterial = new THREE.MeshPhongMaterial({ color: "#d2b48c", specular: "#555555", shininess: 50 }); 
-        let shelfGeometry = new THREE.BoxGeometry(0.4, 0.1, 2.5);  
+        let shelfGeometry = new THREE.BoxGeometry(0.6, 0.1, 2.5);  
     
         const createShelf = (yPosition) => {
             let shelf = new THREE.Mesh(shelfGeometry, shelfMaterial);
-            shelf.position.set(-4.8, yPosition, 0);  
+            shelf.position.set(-4.7, yPosition, 0);  
             return shelf;
         };
     
@@ -371,7 +374,7 @@ export class RoomBuilder {
         shelves.add(shelf3);
     
         this.app.scene.add(shelves);
-    
+
         // ------ Decorations ------ //
     
         // Function to create multiple spheres
@@ -392,7 +395,7 @@ export class RoomBuilder {
         // Function to create multiple books
         const createBooks = (count, positions) => {
             let bookMaterial = new THREE.MeshPhongMaterial({ color: "#6E3D2E", specular: "#555555", shininess: 30 });  // Brownish color
-            let bookGeometry = new THREE.BoxGeometry(0.2, 0.55, 0.15);  
+            let bookGeometry = new THREE.BoxGeometry(0.5, 0.75, 0.15);  
             let books = new THREE.Group();
     
             for (let i = 0; i < count; i++) {
@@ -426,30 +429,30 @@ export class RoomBuilder {
     
         // ---- Top Shelf ----
         createBoxes(2, [
-            { x: -4.8, y: 4.45, z: 0.65 },     // First box
-            { x: -4.8, y: 4.45, z: -0.65 }     // Second box
+            { x: -4.7, y: 4.4, z: 0.65 },     // First box
+            { x: -4.7, y: 4.4, z: -0.65 }     // Second box
         ]);
     
         // ---- Middle Shelf ----
         createSpheres(1, [
-            { x: -4.8, y: 3.4, z: 0.55},   
+            { x: -4.7, y: 3.4, z: 0.55},   
         ]);
     
         createBooks(3, [
-            { x: -4.8, y: 3.5, z: -0.9 },   
-            { x: -4.8, y: 3.5, z: -0.69},
-            { x: -4.8, y: 3.5, z: -0.48, rotation: { x: 160, y: 0, z: 0 } },   
+            { x: -4.7, y: 3.6, z: -0.9 },   
+            { x: -4.7, y: 3.6, z: -0.69},
+            { x: -4.7, y: 3.6, z: -0.48, rotation: { x: 160, y: 0, z: 0 } },   
         ]);
     
         // ---- Bottom Shelf ----
 
         createBooks(6, [
-            { x: -4.8, y: 2.5, z: 0 },   
-            { x: -4.8, y: 2.5, z: 0.21 },
-            { x: -4.8, y: 2.5, z: 0.42 },
-            { x: -4.8, y: 2.5, z: 0.63 },
-            { x: -4.8, y: 2.5, z: 0.84 },
-            { x: -4.8, y: 2.5, z: -0.21, rotation: { x: -160, y: 0, z: 0 } },
+            { x: -4.7, y: 2.6, z: 0 },   
+            { x: -4.7, y: 2.6, z: 0.21 },
+            { x: -4.7, y: 2.6, z: 0.42 },
+            { x: -4.7, y: 2.6, z: 0.63 },
+            { x: -4.7, y: 2.6, z: 0.84 },
+            { x: -4.7, y: 2.6, z: -0.21, rotation: { x: -160, y: 0, z: 0 } },
         ]);
     }
     
@@ -466,7 +469,7 @@ export class RoomBuilder {
         let potMaterial = new THREE.MeshPhongMaterial({ color: "#F5F5DC", specular: "#555555", shininess: 50 }); 
         let potGeometry = new THREE.CylinderGeometry(0.3,0.3, 1, 32); 
         let pot = new THREE.Mesh(potGeometry, potMaterial);
-        pot.position.set(0, 0.2, 0); 
+        pot.position.set(0, 0.5, 0); 
         plant.add(pot);
     
         // ------ Leaves ------ //
@@ -487,13 +490,13 @@ export class RoomBuilder {
         }
     
         let leaves = createLeaves(7, [
-            { x: -0.2, y: 1, z: 0.15, rotation: { x: 0, y: 0, z: Math.PI / 9 } },
-            { x: 0.2, y: 1, z: 0.1, rotation: { x: 0, y: 0, z: -Math.PI / 8 } },
-            { x: 0, y: 1, z: 0, rotation: { x: 0, y: 0, z: 0 } },
-            { x: -0.2, y: 1, z: -0.15, rotation: { x: 0, y: 0, z: Math.PI / 9 } },
-            { x: 0.2, y: 1, z: -0.1, rotation: { x: 0, y: 0, z: -Math.PI / 8 } },
-            { x: 0, y: 1, z: -0.2, rotation: { x: -Math.PI / 8, y: 0, z: 0 } },
-            { x: -0.2, y: 1, z: -0.02, rotation: { x: 0, y: 0, z: Math.PI / 8 } }
+            { x: -0.2, y: 1.3, z: 0.15, rotation: { x: 0, y: 0, z: Math.PI / 9 } },
+            { x: 0.2, y: 1.3, z: 0.1, rotation: { x: 0, y: 0, z: -Math.PI / 8 } },
+            { x: 0, y: 1.3, z: 0, rotation: { x: 0, y: 0, z: 0 } },
+            { x: -0.2, y: 1.3, z: -0.15, rotation: { x: 0, y: 0, z: Math.PI / 9 } },
+            { x: 0.2, y: 1.3, z: -0.1, rotation: { x: 0, y: 0, z: -Math.PI / 8 } },
+            { x: 0, y: 1.3, z: -0.2, rotation: { x: -Math.PI / 8, y: 0, z: 0 } },
+            { x: -0.2, y: 1.3, z: -0.02, rotation: { x: 0, y: 0, z: Math.PI / 8 } }
         ]);
     
         plant.add(leaves);
@@ -549,8 +552,8 @@ export class RoomBuilder {
     buildPaintings() {
         let paintings = new THREE.Group();
 
-        let painting1 = this.createPainting(-2.7, 3.5, -4.8);  
-        let painting2 = this.createPainting(0, 3.5, -4.8);
+        let painting1 = this.createPainting(-2.7, 3.5, -4.9);  
+        let painting2 = this.createPainting(0, 3.5, -4.9);  
 
         paintings.add(painting1);
         paintings.add(painting2);
@@ -573,14 +576,14 @@ export class RoomBuilder {
         paintingTexture1.repeat.set(0.5, 0.5);
         paintingTexture1.offset.set(0.25, 0.40);
 
-        let paintingTexture2 = new THREE.TextureLoader().load('textures/painting2.jpg');
-        let frameMaterial  = new THREE.MeshPhongMaterial({ color: "#8B4513", specular: "#555555", shininess: 50 }); 
+        let paintingTexture2 = new THREE.TextureLoader().load('textures/ines_almeida.jpg');
+        let frameMaterial = new THREE.MeshPhongMaterial({ color: "#D2B48C", specular: "#555555", shininess: 50 }); 
         let paintingMaterial = new THREE.MeshPhongMaterial({ color: "#FFFFFF", specular: "#AAAAAA", shininess: 100 });
 
         let frameGeometry = new THREE.BoxGeometry(frameThickness, frameHeight, frameWidth);  
         let paintingGeometry = new THREE.BoxGeometry(paintingThickness, paintingHeight, paintingWidth);  
         
-        paintingMaterial.map = (z === -2.7 && z === 4.8) ? paintingTexture1 : paintingTexture2;
+        paintingMaterial.map = (x === -2.7 && z === -4.9) ? paintingTexture1 : paintingTexture2;
 
         let frame = new THREE.Mesh(frameGeometry, frameMaterial);
         frame.position.set(0, 0, 0);
@@ -595,7 +598,7 @@ export class RoomBuilder {
 
         // Add spotlight for the painting
         const spotlight = new THREE.SpotLight(0xffffff, 20);
-        spotlight.position.set(x, y + 2, z + 1);
+        spotlight.position.set(x, y + 2.8, z + 1);
         spotlight.angle = Math.PI / 6;
         spotlight.penumbra = 0.2;
         spotlight.decay = 2;
@@ -617,15 +620,16 @@ export class RoomBuilder {
 
         // Initialize size variables
         const frameThickness = 0.1;
-        const frameHeight = 2.5;
-        const frameWidth = 3.5;
+        const frameHeight = 3.5;
+        const frameWidth = 4.5;
         const landscapeThickness = 0.05;
-        const landscapeHeight = 2.4;
-        const landscapeWidth = 3.4;
+        const landscapeHeight = 3.4;
+        const landscapeWidth = 4.4;
 
         let landscapeTexture = new THREE.TextureLoader().load('textures/landscape.jpeg');
-        let frameMaterial = new THREE.MeshPhongMaterial({ color: "#8B4513", specular: "#555555", shininess: 50 }); 
-        let landscapeMaterial = new THREE.MeshPhongMaterial({ color: "#FFFFFF", specular: "#FFFFFF", shininess: 100, map: landscapeTexture });
+
+        let frameMaterial = new THREE.MeshStandardMaterial({ color: "#D2B48C", roughness: 0.7, metalness: 0.2 });
+        let landscapeMaterial = new THREE.MeshStandardMaterial({ map: landscapeTexture });
 
         let frameGeometry = new THREE.BoxGeometry(frameThickness, frameHeight, frameWidth);  
         let landscapeGeometry = new THREE.BoxGeometry(landscapeThickness, landscapeHeight, landscapeWidth);  
@@ -638,14 +642,54 @@ export class RoomBuilder {
 
         windowGroup.add(frame);
         windowGroup.add(landscape);
-        windowGroup.position.set(0, 3.3, 5.05);  // Position by the door
-        windowGroup.rotation.y = -3*Math.PI / 2;
-
+        
+        windowGroup.position.set(0, 3.3, 4.95); 
+        windowGroup.rotation.y = -3 * Math.PI / 2;
+        
         this.app.scene.add(windowGroup);
+    
+        const rectLight = new THREE.RectAreaLight(0xffffff, 5, landscapeWidth, landscapeHeight);
+        
+        rectLight.position.set(0, 0, -0.3);
+        rectLight.lookAt(0, 0, 0); 
+    
+        this.app.scene.add(rectLight);
     }
 
+    buildBeetlePainting() {
+        let paintingGroup = new THREE.Group();
 
+        // Initialize size variables
+        const frameThickness = 0.1;
+        const frameHeight = 2.5;
+        const frameWidth = 2;
+        const landscapeThickness = 0.05;
+        const landscapeHeight = 2.4;
+        const landscapeWidth = 1.9;
 
+        let landscapeTexture = new THREE.TextureLoader().load('textures/beetle_painting.jpg');
+
+        let frameMaterial = new THREE.MeshStandardMaterial({ color: "#D2B48C", roughness: 0.7, metalness: 0.2 });
+        let landscapeMaterial = new THREE.MeshStandardMaterial({ map: landscapeTexture });
+
+        let frameGeometry = new THREE.BoxGeometry(frameThickness, frameHeight, frameWidth);  
+        let landscapeGeometry = new THREE.BoxGeometry(landscapeThickness, landscapeHeight, landscapeWidth);  
+
+        let frame = new THREE.Mesh(frameGeometry, frameMaterial);
+        frame.position.set(0, 0, 0);
+
+        let landscape = new THREE.Mesh(landscapeGeometry, landscapeMaterial);
+        landscape.position.set(frameThickness / 2, 0, 0);
+
+        paintingGroup.add(frame);
+        paintingGroup.add(landscape);
+        
+        paintingGroup.position.set(-4.95, 3.3, 3); 
+        
+        this.app.scene.add(paintingGroup);
+    }
+    
+    
     buildArc(radius, startAngle, endAngle, positionX, positionY, positionZ) {
         const material = new THREE.MeshBasicMaterial({ color: 0x000000 });
         
@@ -669,18 +713,13 @@ export class RoomBuilder {
     
 
     buildBeetleShape() {
-        const material = new THREE.MeshBasicMaterial({ color: 0x000000 });
+        const material = new THREE.MeshBasicMaterial({ color: 0x000000});
 
-        const geometry = new THREE.BoxGeometry(1, 1, 1);  
-        const top = new THREE.Mesh(geometry, material);  
-
-        this.buildArc(0.3, 0, Math.PI, 4.9, 2, 0); 
-        this.buildArc(0.3, 0, Math.PI, 4.9, 2, 1);  
-        this.buildArc(0.8, 0, Math.PI/2, 4.9, 2, 0.5);
-        this.buildArc(0.4, Math.PI/2, Math.PI, 4.9, 2.4, 0.5); 
-        this.buildArc(0.4, Math.PI/2, Math.PI, 4.9, 2, 0.9); 
-        
-        this.app.scene.add(top);
+        this.buildArc(0.3, 0, Math.PI, -4.9, 3, 2.5); 
+        this.buildArc(0.3, 0, Math.PI, -4.9, 3, 3.5);  
+        this.buildArc(0.8, 0, Math.PI/2, -4.9, 3, 3);
+        this.buildArc(0.4, Math.PI/2, Math.PI, -4.9, 3.4, 3); 
+        this.buildArc(0.4, Math.PI/2, Math.PI, -4.9, 3, 3.4); 
     }
 
 
@@ -823,7 +862,7 @@ export class RoomBuilder {
         );
     
         const mesh = new THREE.Mesh(surfaceData, jarMaterial);
-        mesh.position.set(-4.8, 2.2, -0.85);  
+        mesh.position.set(-4.7, 2.2, -0.85);  
         mesh.scale.set(0.2, 0.2, 0.2);    
         this.app.scene.add(mesh);
     }
@@ -864,7 +903,7 @@ export class RoomBuilder {
         );
     
         const mesh = new THREE.Mesh(surfaceData, jarMaterial);
-        mesh.position.set(-4.8, 2.2, -0.85);  
+        mesh.position.set(-4.7, 2.2, -0.85);  
         mesh.scale.set(0.2, 0.2, 0.2);    
         this.app.scene.add(mesh);
     }
@@ -874,7 +913,7 @@ export class RoomBuilder {
         const geometry = new THREE.CircleGeometry(0.03, 32);  
         const material = new THREE.MeshBasicMaterial({ color: 0xffff00 , side: THREE.DoubleSide});  
         const circle = new THREE.Mesh(geometry, material);
-        circle.position.set(-4.65, 2.9, -0.82);  
+        circle.position.set(-4.55, 2.9, -0.82);  
         this.app.scene.add(circle);
     }
 
@@ -900,7 +939,7 @@ export class RoomBuilder {
             const x = Math.cos(angle) * radius;  
             const y = Math.sin(angle) * radius; 
             
-            petal.position.set(-4.65 + x, 2.9 + y, -0.82);  
+            petal.position.set(-4.55 + x, 2.9 + y, -0.82);  
             petal.rotation.z = angle + Math.PI / 2;  
             
             this.app.scene.add(petal);  
@@ -921,7 +960,7 @@ export class RoomBuilder {
     
         const stem = new THREE.Mesh(tubeGeometry, material);  
     
-        stem.position.set(-4.8, 2.2, -0.82);  
+        stem.position.set(-4.7, 2.2, -0.82);  
         this.app.scene.add(stem);  
     }
     
@@ -932,5 +971,103 @@ export class RoomBuilder {
         this.buildStem();         
     }
 
+    buildCurtains() {
+        // Definir a textura e o material fora do createCurtain
+        let curtainsTexture = new THREE.TextureLoader().load('textures/curtains.jpg'); 
+        curtainsTexture.wrapS = curtainsTexture.wrapT = THREE.RepeatWrapping;
+        curtainsTexture.anisotropy = 16;
+        curtainsTexture.colorSpace = THREE.SRGBColorSpace;
+    
+        let curtainsMaterial = new THREE.MeshLambertMaterial({
+            map: curtainsTexture,
+            opacity: 0.7, 
+            transparent: true, 
+            side: THREE.DoubleSide, 
+            depthWrite: false,
+            blending: THREE.NormalBlending 
+        });
+    
+        this.createCurtain(-2, 0.2, 4.75, 1, 0, curtainsMaterial);
+        this.createCurtain(-2.4, 0.2, 4.75, 1, 0, curtainsMaterial);
+        this.createCurtain(-2.8, 0.2, 4.75, 1, 0, curtainsMaterial);
+        this.createCurtain(-3.2, 0.2, 4.75, 1, 0, curtainsMaterial);
+        this.createCurtain(-3.6, 0.2, 4.75, 1, 0, curtainsMaterial);
+        this.createCurtain(1.7, 0.2, 4.75, 1, 0, curtainsMaterial);
+        this.createCurtain(2.1, 0.2, 4.75, 1, 0, curtainsMaterial);
+        this.createCurtain(2.5, 0.2, 4.75, 1, 0, curtainsMaterial);
+        this.createCurtain(2.9, 0.2, 4.75, 1, 0, curtainsMaterial);
+        this.createCurtain(3.3, 0.2, 4.75, 1, 0, curtainsMaterial);
+    }
+    
+    createCurtain(positionX, positionY, positionZ, scale = 1, rotationY = 0, material) {
+        const controlPoints = [
+            // U = 0 (base do jarro)
+            [
+                [0, 0, 0, 1],
+                [0, 1.7, 0, 1],
+                [0, 3.4, 0, 1],
+                [0, 5.1, 0, 1]
+            ],
+            // U = 1 (parte média)
+            [
+                [0.1, 0, 0.3, 1],
+                [0.1, 1.7, 0.3, 1],
+                [0.1, 3.5, 0.3, 1],
+                [0.1, 5.1, 0.3, 1]
+            ],
+            [
+                [0.2, 0, 0, 1],
+                [0.2, 1.7, 0, 1],
+                [0.2, 3.5, 0, 1],
+                [0.2, 5.1, 0, 1]
+            ],
+            [
+                [0.3, 0, -0.3, 1],
+                [0.3, 1.7, -0.3, 1],
+                [0.3, 3.4, -0.3, 1],
+                [0.3, 5.1, -0.3, 1]
+            ],
+            [
+                [0.4, 0, 0, 1],
+                [0.4, 1.7, 0, 1],
+                [0.4, 3.4, 0, 1],
+                [0.4, 5.2, 0, 1]
+            ]
+        ];
+        const orderU = 4;
+        const orderV = 3;
+        const samplesU = this.samplesU;
+        const samplesV = this.samplesV;
+        
+        const surfaceData = this.builder.build(
+            controlPoints, orderU, orderV, samplesU, samplesV, material
+        );
+        
+        const curtainMesh = new THREE.Mesh(surfaceData, material);
+        curtainMesh.position.set(positionX, positionY, positionZ);
+        curtainMesh.scale.set(scale, scale, scale);
+        curtainMesh.rotation.y = rotationY;
+        this.app.scene.add(curtainMesh);
+    }
 
+    buildCurtainRod(positionX, positionY, positionZ, length = 5, radius = 0.05) {
+
+        let woodTexture = new THREE.TextureLoader().load('textures/wood_texture.jpeg');
+        let material = new THREE.MeshPhongMaterial({ 
+            color: "#D2B48C", 
+            specular: "#111111", 
+            shininess: 2, 
+            map: woodTexture 
+        });
+
+        const geometry = new THREE.CylinderGeometry(radius, radius, length, 32);
+
+        const rod = new THREE.Mesh(geometry, material);
+
+        rod.rotation.z = Math.PI / 2;
+
+        rod.position.set(positionX, positionY, positionZ);
+
+        this.app.scene.add(rod);
+    }
 }
