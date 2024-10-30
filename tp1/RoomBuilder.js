@@ -42,9 +42,9 @@ export class RoomBuilder {
     }
     
     buildFloor() {
-        let planeTexture = new THREE.TextureLoader().load("textures/floor_texture.jpg")
+        let planeTexture = new THREE.TextureLoader().load("textures/wood_texture.jpeg")
         let planeMaterial = new THREE.MeshPhongMaterial({ color: "#D2B48C", 
-            specular: "#777777", shininess: 10, map: planeTexture})
+            specular: "#777777", shininess: 10, map: planeTexture}) 
 
         let plane = new THREE.PlaneGeometry( 10, 10 );
         let planeMesh = new THREE.Mesh( plane, planeMaterial );
@@ -358,8 +358,8 @@ export class RoomBuilder {
     buildShelves() {
 
         let shelves = new THREE.Group();
-    
-        let shelfMaterial = new THREE.MeshPhongMaterial({ color: "#d2b48c", specular: "#555555", shininess: 50 }); 
+        let shelfTexture = new THREE.TextureLoader().load('textures/wood_texture.jpeg');
+        let shelfMaterial = new THREE.MeshPhongMaterial({ color: "#d2b48c", specular: "#555555", shininess: 50, map: shelfTexture}); 
         let shelfGeometry = new THREE.BoxGeometry(0.6, 0.1, 2.5);  
     
         const createShelf = (yPosition) => {
@@ -382,7 +382,8 @@ export class RoomBuilder {
     
         // Function to create multiple spheres
         const createSpheres = (count, positions) => {
-            let sphereMaterial = new THREE.MeshPhongMaterial({ color: "#FFD700", specular: "#AAAAAA", shininess: 50 });  // Gold color
+            let sphereTexture = new THREE.TextureLoader().load('textures/sphere.png');
+            let sphereMaterial = new THREE.MeshPhongMaterial({ color: "#FFD700", specular: "#AAAAAA", shininess: 50, map: sphereTexture});  // Gold color
             let sphereGeometry = new THREE.SphereGeometry(0.2, 32, 32); 
             let spheres = new THREE.Group();
     
@@ -394,19 +395,32 @@ export class RoomBuilder {
             }
             this.app.scene.add(spheres);
         };
-    
-        // Function to create multiple books
+
         const createBooks = (count, positions) => {
-            let bookMaterial = new THREE.MeshPhongMaterial({ color: "#6E3D2E", specular: "#555555", shininess: 30 });  // Brownish color
-            let bookGeometry = new THREE.BoxGeometry(0.5, 0.75, 0.15);  
+
+            const pageTexture = new THREE.TextureLoader().load('textures/page.jpg');
+            const coverTexture = new THREE.TextureLoader().load('textures/cover.jpg'); 
+        
+            const bookMaterials = [
+                new THREE.MeshPhongMaterial({ map: coverTexture }),
+                new THREE.MeshPhongMaterial({ color: 0xf2f2f2, specular: 0x000000,map: pageTexture }), 
+                new THREE.MeshPhongMaterial({ color: 0xf2f2f2, map: pageTexture }),  
+                new THREE.MeshPhongMaterial({ color: 0xf2f2f2, map: pageTexture }),
+                new THREE.MeshPhongMaterial({ map: coverTexture }), 
+                new THREE.MeshPhongMaterial({ map: coverTexture })   
+            ];
+
+            let bookGeometry = new THREE.BoxGeometry(0.5, 0.75, 0.13);  
             let books = new THREE.Group();
-    
+        
             for (let i = 0; i < count; i++) {
-                let book = new THREE.Mesh(bookGeometry, bookMaterial);
+                let book = new THREE.Mesh(bookGeometry, bookMaterials);
                 let pos = positions[i];
+
                 book.position.set(pos.x, pos.y, pos.z);
+        
                 if (pos.rotation) {
-                    book.rotation.set(pos.rotation.x, pos.rotation.y, pos.rotation.z);  // Set rotation if available
+                    book.rotation.set(pos.rotation.x, pos.rotation.y, pos.rotation.z);
                 }
                 books.add(book);
             }
@@ -415,7 +429,8 @@ export class RoomBuilder {
     
         // Function to create multiple boxes
         const createBoxes = (count, positions) => {
-            let boxMaterial = new THREE.MeshPhongMaterial({ color: "#703B1F", specular: "#555555", shininess: 50 });  // Dark brown boxes
+            let boxTexture = new THREE.TextureLoader().load('textures/box.png');
+            let boxMaterial = new THREE.MeshPhongMaterial({ color: "#703B1F", specular: "#555555", shininess: 50, map: boxTexture });  // Dark brown boxes
             let boxGeometry = new THREE.BoxGeometry(0.4, 0.3, 0.8);  
             let boxes = new THREE.Group();
     
@@ -438,23 +453,23 @@ export class RoomBuilder {
     
         // ---- Middle Shelf ----
         createSpheres(1, [
-            { x: -4.7, y: 3.4, z: 0.55},   
+            { x: -4.7, y: 3.45, z: 0.5},   
         ]);
     
         createBooks(3, [
             { x: -4.7, y: 3.6, z: -0.9 },   
-            { x: -4.7, y: 3.6, z: -0.69},
-            { x: -4.7, y: 3.6, z: -0.48, rotation: { x: 160, y: 0, z: 0 } },   
+            { x: -4.7, y: 3.6, z: -0.72},
+            { x: -4.7, y: 3.6, z: -0.51, rotation: { x: 160, y: 0, z: 0 } },   
         ]);
     
         // ---- Bottom Shelf ----
 
         createBooks(6, [
             { x: -4.7, y: 2.6, z: 0 },   
-            { x: -4.7, y: 2.6, z: 0.21 },
-            { x: -4.7, y: 2.6, z: 0.42 },
-            { x: -4.7, y: 2.6, z: 0.63 },
-            { x: -4.7, y: 2.6, z: 0.84 },
+            { x: -4.7, y: 2.6, z: 0.19 },
+            { x: -4.7, y: 2.6, z: 0.40 },
+            { x: -4.7, y: 2.6, z: 0.61 },
+            { x: -4.7, y: 2.6, z: 0.82 },
             { x: -4.7, y: 2.6, z: -0.21, rotation: { x: -160, y: 0, z: 0 } },
         ]);
     }
@@ -469,14 +484,43 @@ export class RoomBuilder {
         let plant = new THREE.Group();
     
         // ------ Pot ------ //
-        let potMaterial = new THREE.MeshPhongMaterial({ color: "#F5F5DC", specular: "#555555", shininess: 50 }); 
-        let potGeometry = new THREE.CylinderGeometry(0.3,0.3, 1, 32); 
-        let pot = new THREE.Mesh(potGeometry, potMaterial);
-        pot.position.set(0, 0.5, 0); 
+
+        let potTexture = new THREE.TextureLoader().load('textures/jar.jpeg');
+        let topTexture = new THREE.TextureLoader().load('textures/soil.jpg');
+
+        let potMaterial = new THREE.MeshPhongMaterial({
+        color: "#F5F5DC",
+        specular: "#555555",
+        shininess: 50,
+        map: potTexture
+        });
+
+        let topMaterial = new THREE.MeshPhongMaterial({
+        color: "#5C3317",
+        specular: "#000000",
+        shininess: 50,
+        map: topTexture
+        });
+
+        let potGeometry = new THREE.CylinderGeometry(0.3, 0.3, 1, 32, 1, true); // `openEnded: true` para deixar a parte superior aberta
+        let potBody = new THREE.Mesh(potGeometry, potMaterial);
+        potBody.position.set(0, 0.5, 0);
+
+        let topGeometry = new THREE.CircleGeometry(0.3, 32);
+        let potTop = new THREE.Mesh(topGeometry, topMaterial);
+        potTop.rotation.x = -Math.PI / 2; 
+        potTop.position.set(0, 1, 0);
+
+        let pot = new THREE.Group();
+        pot.add(potBody);
+        pot.add(potTop);
+
         plant.add(pot);
-    
+
         // ------ Leaves ------ //
-        let leafMaterial = new THREE.MeshPhongMaterial({ color: "#228B22", specular: "#555555", shininess: 30 });  
+
+        let leafTexture = new THREE.TextureLoader().load('textures/leaf.jpg');
+        let leafMaterial = new THREE.MeshPhongMaterial({ color: "#228B22", specular: "#555555", shininess: 30, map: leafTexture});  
         let leafGeometry = new THREE.ConeGeometry(0.1, 1.5, 32);  
     
         // Function to create multiple leaves
@@ -520,9 +564,9 @@ export class RoomBuilder {
         let door = new THREE.Group();
     
         // ------ Door Panel ------ //
-        let doorTexture = new THREE.TextureLoader().load('textures/door_texture.jpeg');
+        let doorTexture = new THREE.TextureLoader().load('textures/wood_texture.jpeg');
         let doorMaterial = new THREE.MeshPhongMaterial({ color: "#d2b48c", specular: "#555555", shininess: 50, map:doorTexture}); 
-        let doorGeometry = new THREE.BoxGeometry(0.1, 2.5, 1.2); 
+        let doorGeometry = new THREE.BoxGeometry(0.1, 2.5, 1.2);  
         let doorPanel = new THREE.Mesh(doorGeometry, doorMaterial);
         doorPanel.position.set(0, 1.25, 0);  
     
@@ -583,7 +627,9 @@ export class RoomBuilder {
         paintingTexture1.offset.set(0.25, 0.40);
 
         let paintingTexture2 = new THREE.TextureLoader().load('textures/ines_almeida.jpg');
-        let frameMaterial = new THREE.MeshPhongMaterial({ color: "#D2B48C", specular: "#555555", shininess: 50 }); 
+
+        let frameTexture = new THREE.TextureLoader().load('textures/wood_texture.jpeg');
+        let frameMaterial = new THREE.MeshPhongMaterial({ color: "#D2B48C", specular: "#555555", shininess: 50, map: frameTexture }); 
         let paintingMaterial = new THREE.MeshPhongMaterial({ color: "#FFFFFF", specular: "#AAAAAA", shininess: 100 });
 
         let frameGeometry = new THREE.BoxGeometry(frameThickness, frameHeight, frameWidth);  
@@ -634,7 +680,8 @@ export class RoomBuilder {
 
         let landscapeTexture = new THREE.TextureLoader().load('textures/landscape.jpeg');
 
-        let frameMaterial = new THREE.MeshStandardMaterial({ color: "#D2B48C", roughness: 0.7, metalness: 0.2 });
+        let frameTexture = new THREE.TextureLoader().load('textures/wood_texture.jpeg');
+        let frameMaterial = new THREE.MeshStandardMaterial({ color: "#D2B48C", roughness: 0.7, metalness: 0.2, map: frameTexture });
         let landscapeMaterial = new THREE.MeshStandardMaterial({ map: landscapeTexture });
 
         let frameGeometry = new THREE.BoxGeometry(frameThickness, frameHeight, frameWidth);  
@@ -675,7 +722,8 @@ export class RoomBuilder {
 
         let landscapeTexture = new THREE.TextureLoader().load('textures/beetle_painting.jpg');
 
-        let frameMaterial = new THREE.MeshStandardMaterial({ color: "#D2B48C", roughness: 0.7, metalness: 0.2 });
+        let frameTexture = new THREE.TextureLoader().load('textures/wood_texture.jpeg');
+        let frameMaterial = new THREE.MeshStandardMaterial({ color: "#D2B48C", roughness: 0.7, metalness: 0.2, map: frameTexture });
         let landscapeMaterial = new THREE.MeshStandardMaterial({ map: landscapeTexture });
 
         let frameGeometry = new THREE.BoxGeometry(frameThickness, frameHeight, frameWidth);  
