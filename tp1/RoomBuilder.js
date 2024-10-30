@@ -233,23 +233,26 @@ export class RoomBuilder {
      */
     buildArmchair() {
         let armchair = new THREE.Group();
-    
+        
+        let armchairTexture = new THREE.TextureLoader().load('textures/rug.jpeg');
+
         // ------ Seat ------ //
-        let seatMaterial = new THREE.MeshPhongMaterial({ color: "#9A867D", specular: "#555555", shininess: 50 });  
+
+        let seatMaterial = new THREE.MeshPhongMaterial({ color: "#9A867D", specular: "#555555", shininess: 50, map: armchairTexture});  
         let seatGeometry = new THREE.BoxGeometry(1.5, 0.5, 1.5);  // Width, Height, Depth 
         let seat = new THREE.Mesh(seatGeometry, seatMaterial);
         seat.position.set(0, 0.25, 0);  
         armchair.add(seat);
     
         // ------ Backrest ------ //
-        let backrestMaterial = new THREE.MeshPhongMaterial({ color: "#9A867D", specular: "#555555", shininess: 50 });  
+        let backrestMaterial = new THREE.MeshPhongMaterial({ color: "#9A867D", specular: "#555555", shininess: 50, map: armchairTexture});  
         let backrestGeometry = new THREE.BoxGeometry(1.5, 1.5, 0.2);  
         let backrest = new THREE.Mesh(backrestGeometry, backrestMaterial);
         backrest.position.set(0, 0.75, -0.65);  
         armchair.add(backrest);
     
         // ------ Left Armrest ------ //
-        let armrestMaterial = new THREE.MeshPhongMaterial({ color: "#9A867D", specular: "#555555", shininess: 50 });  
+        let armrestMaterial = new THREE.MeshPhongMaterial({ color: "#9A867D", specular: "#555555", shininess: 50, map: armchairTexture });  
         let armrestGeometry = new THREE.BoxGeometry(0.2, 0.6, 1.5); 
         let leftArmrest = new THREE.Mesh(armrestGeometry, armrestMaterial);
         leftArmrest.position.set(-0.85, 0.5, 0);  
@@ -506,6 +509,8 @@ export class RoomBuilder {
         this.app.scene.add(plant);
     }    
     
+    //TODO: Trim around the room
+
     /**
      * builds the door mesh with an assigned material
      * and adds it to the scene with the correct position and rotation
@@ -515,25 +520,26 @@ export class RoomBuilder {
         let door = new THREE.Group();
     
         // ------ Door Panel ------ //
-        let doorMaterial = new THREE.MeshPhongMaterial({ color: "#d2b48c", specular: "#555555", shininess: 50 }); 
+        let doorTexture = new THREE.TextureLoader().load('textures/door_texture.jpeg');
+        let doorMaterial = new THREE.MeshPhongMaterial({ color: "#d2b48c", specular: "#555555", shininess: 50, map:doorTexture}); 
         let doorGeometry = new THREE.BoxGeometry(0.1, 2.5, 1.2); 
         let doorPanel = new THREE.Mesh(doorGeometry, doorMaterial);
         doorPanel.position.set(0, 1.25, 0);  
     
         // ------ Trim  ------ //
-        let trimMaterial = new THREE.MeshPhongMaterial({ color: "#d2b48c", specular: "#555555", shininess: 50 });
-        let trimGeometry = new THREE.BoxGeometry(0.15, 0.2, 1.2);  
-        let bottomTrim = new THREE.Mesh(trimGeometry, trimMaterial);
-        bottomTrim.position.set(0, 0.1, 0);  
+        // let trimMaterial = new THREE.MeshPhongMaterial({ color: "#d2b48c", specular: "#555555", shininess: 50 });
+        // let trimGeometry = new THREE.BoxGeometry(0.15, 0.2, 1.2);  
+        // let bottomTrim = new THREE.Mesh(trimGeometry, trimMaterial);
+        // bottomTrim.position.set(0, 0.1, 0);  
     
         // ------ Doorknob  ------ //
-        let knobMaterial = new THREE.MeshPhongMaterial({ color: "#d2b48c", specular: "#AAAAAA", shininess: 100 });  
-        let knobGeometry = new THREE.SphereGeometry(0.08, 32, 32);  
+        let knobMaterial = new THREE.MeshStandardMaterial({ color: "#FFD700", metalness: 1, roughness: 0.2 });
+        let knobGeometry = new THREE.SphereGeometry(0.08, 32, 32);  //TODO: make a better door knob
         let knob = new THREE.Mesh(knobGeometry, knobMaterial);
         knob.position.set(0, 1, 0.5);  
     
         door.add(doorPanel);
-        door.add(bottomTrim);
+        // door.add(bottomTrim);
         door.add(knob);
 
         door.position.set(2.6, 0, -4.95);  
