@@ -57,9 +57,9 @@ export class RoomBuilder {
      * Adds a spotlight highlighting the cake on the table
      */
     addCakeSpotlight() {
-        const spotlight = new THREE.SpotLight(0xffffff, 1.5);
+        const spotlight = new THREE.SpotLight(0xffffff, 6);
         spotlight.position.set(0, 3, 0);
-        spotlight.angle = Math.PI / 8;
+        spotlight.angle = Math.PI/8;
         spotlight.penumbra = 0.2;
         spotlight.decay = 2;
         spotlight.distance = 5;
@@ -226,6 +226,17 @@ export class RoomBuilder {
         let flame = new THREE.Mesh(flameGeometry, flameMaterial);
         flame.position.set(0, 1.68, 0);  
         this.app.scene.add(flame);
+
+        const spotlight = new THREE.SpotLight(0xffffff, 4);
+        spotlight.position.set(0, 2.1, 0);
+        spotlight.angle = Math.PI;
+        spotlight.penumbra = 0.2;
+        spotlight.decay = 2;
+        spotlight.distance = 5;
+
+        spotlight.target.position.set(0, 1.15, 0); // Target the cake on the table
+        this.app.scene.add(spotlight.target);
+        this.app.scene.add(spotlight);
     }
     /**
      * builds the armchair mesh with an assigned material
@@ -276,7 +287,7 @@ export class RoomBuilder {
      */
     buildRug() {
 
-        let rugTexture = new THREE.TextureLoader().load("textures/rug.jpeg");
+        let rugTexture = new THREE.TextureLoader().load("textures/carpet.jpg");
         let rugMaterial = new THREE.MeshPhongMaterial({ 
             color: "#F5F5DC",  
             specular: "#AAAAAA", 
@@ -716,31 +727,47 @@ export class RoomBuilder {
         const frameThickness = 0.1;
         const frameHeight = 2.5;
         const frameWidth = 2;
-        const landscapeThickness = 0.05;
-        const landscapeHeight = 2.4;
-        const landscapeWidth = 1.9;
+        const paintingThickness = 0.05;
+        const paintingHeight = 2.4;
+        const paintingWidth = 1.9;
 
-        let landscapeTexture = new THREE.TextureLoader().load('textures/beetle_painting.jpg');
+        let paintingTexture = new THREE.TextureLoader().load('textures/beetle_painting.jpg');
 
         let frameTexture = new THREE.TextureLoader().load('textures/wood_texture.jpeg');
         let frameMaterial = new THREE.MeshStandardMaterial({ color: "#D2B48C", roughness: 0.7, metalness: 0.2, map: frameTexture });
-        let landscapeMaterial = new THREE.MeshStandardMaterial({ map: landscapeTexture });
+        let paintingMaterial = new THREE.MeshStandardMaterial({ map: paintingTexture });
 
         let frameGeometry = new THREE.BoxGeometry(frameThickness, frameHeight, frameWidth);  
-        let landscapeGeometry = new THREE.BoxGeometry(landscapeThickness, landscapeHeight, landscapeWidth);  
+        let paintingGeometry = new THREE.BoxGeometry(paintingThickness, paintingHeight, paintingWidth);  
 
         let frame = new THREE.Mesh(frameGeometry, frameMaterial);
         frame.position.set(0, 0, 0);
 
-        let landscape = new THREE.Mesh(landscapeGeometry, landscapeMaterial);
-        landscape.position.set(frameThickness / 2, 0, 0);
+        let painting = new THREE.Mesh(paintingGeometry, paintingMaterial);
+        painting.position.set(frameThickness / 2, 0, 0);
 
         paintingGroup.add(frame);
-        paintingGroup.add(landscape);
+        paintingGroup.add(painting);
         
         paintingGroup.position.set(-4.95, 3.3, 3); 
-        
+
+        // Spotlight setup
+        const spotlight = new THREE.SpotLight(0xffffff, 20);
+        spotlight.position.set(-3.95, 6.25, 3); // Positioned above and slightly forward
+        spotlight.angle = Math.PI / 6;
+        spotlight.penumbra = 0.2;
+        spotlight.decay = 2;
+        spotlight.distance = 5;
+
+        // Targeting the spotlight at the painting
+        spotlight.target.position.set(-4.95, 3.3, 3);
+        this.app.scene.add(spotlight.target);
+        this.app.scene.add(spotlight);
+
+        // Adding the painting group to the scene
         this.app.scene.add(paintingGroup);
+
+        return paintingGroup;
     }
     
     
