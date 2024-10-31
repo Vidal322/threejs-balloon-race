@@ -85,28 +85,30 @@ Similarly, changing the execution order of scaling and translation shows no visi
 
 **Lighting materials and model**
 
-This exercise was developed in the `lighting` branch. Observations and details can be found [here](https://gitlab.up.pt/meic-sgi/sgi-2024-2025/t05/sgi-t05-g09/-/tree/lighting).
+This exercise was developed in the `lighting` branch. Observations and details can be found [here](https://gitlab.up.pt/meic-sgi/sgi-2024-2025/t05/sgi-t05-g09/-/tree/lighting/tp1).
 
 ----
 
 ### Textures
 
-The textures were explored in the `illumination/texture` branch, along with the light sources. For more, visit the branch [here](https://gitlab.up.pt/meic-sgi/sgi-2024-2025/t05/sgi-t05-g09/-/tree/illumination/texture).
+The textures were explored in the `illumination/texture` branch, along with the light sources. For more, visit the branch [here](https://gitlab.up.pt/meic-sgi/sgi-2024-2025/t05/sgi-t05-g09/-/tree/illumination/textures/tp1).
 
 ----
 
 ### Curved Lines and Surfaces
 
-The exploration of curved lines and surfaces is documented in the `curved_lines` branch. Access the branch for further insights at this link.
+The exploration of curved lines and surfaces is documented in the `curved_lines` branch. Access the branch for further insights [at this link](https://gitlab.up.pt/meic-sgi/sgi-2024-2025/t05/sgi-t05-g09/-/tree/curved_lines/tp1).
 
 ----
 
 ### Shadow projection
 
-The implementation for the shadow projection exercises can be found in the dedicated branch here.
+The implementation for the shadow projection exercises can be found in the dedicated branch [here](https://gitlab.up.pt/meic-sgi/sgi-2024-2025/t05/sgi-t05-g09/-/tree/shadows/tp1).
 
 ----
 
 ## Issues/Problems
 
 The development of this project proceeded smoothly, without any significant issues, unimplemented features, or bugs worth noting.
+
+----
