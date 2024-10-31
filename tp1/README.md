@@ -10,7 +10,7 @@
 ----
 ## Project information
 
-- **Title:** TP1 - ThreeJS Basics 
+**Title:** TP1 - ThreeJS Basics 
 
 In this project, we dive into the world of 3D interactive graphics using Three.js, a powerful JavaScript library for rendering 3D scenes directly in the browser. The goal of the project was to develop practical skills in both fundamental and advanced computer graphics concepts.
 
@@ -22,7 +22,7 @@ Our scene meets all specified requirements, which are listed below:
 
 - controllable cameras available in the interface
 - a floor and four walls
-- a table centered in the scene with a flat top, cylindrical legs, a plate, a circular cake with a missing slice, a candle in the center of the cake, and a flame on the candle
+- a centered table with a cake with a missing slice on a plate, a candle in the center of the cake, and a flame on the candle
 - diffuse materials applied to the room walls, specular material on the table legs, and a wooden texture on the table top
 - two paintings on one wall featuring photographs of the two students
 - a spotlight focused on the cake on the table
@@ -32,12 +32,24 @@ Our scene meets all specified requirements, which are listed below:
 - a jar composed of two curved surfaces, with a flower whose stem is a curved line
 - shadows projected on certain objects and light sources in the scene
 
-Final scene enhancements:
+To enrich the final scene, we expanded on the initial requirements by adding furniture, decorations, and textures, creating a more immersive and visually engaging environment. The specific enhancements include:
 
-- Additional Furniture: Chairs, an armchair, a plant, a door, and a shelf with books and boxes.
-- Fabric Simulation: Used NURBS to model transparent curtains, creating a fabric curl effect.
-- Textures: Applied textures to furniture items and added a carpet.
-- Lighting: Included a RectAreaLight to simulate light from the window and additional lights to emphasize the paintings and key objects.
+- chairs with wound cylindrical legs
+- an armchair
+- two textures on the cake to reflect the cut slice
+- a plant in a cylindrical pot with a top texture simulating soil and cone-shaped leaves
+- a door and shelves featuring wood textures
+- shelf decorations, including:
+  - a decorative sphere
+  - books with distinct textures for covers and pages
+  - boxes
+- a carpet
+- textures applied to all objects for enhanced realism and detail
+- transparent curtains modeled with NURBS, creating realistic fabric curls
+- a RectAreaLight to mimic natural light coming through the window
+- additional lights positioned to highlight paintings and key objects
+
+These carefully crafted features brought our scene to life, making it both realistic and engaging. This project challenged our technical skills and let us tap into our creativity, resulting in a cohesive, immersive space that goes beyond the initial requirements.
 
 ## Observations
 
@@ -49,20 +61,52 @@ The project implements the following cameras:
 - Perspective Camera
 - Orthographic Camera
 
-Each of these cameras have to be defined and initialized in the `createCamera()` function which is run before rendering the scene. Each requires a different set of parameters to be defined:
+Each of these cameras must be defined and initialized in the `createCamera()` function, which runs before rendering the scene. Each camera requires a different set of parameters:
 - Perspective Camera: `fov`, `aspect`, `near`, `far`
 - Orthographic Camera: `left`, `right`, `top`, `bottom`, `near`, `far`
 
-The main difference in between these two cameras is the way they project the scene. The perspective camera projects the scene in a way that objects that are further away appear smaller since we're seeing the scene in a frustrum, whereas the orthographic camera projects the scene in a way that objects that are further away appear the same size as objects that are closer.
+The main difference between these two cameras is how they project the scene. The perspective camera projects the scene so that objects farther away appear smaller, creating a realistic depth effect, as we see the scene through a frustum.  In contrast, the orthographic camera, projects the scene so that objects that are farther away appear the same size as those closer to the camera.
+
+----
 
 ### Geometric Transformations
 
-- Changing the execution order of rotation and translation seems to not produce any noticeable differences. This happens because translation and rotation are independent of each other in the global space. This independence means that:
-  - **Rotation** only affects the object's orientation, without altering its position in space.
-  - **Translation** only changes the object's position, without affecting its orientation.
+Changing the execution order of rotation and translation does not produce noticeable differences in global space. This is because, in global space, translation and rotation are independent of each other:
 
-- Similarly, changing the execution order of scaling and translation also shows no visible difference. Scaling changes the object's size, while translation adjusts its position. Since these operations don't influence each other, the order in which they are applied doesn’t affect the outcome.
+- **Rotation** only affects the object's orientation, without altering its position in space.
+
+- **Translation** only changes the object's position, without impacting its orientation.
+
+Similarly, changing the execution order of scaling and translation shows no visible difference in global space. Scaling adjusts the object's size, while translation changes its position. Since these operations remain independent in global space, the order in which they are applied doesn’t affect the outcome.
+
+----
+
+### Illumination
+
+**Lighting materials and model**
+
+This exercise was developed in the `lighting` branch. Observations and details can be found [here](https://gitlab.up.pt/meic-sgi/sgi-2024-2025/t05/sgi-t05-g09/-/tree/lighting).
+
+----
+
+### Textures
+
+The textures were explored in the `illumination/texture` branch, along with the light sources. For more, visit the branch [here](https://gitlab.up.pt/meic-sgi/sgi-2024-2025/t05/sgi-t05-g09/-/tree/illumination/texture).
+
+----
+
+### Curved Lines and Surfaces
+
+The exploration of curved lines and surfaces is documented in the `curved_lines` branch. Access the branch for further insights at this link.
+
+----
+
+### Shadow projection
+
+The implementation for the shadow projection exercises can be found in the dedicated branch here.
+
+----
 
 ## Issues/Problems
 
-- (items describing unimplemented features, bugs, problems, etc.)
+The development of this project proceeded smoothly, without any significant issues, unimplemented features, or bugs worth noting.
