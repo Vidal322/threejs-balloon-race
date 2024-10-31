@@ -303,23 +303,6 @@ export class RoomBuilder {
         // Set shadows for all parts in the armchair group
         this.setShadowsForGroup(armchair);
     
-        // ------ Spotlight ------ //
-        let spotlight = new THREE.SpotLight(0xffffff, 10);
-        spotlight.position.set(-1.5, 1, -1.0);
-        spotlight.target = armchair;
-        spotlight.angle = Math.PI / 5;
-        spotlight.penumbra = 0.2;
-        spotlight.decay = 2;
-        spotlight.distance = 5;
-        spotlight.castShadow = true;
-        spotlight.shadow.mapSize.width = 1024;
-        spotlight.shadow.mapSize.height = 1024;
-        spotlight.shadow.camera.near = 1;
-        spotlight.shadow.camera.far = 10;
-        spotlight.shadow.camera.fov = 30;
-    
-        // Add the spotlight and the armchair to the scene
-        this.app.scene.add(spotlight);
         this.app.scene.add(armchair);
     }
     
@@ -343,7 +326,7 @@ export class RoomBuilder {
         let rugGeometry = new THREE.BoxGeometry(5.5, 0.05, 4.5);  
         let rug = new THREE.Mesh(rugGeometry, rugMaterial);
         
-        rug.receiveShadow   = true;
+        rug.receiveShadow = true;
         rug.position.set(0, 0.025, 0);  
     
         this.app.scene.add(rug);
@@ -364,49 +347,39 @@ export class RoomBuilder {
         let backrestGeometry = new THREE.BoxGeometry(1, 1, 0.1);  
         let legGeometry = new THREE.CylinderGeometry(0.05, 0.05, 0.6);  
     
-        function createChair(x, z, rotation) {
+        const createChair = (x, z, rotation) => {
             let chair = new THREE.Group();
     
             // Seat
             let seat = new THREE.Mesh(seatGeometry, chairMaterial);
             seat.position.set(0, 0.4, 0);  
-            seat.castShadow = true;
-            seat.receiveShadow = true;
             chair.add(seat);
     
             // Backrest
             let backrest = new THREE.Mesh(backrestGeometry, chairMaterial);
             backrest.position.set(0, 0.8, -0.45); 
-            backrest.castShadow = true;
-            backrest.receiveShadow = true;
             chair.add(backrest);
     
             // Four legs
             let leg1 = new THREE.Mesh(legGeometry, legsMaterial); 
             leg1.position.set(0.4, 0.15, 0.4);
-            leg1.castShadow = true;
-            leg1.receiveShadow = true;
-    
+
             let leg2 = leg1.clone(); 
             leg2.position.set(0.4, 0.15, -0.4);
-            leg2.castShadow = true;
-            leg2.receiveShadow = true;
-    
+
             let leg3 = leg1.clone(); 
             leg3.position.set(-0.4, 0.15, 0.4);
-            leg3.castShadow = true;
-            leg3.receiveShadow = true;
-    
+
             let leg4 = leg1.clone(); 
             leg4.position.set(-0.4, 0.15, -0.4);
-            leg4.castShadow = true;
-            leg4.receiveShadow = true;
+
     
             chair.add(leg1);
             chair.add(leg2);
             chair.add(leg3);
             chair.add(leg4);
-    
+            this.setShadowsForGroup(chair);
+
             chair.position.set(x, 0.2, z); 
             chair.rotation.y = rotation; 
     
@@ -468,7 +441,7 @@ export class RoomBuilder {
                 let sphere = new THREE.Mesh(sphereGeometry, sphereMaterial);
                 let pos = positions[i];
                 sphere.position.set(pos.x, pos.y, pos.z);
-                sphere.castShadow = true;  // Allow spheres to cast shadows
+                sphere.castShadow = true; 
                 spheres.add(sphere);
             }
             this.app.scene.add(spheres);
@@ -496,8 +469,8 @@ export class RoomBuilder {
                 let pos = positions[i];
     
                 book.position.set(pos.x, pos.y, pos.z);
-                book.castShadow = true;  // Allow books to cast shadows
-                books.receiveShadow = true;  // Allow books to receive shadows
+                book.castShadow = true;
+                books.receiveShadow = true;
     
                 if (pos.rotation) {
                     book.rotation.set(pos.rotation.x, pos.rotation.y, pos.rotation.z);
@@ -861,6 +834,8 @@ export class RoomBuilder {
         this.app.scene.add(spotlight.target);
         this.app.scene.add(spotlight);
 
+        this.setShadowsForGroup(paintingGroup);
+
         // Adding the painting group to the scene
         this.app.scene.add(paintingGroup);
 
@@ -885,7 +860,9 @@ export class RoomBuilder {
         mesh.position.set(positionX, positionY, positionZ);
     
         mesh.rotation.set(0, Math.PI / 2, 0);
-        
+        mesh.castShadow = true;
+        mesh.receiveShadow = true;
+
         this.app.scene.add(mesh);
     }
     
@@ -982,6 +959,8 @@ export class RoomBuilder {
         newspaperMesh.scale.set(0.5, 0.5, 0.5);  
         newspaperMesh.position.set(-2.8, 1, -4.1); 
         newspaperMesh.rotation.set(Math.PI / 6, -Math.PI / 6, 0);  
+        newspaperMesh.castShadow = true;
+        newspaperMesh.receiveShadow = true;
         this.app.scene.add(newspaperMesh);
 
     }
