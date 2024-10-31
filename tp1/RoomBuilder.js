@@ -327,7 +327,7 @@ export class RoomBuilder {
 
         let rugTexture = new THREE.TextureLoader().load("textures/carpet.jpg");
         let rugMaterial = new THREE.MeshPhongMaterial({ 
-            color: "#F5F5DC",  
+            color: "#0xf5f5f5",  
             specular: "#AAAAAA", 
             shininess: 10,
             map: rugTexture
@@ -499,7 +499,7 @@ export class RoomBuilder {
         // Function to create multiple boxes
         const createBoxes = (count, positions) => {
             let boxTexture = new THREE.TextureLoader().load('textures/box.png');
-            let boxMaterial = new THREE.MeshPhongMaterial({ color: "#703B1F", specular: "#555555", shininess: 50, map: boxTexture });  // Dark brown boxes
+            let boxMaterial = new THREE.MeshPhongMaterial({ color: "#d2b48c", specular: "#555555", shininess: 50, map: boxTexture });  // Dark brown boxes
             let boxGeometry = new THREE.BoxGeometry(0.4, 0.3, 0.8);  
             let boxes = new THREE.Group();
     

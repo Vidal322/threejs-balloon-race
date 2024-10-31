@@ -63,7 +63,7 @@ class MyContents  {  // TODO: Change Plane to RoomBuilder and remove from GUI
         this.app.scene.add( pointLightHelper );
 
         // add an ambient light
-        const ambientLight = new THREE.AmbientLight( 0x555555, 1 );
+        const ambientLight = new THREE.AmbientLight( 0x555555, 7 );
         this.app.scene.add( ambientLight );
 
         this.primitiveBuilder.build()
