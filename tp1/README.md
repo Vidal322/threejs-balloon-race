@@ -54,3 +54,5 @@ When the penumbra value is changed to 0.2 (meaning 20%), the edges of the `SpotL
 The `RectAreaLight` class in Three.js is used to create a rectangular area light that emits light across a rectangular surface. Unlike point lights or spotlights, which emit light from a single point, a `RectAreaLight` emits light from an entire area, making it useful for soft, evenly distributed lighting, especially for simulating large light sources like windows.
 
 ----
+
+## Textures
