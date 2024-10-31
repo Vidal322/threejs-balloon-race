@@ -29,7 +29,6 @@ export class RoomBuilder {
         this.buildDoor();
         this.buildPaintings();
         this.buildWindowLandscape();
-        this.addCakeSpotlight();
         this.buildBeetleShape();
         this.buildSpiralSpring();
         this.buildNewspaper();
@@ -51,30 +50,6 @@ export class RoomBuilder {
         planeMesh.rotation.x = -Math.PI / 2;
         planeMesh.position.y = -0;
         this.app.scene.add( planeMesh );
-    }
-
-    /**
-     * Adds a spotlight highlighting the cake on the table
-     */
-    addCakeSpotlight() {
-        const spotlight = new THREE.SpotLight(0xffffff, 10);
-        spotlight.position.set(0, 3, 0);
-        spotlight.angle = Math.PI/8;
-        spotlight.penumbra = 0.2;
-        spotlight.decay = 2;
-        spotlight.distance = 5;
-
-        spotlight.castShadow = true;
-        spotlight.shadow.mapSize.width = 1024;
-        spotlight.shadow.mapSize.height = 1024;
-        spotlight.shadow.camera.near = 1;
-        spotlight.shadow.camera.far = 5;
-        spotlight.shadow.camera.fov = 30;
-        
-
-        spotlight.target.position.set(0, 1.15, 0); // Target the cake on the table
-        this.app.scene.add(spotlight.target);
-        this.app.scene.add(spotlight);
     }
 
     /**
@@ -148,18 +123,6 @@ export class RoomBuilder {
         let leg2 = leg1.clone(); leg2.position.set(1.3, 0.5, -0.8);
         let leg3 = leg1.clone(); leg3.position.set(-1.3, 0.5, 0.8);
         let leg4 = leg1.clone(); leg4.position.set(-1.3, 0.5, -0.8);
-    
-        tabletop.castShadow = true;
-        tabletop.receiveShadow = true;
-
-        leg1.castShadow = true;
-        leg1.receiveShadow = true;
-        leg2.castShadow = true;
-        leg2.receiveShadow = true;
-        leg3.castShadow = true;
-        leg3.receiveShadow = true;
-        leg4.castShadow = true;
-        leg4.receiveShadow = true;
 
         this.table.add(tabletop);
         this.table.add(leg1);
@@ -167,6 +130,8 @@ export class RoomBuilder {
         this.table.add(leg3);
         this.table.add(leg4);
     
+        this.setShadowsForGroup(this.table);
+
         this.app.scene.add(this.table);
     
         // ------ Add a Plate on the Table ------ //
@@ -240,6 +205,27 @@ export class RoomBuilder {
     
         this.app.scene.add(sideCakeSlice1);
         this.app.scene.add(sideCakeSlice2);
+
+        // spotlight for the cake
+        const spotlight = new THREE.SpotLight(0xffffff, 10);
+        spotlight.position.set(0, 3, 0);
+        spotlight.angle = Math.PI/8;
+        spotlight.penumbra = 0.2;
+        spotlight.decay = 2;
+        spotlight.distance = 5;
+
+        spotlight.castShadow = true;
+        spotlight.shadow.mapSize.width = 1024;
+        spotlight.shadow.mapSize.height = 1024;
+        spotlight.shadow.camera.near = 1;
+        spotlight.shadow.camera.far = 5;
+        spotlight.shadow.camera.fov = 30;
+        
+
+        spotlight.target.position.set(0, 1.15, 0); // Target the cake on the table
+        this.app.scene.add(spotlight.target);
+        this.app.scene.add(spotlight);
+
     }
     
     buildCandle(x, y, z) {
@@ -271,6 +257,7 @@ export class RoomBuilder {
         flameLight.shadow.mapSize.height = 512;
         flameLight.shadow.camera.near = 0.1;    // Adjust the near and far clipping planes
         flameLight.shadow.camera.far = 0.5;
+        flameLight.distance = 0.5;  // Maximum distance of the light
     
         this.app.scene.add(flameLight);
     }
@@ -283,17 +270,16 @@ export class RoomBuilder {
         let armchair = new THREE.Group();
         
         let armchairTexture = new THREE.TextureLoader().load('textures/rug.jpeg');
-
+    
         // ------ Seat ------ //
-
-        let seatMaterial = new THREE.MeshPhongMaterial({ color: "#9A867D", specular: "#555555", shininess: 50, map: armchairTexture});  
-        let seatGeometry = new THREE.BoxGeometry(1.5, 0.5, 1.5);  // Width, Height, Depth 
+        let seatMaterial = new THREE.MeshPhongMaterial({ color: "#9A867D", specular: "#555555", shininess: 50, map: armchairTexture });  
+        let seatGeometry = new THREE.BoxGeometry(1.5, 0.5, 1.5); 
         let seat = new THREE.Mesh(seatGeometry, seatMaterial);
         seat.position.set(0, 0.25, 0);  
         armchair.add(seat);
     
         // ------ Backrest ------ //
-        let backrestMaterial = new THREE.MeshPhongMaterial({ color: "#9A867D", specular: "#555555", shininess: 50, map: armchairTexture});  
+        let backrestMaterial = new THREE.MeshPhongMaterial({ color: "#9A867D", specular: "#555555", shininess: 50, map: armchairTexture });  
         let backrestGeometry = new THREE.BoxGeometry(1.5, 1.5, 0.2);  
         let backrest = new THREE.Mesh(backrestGeometry, backrestMaterial);
         backrest.position.set(0, 0.75, -0.65);  
@@ -314,9 +300,31 @@ export class RoomBuilder {
         armchair.position.set(-3.5, 0, -3.5);  
         armchair.rotation.y = Math.PI / 5;  
     
+        // Set shadows for all parts in the armchair group
+        this.setShadowsForGroup(armchair);
+    
+        // ------ Spotlight ------ //
+        let spotlight = new THREE.SpotLight(0xffffff, 10);
+        spotlight.position.set(-1.5, 1, -1.0);
+        spotlight.target = armchair;
+        spotlight.angle = Math.PI / 5;
+        spotlight.penumbra = 0.2;
+        spotlight.decay = 2;
+        spotlight.distance = 5;
+        spotlight.castShadow = true;
+        spotlight.shadow.mapSize.width = 1024;
+        spotlight.shadow.mapSize.height = 1024;
+        spotlight.shadow.camera.near = 1;
+        spotlight.shadow.camera.far = 10;
+        spotlight.shadow.camera.fov = 30;
+    
+        // Add the spotlight and the armchair to the scene
+        this.app.scene.add(spotlight);
         this.app.scene.add(armchair);
     }
+    
 
+    
 
     /**
      * builds the rug mesh with an assigned material
@@ -623,6 +631,8 @@ export class RoomBuilder {
 
         plant.position.set(-1.8, 0, -4.2);
     
+        this.setShadowsForGroup(plant);
+
         this.app.scene.add(plant);
     }    
     
@@ -1237,5 +1247,16 @@ export class RoomBuilder {
         rod.position.set(positionX, positionY, positionZ);
 
         this.app.scene.add(rod);
+    }
+
+
+    // Utility function to apply shadows to all meshes in a group
+    setShadowsForGroup(group) {
+        group.traverse((node) => {
+            if (node.isMesh) {
+                node.castShadow = true;
+                node.receiveShadow = true;
+            }
+        });
     }
 }
