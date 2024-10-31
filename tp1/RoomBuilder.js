@@ -31,7 +31,7 @@ export class RoomBuilder {
         this.buildWindowLandscape();
         this.buildBeetleShape();
         this.buildSpiralSpring();
-        this.buildNewspaper();
+        this.buildNewspaper(-2.8, 1, -4.1);
         this.buildJar();
         this.buildFlower();
         this.buildFloor();
@@ -80,16 +80,13 @@ export class RoomBuilder {
         wall4.position.set(5, 3, 0);   
         wall4.rotation.y = -Math.PI / 2; 
         
-        wall1.receiveShadow = true;
-        wall2.receiveShadow = true;
-        wall3.receiveShadow = true;
-        wall4.receiveShadow = true;
         this.walls.add(wall1);
         this.walls.add(wall2);
         this.walls.add(wall3);
         this.walls.add(wall4);
     
         this.app.scene.add(this.walls);
+        this.setShadowsForGroup(this.walls)
     }
     
 
@@ -150,6 +147,7 @@ export class RoomBuilder {
     buildPlate(x, y, z) {
         let plateMaterial = new THREE.MeshPhongMaterial({ color: "#FFFFFF", specular: "#222222", shininess: 100 });
         
+
         // Main part of the plate
         let plateGeometry = new THREE.CylinderGeometry(0.5, 0.5, 0.05, 32);  
         let plate = new THREE.Mesh(plateGeometry, plateMaterial);
@@ -168,65 +166,72 @@ export class RoomBuilder {
     }
     
     buildCake(x, y, z) {
-        let cakeRadius = 0.5;
-        let cakeHeight = 0.35;
-        let cakeAngle = Math.PI * 7 / 4;
-        let sliceAngle = 2 * Math.PI - cakeAngle;
-    
-        let cakeTexture = new THREE.TextureLoader().load('textures/cake_texture.jpg');
-        cakeTexture.wrapS = THREE.RepeatWrapping;
-        cakeTexture.wrapT = THREE.RepeatWrapping;
-        cakeTexture.repeat.set(1, 1);
-        let cakeMaterial = new THREE.MeshPhongMaterial({ color: "#672f0a", shininess: 1, map: cakeTexture });
-        const cakeGeometry = new THREE.CylinderGeometry(cakeRadius, cakeRadius, cakeHeight, 32, 1, false, 0, cakeAngle);
-    
-        let cake = new THREE.Mesh(cakeGeometry, cakeMaterial);
-        cake.position.set(x, y, z); 
-        cake.castShadow = true;
-        cake.receiveShadow = true;
-        this.app.scene.add(cake);
-    
-        // 2 planes on the side of the slice with a different texture
-        let sideCakeTexture = new THREE.TextureLoader().load('textures/side_cake_texture.jpeg');
-        const sideCakeSliceMaterial = new THREE.MeshPhongMaterial({ color: "#a97b4c", shininess: 1, map: sideCakeTexture, side: THREE.DoubleSide });
-        const sideCakeSliceGeometry = new THREE.PlaneGeometry(cakeRadius, cakeHeight, 1, 1);
-    
-        const sideCakeSlice1 = new THREE.Mesh(sideCakeSliceGeometry, sideCakeSliceMaterial);
-        sideCakeSlice1.position.set(x, y, z + cakeRadius / 2);
-        sideCakeSlice1.rotation.y = -Math.PI / 2;
-        sideCakeSlice1.castShadow = true;
-        sideCakeSlice1.receiveShadow = true;
-    
-        const sideCakeSlice2 = sideCakeSlice1.clone();
-        sideCakeSlice2.position.set(x - Math.sin(sliceAngle) * cakeRadius / 2, y, z + Math.cos(sliceAngle) * cakeRadius / 2);
-        sideCakeSlice2.rotation.y = sliceAngle;
-        sideCakeSlice2.castShadow = true;
-        sideCakeSlice2.receiveShadow = true;
-    
-        this.app.scene.add(sideCakeSlice1);
-        this.app.scene.add(sideCakeSlice2);
+    let cakeRadius = 0.5;
+    let cakeHeight = 0.35;
+    let cakeAngle = Math.PI * 7 / 4;
+    let sliceAngle = 2 * Math.PI - cakeAngle;
 
-        // spotlight for the cake
-        const spotlight = new THREE.SpotLight(0xffffff, 10);
-        spotlight.position.set(0, 3, 0);
-        spotlight.angle = Math.PI/8;
-        spotlight.penumbra = 0.2;
-        spotlight.decay = 2;
-        spotlight.distance = 5;
+    // Create a group for the cake and its components
+    const cakeGroup = new THREE.Group();
 
-        spotlight.castShadow = true;
-        spotlight.shadow.mapSize.width = 1024;
-        spotlight.shadow.mapSize.height = 1024;
-        spotlight.shadow.camera.near = 1;
-        spotlight.shadow.camera.far = 5;
-        spotlight.shadow.camera.fov = 30;
-        
+    // Cake texture and material
+    let cakeTexture = new THREE.TextureLoader().load('textures/cake_texture.jpg');
+    cakeTexture.wrapS = THREE.RepeatWrapping;
+    cakeTexture.wrapT = THREE.RepeatWrapping;
+    cakeTexture.repeat.set(1, 1);
+    let cakeMaterial = new THREE.MeshPhongMaterial({ color: "#672f0a", shininess: 1, map: cakeTexture });
 
-        spotlight.target.position.set(0, 1.15, 0); // Target the cake on the table
-        this.app.scene.add(spotlight.target);
-        this.app.scene.add(spotlight);
+    // Cake geometry and mesh
+    const cakeGeometry = new THREE.CylinderGeometry(cakeRadius, cakeRadius, cakeHeight, 32, 1, false, 0, cakeAngle);
+    let cake = new THREE.Mesh(cakeGeometry, cakeMaterial);
+    cake.position.set(x, y, z); 
 
-    }
+    // Add cake mesh to the group
+    cakeGroup.add(cake);
+
+    // Create side cake slices
+    let sideCakeTexture = new THREE.TextureLoader().load('textures/side_cake_texture.jpeg');
+    const sideCakeSliceMaterial = new THREE.MeshPhongMaterial({ color: "#a97b4c", shininess: 1, map: sideCakeTexture, side: THREE.DoubleSide });
+    const sideCakeSliceGeometry = new THREE.PlaneGeometry(cakeRadius, cakeHeight, 1, 1);
+
+    const sideCakeSlice1 = new THREE.Mesh(sideCakeSliceGeometry, sideCakeSliceMaterial);
+    sideCakeSlice1.position.set(x, y, z + cakeRadius / 2);
+    sideCakeSlice1.rotation.y = -Math.PI / 2;
+
+
+    const sideCakeSlice2 = sideCakeSlice1.clone();
+    sideCakeSlice2.position.set(x - Math.sin(sliceAngle) * cakeRadius / 2, y, z + Math.cos(sliceAngle) * cakeRadius / 2);
+    sideCakeSlice2.rotation.y = sliceAngle;
+
+
+    // Add side cake slices to the group
+    cakeGroup.add(sideCakeSlice1);
+    cakeGroup.add(sideCakeSlice2);
+
+    // Create and configure the spotlight
+    const spotlight = new THREE.SpotLight(0xffffff, 10);
+    spotlight.position.set(0, 3, 0);
+    spotlight.angle = Math.PI / 8;
+    spotlight.penumbra = 0.2;
+    spotlight.decay = 2;
+    spotlight.distance = 5;
+
+    spotlight.castShadow = true;
+    spotlight.shadow.mapSize.width = 1024;
+    spotlight.shadow.mapSize.height = 1024;
+    spotlight.shadow.camera.near = 1;
+    spotlight.shadow.camera.far = 5;
+    spotlight.shadow.camera.fov = 30;
+
+    spotlight.target.position.set(0, 1.15, 0); // Target the cake on the table
+    cakeGroup.add(spotlight.target); // Add the spotlight target to the group
+    cakeGroup.add(spotlight); // Add the spotlight to the group
+
+    // Finally, add the cake group to the scene
+    this.setShadowsForGroup(cakeGroup);
+    this.app.scene.add(cakeGroup);
+}
+
     
     buildCandle(x, y, z) {
         let candleMaterial = new THREE.MeshPhongMaterial({ color: "#FFD700" });  
@@ -907,11 +912,13 @@ export class RoomBuilder {
     
         springMesh.position.set(-1, 1.15, -0.6);  
         springMesh.rotation.z = Math.PI / 2;
+        springMesh.castShadow = true;
+        springMesh.receiveShadow = true;
         this.app.scene.add(springMesh);
     }
     
     
-    buildNewspaper() {  
+    buildNewspaper(x,y,z) {  
 
         let controlPoints = [];
         let surfaceData;
@@ -957,7 +964,7 @@ export class RoomBuilder {
     
         let newspaperMesh = new THREE.Mesh(surfaceData, newspaperMaterial);
         newspaperMesh.scale.set(0.5, 0.5, 0.5);  
-        newspaperMesh.position.set(-2.8, 1, -4.1); 
+        newspaperMesh.position.set(x,y,z); 
         newspaperMesh.rotation.set(Math.PI / 6, -Math.PI / 6, 0);  
         newspaperMesh.castShadow = true;
         newspaperMesh.receiveShadow = true;
@@ -979,7 +986,7 @@ export class RoomBuilder {
 
 
         this.buildHalfJar_1(jarMaterial);  
-        this.buildHalfJar_2(jarMaterial);   
+        //this.buildHalfJar_2(jarMaterial);   
     }
 
     buildHalfJar_1(jarMaterial) {
@@ -1019,51 +1026,55 @@ export class RoomBuilder {
         );
     
         const mesh = new THREE.Mesh(surfaceData, jarMaterial);
-        mesh.position.set(-4.7, 2.2, -0.85);  
+        mesh.position.set(-4.7, 2.2, -0.90);  
         mesh.scale.set(0.2, 0.2, 0.2);    
         this.app.scene.add(mesh);
+        let mesh2 = mesh.clone();
+        mesh2.rotation.y = Math.PI;
+        mesh2.position.set(-4.7, 2.2, -0.70);
+        this.app.scene.add(mesh2);
     }
 
-    buildHalfJar_2(jarMaterial) { // TODO: obsoleto?
+    // buildHalfJar_2(jarMaterial) { // TODO: obsoleto?
     
-        const controlPoints = [
-            // U = 0 (base do jarro)
-            [
-                [0, 0, 0, 1],    
-                [0, 1, 0, 1],    
-                [0, 2, 0, 1],    
-                [0, 3, 0, 1]     
-            ],
-            // U = 1 (parte média)
-            [
-                [0.5, 0, 0.5, 1], 
-                [0.5, 1, 0.5, 1],  
-                [1, 2, 0.5, 1],  
-                [1, 3, 0.5, 1]   
-            ],
+    //     const controlPoints = [
+    //         // U = 0 (base do jarro)
+    //         [
+    //             [0, 0, 0, 1],    
+    //             [0, 1, 0, 1],    
+    //             [0, 2, 0, 1],    
+    //             [0, 3, 0, 1]     
+    //         ],
+    //         // U = 1 (parte média)
+    //         [
+    //             [0.5, 0, 0.5, 1], 
+    //             [0.5, 1, 0.5, 1],  
+    //             [1, 2, 0.5, 1],  
+    //             [1, 3, 0.5, 1]   
+    //         ],
 
-            [
-                [0, 0, 1, 1],  
-                [0, 1, 1, 1],  
-                [0, 2, 1, 1],  
-                [0, 3, 1, 1]   
-            ]
-        ];
+    //         [
+    //             [0, 0, 1, 1],  
+    //             [0, 1, 1, 1],  
+    //             [0, 2, 1, 1],  
+    //             [0, 3, 1, 1]   
+    //         ]
+    //     ];
 
-        const orderU = 2;  
-        const orderV = 3;  
-        const samplesU = this.samplesU; 
-        const samplesV = this.samplesV; 
+    //     const orderU = 2;  
+    //     const orderV = 3;  
+    //     const samplesU = this.samplesU; 
+    //     const samplesV = this.samplesV; 
 
-        const surfaceData = this.builder.build(
-            controlPoints, orderU, orderV, samplesU, samplesV, jarMaterial
-        );
+    //     const surfaceData = this.builder.build(
+    //         controlPoints, orderU, orderV, samplesU, samplesV, jarMaterial
+    //     );
     
-        const mesh = new THREE.Mesh(surfaceData, jarMaterial);
-        mesh.position.set(-4.7, 2.2, -0.85);  
-        mesh.scale.set(0.2, 0.2, 0.2);    
-        this.app.scene.add(mesh);
-    }
+    //     const mesh = new THREE.Mesh(surfaceData, jarMaterial);
+    //     mesh.position.set(-4.7, 2.2, -0.85);  
+    //     mesh.scale.set(0.2, 0.2, 0.2);    
+    //     this.app.scene.add(mesh);
+    // }
 
 
     buildFlowerCenter() {
