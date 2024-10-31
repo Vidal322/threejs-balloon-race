@@ -95,7 +95,7 @@ The textures were explored in the `illumination/texture` branch, along with the 
 
 ### Curved Lines and Surfaces
 
-The exploration of curved lines and surfaces is documented in the `curved_lines` branch. Access the branch for further insights [at this link](https://gitlab.up.pt/meic-sgi/sgi-2024-2025/t05/sgi-t05-g09/-/tree/curved_lines/tp1).
+The exploration of curved lines and surfaces is documented in the `curved_lines` branch. Access the branch for further insights [here](https://gitlab.up.pt/meic-sgi/sgi-2024-2025/t05/sgi-t05-g09/-/tree/curved_lines/tp1).
 
 ----
 
