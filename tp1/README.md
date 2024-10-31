@@ -12,9 +12,7 @@
 
 **Title:** TP1 - ThreeJS Basics 
 
-In this project, we dive into the world of 3D interactive graphics using Three.js, a powerful JavaScript library for rendering 3D scenes directly in the browser. The goal of the project was to develop practical skills in both fundamental and advanced computer graphics concepts.
-
-Throughout, we explored creating and manipulating 3D objects, experimenting with transformations like rotation, scaling, and positioning. We also delved into the impact of lighting, textures, and interactive interfaces in bringing our scenes to life. Working with Three.js provided a hands-on framework to apply theoretical knowledge and see how different elements come together to create a cohesive, visually engaging application.
+In this project, we dive into the world of 3D interactive graphics using Three.js, a JavaScript library for rendering scenes directly in the browser. The goal of the project was to develop practical skills in fundamental and advanced computer graphics by creating and transforming 3D objects, adjusting rotation, scaling, and positioning, and exploring the impact of lighting, textures, and interactive interfaces. Working with Three.js provided a hands-on way to apply theoretical knowledge, showing how different elements come together to create a cohesive and visually engaging application.
 
 ### Scene
 
