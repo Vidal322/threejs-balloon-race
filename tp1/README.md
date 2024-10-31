@@ -35,6 +35,6 @@ Experimenting with different values shows a range of effects. Lower values (e.g.
 
 Upon changing the distance parameter from `0` to `15` in the `pointLight`, the scene becomes noticeably darker. With `distance = 0`, the light illuminates all objects in the scene regardless of distance. However, setting `distance = 15` limits the light's reach, so only objects within 15 units of the light source receive direct illumination, causing distant areas and objects to appear darker or unlit.
 
-----
-
 By resetting distance to 0 and increasing decay from `0` to `2`, the scene gradually becomes darker with distance: `decay = 0` provides uniform lighting, while `decay = 2 `creates a strong falloff, making distant objects appear increasingly dim.
+
+----
