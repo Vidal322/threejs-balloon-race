@@ -57,7 +57,7 @@ export class RoomBuilder {
      * Adds a spotlight highlighting the cake on the table
      */
     addCakeSpotlight() {
-        const spotlight = new THREE.SpotLight(0xffffff, 6);
+        const spotlight = new THREE.SpotLight(0xffffff, 10);
         spotlight.position.set(0, 3, 0);
         spotlight.angle = Math.PI/8;
         spotlight.penumbra = 0.2;
