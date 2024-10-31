@@ -46,6 +46,15 @@ class MyContents  {  // TODO: Change Plane to RoomBuilder and remove from GUI
         // add a point light on top of the model
         const pointLight = new THREE.PointLight( 0xffffff, 400, 0 );
         pointLight.position.set( 0, 20, 0 );
+
+        pointLight.castShadow = true;
+        pointLight.shadow.mapSize.width = 1024;
+        pointLight.shadow.mapSize.height = 1024;
+        pointLight.shadow.camera.near = 1;
+        pointLight.shadow.camera.far = 5;
+        pointLight.shadow.camera.fov = 50;
+        
+
         this.app.scene.add( pointLight );
 
         // add a point light helper for the previous point light
@@ -54,7 +63,7 @@ class MyContents  {  // TODO: Change Plane to RoomBuilder and remove from GUI
         this.app.scene.add( pointLightHelper );
 
         // add an ambient light
-        const ambientLight = new THREE.AmbientLight( 0x555555, 5 );
+        const ambientLight = new THREE.AmbientLight( 0x555555, 1 );
         this.app.scene.add( ambientLight );
 
         this.primitiveBuilder.build()

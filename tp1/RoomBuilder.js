@@ -64,6 +64,14 @@ export class RoomBuilder {
         spotlight.decay = 2;
         spotlight.distance = 5;
 
+        spotlight.castShadow = true;
+        spotlight.shadow.mapSize.width = 1024;
+        spotlight.shadow.mapSize.height = 1024;
+        spotlight.shadow.camera.near = 1;
+        spotlight.shadow.camera.far = 5;
+        spotlight.shadow.camera.fov = 30;
+        
+
         spotlight.target.position.set(0, 1.15, 0); // Target the cake on the table
         this.app.scene.add(spotlight.target);
         this.app.scene.add(spotlight);
@@ -96,7 +104,11 @@ export class RoomBuilder {
         wall3.rotation.y = Math.PI / 2; 
         wall4.position.set(5, 3, 0);   
         wall4.rotation.y = -Math.PI / 2; 
-    
+        
+        wall1.receiveShadow = true;
+        wall2.receiveShadow = true;
+        wall3.receiveShadow = true;
+        wall4.receiveShadow = true;
         this.walls.add(wall1);
         this.walls.add(wall2);
         this.walls.add(wall3);
@@ -137,6 +149,18 @@ export class RoomBuilder {
         let leg3 = leg1.clone(); leg3.position.set(-1.3, 0.5, 0.8);
         let leg4 = leg1.clone(); leg4.position.set(-1.3, 0.5, -0.8);
     
+        tabletop.castShadow = true;
+        tabletop.receiveShadow = true;
+
+        leg1.castShadow = true;
+        leg1.receiveShadow = true;
+        leg2.castShadow = true;
+        leg2.receiveShadow = true;
+        leg3.castShadow = true;
+        leg3.receiveShadow = true;
+        leg4.castShadow = true;
+        leg4.receiveShadow = true;
+
         this.table.add(tabletop);
         this.table.add(leg1);
         this.table.add(leg2);
@@ -234,6 +258,15 @@ export class RoomBuilder {
         spotlight.decay = 2;
         spotlight.distance = 5;
 
+
+        spotlight.castShadow = true;
+        spotlight.shadow.mapSize.width = 1024;
+        spotlight.shadow.mapSize.height = 1024;
+        spotlight.shadow.camera.near = 1;
+        spotlight.shadow.camera.far = 5;
+        spotlight.shadow.camera.fov = 30;
+        
+
         spotlight.target.position.set(0, 1.15, 0); // Target the cake on the table
         this.app.scene.add(spotlight.target);
         this.app.scene.add(spotlight);
@@ -297,7 +330,8 @@ export class RoomBuilder {
     
         let rugGeometry = new THREE.BoxGeometry(5.5, 0.05, 4.5);  
         let rug = new THREE.Mesh(rugGeometry, rugMaterial);
-    
+        
+        rug.receiveShadow   = true;
         rug.position.set(0, 0.025, 0);  
     
         this.app.scene.add(rug);
@@ -308,7 +342,6 @@ export class RoomBuilder {
      * and adds them to the scene with the correct position and rotation
      */
     buildChairs() {
-
         let chairs = new THREE.Group();
         
         let legsTexture = new THREE.TextureLoader().load('textures/wood_texture.jpeg');
@@ -325,18 +358,38 @@ export class RoomBuilder {
             // Seat
             let seat = new THREE.Mesh(seatGeometry, chairMaterial);
             seat.position.set(0, 0.4, 0);  
+            seat.castShadow = true;
+            seat.receiveShadow = true;
             chair.add(seat);
     
             // Backrest
             let backrest = new THREE.Mesh(backrestGeometry, chairMaterial);
             backrest.position.set(0, 0.8, -0.45); 
+            backrest.castShadow = true;
+            backrest.receiveShadow = true;
             chair.add(backrest);
     
             // Four legs
-            let leg1 = new THREE.Mesh(legGeometry, legsMaterial); leg1.position.set(0.4, 0.15, 0.4);
-            let leg2 = leg1.clone(); leg2.position.set(0.4, 0.15, -0.4);
-            let leg3 = leg1.clone(); leg3.position.set(-0.4, 0.15, 0.4);
-            let leg4 = leg1.clone(); leg4.position.set(-0.4, 0.15, -0.4);
+            let leg1 = new THREE.Mesh(legGeometry, legsMaterial); 
+            leg1.position.set(0.4, 0.15, 0.4);
+            leg1.castShadow = true;
+            leg1.receiveShadow = true;
+    
+            let leg2 = leg1.clone(); 
+            leg2.position.set(0.4, 0.15, -0.4);
+            leg2.castShadow = true;
+            leg2.receiveShadow = true;
+    
+            let leg3 = leg1.clone(); 
+            leg3.position.set(-0.4, 0.15, 0.4);
+            leg3.castShadow = true;
+            leg3.receiveShadow = true;
+    
+            let leg4 = leg1.clone(); 
+            leg4.position.set(-0.4, 0.15, -0.4);
+            leg4.castShadow = true;
+            leg4.receiveShadow = true;
+    
             chair.add(leg1);
             chair.add(leg2);
             chair.add(leg3);
@@ -350,7 +403,6 @@ export class RoomBuilder {
     
         let chair1 = createChair(0.6, 1, Math.PI);  
         let chair2 = createChair(-0.6, 1, Math.PI);  
-    
         let chair3 = createChair(0.6, -1, 0);  
         let chair4 = createChair(-0.6, -1, 0);  
     
@@ -361,6 +413,7 @@ export class RoomBuilder {
     
         this.app.scene.add(chairs);
     }
+    
 
     /**
      * builds the shelves mesh with an assigned material
@@ -612,19 +665,19 @@ export class RoomBuilder {
      */
     buildPaintings() {
         let paintings = new THREE.Group();
-
+    
         let painting1 = this.createPainting(-2.7, 3.5, -4.9);  
         let painting2 = this.createPainting(0, 3.5, -4.9);  
-
+    
         paintings.add(painting1);
         paintings.add(painting2);
-
+    
         this.app.scene.add(paintings);
     }
-
+    
     createPainting(x, y, z) {
         let paintingGroup = new THREE.Group();
-
+    
         // Initialize size variables
         const frameThickness = 0.1;
         const frameHeight = 1.2;
@@ -632,47 +685,64 @@ export class RoomBuilder {
         const paintingThickness = 0.05;
         const paintingHeight = 1.1;
         const paintingWidth = 1.1;
-
+    
         let paintingTexture1 = new THREE.TextureLoader().load('textures/pedro_vidal.jpg');
         paintingTexture1.repeat.set(0.5, 0.5);
         paintingTexture1.offset.set(0.25, 0.40);
-
+    
         let paintingTexture2 = new THREE.TextureLoader().load('textures/ines_almeida.jpg');
-
+    
         let frameTexture = new THREE.TextureLoader().load('textures/wood_texture.jpeg');
         let frameMaterial = new THREE.MeshPhongMaterial({ color: "#D2B48C", specular: "#555555", shininess: 50, map: frameTexture }); 
         let paintingMaterial = new THREE.MeshPhongMaterial({ color: "#FFFFFF", specular: "#AAAAAA", shininess: 100 });
-
+    
         let frameGeometry = new THREE.BoxGeometry(frameThickness, frameHeight, frameWidth);  
         let paintingGeometry = new THREE.BoxGeometry(paintingThickness, paintingHeight, paintingWidth);  
         
+        // Apply the correct texture to the painting based on its position
         paintingMaterial.map = (x === -2.7 && z === -4.9) ? paintingTexture1 : paintingTexture2;
-
+    
+        // Frame mesh
         let frame = new THREE.Mesh(frameGeometry, frameMaterial);
         frame.position.set(0, 0, 0);
-        
+        frame.castShadow = true;
+        frame.receiveShadow = true;
+    
+        // Painting mesh
         let painting = new THREE.Mesh(paintingGeometry, paintingMaterial);
         painting.position.set(frameThickness / 2, 0, 0);
-
+        painting.castShadow = true;
+        painting.receiveShadow = true;
+    
         paintingGroup.add(frame);
         paintingGroup.add(painting);
         paintingGroup.position.set(x, y, z);
-        paintingGroup.rotation.set(0, 3*Math.PI/2, 0);
-
-        // Add spotlight for the painting
+        paintingGroup.rotation.set(0, 3 * Math.PI / 2, 0);
+    
+        // Spotlight for the painting
         const spotlight = new THREE.SpotLight(0xffffff, 20);
         spotlight.position.set(x, y + 2.8, z + 1);
         spotlight.angle = Math.PI / 6;
         spotlight.penumbra = 0.2;
         spotlight.decay = 2;
         spotlight.distance = 5;
-
+    
+        // Set spotlight shadow properties
+        spotlight.castShadow = true;
+        spotlight.shadow.mapSize.width = 1024;
+        spotlight.shadow.mapSize.height = 1024;
+        spotlight.shadow.camera.near = 1;
+        spotlight.shadow.camera.far = 5;
+        spotlight.shadow.camera.fov = 30;
+    
+        // Set the spotlight target
         spotlight.target.position.set(x, y, z);
         this.app.scene.add(spotlight.target);
         this.app.scene.add(spotlight);
-
+    
         return paintingGroup;
     }
+    
 
     /**
      * builds a landscape in a "window" on another wall
@@ -758,6 +828,14 @@ export class RoomBuilder {
         spotlight.penumbra = 0.2;
         spotlight.decay = 2;
         spotlight.distance = 5;
+
+        spotlight.castShadow = true;
+        spotlight.shadow.mapSize.width = 1024;
+        spotlight.shadow.mapSize.height = 1024;
+        spotlight.shadow.camera.near = 1;
+        spotlight.shadow.camera.far = 5;
+        spotlight.shadow.camera.fov = 30;
+        
 
         // Targeting the spotlight at the painting
         spotlight.target.position.set(-4.95, 3.3, 3);
