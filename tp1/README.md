@@ -35,8 +35,8 @@ Our scene meets all specified requirements, which are listed below:
 To enrich the final scene, we expanded on the initial requirements by adding furniture, decorations, and textures, creating a more immersive and visually engaging environment. The specific enhancements include:
 
 - chairs with wound cylindrical legs
-- an armchair
 - two textures on the cake to reflect the cut slice
+- an armchair
 - a plant in a cylindrical pot with a top texture simulating soil and cone-shaped leaves
 - a door and shelves featuring wood textures
 - shelf decorations, including:
