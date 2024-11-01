@@ -61,7 +61,7 @@ class MyContents  {  // TODO: Change Plane to RoomBuilder and remove from GUI
 
 
         const directionalLight = new THREE.DirectionalLight(0xffffff, 1); // White light, intensity 1
-        directionalLight.position.set(0, 20, 10); // Position the light above the scene
+        directionalLight.position.set(5, 20, 10); // Position the light above the scene
         
         // Enable shadows
         directionalLight.castShadow = true;

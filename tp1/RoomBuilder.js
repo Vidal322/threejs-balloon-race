@@ -19,44 +19,46 @@ export class RoomBuilder {
      * Wrapper function to build each of the room's objects
      */
     build() {
-        this.buildWalls();
-        this.buildTable();
-        this.buildArmchair();
-        this.buildRug();
-        this.buildChairs();
+        this.buildWalls(0,0,0, 10, 6);  // x,y,z, width, height
+        this.buildTable(0,0,0, 3, 2, 1);  // x,y,z, width, depth, height);
+        this.buildArmchair(-3.5, 0, -3.5); // x,y,z 
+        this.buildRug(0, 0.025, 0);
+        this.buildChairs(0, 0, 0 );
         this.buildShelves();
         this.buildPlant();
         this.buildDoor();
         this.buildPaintings();
-        this.buildWindowLandscape();
+        this.buildWindow();
         this.buildBeetleShape();
         this.buildSpiralSpring();
         this.buildNewspaper(-2.8, 1, -4.1);
         this.buildJar();
         this.buildFlower();
-        this.buildFloor();
+        this.buildFloor(0,0,0, 10, 10);  // x,y,z, width, depth
         this.buildCurtains();
         this.buildCurtainRod(0,5.3,4.8,7.5,0.05);
         this.buildBeetlePainting();
     }
     
-    buildFloor() {
-        let planeTexture = new THREE.TextureLoader().load("textures/wood_texture.jpeg")
-        let planeMaterial = new THREE.MeshPhongMaterial({ color: "#D2B48C", 
-            specular: "#777777", shininess: 10, map: planeTexture}) 
+    buildFloor(x,y,z, width, depth) {
+        let floorTexture = new THREE.TextureLoader().load("textures/wood_texture.jpeg")
+        let floorMaterial = new THREE.MeshPhongMaterial({ color: "#D2B48C", 
+            specular: "#777777", shininess: 10, map: floorTexture}) 
 
-        let plane = new THREE.PlaneGeometry( 10, 10 );
-        let planeMesh = new THREE.Mesh( plane, planeMaterial );
-        planeMesh.rotation.x = -Math.PI / 2;
-        planeMesh.position.y = -0;
-        this.app.scene.add( planeMesh );
+        let floor = new THREE.PlaneGeometry( width, depth );
+        let floorMesh = new THREE.Mesh( floor, floorMaterial );
+        floorMesh.rotation.x = -Math.PI / 2;
+        floorMesh.position.set(x,y,z);
+        floorMesh.receiveShadow = true;
+
+        this.app.scene.add( floorMesh );
     }
 
     /**
      * builds the walls mesh with an assigned material 
      * and adds them to the scene with the correct position and rotation
      */
-    buildWalls() {
+    buildWalls(x,y,z, width, height) {
         let wallTexture = new THREE.TextureLoader().load('textures/wall_texture.png');
         let wallMaterial = new THREE.MeshPhongMaterial({ color: 0xf5f5f5, specular: 0x777777, shininess: 30, map: wallTexture });
 
@@ -65,28 +67,30 @@ export class RoomBuilder {
     
         this.walls = new THREE.Group();
     
-        let wallGeometry = new THREE.PlaneGeometry(10,6);
+        let wallGeometry = new THREE.PlaneGeometry(width,height);
     
         let wall1 = new THREE.Mesh(wallGeometry, wallMaterial); // Front wall
         let wall2 = new THREE.Mesh(wallGeometry, wallMaterial1); // Back wall
         let wall3 = wall1.clone() // Left wall
         let wall4 = wall1.clone()// Right wall
     
-        wall1.position.set(0, 3, -5);  
-        wall2.position.set(0, 3, 5);
+        wall1.position.set(0, height/2, -width/2);  
+        wall2.position.set(0, height/2, width/2);
         wall2.rotation.y = Math.PI;
-        wall3.position.set(-5, 3, 0);  
+        wall3.position.set(-width/2, height/2, 0);  
         wall3.rotation.y = Math.PI / 2; 
-        wall4.position.set(5, 3, 0);   
+        wall4.position.set(width/2, height/2, 0);   
         wall4.rotation.y = -Math.PI / 2; 
         
         this.walls.add(wall1);
         this.walls.add(wall2);
         this.walls.add(wall3);
         this.walls.add(wall4);
-    
+
+        this.walls.position.set(x,y,z);
+
+        this.setShadowsForGroup(this.walls);
         this.app.scene.add(this.walls);
-        this.setShadowsForGroup(this.walls)
     }
     
 
@@ -94,11 +98,10 @@ export class RoomBuilder {
      * builds the table mesh with an assigned material
      * and adds it to the scene with the correct position and rotation
      */
-    buildTable() {
+    buildTable(x,y,z, width, depth, height) {
 
         this.table = new THREE.Group();
     
-
         let woodTexture = new THREE.TextureLoader().load('textures/wood_texture.jpeg');
         let tabletopMaterial = new THREE.MeshPhongMaterial({ 
             color: "#D2B48C", 
@@ -108,18 +111,22 @@ export class RoomBuilder {
         });
 
 
-        let tabletopGeometry = new THREE.BoxGeometry(3, 0.2, 2);  // Width, Height, Depth
+        let tabletopGeometry = new THREE.BoxGeometry(width, 0.2, depth);  // Width, Height, Depth
         let tabletop = new THREE.Mesh(tabletopGeometry, tabletopMaterial);
         tabletop.position.set(0, 1, 0);  
     
         let legMaterial = new THREE.MeshPhongMaterial({ color: "#d2b48c", specular: "#ffffff", shininess: 1, map: woodTexture });
         let legGeometry = new THREE.CylinderGeometry(0.1, 0.1, 1);  // RadiusTop, RadiusBottom, Height
     
+        let legXSpacing = (width - 0.4) /2 ;
+        let legZSpacing = (depth - 0.1) /2;
+        let legHeight = height/2;
+
         // Four legs positioned at the corners of the tabletop
         let leg1 = new THREE.Mesh(legGeometry, legMaterial); leg1.position.set(1.3, 0.5, 0.8);
-        let leg2 = leg1.clone(); leg2.position.set(1.3, 0.5, -0.8);
-        let leg3 = leg1.clone(); leg3.position.set(-1.3, 0.5, 0.8);
-        let leg4 = leg1.clone(); leg4.position.set(-1.3, 0.5, -0.8);
+        let leg2 = leg1.clone(); leg2.position.set(legXSpacing, legHeight, -legZSpacing);
+        let leg3 = leg1.clone(); leg3.position.set(-legXSpacing, legHeight, legZSpacing);
+        let leg4 = leg1.clone(); leg4.position.set(-legXSpacing, legHeight, -legZSpacing);
 
         this.table.add(tabletop);
         this.table.add(leg1);
@@ -128,9 +135,11 @@ export class RoomBuilder {
         this.table.add(leg4);
     
         this.setShadowsForGroup(this.table);
-
+        this.table.position.set(x,y,z);
         this.app.scene.add(this.table);
     
+
+
         // ------ Add a Plate on the Table ------ //
         this.buildPlate(0, 1.12, 0);
 
@@ -145,91 +154,90 @@ export class RoomBuilder {
     }
     
     buildPlate(x, y, z) {
+        let plateGroup = new THREE.Group();
+
         let plateMaterial = new THREE.MeshPhongMaterial({ color: "#FFFFFF", specular: "#222222", shininess: 100 });
-        
 
         // Main part of the plate
         let plateGeometry = new THREE.CylinderGeometry(0.5, 0.5, 0.05, 32);  
         let plate = new THREE.Mesh(plateGeometry, plateMaterial);
-        plate.position.set(x, y, z); 
+        plate.position.set(0, 0, 0); 
         plate.castShadow = true;
         plate.receiveShadow = true;
-        this.app.scene.add(plate);
+        plateGroup.add(plate);
     
         // Raised border of the plate
         let borderGeometry = new THREE.CylinderGeometry(0.55, 0.55, 0.02, 32);  
         let border = new THREE.Mesh(borderGeometry, plateMaterial);
-        border.position.set(x, y + 0.035, z);  // Slightly higher than the main part
+        border.position.set(0, 0.035, 0);  // Slightly higher than the main part
         border.castShadow = true;
         border.receiveShadow = true;
-        this.app.scene.add(border);
+        plateGroup.add(border);
+
+        plateGroup.position.set(x, y, z);
+        this.app.scene.add(plateGroup);
     }
     
     buildCake(x, y, z) {
-    let cakeRadius = 0.5;
-    let cakeHeight = 0.35;
-    let cakeAngle = Math.PI * 7 / 4;
-    let sliceAngle = 2 * Math.PI - cakeAngle;
+        let cakeRadius = 0.5;
+        let cakeHeight = 0.35;
+        let cakeAngle = Math.PI * 7 / 4;
+        let sliceAngle = 2 * Math.PI - cakeAngle;
 
-    // Create a group for the cake and its components
-    const cakeGroup = new THREE.Group();
+        const cakeGroup = new THREE.Group();
 
-    // Cake texture and material
-    let cakeTexture = new THREE.TextureLoader().load('textures/cake_texture.jpg');
-    cakeTexture.wrapS = THREE.RepeatWrapping;
-    cakeTexture.wrapT = THREE.RepeatWrapping;
-    cakeTexture.repeat.set(1, 1);
-    let cakeMaterial = new THREE.MeshPhongMaterial({ color: "#672f0a", shininess: 1, map: cakeTexture });
+        let cakeTexture = new THREE.TextureLoader().load('textures/cake_texture.jpg');
+        cakeTexture.wrapS = THREE.RepeatWrapping;
+        cakeTexture.wrapT = THREE.RepeatWrapping;
+        cakeTexture.repeat.set(1, 1);
+        let cakeMaterial = new THREE.MeshPhongMaterial({ color: "#672f0a", shininess: 1, map: cakeTexture });
 
-    // Cake geometry and mesh
-    const cakeGeometry = new THREE.CylinderGeometry(cakeRadius, cakeRadius, cakeHeight, 32, 1, false, 0, cakeAngle);
-    let cake = new THREE.Mesh(cakeGeometry, cakeMaterial);
-    cake.position.set(x, y, z); 
+        const cakeGeometry = new THREE.CylinderGeometry(cakeRadius, cakeRadius, cakeHeight, 32, 1, false, 0, cakeAngle);
+        let cake = new THREE.Mesh(cakeGeometry, cakeMaterial);
+        cake.position.set(0, 0, 0); 
 
-    // Add cake mesh to the group
-    cakeGroup.add(cake);
+        cakeGroup.add(cake);
 
-    // Create side cake slices
-    let sideCakeTexture = new THREE.TextureLoader().load('textures/side_cake_texture.jpeg');
-    const sideCakeSliceMaterial = new THREE.MeshPhongMaterial({ color: "#a97b4c", shininess: 1, map: sideCakeTexture, side: THREE.DoubleSide });
-    const sideCakeSliceGeometry = new THREE.PlaneGeometry(cakeRadius, cakeHeight, 1, 1);
+        let sideCakeTexture = new THREE.TextureLoader().load('textures/side_cake_texture.jpeg');
+        const sideCakeSliceMaterial = new THREE.MeshPhongMaterial({ color: "#a97b4c", shininess: 1, map: sideCakeTexture, side: THREE.DoubleSide });
+        const sideCakeSliceGeometry = new THREE.PlaneGeometry(cakeRadius, cakeHeight, 1, 1);
 
-    const sideCakeSlice1 = new THREE.Mesh(sideCakeSliceGeometry, sideCakeSliceMaterial);
-    sideCakeSlice1.position.set(x, y, z + cakeRadius / 2);
-    sideCakeSlice1.rotation.y = -Math.PI / 2;
+        const sideCakeSlice1 = new THREE.Mesh(sideCakeSliceGeometry, sideCakeSliceMaterial);
+        sideCakeSlice1.position.set(0, 0, cakeRadius / 2);
+        sideCakeSlice1.rotation.y = -Math.PI / 2;
 
-
-    const sideCakeSlice2 = sideCakeSlice1.clone();
-    sideCakeSlice2.position.set(x - Math.sin(sliceAngle) * cakeRadius / 2, y, z + Math.cos(sliceAngle) * cakeRadius / 2);
-    sideCakeSlice2.rotation.y = sliceAngle;
+        const sideCakeSlice2 = sideCakeSlice1.clone();
+        sideCakeSlice2.position.set(-Math.sin(sliceAngle) * cakeRadius / 2, 0, Math.cos(sliceAngle) * cakeRadius / 2);
+        sideCakeSlice2.rotation.y = sliceAngle;
 
 
-    // Add side cake slices to the group
-    cakeGroup.add(sideCakeSlice1);
-    cakeGroup.add(sideCakeSlice2);
+        // Add side cake slices to the group
+        cakeGroup.add(sideCakeSlice1);
+        cakeGroup.add(sideCakeSlice2);
 
-    // Create and configure the spotlight
-    const spotlight = new THREE.SpotLight(0xffffff, 10);
-    spotlight.position.set(0, 3, 0);
-    spotlight.angle = Math.PI / 8;
-    spotlight.penumbra = 0.2;
-    spotlight.decay = 2;
-    spotlight.distance = 5;
+        // Create the spotlight
+        const spotlight = new THREE.SpotLight(0xffffff, 10);
+        spotlight.position.set(0, 3, 0);
+        spotlight.angle = Math.PI / 8;
+        spotlight.penumbra = 0.2;
+        spotlight.decay = 2;
+        spotlight.distance = 5;
 
-    spotlight.castShadow = true;
-    spotlight.shadow.mapSize.width = 1024;
-    spotlight.shadow.mapSize.height = 1024;
-    spotlight.shadow.camera.near = 1;
-    spotlight.shadow.camera.far = 5;
-    spotlight.shadow.camera.fov = 30;
+        spotlight.castShadow = true;
+        spotlight.shadow.mapSize.width = 1024;
+        spotlight.shadow.mapSize.height = 1024;
+        spotlight.shadow.camera.near = 1;
+        spotlight.shadow.camera.far = 5;
+        spotlight.shadow.camera.fov = 30;
 
-    spotlight.target.position.set(0, 1.15, 0); // Target the cake on the table
-    cakeGroup.add(spotlight.target); // Add the spotlight target to the group
-    cakeGroup.add(spotlight); // Add the spotlight to the group
+        spotlight.target.position.set(0, 1.15, 0); // Target the cake on the table
+        cakeGroup.add(spotlight.target); // Add the spotlight target to the group
+        cakeGroup.add(spotlight); // Add the spotlight to the group
 
-    // Finally, add the cake group to the scene
-    this.setShadowsForGroup(cakeGroup);
-    this.app.scene.add(cakeGroup);
+
+        this.setShadowsForGroup(cakeGroup);
+        cakeGroup.position.set(x, y, z);
+        this.app.scene.add(cakeGroup);
 }
 
     
@@ -249,20 +257,20 @@ export class RoomBuilder {
         let flameGeometry = new THREE.ConeGeometry(0.02, 0.15, 32);
         let flame = new THREE.Mesh(flameGeometry, flameMaterial);
         flame.position.set(x, y, z);
-        flame.castShadow = true;  // Allow the flame to cast shadows if needed
+        flame.castShadow = false; 
         this.app.scene.add(flame);
     
         // Add a light to represent the flame glow
         const flameLight = new THREE.PointLight(0xFFA500, 1.5, 0.5);  // Orange color, intensity, and small distance
-        flameLight.position.set(x, y + 0.1, z);  // Position light slightly above the flame
-        flameLight.castShadow = true;  // Enable shadow casting if desired
+        flameLight.position.set(x, y + 0.1, z);  
+        flameLight.castShadow = true; 
     
         // Configure the shadow for the flame light
-        flameLight.shadow.mapSize.width = 512;  // Shadow map resolution
+        flameLight.shadow.mapSize.width = 512; 
         flameLight.shadow.mapSize.height = 512;
-        flameLight.shadow.camera.near = 0.1;    // Adjust the near and far clipping planes
+        flameLight.shadow.camera.near = 0.1;   
         flameLight.shadow.camera.far = 0.5;
-        flameLight.distance = 0.5;  // Maximum distance of the light
+        flameLight.distance = 0.5; 
     
         this.app.scene.add(flameLight);
     }
@@ -271,7 +279,7 @@ export class RoomBuilder {
      * builds the armchair mesh with an assigned material
      * and adds it to the scene with the correct position and rotation
      */
-    buildArmchair() {
+    buildArmchair(x,y,z) {
         let armchair = new THREE.Group();
         
         let armchairTexture = new THREE.TextureLoader().load('textures/rug.jpeg');
@@ -302,12 +310,11 @@ export class RoomBuilder {
         rightArmrest.position.set(0.85, 0.5, 0);  
         armchair.add(rightArmrest);
     
-        armchair.position.set(-3.5, 0, -3.5);  
+        armchair.position.set(x,y,z);  
         armchair.rotation.y = Math.PI / 5;  
     
         // Set shadows for all parts in the armchair group
         this.setShadowsForGroup(armchair);
-    
         this.app.scene.add(armchair);
     }
     
@@ -318,7 +325,7 @@ export class RoomBuilder {
      * builds the rug mesh with an assigned material
      * and adds it to the scene with the correct position
      */
-    buildRug() {
+    buildRug(x,y,z) {
 
         let rugTexture = new THREE.TextureLoader().load("textures/carpet.jpg");
         let rugMaterial = new THREE.MeshPhongMaterial({ 
@@ -332,8 +339,8 @@ export class RoomBuilder {
         let rug = new THREE.Mesh(rugGeometry, rugMaterial);
         
         rug.receiveShadow = true;
-        rug.position.set(0, 0.025, 0);  
-    
+        rug.position.set(x,y,z);  
+        
         this.app.scene.add(rug);
     }
 
@@ -341,7 +348,7 @@ export class RoomBuilder {
      * builds the chairs mesh with an assigned material
      * and adds them to the scene with the correct position and rotation
      */
-    buildChairs() {
+    buildChairs(x,y,z) {
         let chairs = new THREE.Group();
         
         let legsTexture = new THREE.TextureLoader().load('textures/wood_texture.jpeg');
@@ -400,7 +407,8 @@ export class RoomBuilder {
         chairs.add(chair2);
         chairs.add(chair3);
         chairs.add(chair4);
-    
+        chairs.position.set(x,y,z);
+
         this.app.scene.add(chairs);
     }
     
@@ -561,7 +569,7 @@ export class RoomBuilder {
         map: topTexture
         });
 
-        let potGeometry = new THREE.CylinderGeometry(0.3, 0.3, 1, 32, 1, true); // `openEnded: true` para deixar a parte superior aberta
+        let potGeometry = new THREE.CylinderGeometry(0.3, 0.3, 1, 32, 1, true);
         let potBody = new THREE.Mesh(potGeometry, potMaterial);
         potBody.position.set(0, 0.5, 0);
 
@@ -588,8 +596,8 @@ export class RoomBuilder {
             for (let i = 0; i < count; i++) {
                 let leaf = new THREE.Mesh(leafGeometry, leafMaterial);
                 let pos = positions[i];
-                leaf.position.set(pos.x, pos.y, pos.z);  // Set positions for each leaf
-                leaf.rotation.set(pos.rotation.x, pos.rotation.y, pos.rotation.z);  // Set rotation for each leaf
+                leaf.position.set(pos.x, pos.y, pos.z); 
+                leaf.rotation.set(pos.rotation.x, pos.rotation.y, pos.rotation.z); 
                 leaves.add(leaf);
             }
             return leaves;
@@ -608,7 +616,6 @@ export class RoomBuilder {
         plant.add(leaves);
 
         plant.position.set(-1.8, 0, -4.2);
-    
         this.setShadowsForGroup(plant);
 
         this.app.scene.add(plant);
@@ -631,20 +638,14 @@ export class RoomBuilder {
         let doorPanel = new THREE.Mesh(doorGeometry, doorMaterial);
         doorPanel.position.set(0, 1.25, 0);  
     
-        // ------ Trim  ------ //
-        // let trimMaterial = new THREE.MeshPhongMaterial({ color: "#d2b48c", specular: "#555555", shininess: 50 });
-        // let trimGeometry = new THREE.BoxGeometry(0.15, 0.2, 1.2);  
-        // let bottomTrim = new THREE.Mesh(trimGeometry, trimMaterial);
-        // bottomTrim.position.set(0, 0.1, 0);  
     
         // ------ Doorknob  ------ //
         let knobMaterial = new THREE.MeshStandardMaterial({ color: "#FFD700", metalness: 1, roughness: 0.2 });
-        let knobGeometry = new THREE.SphereGeometry(0.08, 32, 32);  //TODO: make a better door knob
+        let knobGeometry = new THREE.SphereGeometry(0.08, 32, 32);
         let knob = new THREE.Mesh(knobGeometry, knobMaterial);
         knob.position.set(0, 1, 0.5);  
     
         door.add(doorPanel);
-        // door.add(bottomTrim);
         door.add(knob);
 
         door.position.set(2.6, 0, -4.95);  
@@ -675,7 +676,6 @@ export class RoomBuilder {
     createPainting(x, y, z) {
         let paintingGroup = new THREE.Group();
     
-        // Initialize size variables
         const frameThickness = 0.1;
         const frameHeight = 1.2;
         const frameWidth = 1.2;
@@ -696,7 +696,6 @@ export class RoomBuilder {
         let frameGeometry = new THREE.BoxGeometry(frameThickness, frameHeight, frameWidth);  
         let paintingGeometry = new THREE.BoxGeometry(paintingThickness, paintingHeight, paintingWidth);  
         
-        // Apply the correct texture to the painting based on its position
         paintingMaterial.map = (x === -2.7 && z === -4.9) ? paintingTexture1 : paintingTexture2;
     
         // Frame mesh
@@ -745,7 +744,7 @@ export class RoomBuilder {
      * builds a landscape in a "window" on another wall
      * and adds it to the scene with the correct position and rotation
      */
-    buildWindowLandscape() {
+    buildWindow() {
         let windowGroup = new THREE.Group();
 
         // Initialize size variables
@@ -820,7 +819,7 @@ export class RoomBuilder {
 
         // Spotlight setup
         const spotlight = new THREE.SpotLight(0xffffff, 20);
-        spotlight.position.set(-3.95, 6.25, 3); // Positioned above and slightly forward
+        spotlight.position.set(-3.95, 6.25, 3);
         spotlight.angle = Math.PI / 6;
         spotlight.penumbra = 0.2;
         spotlight.decay = 2;
@@ -986,7 +985,7 @@ export class RoomBuilder {
 
 
         this.buildHalfJar_1(jarMaterial);  
-        //this.buildHalfJar_2(jarMaterial);   
+        this.buildHalfJar_2(jarMaterial);   
     }
 
     buildHalfJar_1(jarMaterial) {
@@ -1029,59 +1028,61 @@ export class RoomBuilder {
         mesh.position.set(-4.7, 2.2, -0.90);  
         mesh.scale.set(0.2, 0.2, 0.2);    
         this.app.scene.add(mesh);
-        let mesh2 = mesh.clone();
-        mesh2.rotation.y = Math.PI;
-        mesh2.position.set(-4.7, 2.2, -0.70);
-        this.app.scene.add(mesh2);
+        // let mesh2 = mesh.clone();
+        // mesh2.rotation.y = Math.PI;
+        // mesh2.position.set(-4.7, 2.2, -0.70);
+        // this.app.scene.add(mesh2);
     }
 
-    // buildHalfJar_2(jarMaterial) { // TODO: obsoleto?
+    buildHalfJar_2(jarMaterial) { // TODO: obsoleto?
     
-    //     const controlPoints = [
-    //         // U = 0 (base do jarro)
-    //         [
-    //             [0, 0, 0, 1],    
-    //             [0, 1, 0, 1],    
-    //             [0, 2, 0, 1],    
-    //             [0, 3, 0, 1]     
-    //         ],
-    //         // U = 1 (parte média)
-    //         [
-    //             [0.5, 0, 0.5, 1], 
-    //             [0.5, 1, 0.5, 1],  
-    //             [1, 2, 0.5, 1],  
-    //             [1, 3, 0.5, 1]   
-    //         ],
+        const controlPoints = [
+            // U = 0 (base do jarro)
+            [
+                [0, 0, 0, 1],    
+                [0, 1, 0, 1],    
+                [0, 2, 0, 1],    
+                [0, 3, 0, 1]     
+            ],
+            // U = 1 (parte média)
+            [
+                [0.5, 0, 0.5, 1], 
+                [0.5, 1, 0.5, 1],  
+                [1, 2, 0.5, 1],  
+                [1, 3, 0.5, 1]   
+            ],
 
-    //         [
-    //             [0, 0, 1, 1],  
-    //             [0, 1, 1, 1],  
-    //             [0, 2, 1, 1],  
-    //             [0, 3, 1, 1]   
-    //         ]
-    //     ];
+            [
+                [0, 0, 1, 1],  
+                [0, 1, 1, 1],  
+                [0, 2, 1, 1],  
+                [0, 3, 1, 1]   
+            ]
+        ];
 
-    //     const orderU = 2;  
-    //     const orderV = 3;  
-    //     const samplesU = this.samplesU; 
-    //     const samplesV = this.samplesV; 
+        const orderU = 2;  
+        const orderV = 3;  
+        const samplesU = this.samplesU; 
+        const samplesV = this.samplesV; 
 
-    //     const surfaceData = this.builder.build(
-    //         controlPoints, orderU, orderV, samplesU, samplesV, jarMaterial
-    //     );
+        const surfaceData = this.builder.build(
+            controlPoints, orderU, orderV, samplesU, samplesV, jarMaterial
+        );
     
-    //     const mesh = new THREE.Mesh(surfaceData, jarMaterial);
-    //     mesh.position.set(-4.7, 2.2, -0.85);  
-    //     mesh.scale.set(0.2, 0.2, 0.2);    
-    //     this.app.scene.add(mesh);
-    // }
+        const mesh = new THREE.Mesh(surfaceData, jarMaterial);
+        mesh.position.set(-4.7, 2.2, -0.85);  
+        mesh.scale.set(0.2, 0.2, 0.2);    
+        this.app.scene.add(mesh);
+    }
 
 
     buildFlowerCenter() {
         const geometry = new THREE.CircleGeometry(0.03, 32);  
         const material = new THREE.MeshBasicMaterial({ color: 0xffff00 , side: THREE.DoubleSide});  
         const circle = new THREE.Mesh(geometry, material);
-        circle.position.set(-4.55, 2.9, -0.82);  
+        circle.position.set(-4.55, 2.9, -0.82);
+        circle.castShadow = true;
+        circle.receiveShadow = true;
         this.app.scene.add(circle);
     }
 
@@ -1100,7 +1101,8 @@ export class RoomBuilder {
 
         for (let i = 0; i < numPetals; i++) {
             const petal = new THREE.Mesh(geometry, material);
-
+            petal.receiveShadow = true;
+            petal.castShadow = true;
             petal.scale.set(0.1, 0.1, 0.1);  
             
             const angle = (i / numPetals) * 2 * Math.PI; 
@@ -1129,6 +1131,8 @@ export class RoomBuilder {
         const stem = new THREE.Mesh(tubeGeometry, material);  
     
         stem.position.set(-4.7, 2.2, -0.82);  
+        stem.receiveShadow = true;
+        stem.castShadow = true;
         this.app.scene.add(stem);  
     }
     
