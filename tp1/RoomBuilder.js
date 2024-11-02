@@ -29,7 +29,6 @@ export class RoomBuilder {
         this.buildDoor();
         this.buildPaintings();
         this.buildWindow();
-        this.buildBeetleShape();
         this.buildSpiralSpring();
         this.buildNewspaper(-2.8, 1, -4.1);
         this.buildJar();
@@ -37,7 +36,7 @@ export class RoomBuilder {
         this.buildFloor(0,0,0, 10, 10);  // x,y,z, width, depth
         this.buildCurtains();
         this.buildCurtainRod(0,5.3,4.8,7.5,0.05);
-        this.buildBeetlePainting();
+        this.buildBeetlePainting(-4.95, 3.3, 3);
     }
     
     buildFloor(x,y,z, width, depth) {
@@ -786,9 +785,9 @@ export class RoomBuilder {
         this.app.scene.add(rectLight);
     }
 
-    buildBeetlePainting() {
+    buildBeetlePainting(x, y, z) {
         let paintingGroup = new THREE.Group();
-
+    
         // Initialize size variables
         const frameThickness = 0.1;
         const frameHeight = 2.5;
@@ -796,27 +795,26 @@ export class RoomBuilder {
         const paintingThickness = 0.05;
         const paintingHeight = 2.4;
         const paintingWidth = 1.9;
-
+    
         let paintingTexture = new THREE.TextureLoader().load('textures/beetle_painting.jpg');
-
+    
         let frameTexture = new THREE.TextureLoader().load('textures/wood_texture.jpeg');
         let frameMaterial = new THREE.MeshStandardMaterial({ color: "#D2B48C", roughness: 0.7, metalness: 0.2, map: frameTexture });
         let paintingMaterial = new THREE.MeshStandardMaterial({ map: paintingTexture });
-
+    
         let frameGeometry = new THREE.BoxGeometry(frameThickness, frameHeight, frameWidth);  
         let paintingGeometry = new THREE.BoxGeometry(paintingThickness, paintingHeight, paintingWidth);  
-
+    
         let frame = new THREE.Mesh(frameGeometry, frameMaterial);
         frame.position.set(0, 0, 0);
-
+    
         let painting = new THREE.Mesh(paintingGeometry, paintingMaterial);
         painting.position.set(frameThickness / 2, 0, 0);
-
+    
         paintingGroup.add(frame);
         paintingGroup.add(painting);
         
-        paintingGroup.position.set(-4.95, 3.3, 3); 
-
+    
         // Spotlight setup
         const spotlight = new THREE.SpotLight(0xffffff, 20);
         spotlight.position.set(-3.95, 6.25, 3);
@@ -824,62 +822,56 @@ export class RoomBuilder {
         spotlight.penumbra = 0.2;
         spotlight.decay = 2;
         spotlight.distance = 5;
-
+    
         spotlight.castShadow = true;
         spotlight.shadow.mapSize.width = 1024;
         spotlight.shadow.mapSize.height = 1024;
         spotlight.shadow.camera.near = 1;
         spotlight.shadow.camera.far = 5;
         spotlight.shadow.camera.fov = 30;
-        
-
+    
         // Targeting the spotlight at the painting
-        spotlight.target.position.set(-4.95, 3.3, 3);
+        spotlight.target.position.set(x, y, z);
         this.app.scene.add(spotlight.target);
         this.app.scene.add(spotlight);
-
+    
         this.setShadowsForGroup(paintingGroup);
+    
+        // function to create arcs
+        const buildArc = (radius, startAngle, endAngle, positionX, positionY, positionZ) => {
+            const material = new THREE.MeshBasicMaterial({ color: 0x000000 });
+            
+            const curve = new THREE.ArcCurve(0, 0, radius, startAngle, endAngle, false);
+            const points = curve.getPoints(50);
+            
+            const wheel3DCurve = new THREE.CatmullRomCurve3(
+                points.map(p => new THREE.Vector3(p.x, p.y, 0))
+            );
+            
+            const tubeGeometry = new THREE.TubeGeometry(wheel3DCurve, 64, 0.05, 8, false);
+            
+            const mesh = new THREE.Mesh(tubeGeometry, material);
+            
+            mesh.position.set(positionX, positionY, positionZ);
+            mesh.rotation.set(0, Math.PI / 2, 0);
+            mesh.castShadow = true;
+            mesh.receiveShadow = true;
+    
+            return mesh; 
+        };
 
-        // Adding the painting group to the scene
+        paintingGroup.add(buildArc(0.3, 0, Math.PI, 0.05, -0.3, -0.5)); 
+        paintingGroup.add(buildArc(0.3, 0, Math.PI, 0.05, -0.3, 0.5));  
+        paintingGroup.add(buildArc(0.8, 0, Math.PI / 2, 0.05, -0.3, 0));
+        paintingGroup.add(buildArc(0.4, Math.PI / 2, Math.PI, 0.05, 0.1, 0)); 
+        paintingGroup.add(buildArc(0.4, Math.PI / 2, Math.PI, 0.05, -0.3, 0.4)); 
+
+
+        paintingGroup.position.set(x, y, z);
         this.app.scene.add(paintingGroup);
-
-        return paintingGroup;
+    
     }
     
-    
-    buildArc(radius, startAngle, endAngle, positionX, positionY, positionZ) {
-        const material = new THREE.MeshBasicMaterial({ color: 0x000000 });
-        
-        const curve = new THREE.ArcCurve(0, 0, radius, startAngle, endAngle, false);
-        const points = curve.getPoints(50);
-        
-        const wheel3DCurve = new THREE.CatmullRomCurve3(
-            points.map(p => new THREE.Vector3(p.x, p.y, 0))
-        );
-        
-        const tubeGeometry = new THREE.TubeGeometry(wheel3DCurve, 64, 0.05, 8, false);
-        
-        const mesh = new THREE.Mesh(tubeGeometry, material);
-        
-        mesh.position.set(positionX, positionY, positionZ);
-    
-        mesh.rotation.set(0, Math.PI / 2, 0);
-        mesh.castShadow = true;
-        mesh.receiveShadow = true;
-
-        this.app.scene.add(mesh);
-    }
-    
-
-    buildBeetleShape() {
-        const material = new THREE.MeshBasicMaterial({ color: 0x000000});
-
-        this.buildArc(0.3, 0, Math.PI, -4.9, 3, 2.5); 
-        this.buildArc(0.3, 0, Math.PI, -4.9, 3, 3.5);  
-        this.buildArc(0.8, 0, Math.PI/2, -4.9, 3, 3);
-        this.buildArc(0.4, Math.PI/2, Math.PI, -4.9, 3.4, 3); 
-        this.buildArc(0.4, Math.PI/2, Math.PI, -4.9, 3, 3.4); 
-    }
 
 
     buildSpiralSpring() {
