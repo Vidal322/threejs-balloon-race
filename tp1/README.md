@@ -1,6 +1,6 @@
 # SGI 2024/2025 - TP1
 
-## Group: T05G09
+## Group T05G09
 
 | Name             | Number    | E-Mail             |
 | ---------------- | --------- | ------------------ |
@@ -48,6 +48,12 @@ To enrich the final scene, we expanded on the initial requirements by adding fur
 - additional lights positioned to highlight paintings and key objects
 
 These carefully crafted features brought our scene to life, making it both realistic and engaging. This project challenged our technical skills and let us tap into our creativity, resulting in a cohesive, immersive space that goes beyond the initial requirements.
+
+![Screenshot](screenshots/screenshot_1.jpg)
+![Screenshot](screenshots/screenshot_2.jpg)
+![Screenshot](screenshots/screenshot_3.jpg)
+![Screenshot](screenshots/screenshot_4.jpg)
+
 
 ## Observations
 
