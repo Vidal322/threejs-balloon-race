@@ -57,25 +57,17 @@ The `RectAreaLight` class in Three.js is used to create a rectangular area light
 
 ## Textures
 
-Comment on the change in colors of the image on the plane... the "mixing" of the material color with the texture colors seems to be evident!
+The change in color of the image on the plane highlights the interaction between the material color and the texture colors. When the material color is set to red, the texture appears to blend with this red tone. This effect occurs because the diffuse color influences how the mesh displays the material's appearance.
 
-When the color of the material is changed to red we observe that the colors of the texture blend with the red tone, 
-this is because the the diffuse color influences how the the mesh reflects appearance of the material.
+In contrast, when switching to Alternative 2, the color defined in `this.diffusePlaneColor` is no longer applied. This means that the material color does not mix with the texture, and the texture's colors are displayed in their original hues, without any overlay from a diffuse color. This behavior occurs because `MeshLambertMaterial` is specifically designed to display the texture as it is.
 
-Switching to Alternative 2, the color defined in this.diffusePlaneColor is no longer applied,
- meaning the material color doesn't mix with the texture. Instead, the texture's colors display with their original
-hues, unaffected by any overlay of a diffuse color. This is because MeshLambertMaterial is specifically designed to
-display the texture as it is.
-
-
-
+----
 
 Initial Observations:
 
 1. Does the texture image appear entirely on the plane?
 
-With the initiaç settings, the texture image appears on the entire plane, repetaing itself
-as long as it fits inside the plane. This is because of the RepeatWrapping mode.
+With the initial settings, the texture image appears across the entire plane, repeating itself as long as it fits within the plane. This behavior occurs due to the `RepeatWrapping` mode.
 
 2. Does the original length/width ratio of the texture in the image appear to be maintained?
 
@@ -83,27 +75,31 @@ Yes, the texture mainting its original length-to-width ratio according to the li
 ```js
     let planeTextureRepeatV = planeTextureRepeatU * planeUVRate * planeTextureUVRate;
 ```
-Effect of Changing planeSizeV to 3:
-When we reduce planeSizeV from 7 to 3, the plane itself becomes shorter along the vertical (V) direction,
-reducing its height. However, since planeTextureRepeatV is dynamically calculated to maintain the texture's
-aspect ratio, the texture still appears with its original proportions across the shorter plane,
-though it occupies less physical area in the V direction due to the reduced plane size.
 
-Setting planeSizeV back to 7 and Changing planeTextureRepeatU to 2.5:
-Texture Repeat in Both Directions:
-By setting planeTextureRepeatU to 2.5, the texture repeats 2.5 times horizontally across the plane. 
-The calculation for planeTextureRepeatV still ensures that the texture's aspect ratio remains intact, 
-so the texture now repeats multiple times both horizontally and vertically, but without distortion. 
+----
 
-Changing wrapS and wrapT to ClampToEdgeWrapping:
-With ClampToEdgeWrapping, the texture stretches to the edges of the UV coordinates and stops,
+Effect of Changing `planeSizeV` to 3:
+
+When we reduce planeSizeV from 7 to 3, the plane becomes shorter in the vertical (V) direction, effectively reducing its height. However, since `planeTextureRepeatV` is dynamically calculated to maintain the texture's aspect ratio, the texture still appears with its original proportions across the shortened plane. Despite this, it covers a smaller physical area in the V direction due to the reduced size of the plane.
+
+Setting `planeSizeV` back to 7 and Changing `planeTextureRepeatU` to 2.5:
+
+- Texture Repeat in Both Directions:
+
+By setting `planeTextureRepeatU` to 2.5, the texture repeats 2.5 times horizontally across the plane. The calculation for `planeTextureRepeatV` still ensures that the texture's aspect ratio is maintained, so the texture repeats multiple times both horizontally and vertically without any distortion.
+
+- Changing wrapS and wrapT to ClampToEdgeWrapping:
+
+With `ClampToEdgeWrapping`, the texture stretches to the edges of the UV coordinates and stops,
 with the outer edges of the texture clamped to the edges of the plane.
 
-Changing wrapS and wrapT to MirroredRepeatWrapping:
-Using MirroredRepeatWrapping, the texture repeats itself, however each reapeat is mirrored from the previous one.
+- Changing wrapS and wrapT to MirroredRepeatWrapping:
 
+With `MirroredRepeatWrapping`, the texture repeats itself, but each repetition is mirrored relative to the previous one.
 
-Effect of Texture Rotation (rotation = 30 * Math.PI / 180):
+----
+
+Effect of Texture Rotation (`rotation = 30 * Math.PI / 180`):
 
 Setting the texture rotation to 30 * Math.PI / 180 (which is 30 degrees) rotates the texture around the UV origin. 
 This rotation results in the texture appearing tilted on the plane, with all its texels rotated by 30 degrees. 
