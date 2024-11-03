@@ -112,3 +112,5 @@ Rotation About a Different Point:
 
 Setting the center of rotation of the texture to the center of the texture image, can create a more balanced 
 rotation effect, where the texture spins around its center instead of the bottom left corner.
+
+----
