@@ -38,8 +38,7 @@ export class RoomBuilder {
         this.buildJar(-4.7, 2.2, -0.90); // x,y,z
         this.buildFlower(-4.70, 2.2, -0.82); // x,y,z 
         this.buildFloor(0,0,0, 10, 10);  // x,y,z, width, depth
-        this.buildCurtains();
-        this.buildCurtainRod(0,5.3,4.8,7.5,0.05); // x,y,z, width, depth
+        this.buildCurtains(-0.1, 0.2, 4.75); //x,y,z   
         this.buildBeetlePainting(-4.95, 3.3, 3);  // x,y,z
     }
     
@@ -836,7 +835,7 @@ export class RoomBuilder {
         this.setShadowsForGroup(paintingGroup);
     
         // function to create arcs
-        const buildArc = (radius, startAngle, endAngle, positionX, positionY, positionZ) => {
+        const createArc = (radius, startAngle, endAngle, positionX, positionY, positionZ) => {
             const material = new THREE.MeshBasicMaterial({ color: 0x000000 });
             
             const curve = new THREE.ArcCurve(0, 0, radius, startAngle, endAngle, false);
@@ -858,11 +857,11 @@ export class RoomBuilder {
             return mesh; 
         };
 
-        paintingGroup.add(buildArc(0.3, 0, Math.PI, 0.05, -0.3, -0.5)); 
-        paintingGroup.add(buildArc(0.3, 0, Math.PI, 0.05, -0.3, 0.5));  
-        paintingGroup.add(buildArc(0.8, 0, Math.PI / 2, 0.05, -0.3, 0));
-        paintingGroup.add(buildArc(0.4, Math.PI / 2, Math.PI, 0.05, 0.1, 0)); 
-        paintingGroup.add(buildArc(0.4, Math.PI / 2, Math.PI, 0.05, -0.3, 0.4)); 
+        paintingGroup.add(createArc(0.3, 0, Math.PI, 0.05, -0.3, -0.5)); 
+        paintingGroup.add(createArc(0.3, 0, Math.PI, 0.05, -0.3, 0.5));  
+        paintingGroup.add(createArc(0.8, 0, Math.PI / 2, 0.05, -0.3, 0));
+        paintingGroup.add(createArc(0.4, Math.PI / 2, Math.PI, 0.05, 0.1, 0)); 
+        paintingGroup.add(createArc(0.4, Math.PI / 2, Math.PI, 0.05, -0.3, 0.4)); 
 
 
         paintingGroup.position.set(x, y, z);
@@ -1198,7 +1197,10 @@ export class RoomBuilder {
         this.app.scene.add(flower);
     }
 
-    buildCurtains() {
+    // builds and adds to the scene a rod to support the curtains and 2 sets of curtains spaced out spacing units
+    // centered at position x,y,z
+    buildCurtains(x,y,z, spacing = 3.8, rotation = 0) {
+        const curtains = new THREE.Group();
         // Definir a textura e o material fora do createCurtain
         const curtainsTexture = new THREE.TextureLoader().load('textures/curtains.jpg'); 
         curtainsTexture.wrapS = curtainsTexture.wrapT = THREE.RepeatWrapping;
@@ -1213,20 +1215,40 @@ export class RoomBuilder {
             depthWrite: false,
             blending: THREE.NormalBlending 
         });
-    
-        this.createCurtain(-2, 0.2, 4.75, 1, 0, curtainsMaterial);
-        this.createCurtain(-2.4, 0.2, 4.75, 1, 0, curtainsMaterial);
-        this.createCurtain(-2.8, 0.2, 4.75, 1, 0, curtainsMaterial);
-        this.createCurtain(-3.2, 0.2, 4.75, 1, 0, curtainsMaterial);
-        this.createCurtain(-3.6, 0.2, 4.75, 1, 0, curtainsMaterial);
-        this.createCurtain(1.7, 0.2, 4.75, 1, 0, curtainsMaterial);
-        this.createCurtain(2.1, 0.2, 4.75, 1, 0, curtainsMaterial);
-        this.createCurtain(2.5, 0.2, 4.75, 1, 0, curtainsMaterial);
-        this.createCurtain(2.9, 0.2, 4.75, 1, 0, curtainsMaterial);
-        this.createCurtain(3.3, 0.2, 4.75, 1, 0, curtainsMaterial);
+        
+        const curtain1 = new THREE.Group();
+        const curtain2 = new THREE.Group();
+
+        for (let i = x - spacing / 2; i >= x - spacing/2 - 1.6; i -= 0.4) {
+            const curtainPiece = this.createCurtain(i, 0, 0, 1, curtainsMaterial);
+            curtain1.add(curtainPiece);
+        }
+
+        for (let i = x + spacing / 2; i <= x + spacing/ 2 + 1.6; i += 0.4)  {
+            const curtainPiece = this.createCurtain(i, 0, 0, 1, curtainsMaterial);
+            curtain2.add(curtainPiece);
+        }
+
+        this.setShadowsForGroup(curtain1);
+        this.setShadowsForGroup(curtain2);
+
+        const rod = this.createCurtainRod(0, 5.1, 0, 7.5,0.05); // x,y,z, width, depth
+
+        curtains.add(rod);
+        curtains.add(curtain1);
+        curtains.add(curtain2);
+
+        curtains.position.set(x,y,z);
+        curtains.rotation.y = rotation;
+        this.setShadowsForGroup(curtains);
+
+        this.app.scene.add(curtains);
+
+
+
     }
     
-    createCurtain(x, y, z, scale = 1, rotationY = 0, material) {
+    createCurtain(x, y, z, scale = 1, material) {
         const controlPoints = [
             // U = 0 (base do jarro)
             [
@@ -1273,11 +1295,11 @@ export class RoomBuilder {
         const curtainMesh = new THREE.Mesh(surfaceData, material);
         curtainMesh.position.set(x, y, z);
         curtainMesh.scale.set(scale, scale, scale);
-        curtainMesh.rotation.y = rotationY;
-        this.app.scene.add(curtainMesh);
+
+        return curtainMesh
     }
 
-    buildCurtainRod(x, y, z, length = 5, radius = 0.05) {
+    createCurtainRod(x, y, z, length = 5, radius = 0.05) {
 
         const woodTexture = this.woodTexture;
         const material = new THREE.MeshPhongMaterial({ 
@@ -1293,7 +1315,7 @@ export class RoomBuilder {
         rod.rotation.z = Math.PI / 2;
         rod.position.set(x, y, z);
 
-        this.app.scene.add(rod);
+        return rod;
     }
 
 
