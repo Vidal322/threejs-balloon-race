@@ -36,7 +36,7 @@ export class RoomBuilder {
         this.buildSpiralSpring(-1, 1.15, -0.6); // x,y,z
         this.buildNewspaper(-2.8, 1, -4.1); // x,y,z
         this.buildJar(-4.7, 2.2, -0.90); // x,y,z
-        this.buildFlower();
+        this.buildFlower(-4.70, 2.2, -0.82); // x,y,z 
         this.buildFloor(0,0,0, 10, 10);  // x,y,z, width, depth
         this.buildCurtains();
         this.buildCurtainRod(0,5.3,4.8,7.5,0.05); // x,y,z, width, depth
@@ -49,7 +49,7 @@ export class RoomBuilder {
             specular: "#777777", shininess: 10, map: floorTexture});
 
         let floor = new THREE.PlaneGeometry( width, depth );
-        let floorMesh = new THREE.Mesh( floor, floorMaterial );
+        let floorMesh = new THREE.Mesh(floor, floorMaterial );
         floorMesh.rotation.x = -Math.PI / 2;
         floorMesh.position.set(x,y,z);
         floorMesh.receiveShadow = true;
@@ -63,10 +63,10 @@ export class RoomBuilder {
      */
     buildWalls(x,y,z, width, height) {
         let wallTexture = new THREE.TextureLoader().load('textures/wall_texture.png');
-        let wallMaterial = new THREE.MeshPhongMaterial({ color: 0xf5f5f5, specular: 0x777777, shininess: 30, map: wallTexture });
+        let wallMaterial = new THREE.MeshPhongMaterial({ color: "#f5f5f5", specular: 0x777777, shininess: 30, map: wallTexture });
 
         let wallTexture1 = new THREE.TextureLoader().load('textures/wall1.jpg');
-        let wallMaterial1 = new THREE.MeshPhongMaterial({ color: 0xf5f5f5, specular: 0x777777, shininess: 30, map: wallTexture1 });
+        let wallMaterial1 = new THREE.MeshPhongMaterial({ color: "#f5f5f5", specular: 0x777777, shininess: 30, map: wallTexture1 });
     
         this.walls = new THREE.Group();
     
@@ -332,7 +332,7 @@ export class RoomBuilder {
 
         let rugTexture = new THREE.TextureLoader().load("textures/carpet.jpg");
         let rugMaterial = new THREE.MeshPhongMaterial({ 
-            color: "#0xf5f5f5",  
+            color: "#f5f5f5",  
             specular: "#AAAAAA", 
             shininess: 10,
             map: rugTexture
@@ -1020,105 +1020,116 @@ export class RoomBuilder {
         this.app.scene.add(jarGroup);
     }
 
-    buildHalfJar_1(jarMaterial) {
+    // Estas 2 funções estão comentadas porque no enunciado pede para construir um jarro
+    // com 2 metades, não percebemos se era suposto criar 2 estruturas separadas, mas como 
+    // são identicas e simplificava o código optámos por clonar a primeira metade e rodá-la
+    // para usar o código abaixo seria apenas necessário chamar os 2 buildHalfJar no buildJar 
+
+    // buildHalfJar_1(jarMaterial) {
 
         
-        const controlPoints = [
-            // U = 0 (base do jarro)
-            [
-                [0, 0, 0, 1],    
-                [0, 1, 0, 1],    
-                [0, 2, 0, 1],    
-                [0, 3, 0, 1]     
-            ],
-            // U = 1 (parte média)
-            [
-                [-0.5, 0, 0.5, 1],  
-                [-0.5, 1, 0.5, 1],  
-                [-1, 2, 0.5, 1],  
-                [-1, 3, 0.5, 1]   
-            ],
+    //     const controlPoints = [
+    //         // U = 0 (base do jarro)
+    //         [
+    //             [0, 0, 0, 1],    
+    //             [0, 1, 0, 1],    
+    //             [0, 2, 0, 1],    
+    //             [0, 3, 0, 1]     
+    //         ],
+    //         // U = 1 (parte média)
+    //         [
+    //             [-0.5, 0, 0.5, 1],  
+    //             [-0.5, 1, 0.5, 1],  
+    //             [-1, 2, 0.5, 1],  
+    //             [-1, 3, 0.5, 1]   
+    //         ],
 
-            [
-                [0, 0, 1, 1],  
-                [0, 1, 1, 1],  
-                [0, 2, 1, 1],  
-                [0, 3, 1, 1]   
-            ]
-        ];
+    //         [
+    //             [0, 0, 1, 1],  
+    //             [0, 1, 1, 1],  
+    //             [0, 2, 1, 1],  
+    //             [0, 3, 1, 1]   
+    //         ]
+    //     ];
 
-        const orderU = 2;  
-        const orderV = 3;  
-        const samplesU = this.samplesU; 
-        const samplesV = this.samplesV; 
+    //     const orderU = 2;  
+    //     const orderV = 3;  
+    //     const samplesU = this.samplesU; 
+    //     const samplesV = this.samplesV; 
 
-        const surfaceData = this.builder.build(
-            controlPoints, orderU, orderV, samplesU, samplesV, jarMaterial
-        );
+    //     const surfaceData = this.builder.build(
+    //         controlPoints, orderU, orderV, samplesU, samplesV, jarMaterial
+    //     );
     
-        const mesh = new THREE.Mesh(surfaceData, jarMaterial);
-        mesh.position.set(-4.7, 2.2, -0.90);  
-        mesh.scale.set(0.2, 0.2, 0.2);    
-        this.app.scene.add(mesh);
-        let mesh2 = mesh.clone();
-        mesh2.rotation.y = Math.PI;
-        mesh2.position.set(-4.7, 2.2, -0.70);
-        this.app.scene.add(mesh2);
-    }
+    //     const mesh = new THREE.Mesh(surfaceData, jarMaterial);
+    //     mesh.position.set(-4.7, 2.2, -0.90);  
+    //     mesh.scale.set(0.2, 0.2, 0.2);    
+    //     this.app.scene.add(mesh);
+    //     let mesh2 = mesh.clone();
+    //     mesh2.rotation.y = Math.PI;
+    //     mesh2.position.set(-4.7, 2.2, -0.70);
+    //     this.app.scene.add(mesh2);
+    // }
 
-    buildHalfJar_2(jarMaterial) { // TODO: obsoleto?
+    // buildHalfJar_2(jarMaterial) { // TODO: obsoleto?
     
-        const controlPoints = [
-            // U = 0 (base do jarro)
-            [
-                [0, 0, 0, 1],    
-                [0, 1, 0, 1],    
-                [0, 2, 0, 1],    
-                [0, 3, 0, 1]     
-            ],
-            // U = 1 (parte média)
-            [
-                [0.5, 0, 0.5, 1], 
-                [0.5, 1, 0.5, 1],  
-                [1, 2, 0.5, 1],  
-                [1, 3, 0.5, 1]   
-            ],
+    //     const controlPoints = [
+    //         // U = 0 (base do jarro)
+    //         [
+    //             [0, 0, 0, 1],    
+    //             [0, 1, 0, 1],    
+    //             [0, 2, 0, 1],    
+    //             [0, 3, 0, 1]     
+    //         ],
+    //         // U = 1 (parte média)
+    //         [
+    //             [0.5, 0, 0.5, 1], 
+    //             [0.5, 1, 0.5, 1],  
+    //             [1, 2, 0.5, 1],  
+    //             [1, 3, 0.5, 1]   
+    //         ],
 
-            [
-                [0, 0, 1, 1],  
-                [0, 1, 1, 1],  
-                [0, 2, 1, 1],  
-                [0, 3, 1, 1]   
-            ]
-        ];
+    //         [
+    //             [0, 0, 1, 1],  
+    //             [0, 1, 1, 1],  
+    //             [0, 2, 1, 1],  
+    //             [0, 3, 1, 1]   
+    //         ]
+    //     ];
 
-        const orderU = 2;  
-        const orderV = 3;  
-        const samplesU = this.samplesU; 
-        const samplesV = this.samplesV; 
+    //     const orderU = 2;  
+    //     const orderV = 3;  
+    //     const samplesU = this.samplesU; 
+    //     const samplesV = this.samplesV; 
 
-        const surfaceData = this.builder.build(
-            controlPoints, orderU, orderV, samplesU, samplesV, jarMaterial
-        );
+    //     const surfaceData = this.builder.build(
+    //         controlPoints, orderU, orderV, samplesU, samplesV, jarMaterial
+    //     );
     
-        const mesh = new THREE.Mesh(surfaceData, jarMaterial);
-        mesh.position.set(-4.7, 2.2, -0.85);  
-        mesh.scale.set(0.2, 0.2, 0.2);    
-        this.app.scene.add(mesh);
-    }
+    //     const mesh = new THREE.Mesh(surfaceData, jarMaterial);
+    //     mesh.position.set(-4.7, 2.2, -0.85);  
+    //     mesh.scale.set(0.2, 0.2, 0.2);    
+    //     this.app.scene.add(mesh);
+    // }
 
-
-    buildFlowerCenter() {
+    // Auxiliar function to buildFlower, creates and returns the mesh for the center at a given position
+    buildFlowerCenter(x,y,z) {
         const geometry = new THREE.CircleGeometry(0.03, 32);  
         const material = new THREE.MeshBasicMaterial({ color: 0xffff00 , side: THREE.DoubleSide});  
         const circle = new THREE.Mesh(geometry, material);
-        circle.position.set(-4.55, 2.9, -0.82);
-        circle.castShadow = true;
-        circle.receiveShadow = true;
-        this.app.scene.add(circle);
-    }
+        circle.position.set(x,y,z);
+        // circle.castShadow = true;
+        // circle.receiveShadow = true;
+        //this.app.scene.add(circle);
 
-    buildPetals() {
+        return circle;
+    }
+ 
+    // Auxiliar function to buildFlower, creates and returns the mesh for the petals at a given position
+    createPetals(x,y,z) {
+
+        const petals = new THREE.Group();
+
         const material = new THREE.MeshBasicMaterial({ color: 0xff0000, side: THREE.DoubleSide });  // Cor vermelha para as pétalas
         const petalShape = new THREE.Shape();
         
@@ -1133,23 +1144,24 @@ export class RoomBuilder {
 
         for (let i = 0; i < numPetals; i++) {
             const petal = new THREE.Mesh(geometry, material);
-            petal.receiveShadow = true;
-            petal.castShadow = true;
+
             petal.scale.set(0.1, 0.1, 0.1);  
             
             const angle = (i / numPetals) * 2 * Math.PI; 
-            const x = Math.cos(angle) * radius;  
-            const y = Math.sin(angle) * radius; 
+            const xOffset = Math.cos(angle) * radius;  
+            const yOffset = Math.sin(angle) * radius; 
             
-            petal.position.set(-4.55 + x, 2.9 + y, -0.82);  
+            petal.position.set(x + xOffset, y + yOffset, z);  
             petal.rotation.z = angle + Math.PI / 2;  
             
-            this.app.scene.add(petal);  
+            petals.add(petal);
         }
+
+        return petals
     }
     
-
-    buildStem() {
+    // Auxiliar function to buildFlower, creates and returns the mesh for the stem at a given position
+    createStem(x,y,z) {
         const material = new THREE.MeshBasicMaterial({ color: 0x008000 });  
     
         const curve = new THREE.CatmullRomCurve3([
@@ -1162,17 +1174,29 @@ export class RoomBuilder {
     
         const stem = new THREE.Mesh(tubeGeometry, material);  
     
-        stem.position.set(-4.7, 2.2, -0.82);  
-        stem.receiveShadow = true;
-        stem.castShadow = true;
-        this.app.scene.add(stem);  
+        stem.position.set(x,y,z);  
+
+        //this.app.scene.add(stem);
+
+        return stem;
+
     }
     
-    
-    buildFlower() {
-        this.buildFlowerCenter();  
-        this.buildPetals();        
-        this.buildStem();         
+    // builds and adds a flower with its stem centered at x,y,z
+    buildFlower(x,y,z) {
+        let flower = new THREE.Group();
+        let center = this.buildFlowerCenter(0.15,0.7,0);  
+        let petals = this.createPetals(0.15,0.7,0);        
+        let stem =  this.createStem(0, 0, 0);         
+
+        flower.add(center);
+        flower.add(petals);
+        flower.add(stem);
+        this.setShadowsForGroup(flower);
+        flower.position.set(x,y,z);
+        flower.rotation.y = Math.PI / 2;
+
+        this.app.scene.add(flower);
     }
 
     buildCurtains() {
