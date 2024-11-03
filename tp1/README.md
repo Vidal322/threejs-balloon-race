@@ -101,12 +101,11 @@ With `MirroredRepeatWrapping`, the texture repeats itself, but each repetition i
 
 Effect of Texture Rotation (`rotation = 30 * Math.PI / 180`):
 
-Setting the texture rotation to 30 * Math.PI / 180 (which is 30 degrees) rotates the texture around the UV origin. 
-This rotation results in the texture appearing tilted on the plane, with all its texels rotated by 30 degrees. 
+Setting the texture rotation to `30 * Math.PI / 180` (30 degrees) rotates the texture around the UV origin, resulting in a tilted appearance on the plane, where all texels are rotated by 30 degrees. Adjusting the rotation angle further tilts the texture by the specified amount.
+ 
+At 90 degrees, the texture is perpendicular to its original orientation and, at 180 degrees, the texture appears inverted.
 
-Changing the rotation angle further, tilts the texture by that amount. 
-At 90 degrees, the texture is prependicular to its original position and at 180 it is inverted.
-Each rotation changes how the texture pattern aligns with the plane's geometry.
+Each change in rotation alters how the texture pattern aligns with the plane's geometry.
 
 Rotation About a Different Point:
 
