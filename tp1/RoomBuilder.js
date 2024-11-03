@@ -429,7 +429,6 @@ export class RoomBuilder {
         const createShelf = (yPosition) => {
             const shelf = new THREE.Mesh(shelfGeometry, shelfMaterial);
             shelf.position.set(-4.7, yPosition, 0);
-            shelf.receiveShadow = true;  // Allow shelves to receive shadows
             return shelf;
         };
     
@@ -440,6 +439,8 @@ export class RoomBuilder {
         shelves.add(shelf1);
         shelves.add(shelf2);
         shelves.add(shelf3);
+
+        this.setShadowsForGroup(shelves);
     
         this.app.scene.add(shelves);
     
@@ -456,7 +457,6 @@ export class RoomBuilder {
                 const sphere = new THREE.Mesh(sphereGeometry, sphereMaterial);
                 const pos = positions[i];
                 sphere.position.set(pos.x, pos.y, pos.z);
-                sphere.castShadow = true; 
                 spheres.add(sphere);
             }
             this.app.scene.add(spheres);
@@ -469,9 +469,9 @@ export class RoomBuilder {
         
             const bookMaterials = [
                 new THREE.MeshPhongMaterial({ map: coverTexture }),
-                new THREE.MeshPhongMaterial({ color: 0xf2f2f2, specular: 0x000000, map: pageTexture }), 
-                new THREE.MeshPhongMaterial({ color: 0xf2f2f2, map: pageTexture }),  
-                new THREE.MeshPhongMaterial({ color: 0xf2f2f2, map: pageTexture }),
+                new THREE.MeshPhongMaterial({ color: "#f2f2f2", specular: "#000000", map: pageTexture }), 
+                new THREE.MeshPhongMaterial({ color: "#f2f2f2", map: pageTexture }),  
+                new THREE.MeshPhongMaterial({ color: "#f2f2f2", map: pageTexture }),
                 new THREE.MeshPhongMaterial({ map: coverTexture }), 
                 new THREE.MeshPhongMaterial({ map: coverTexture })   
             ];
@@ -484,8 +484,6 @@ export class RoomBuilder {
                 const pos = positions[i];
     
                 book.position.set(pos.x, pos.y, pos.z);
-                book.castShadow = true;
-                books.receiveShadow = true;
     
                 if (pos.rotation) {
                     book.rotation.set(pos.rotation.x, pos.rotation.y, pos.rotation.z);
@@ -506,7 +504,7 @@ export class RoomBuilder {
                 const box = new THREE.Mesh(boxGeometry, boxMaterial);
                 const pos = positions[i];
                 box.position.set(pos.x, pos.y, pos.z);
-                box.castShadow = true;  // Allow boxes to cast shadows
+
                 boxes.add(box);
             }
             this.app.scene.add(boxes);
