@@ -54,6 +54,7 @@ These carefully crafted features brought our scene to life, making it both reali
 ![Screenshot](screenshots/screenshot_3.jpg)
 ![Screenshot](screenshots/screenshot_4.jpg)
 
+----
 
 ## Observations
 
