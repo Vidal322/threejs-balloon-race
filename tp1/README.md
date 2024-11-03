@@ -54,6 +54,7 @@ These carefully crafted features brought our scene to life, making it both reali
 ![Screenshot](screenshots/screenshot_3.jpg)
 ![Screenshot](screenshots/screenshot_4.jpg)
 
+----
 
 ## Observations
 
@@ -95,7 +96,7 @@ This exercise was developed in the `lighting` branch. Observations and details c
 
 ### Textures
 
-The textures were explored in the `illumination/texture` branch, along with the light sources. For more, visit the branch [here](https://gitlab.up.pt/meic-sgi/sgi-2024-2025/t05/sgi-t05-g09/-/tree/illumination/textures/tp1).
+The textures were explored in the `illumination/textures` branch, along with the light sources. For more, visit the branch [here](https://gitlab.up.pt/meic-sgi/sgi-2024-2025/t05/sgi-t05-g09/-/tree/illumination/textures/tp1).
 
 ----
 
