@@ -56,7 +56,7 @@
             }
         }
 
-        processSceneData(sceneData) {
+        async processSceneData(sceneData) {
             // Recursive processing of scene data
             if (sceneData.globals === undefined) {
                 console.log("Recursing into subscene...");
@@ -73,8 +73,8 @@
             this.processFog(sceneData.fog);
         
             // Process textures
-            this.processTextures(sceneData.textures);
-        
+            await this.processTextures(sceneData.textures)
+                
             // Process materials
             this.processMaterials(sceneData.materials);
         
@@ -88,8 +88,20 @@
         
         processGlobals(globals) {
             if (!globals) return;
-            this.app.backgroundColor = new THREE.Color(globals.background.r, globals.background.g, globals.background.b);
-            this.app.ambientColor = new THREE.Color(globals.ambient.r, globals.ambient.g, globals.ambient.b);
+        
+            this.app.scene.background = new THREE.Color(
+                globals.background.r,
+                globals.background.g,
+                globals.background.b
+            );
+        
+            const ambientColor = new THREE.Color(
+                globals.ambient.r,
+                globals.ambient.g,
+                globals.ambient.b
+            );
+            const ambientLight = new THREE.AmbientLight(ambientColor, 1); 
+            this.app.scene.add(ambientLight);
         }
         
         processFog(fog) {
@@ -97,14 +109,38 @@
             this.app.scene.fog = new THREE.FogExp2(fog.color, fog.density);
         }
         
-        processTextures(textures) {
+        async processTextures(textures) {
             if (!textures) return;
+        
             this.textures = this.textures || {};
-            for (let textureKey in textures) {
-                let textureData = textures[textureKey];
-                this.textures[textureKey] = new THREE.TextureLoader().load(textureData.filepath);
+        
+            // A helper function to load a texture with a promise
+            const loadTexture = (filepath) => {
+                return new Promise((resolve, reject) => {
+                    const loader = new THREE.TextureLoader();
+                    loader.load(
+                        filepath,
+                        (texture) => resolve(texture), // On success
+                        undefined, // On progress (optional)
+                        (error) => reject(new Error(`Failed to load texture: ${filepath}`)) // On error
+                    );
+                });
+            };
+        
+            try {
+                const textureKeys = Object.keys(textures);
+                for (const textureKey of textureKeys) {
+                    const textureData = textures[textureKey];
+                    const texture = await loadTexture(textureData.filepath);
+                    this.textures[textureKey] = texture;
+                }
+        
+                console.log("All textures loaded");
+            } catch (error) {
+                console.error("Error loading textures:", error);
             }
         }
+        
         
         processMaterials(materials) {
             if (!materials) return;
@@ -115,7 +151,6 @@
                     color: new THREE.Color(materialData.color.r, materialData.color.g, materialData.color.b),
                     emissive: new THREE.Color(materialData.emissive.r, materialData.emissive.g, materialData.emissive.b),
                     roughness: 1 - materialData.shininess,
-                    metalness: 0.5,
                     opacity: materialData.opacity,
                     transparent: materialData.transparent || false,
                 });
@@ -217,17 +252,17 @@
                         const offsetY = (nodeData.xy1.y + nodeData.xy2.y) / 2;
                         geometry.translate(offsetX, offsetY, 0);
                     
-                        let rectangle = new THREE.Mesh(geometry, inheritedMaterial || new THREE.MeshStandardMaterial({ color: 0xCCCCCC, emissive: 0xFFFFFF}));
-                    
+                        let rectangle = new THREE.Mesh(geometry, inheritedMaterial)
+                        console.log(`texture used: ${inheritedMaterial.map}`)
+                        console.log(inheritedMaterial.map.image)
                         if (nodeData.transforms) {
                             for (let transform of nodeData.transforms) {
                                 this.applyTransform(rectangle, transform);
                             }
                         }
                     
-                        return rectangle; // Return the configured rectangle
+                        return rectangle; 
                 case "noderef":
-                    // Create a reference to another node in the scene graph
 
                     if (this.loadedNodes[nodeKey]) {
                         console.log("Returning cached node: " + nodeKey);
@@ -240,7 +275,7 @@
         
                 default:
                     console.warn(`Unknown node type: ${nodeData.type}`);
-                    return null; // Return null for unknown node types
+                    return null;
             }
         }
         
