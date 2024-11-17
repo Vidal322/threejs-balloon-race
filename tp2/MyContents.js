@@ -14,7 +14,6 @@
         constructor(app) {
             this.app = app;
             this.axis = null;
-
             this.reader = new MyFileReader(this.onSceneLoaded.bind(this));
             this.reader.open("scenes/demo/demo.json");
         }
@@ -31,11 +30,8 @@
                 this.materials = {};
                 this.textures = {};
                 this.cameras = {};
+                this.loadedNodes = {};
 
-                // const geometry = new THREE.PlaneGeometry(1, 1);
-                // const material = new THREE.MeshBasicMaterial({ color: 0x00ff00 });
-                // const cube = new THREE.Mesh(geometry, material);
-                // this.app.scene.add(cube);
             }
 
         }
@@ -61,31 +57,60 @@
         }
 
         processSceneData(sceneData) {
-
-            // Background color and ambient color
-            console.log("Processing Data");
+            // Recursive processing of scene data
             if (sceneData.globals === undefined) {
+                console.log("Recursing into subscene...");
                 this.processSceneData(sceneData.yasf);
                 return;
             }
-            this.app.backgroundColor = new THREE.Color(sceneData.globals.background.r, sceneData.globals.background.g, sceneData.globals.background.b);
-            this.app.ambientColor = new THREE.Color(sceneData.globals.ambient.r, sceneData.globals.ambient.g, sceneData.globals.ambient.b);
-
-            // Fog settings
-            const fog = sceneData.fog;
+        
+            console.log("Processing Data");
+        
+            // Process global settings
+            this.processGlobals(sceneData.globals);
+        
+            // Process fog settings
+            this.processFog(sceneData.fog);
+        
+            // Process textures
+            this.processTextures(sceneData.textures);
+        
+            // Process materials
+            this.processMaterials(sceneData.materials);
+        
+            // Process cameras
+            this.processCameras(sceneData.cameras);
+        
+            // Prcocess the root node
+            this.processNode(sceneData.graph[sceneData.graph.rootid], sceneData.graph, true, null, sceneData.graph.rootid);
+        }
+        
+        
+        processGlobals(globals) {
+            if (!globals) return;
+            this.app.backgroundColor = new THREE.Color(globals.background.r, globals.background.g, globals.background.b);
+            this.app.ambientColor = new THREE.Color(globals.ambient.r, globals.ambient.g, globals.ambient.b);
+        }
+        
+        processFog(fog) {
+            if (!fog) return;
             this.app.scene.fog = new THREE.FogExp2(fog.color, fog.density);
-
-            // Load textures
-            this.textures = {};
-            for (let textureKey in sceneData.textures) {
-                let textureData = sceneData.textures[textureKey];
+        }
+        
+        processTextures(textures) {
+            if (!textures) return;
+            this.textures = this.textures || {};
+            for (let textureKey in textures) {
+                let textureData = textures[textureKey];
                 this.textures[textureKey] = new THREE.TextureLoader().load(textureData.filepath);
             }
-
-            // Materials
-            this.materials = {};
-            for (let materialKey in sceneData.materials) {
-                let materialData = sceneData.materials[materialKey];
+        }
+        
+        processMaterials(materials) {
+            if (!materials) return;
+            this.materials = this.materials || {};
+            for (let materialKey in materials) {
+                let materialData = materials[materialKey];
                 let material = new THREE.MeshStandardMaterial({
                     color: new THREE.Color(materialData.color.r, materialData.color.g, materialData.color.b),
                     emissive: new THREE.Color(materialData.emissive.r, materialData.emissive.g, materialData.emissive.b),
@@ -94,26 +119,28 @@
                     opacity: materialData.opacity,
                     transparent: materialData.transparent || false,
                 });
-
+        
                 if (materialData.textureref) {
                     material.map = this.textures[materialData.textureref];
                 }
-
+        
                 this.materials[materialKey] = material;
             }
-
-            // Cameras
-            this.cameras = {};
-            for (let cameraKey in sceneData.cameras) {
-                let cameraData = sceneData.cameras[cameraKey];
+        }
+        
+        processCameras(cameras) {
+            if (!cameras) return;
+            this.cameras = this.cameras || {};
+            for (let cameraKey in cameras) {
+                let cameraData = cameras[cameraKey];
                 let camera;
-
+        
                 if (cameraData.type === "perspective") {
                     camera = new THREE.PerspectiveCamera(
                         cameraData.angle,
                         window.innerWidth / window.innerHeight,
-                        cameraData.near, 
-                        cameraData.far 
+                        cameraData.near,
+                        cameraData.far
                     );
                     camera.position.set(cameraData.location.x, cameraData.location.y, cameraData.location.z);
                 } else if (cameraData.type === "orthogonal") {
@@ -124,57 +151,103 @@
                     camera.position.set(cameraData.location.x, cameraData.location.y, cameraData.location.z);
                     camera.lookAt(new THREE.Vector3(cameraData.target.x, cameraData.target.y, cameraData.target.z));
                 }
-
+        
                 this.cameras[cameraKey] = camera;
             }
-
-            // Process scene graph and root node
-            this.processNode(sceneData.graph.scene);
         }
-
-        processNode(nodeData) {
-            if (nodeData.type === "node") {
-                let node = new THREE.Object3D();
-
-                // Apply transforms
-                for (let transform of nodeData.transforms || []) {
-                    this.applyTransform(node, transform);
-                }
-
-                // Apply materials and meshes
-                if (nodeData.materialref) {
-                    let material = this.materials[nodeData.materialref];
-                    if (material) {
-                        node.material = material;
+        
+        processNode(nodeData, graphData, isRoot = false, inheritedMaterial = null, nodeKey) {
+            let node;
+        
+            switch (nodeData.type) {
+                case "node":
+                    // Create a generic Group for the node
+                    node = new THREE.Group();
+        
+                    // Apply transforms to the node
+                    for (let transform of nodeData.transforms || []) {
+                        this.applyTransform(node, transform);
                     }
-                }
+        
+                    // Determine the material for the node (use node's material if available, otherwise inherit)
+                    let nodeMaterial = inheritedMaterial;
+                    if (nodeData.materialref) {
+                        nodeMaterial = this.materials[nodeData.materialref.materialId];
+                    }
+        
+                    // Process and attach child nodes
+                    for (let childKey in nodeData.children) {
+                        let childData = nodeData.children[childKey];
+                        let childNode = this.processNode(childData, graphData, false, nodeMaterial, childKey); // Pass nodeMaterial to children
+                        if (childNode) {
+                            node.add(childNode); // Add the child node to this parent node
+                        }
+                    }
+        
+                    // Add the parent node to the scene if it's the root node
+                    if (isRoot) {
+                        this.app.scene.add(node);
+                        return;
+                    }
+        
+                    return node;
+        
+                case "pointlight":
+                    // Create and configure a PointLight
+                    let pointLight = new THREE.PointLight(
+                        new THREE.Color(nodeData.color.r, nodeData.color.g, nodeData.color.b),
+                        nodeData.intensity,
+                        nodeData.distance
+                    );
+                    pointLight.position.set(nodeData.position.x, nodeData.position.y, nodeData.position.z);
+                    return pointLight; // Return the PointLight directly
+        
+                    case "rectangle":
+                        if (!nodeData.xy1 || !nodeData.xy2) {
+                            console.warn(`Rectangle node is missing xy1 or xy2 properties.`);
+                            return null;
+                        }
+                    
+                        const width = Math.abs(nodeData.xy2.x - nodeData.xy1.x);
+                        const height = Math.abs(nodeData.xy2.y - nodeData.xy1.y);
+                    
+                        let geometry = new THREE.PlaneGeometry(width, height);
+                    
+                        const offsetX = (nodeData.xy1.x + nodeData.xy2.x) / 2;
+                        const offsetY = (nodeData.xy1.y + nodeData.xy2.y) / 2;
+                        geometry.translate(offsetX, offsetY, 0);
+                    
+                        let rectangle = new THREE.Mesh(geometry, inheritedMaterial || new THREE.MeshStandardMaterial({ color: 0xCCCCCC, emissive: 0xFFFFFF}));
+                    
+                        if (nodeData.transforms) {
+                            for (let transform of nodeData.transforms) {
+                                this.applyTransform(rectangle, transform);
+                            }
+                        }
+                    
+                        return rectangle; // Return the configured rectangle
+                case "noderef":
+                    // Create a reference to another node in the scene graph
 
-                // Process children nodes
-                for (let childKey in nodeData.children) {
-                    let childData = nodeData.children[childKey];
-                    this.processNode(childData);
-                }
-
-                this.app.scene.add(node);
-            } else if (nodeData.type === "pointlight") {
-                let pointLight = new THREE.PointLight(
-                    new THREE.Color(nodeData.color.r, nodeData.color.g, nodeData.color.b),
-                    nodeData.intensity,
-                    nodeData.distance
-                );
-                pointLight.position.set(nodeData.position.x, nodeData.position.y, nodeData.position.z);
-                this.app.scene.add(pointLight);
-            } else if (nodeData.type === "rectangle") {
-                let geometry = new THREE.PlaneGeometry(1, 1);
-                let material = this.materials[nodeData.materialref] || new THREE.MeshStandardMaterial({ color: 0xFFFFFF });
-                let rectangle = new THREE.Mesh(geometry, material);
-
-                this.applyTransform(rectangle, nodeData.transforms);
-                this.app.scene.add(rectangle);
+                    if (this.loadedNodes[nodeKey]) {
+                        console.log("Returning cached node: " + nodeKey);
+                        return this.loadedNodes[nodeKey].clone(); // Return the referenced node if it has already been loaded
+                    }
+                    console.log("Creating node: " + nodeKey);
+                    let nodeRef = this.processNode(graphData[nodeKey], graphData, false, inheritedMaterial, nodeKey); // Pass inherited material to referenced node
+                    this.loadedNodes[nodeKey] = nodeRef; // Cache the loaded node
+                    return nodeRef.clone(); // Return a clone of the referenced node
+        
+                default:
+                    console.warn(`Unknown node type: ${nodeData.type}`);
+                    return null; // Return null for unknown node types
             }
         }
+        
+        
 
         applyTransform(node, transformData) {
+            
             if (transformData.type === "translate") {
                 node.position.add(new THREE.Vector3(transformData.amount.x, transformData.amount.y, transformData.amount.z));
             } else if (transformData.type === "rotate") {
@@ -191,9 +264,8 @@
         }
 
         onAfterSceneLoadedAndBeforeRender(data) {
-            this.printSceneData(data);
+            // this.printSceneData(data);
             this.processSceneData(data);
-            console.log(this.app.scene.children);
         }
 
         update() {

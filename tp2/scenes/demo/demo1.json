@@ -1,0 +1,74 @@
+{
+    "yasf": {
+        "globals": {
+            "background": {
+                "r": 0.0,
+                "g": 0.0,
+                "b": 0.0
+            },
+            "ambient": {
+                "r": 255.0,
+                "g": 255.0,
+                "b": 255.0
+            }
+        },
+        "fog": {
+            "color": {
+                "r": 1.0,
+                "g": 1.0,
+                "b": 1.0
+            },
+            "near": 1.0,
+            "far": 100.0
+        },
+        "graph": {
+            "rootid": "scene",
+            "scene": {
+                "type": "node",
+                "children": {
+                    "rectangle": {
+                        "type": "node",
+                        "transforms": [
+                            {
+                                "type": "translate",
+                                "amount": {
+                                    "x": 0.0,
+                                    "y": 0.0,
+                                    "z": 0.0
+                                }
+                            }
+                        ],
+                        "children": {
+                            "rectanglePrim": {
+                                "type": "rectangle",
+                                "xy1": {
+                                    "x": -1.0,
+                                    "y": -0.5
+                                },
+                                "xy2": {
+                                    "x": 1.0,
+                                    "y": 0.5
+                                }
+                            }
+                        }
+                    },
+                    "pointlight": {
+                        "type": "pointlight",
+                        "color": {
+                            "r": 255.0,
+                            "g": 255.0,
+                            "b": 255.0
+                        },
+                        "intensity": 1.0,
+                        "distance": 50.0,
+                        "position": {
+                            "x": 5.0,
+                            "y": 5.0,
+                            "z": 5.0
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
