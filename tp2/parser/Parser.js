@@ -1,8 +1,10 @@
 import * as THREE from 'three';
+import { MyNurbsBuilder } from './MyNurbsBuilder.js';
 
 class Parser {
     constructor(context) {
         this.context = context;
+        this.nurbsBuilder = new MyNurbsBuilder(this.context.app);
     }
 
     async parseScene(sceneData) {
@@ -147,90 +149,407 @@ class Parser {
         return loadedCameras;
     }
 
-    processNode(nodeData, graphData, isRoot = false, inheritedMaterial = null, nodeKey) {
+    processNode(nodeData, graphData, isRoot = false, inheritedMaterial = null, nodeKey) { // TODO: pass shadows
         const { scene, materials, loadedNodes } = this.context;
         let node;
-
+    
         switch (nodeData.type) {
             case "node":
                 node = new THREE.Group();
-
-                for (let transform of nodeData.transforms || []) {
-                    this.applyTransform(node, transform);
+                this.applyTransforms(node, nodeData.transforms);
+    
+                const nodeMaterial = nodeData.materialref ? materials[nodeData.materialref.materialId] : inheritedMaterial;
+    
+                for (const childKey in nodeData.children) {
+                    const childData = nodeData.children[childKey];
+                    const childNode = this.processNode(childData, graphData, false, nodeMaterial, childKey);
+                    if (childNode) node.add(childNode);
                 }
-
-                let nodeMaterial = inheritedMaterial;
-                if (nodeData.materialref) {
-                    nodeMaterial = materials[nodeData.materialref.materialId];
-                }
-
-                for (let childKey in nodeData.children) {
-                    let childData = nodeData.children[childKey];
-                    let childNode = this.processNode(childData, graphData, false, nodeMaterial, childKey);
-                    if (childNode) {
-                        node.add(childNode);
-                    }
-                }
-
+    
                 if (isRoot) {
                     scene.add(node);
                     return;
                 }
-
+    
                 return node;
+    
+            case "pointlight":
+                return this.createPointLight(nodeData);
 
+            case "spotlight":
+                return this.createSpotLight(nodeData);
+            
+            case "directionallight":
+                return this.createDirectionalLight(nodeData);
+    
             case "rectangle":
-                if (!nodeData.xy1 || !nodeData.xy2) {
-                    console.warn(`Rectangle node is missing xy1 or xy2 properties.`);
-                    return null;
-                }
+                return this.createRectangle(nodeData, inheritedMaterial);
+    
+            case "triangle":
+                return this.createTriangle(nodeData, inheritedMaterial);
+    
+            case "box":
+                return this.createBox(nodeData, inheritedMaterial);
+    
+            case "cylinder":
+                return this.createCylinder(nodeData, inheritedMaterial);
+    
+            case "sphere":
+                return this.createSphere(nodeData, inheritedMaterial);
 
-                const width = Math.abs(nodeData.xy2.x - nodeData.xy1.x);
-                const height = Math.abs(nodeData.xy2.y - nodeData.xy1.y);
-
-                let geometry = new THREE.PlaneGeometry(width, height);
-                const offsetX = (nodeData.xy1.x + nodeData.xy2.x) / 2;
-                const offsetY = (nodeData.xy1.y + nodeData.xy2.y) / 2;
-                geometry.translate(offsetX, offsetY, 0);
-
-                let rectangle = new THREE.Mesh(geometry, inheritedMaterial);
-
-                for (let transform of nodeData.transforms || []) {
-                    this.applyTransform(rectangle, transform);
-                }
-
-                return rectangle;
-
+            case "nurbs":
+                return this.createNURBS(nodeData, inheritedMaterial);
+                
+            case "polygon":
+                return this.createPolygon(nodeData);
             case "noderef":
                 if (loadedNodes[nodeKey]) {
                     return loadedNodes[nodeKey].clone();
                 }
-
-                let nodeRef = this.processNode(graphData[nodeKey], graphData, false, inheritedMaterial, nodeKey);
+    
+                const nodeRef = this.processNode(graphData[nodeKey], graphData, false, inheritedMaterial, nodeKey);
                 loadedNodes[nodeKey] = nodeRef;
                 return nodeRef.clone();
-
+    
             default:
                 console.warn(`Unknown node type: ${nodeData.type}`);
                 return null;
         }
     }
 
-    applyTransform(node, transformData) {
-        if (transformData.type === "translate") {
-            node.position.add(new THREE.Vector3(transformData.amount.x, transformData.amount.y, transformData.amount.z));
-        } else if (transformData.type === "rotate") {
-            node.rotation.x += THREE.MathUtils.degToRad(transformData.amount.x);
-            node.rotation.y += THREE.MathUtils.degToRad(transformData.amount.y);
-            node.rotation.z += THREE.MathUtils.degToRad(transformData.amount.z);
-        } else if (transformData.type === "scale") {
-            node.scale.set(
-                node.scale.x * transformData.amount.x,
-                node.scale.y * transformData.amount.y,
-                node.scale.z * transformData.amount.z
-            );
+    applyTransforms(node, transforms = []) {
+        for (const transform of transforms) {
+            switch (transform.type) {
+                case "translate":
+                    node.position.add(new THREE.Vector3(transform.amount.x, transform.amount.y, transform.amount.z));
+                    break;
+                case "rotate":
+                    node.rotation.x += THREE.MathUtils.degToRad(transform.amount.x);
+                    node.rotation.y += THREE.MathUtils.degToRad(transform.amount.y);
+                    node.rotation.z += THREE.MathUtils.degToRad(transform.amount.z);
+                    break;
+                case "scale":
+                    node.scale.multiply(new THREE.Vector3(transform.amount.x, transform.amount.y, transform.amount.z));
+                    break;
+            }
         }
     }
+
+
+    // Primitives
+
+
+    // Utility to create a rectangle
+    createRectangle(nodeData, material) {
+        if (!nodeData.xy1 || !nodeData.xy2) {
+            console.warn(`Rectangle node is missing xy1 or xy2 properties.`);
+            return null;
+        }
+
+        const width = Math.abs(nodeData.xy2.x - nodeData.xy1.x);
+        const height = Math.abs(nodeData.xy2.y - nodeData.xy1.y);
+
+        const geometry = new THREE.PlaneGeometry(width, height, nodeData.parts_x || 1, nodeData.parts_y || 1);
+        const offsetX = (nodeData.xy1.x + nodeData.xy2.x) / 2;
+        const offsetY = (nodeData.xy1.y + nodeData.xy2.y) / 2;
+        geometry.translate(offsetX, offsetY, 0);
+
+        const rectangle = new THREE.Mesh(geometry, material);
+        this.applyTransforms(rectangle, nodeData.transforms);
+
+        return rectangle;
+    }
+
+    // Utility to create a triangle
+    createTriangle(nodeData, material) {
+        if (!nodeData.xyz1 || !nodeData.xyz2 || !nodeData.xyz3) {
+            console.warn(`Triangle node is missing xyz1, xyz2, or xyz3 properties.`);
+            return null;
+        }
+
+        const geometry = new THREE.BufferGeometry();
+        const vertices = new Float32Array([
+            nodeData.xyz1.x, nodeData.xyz1.y, nodeData.xyz1.z,
+            nodeData.xyz2.x, nodeData.xyz2.y, nodeData.xyz2.z,
+            nodeData.xyz3.x, nodeData.xyz3.y, nodeData.xyz3.z,
+        ]);
+
+        geometry.setAttribute("position", new THREE.BufferAttribute(vertices, 3));
+        geometry.computeVertexNormals();
+
+        const triangle = new THREE.Mesh(geometry, material);
+        this.applyTransforms(triangle, nodeData.transforms);
+
+        return triangle;
+    }
+
+    // Utility to create a box
+    createBox(nodeData, material) {
+        if (!nodeData.xyz1 || !nodeData.xyz2) {
+            console.warn(`Box node is missing xyz1 or xyz2 properties.`);
+            return null;
+        }
+
+        const width = Math.abs(nodeData.xyz2.x - nodeData.xyz1.x);
+        const height = Math.abs(nodeData.xyz2.y - nodeData.xyz1.y);
+        const depth = Math.abs(nodeData.xyz2.z - nodeData.xyz1.z);
+
+        const geometry = new THREE.BoxGeometry(
+            width, height, depth,
+            nodeData.parts_x || 1, nodeData.parts_y || 1, nodeData.parts_z || 1
+        );
+
+        const box = new THREE.Mesh(geometry, material);
+        this.applyTransforms(box, nodeData.transforms);
+
+        return box;
+    }
+
+    // Utility to create a cylinder
+    createCylinder(nodeData, material) {
+        const geometry = new THREE.CylinderGeometry(
+            nodeData.base,
+            nodeData.top,
+            nodeData.height,
+            nodeData.slices,
+            nodeData.stacks,
+            nodeData.capsclose || false,
+            nodeData.thetastart || 0,
+            nodeData.thetalength || Math.PI * 2
+        );
+
+        const cylinder = new THREE.Mesh(geometry, material);
+        this.applyTransforms(cylinder, nodeData.transforms);
+
+        return cylinder;
+    }
+
+    // Utility to create a sphere
+    createSphere(nodeData, material) {
+        const geometry = new THREE.SphereGeometry(
+            nodeData.radius,
+            nodeData.slices,
+            nodeData.stacks,
+            nodeData.thetastart || 0,
+            nodeData.thetalength || Math.PI * 2,
+            nodeData.phistart || 0,
+            nodeData.philength || Math.PI
+        );
+
+        const sphere = new THREE.Mesh(geometry, material);
+        this.applyTransforms(sphere, nodeData.transforms);
+
+        return sphere;
+    }
+
+    createNURBS(nodeData, material) {
+
+        const degree_u = nodeData.degree_u;
+        const degree_v = nodeData.degree_v;
+        const parts_u = nodeData.parts_u;
+        const parts_v = nodeData.parts_v;
+        const controlpoints = nodeData.controlpoints;
+
+        if (!degree_u || !degree_v || !parts_u || !parts_v || !controlpoints || controlpoints.length === 0) {
+            console.warn(`NURBS primitive is missing required parameters or control points.`);
+            return null;
+        }
+    
+        const controlPointRows = [];
+        const numRows = degree_v + 1;
+        const numCols = degree_u + 1;
+    
+        if (controlpoints.length !== numRows * numCols) {
+            console.warn(`Incorrect number of control points for the given degrees. Expected ${numRows * numCols}.`);
+            return null;
+        }
+    
+        for (let i = 0; i < numRows; i++) {
+            controlPointRows.push(controlpoints.slice(i * numCols, (i + 1) * numCols));
+        }
+    
+    
+        const geometry = this.nurbsBuilder.build(controlPointRows, degree_u, degree_v, parts_u, parts_v, material);
+    
+        const nurbsMesh = new THREE.Mesh(geometry, material);
+        this.applyTransforms(nurbsMesh, nodeData.transforms);
+    
+        return nurbsMesh;
+    }
+
+    createPolygon(nodeData) { // TODO: color_c para que?
+        const radius = nodeData.radius;
+        const slices = nodeData.slices;
+        const color_c = new THREE.Color(nodeData.color_c.r, nodeData.color_c.g, nodeData.color_c.b);
+        const color_p = new THREE.Color(nodeData.color_p.r, nodeData.color_p.g, nodeData.color_p.b);
+    
+        const shape = new THREE.Shape();
+    
+        shape.moveTo(0, 0);
+    
+        for (let i = 0; i < slices; i++) {
+            const angle = (i / slices) * 2 * Math.PI;
+            const x = radius * Math.cos(angle);
+            const y = radius * Math.sin(angle);
+            shape.lineTo(x, y); 
+        }
+        shape.closePath(); 
+    
+        const geometry = new THREE.ShapeGeometry(shape);
+    
+        const material = new THREE.MeshBasicMaterial({
+            color: color_p,
+            side: THREE.DoubleSide
+        });
+    
+        const polygon = new THREE.Mesh(geometry, material);
+    
+        return polygon;
+    }
+    
+    createPointLight(nodeData) {
+        if (!nodeData.color) {
+            console.warn("PointLight requires a 'color' property.");
+            return null;
+        }
+        if (!nodeData.position) {
+            console.warn("PointLight requires a 'position' property.");
+            return null;
+        }
+    
+        const color = new THREE.Color(
+            nodeData.color.r,
+            nodeData.color.g,
+            nodeData.color.b
+        );
+        const position = nodeData.position;
+    
+        const enabled = nodeData.enabled !== undefined ? nodeData.enabled : true;
+        const intensity = nodeData.intensity !== undefined ? nodeData.intensity : 1;
+        const distance = nodeData.distance !== undefined ? nodeData.distance : 1000;
+        const decay = nodeData.decay !== undefined ? nodeData.decay : 2;
+        const castShadow = nodeData.castshadow !== undefined ? nodeData.castshadow : false;
+        const shadowFar = nodeData.shadowfar !== undefined ? nodeData.shadowfar : 500.0;
+        const shadowMapSize = nodeData.shadowmapsize !== undefined ? nodeData.shadowmapsize : 512;
+    
+        const pointLight = new THREE.PointLight(color, intensity, distance, decay);
+        pointLight.position.set(position.x, position.y, position.z);
+    
+        pointLight.castShadow = castShadow;
+        if (castShadow) {
+            pointLight.shadow.camera.far = shadowFar;
+            pointLight.shadow.mapSize.width = shadowMapSize;
+            pointLight.shadow.mapSize.height = shadowMapSize;
+        }
+
+        pointLight.visible = enabled;
+        
+        return pointLight;
+    }
+    createSpotLight(nodeData) {
+        if (!nodeData.color) {
+            console.warn("SpotLight requires a 'color' property.");
+            return null;
+        }
+        if (!nodeData.position) {
+            console.warn("SpotLight requires a 'position' property.");
+            return null;
+        }
+        if (!nodeData.angle) {
+            console.warn("SpotLight requires an 'angle' property.");
+            return null;
+        }
+        if (!nodeData.target) {
+            console.warn("SpotLight requires a 'target' property.");
+            return null;
+        }
+    
+        const color = new THREE.Color(
+            nodeData.color.r,
+            nodeData.color.g,
+            nodeData.color.b
+        );
+        const position = nodeData.position;
+        const angle = nodeData.angle;
+        const targetPosition = nodeData.target;
+    
+        const enabled = nodeData.enabled !== undefined ? nodeData.enabled : true;
+        const intensity = nodeData.intensity !== undefined ? nodeData.intensity : 1;
+        const distance = nodeData.distance !== undefined ? nodeData.distance : 1000;
+        const decay = nodeData.decay !== undefined ? nodeData.decay : 2;
+        const penumbra = nodeData.penumbra !== undefined ? nodeData.penumbra : 1;
+        const castShadow = nodeData.castshadow !== undefined ? nodeData.castshadow : false;
+        const shadowFar = nodeData.shadowfar !== undefined ? nodeData.shadowfar : 500.0;
+        const shadowMapSize = nodeData.shadowmapsize !== undefined ? nodeData.shadowmapsize : 512;
+    
+        const spotLight = new THREE.SpotLight(color, intensity, distance, angle, penumbra, decay);
+        spotLight.position.set(position.x, position.y, position.z);
+    
+        const target = new THREE.Object3D();
+        target.position.set(targetPosition.x, targetPosition.y, targetPosition.z);
+        spotLight.target = target;
+    
+        spotLight.castShadow = castShadow;
+        if (castShadow) {
+            spotLight.shadow.camera.far = shadowFar;
+            spotLight.shadow.mapSize.width = shadowMapSize;
+            spotLight.shadow.mapSize.height = shadowMapSize;
+        }
+    
+        spotLight.visible = enabled;
+    
+        return spotLight;
+    }
+    
+    createDirectionalLight(nodeData) {
+        if (!nodeData.color) {
+            console.warn("DirectionalLight requires a 'color' property.");
+            return null;
+        }
+        if (!nodeData.position) {
+            console.warn("DirectionalLight requires a 'position' property.");
+            return null;
+        }
+    
+        const color = new THREE.Color(
+            nodeData.color.r,
+            nodeData.color.g,
+            nodeData.color.b
+        );
+        const position = nodeData.position;
+    
+        const enabled = nodeData.enabled !== undefined ? nodeData.enabled : true;
+        const intensity = nodeData.intensity !== undefined ? nodeData.intensity : 1;
+        const castShadow = nodeData.castshadow !== undefined ? nodeData.castshadow : false;
+        const shadowLeft = nodeData.shadowleft !== undefined ? nodeData.shadowleft : -5;
+        const shadowRight = nodeData.shadowright !== undefined ? nodeData.shadowright : 5;
+        const shadowBottom = nodeData.shadowbottom !== undefined ? nodeData.shadowbottom : -5;
+        const shadowTop = nodeData.shadowtop !== undefined ? nodeData.shadowtop : 5;
+        const shadowFar = nodeData.shadowfar !== undefined ? nodeData.shadowfar : 500.0;
+        const shadowMapSize = nodeData.shadowmapsize !== undefined ? nodeData.shadowmapsize : 512;
+    
+        const directionalLight = new THREE.DirectionalLight(color, intensity);
+        directionalLight.position.set(position.x, position.y, position.z);
+    
+        directionalLight.castShadow = castShadow;
+        if (castShadow) {
+            const shadowCamera = directionalLight.shadow.camera;
+            shadowCamera.left = shadowLeft;
+            shadowCamera.right = shadowRight;
+            shadowCamera.bottom = shadowBottom;
+            shadowCamera.top = shadowTop;
+            shadowCamera.far = shadowFar;
+            directionalLight.shadow.mapSize.width = shadowMapSize;
+            directionalLight.shadow.mapSize.height = shadowMapSize;
+        }
+    
+        directionalLight.visible = enabled;
+    
+        return directionalLight;
+    }
+    
+    
+
 }
 
 export { Parser };
