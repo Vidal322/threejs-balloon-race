@@ -1,61 +1,45 @@
 import * as THREE from 'three';
 import { MyAxis } from './MyAxis.js';
 import { MyFileReader } from './parser/MyFileReader.js';
-/**
- *  This class contains the contents of out application
- */
-class MyContents {
+import { Parser } from './parser/Parser.js';
 
-    /**
-       constructs the object
-       @param {MyApp} app The application object
-    */
+class MyContents {
     constructor(app) {
-        this.app = app
-        this.axis = null
+        this.app = app;
+        this.axis = null;
+
+        this.sceneContext = {
+            scene: this.app.scene,
+            materials: {},
+            textures: {},
+            cameras: {},
+            loadedNodes: {},
+        };
+
+        this.parser = new Parser(this.sceneContext);
 
         this.reader = new MyFileReader(this.onSceneLoaded.bind(this));
         this.reader.open("scenes/demo/demo.json");
     }
 
-    /**
-     * initializes the contents
-     */
     init() {
-        // create once 
         if (this.axis === null) {
-            // create and attach the axis to the scene
-            this.axis = new MyAxis(this)
-            this.app.scene.add(this.axis)
+            this.axis = new MyAxis(this);
+            this.app.scene.add(this.axis);
         }
     }
 
-    /**
-     * Called when the scene JSON file load is completed
-     * @param {Object} data with the entire scene object
-     */
-    onSceneLoaded(data) {
-        console.info("YASF loaded.")
-        this.onAfterSceneLoadedAndBeforeRender(data);
+    async onSceneLoaded(data) {
+        console.log("Scene loaded");
+        console.log(data)
+        await this.onAfterSceneLoadedAndBeforeRender(data);
     }
 
-    printYASF(data, indent = '') {
-        for (let key in data) {
-            if (typeof data[key] === 'object' && data[key] !== null) {
-                console.log(`${indent}${key}:`);
-                this.printYASF(data[key], indent + '\t');
-            } else {
-                console.log(`${indent}${key}: ${data[key]}`);
-            }
-        }
+    async onAfterSceneLoadedAndBeforeRender(data) {
+        await this.parser.parseScene(data);
     }
 
-    onAfterSceneLoadedAndBeforeRender(data) {
-        this.printYASF(data)
-    }
-
-    update() {
-    }
+    update() {}
 }
 
 export { MyContents };
