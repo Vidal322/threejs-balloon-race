@@ -151,6 +151,11 @@ class Parser {
 
     processNode(nodeData, graphData, isRoot = false, inheritedMaterial = null, nodeKey) { // TODO: pass shadows
         const { scene, materials, loadedNodes } = this.context;
+        if (!nodeData || !nodeData.type) {
+            console.error("Invalid nodeData: Missing or undefined 'type'.", { nodeData, nodeKey });
+            return null; 
+        }
+    
         let node;
     
         switch (nodeData.type) {
@@ -197,6 +202,9 @@ class Parser {
             case "sphere":
                 return this.createSphere(nodeData, inheritedMaterial);
 
+            case "trapezoid":
+                return this.createTrapezoid(nodeData, inheritedMaterial);
+        
             case "nurbs":
                 return this.createNURBS(nodeData, inheritedMaterial);
                 
@@ -282,6 +290,58 @@ class Parser {
 
         return triangle;
     }
+
+    createTrapezoid(nodeData, inheritedMaterial) {
+        // Verifica se os vértices foram fornecidos e se existem 4 vértices
+        if (!nodeData.vertices || nodeData.vertices.length !== 4) {
+            console.error("Trapezoid must have exactly 4 vertices.");
+            return null;
+        }
+    
+        const vertices = nodeData.vertices;
+    
+        // Define os vértices da geometria
+        const positions = new Float32Array([
+            vertices[0].x, vertices[0].y, vertices[0].z, // Vértice 0
+            vertices[1].x, vertices[1].y, vertices[1].z, // Vértice 1
+            vertices[2].x, vertices[2].y, vertices[2].z, // Vértice 2
+            vertices[3].x, vertices[3].y, vertices[3].z  // Vértice 3
+        ]);
+    
+        // Índices para criar os triângulos das faces
+        const indices = [
+            0, 1, 2, // Triângulo 1
+            2, 3, 0, // Triângulo 2
+            2, 1, 0, // Triângulo invertido 1
+            0, 3, 2  // Triângulo invertido 2
+        ];
+    
+        // Cria a geometria do buffer
+        const geometry = new THREE.BufferGeometry();
+        geometry.setAttribute("position", new THREE.BufferAttribute(positions, 3));
+        geometry.setIndex(indices);
+    
+        // Computa as normais para iluminação correta
+        geometry.computeVertexNormals();
+    
+        // Configura o material
+        const material = inheritedMaterial || new THREE.MeshStandardMaterial({
+            color: 0xcccccc,         // Cor padrão
+            side: THREE.DoubleSide,  // Renderiza ambos os lados
+            metalness: 0.5,          // Reflexividade metálica
+            roughness: 0.8           // Rugosidade para luz difusa
+        });
+    
+        // Cria o mesh com a geometria e o material
+        const trapezoid = new THREE.Mesh(geometry, material);
+    
+        // Retorna o objeto mesh do trapezoide
+        return trapezoid;
+    }
+    
+    
+    
+    
 
     // Utility to create a box
     createBox(nodeData, material) {
