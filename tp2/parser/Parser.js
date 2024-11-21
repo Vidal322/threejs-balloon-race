@@ -33,8 +33,13 @@ class Parser {
 
         // Process the scene graph (root node and children)
         const rootNodeKey = sceneData.graph?.rootid;
+        const inheritedParams = {
+            material: null,
+            castShadow: false,
+            receiveShadow: false,
+        } 
         if (rootNodeKey) {
-            this.processNode(sceneData.graph[rootNodeKey], sceneData.graph, true, null, rootNodeKey);
+            this.processNode(sceneData.graph[rootNodeKey], sceneData.graph, inheritedParams, rootNodeKey);
         } else {
             console.warn("No root node found in the scene graph.");
         }
@@ -149,25 +154,33 @@ class Parser {
         return loadedCameras;
     }
 
-    processNode(nodeData, graphData, isRoot = false, inheritedMaterial = null, nodeKey) { // TODO: pass shadows
+    processNode(nodeData, graphData, isRoot = false, inheritedParams, nodeKey) { // TODO: pass shadows
         const { scene, materials, loadedNodes } = this.context;
+
         if (!nodeData || !nodeData.type) {
             console.error("Invalid nodeData: Missing or undefined 'type'.", { nodeData, nodeKey });
             return null; 
         }
-    
         let node;
-    
+
         switch (nodeData.type) {
             case "node":
                 node = new THREE.Group();
                 this.applyTransforms(node, nodeData.transforms);
-    
-                const nodeMaterial = nodeData.materialref ? materials[nodeData.materialref.materialId] : inheritedMaterial;
-    
+
+                const nodeMaterial = nodeData.materialref ? materials[nodeData.materialref.materialId] : inheritedParams.material;
+                const receiveShadow = nodeData.receiveShadow !== undefined ? nodeData.receiveShadow : inheritedParams.receiveShadow;
+                const castShadow = nodeData.castShadow !== undefined ? nodeData.castShadow : inheritedParams.castShadow;
+
+                const params = {
+                    material: nodeMaterial,
+                    receiveShadow: receiveShadow,
+                    castShadow: castShadow
+                };
+
                 for (const childKey in nodeData.children) {
                     const childData = nodeData.children[childKey];
-                    const childNode = this.processNode(childData, graphData, false, nodeMaterial, childKey);
+                    const childNode = this.processNode(childData, graphData, false, params, childKey);
                     if (childNode) node.add(childNode);
                 }
     
@@ -188,25 +201,25 @@ class Parser {
                 return this.createDirectionalLight(nodeData);
     
             case "rectangle":
-                return this.createRectangle(nodeData, inheritedMaterial);
+                return this.createRectangle(nodeData, inheritedParams);
     
             case "triangle":
-                return this.createTriangle(nodeData, inheritedMaterial);
+                return this.createTriangle(nodeData, inheritedParams);
     
             case "box":
-                return this.createBox(nodeData, inheritedMaterial);
+                return this.createBox(nodeData, inheritedParams);
     
             case "cylinder":
-                return this.createCylinder(nodeData, inheritedMaterial);
+                return this.createCylinder(nodeData, inheritedParams);
     
             case "sphere":
-                return this.createSphere(nodeData, inheritedMaterial);
+                return this.createSphere(nodeData, inheritedParams);
 
             case "trapezoid":
-                return this.createTrapezoid(nodeData, inheritedMaterial);
+                return this.createTrapezoid(nodeData, inheritedParams);
         
             case "nurbs":
-                return this.createNURBS(nodeData, inheritedMaterial);
+                return this.createNURBS(nodeData, inheritedParams);
                 
             case "polygon":
                 return this.createPolygon(nodeData);
@@ -215,7 +228,7 @@ class Parser {
                     return loadedNodes[nodeKey].clone();
                 }
     
-                const nodeRef = this.processNode(graphData[nodeKey], graphData, false, inheritedMaterial, nodeKey);
+                const nodeRef = this.processNode(graphData[nodeKey], graphData, false, inheritedParams, nodeKey);
                 loadedNodes[nodeKey] = nodeRef;
                 return nodeRef.clone();
     
@@ -248,7 +261,7 @@ class Parser {
 
 
     // Utility to create a rectangle
-    createRectangle(nodeData, material) {
+    createRectangle(nodeData, inheritedParams) {
         if (!nodeData.xy1 || !nodeData.xy2) {
             console.warn(`Rectangle node is missing xy1 or xy2 properties.`);
             return null;
@@ -262,14 +275,16 @@ class Parser {
         const offsetY = (nodeData.xy1.y + nodeData.xy2.y) / 2;
         geometry.translate(offsetX, offsetY, 0);
 
-        const rectangle = new THREE.Mesh(geometry, material);
+        const rectangle = new THREE.Mesh(geometry, inheritedParams.material);
+        rectangle.receiveShadow = inheritedParams.receiveShadow;
+        rectangle.castShadow = inheritedParams.castShadow;
         this.applyTransforms(rectangle, nodeData.transforms);
 
         return rectangle;
     }
 
     // Utility to create a triangle
-    createTriangle(nodeData, material) {
+    createTriangle(nodeData, inheritedParams) {
         if (!nodeData.xyz1 || !nodeData.xyz2 || !nodeData.xyz3) {
             console.warn(`Triangle node is missing xyz1, xyz2, or xyz3 properties.`);
             return null;
@@ -285,13 +300,16 @@ class Parser {
         geometry.setAttribute("position", new THREE.BufferAttribute(vertices, 3));
         geometry.computeVertexNormals();
 
-        const triangle = new THREE.Mesh(geometry, material);
+        const triangle = new THREE.Mesh(geometry, inheritedParams.material);
+        triangle.receiveShadow = inheritedParams.receiveShadow;
+        triangle.castShadow = inheritedParams.castShadow;
+        
         this.applyTransforms(triangle, nodeData.transforms);
 
         return triangle;
     }
 
-    createTrapezoid(nodeData, inheritedMaterial) {
+    createTrapezoid(nodeData, inheritedParams) {
         // Verifica se os vértices foram fornecidos e se existem 4 vértices
         if (!nodeData.vertices || nodeData.vertices.length !== 4) {
             console.error("Trapezoid must have exactly 4 vertices.");
@@ -325,7 +343,7 @@ class Parser {
         geometry.computeVertexNormals();
     
         // Configura o material
-        const material = inheritedMaterial || new THREE.MeshStandardMaterial({
+        const material = inheritedParams.material || new THREE.MeshStandardMaterial({
             color: 0xcccccc,         // Cor padrão
             side: THREE.DoubleSide,  // Renderiza ambos os lados
             metalness: 0.5,          // Reflexividade metálica
@@ -334,6 +352,8 @@ class Parser {
     
         // Cria o mesh com a geometria e o material
         const trapezoid = new THREE.Mesh(geometry, material);
+        trapezoid.receiveShadow = inheritedParams.receiveShadow;
+        trapezoid.castShadow = inheritedParams.castShadow;
     
         // Retorna o objeto mesh do trapezoide
         return trapezoid;
@@ -344,7 +364,7 @@ class Parser {
     
 
     // Utility to create a box
-    createBox(nodeData, material) {
+    createBox(nodeData, inheritedParams) {
         if (!nodeData.xyz1 || !nodeData.xyz2) {
             console.warn(`Box node is missing xyz1 or xyz2 properties.`);
             return null;
@@ -359,14 +379,14 @@ class Parser {
             nodeData.parts_x || 1, nodeData.parts_y || 1, nodeData.parts_z || 1
         );
 
-        const box = new THREE.Mesh(geometry, material);
+        const box = new THREE.Mesh(geometry, inheritedParams.material);
         this.applyTransforms(box, nodeData.transforms);
 
         return box;
     }
 
     // Utility to create a cylinder
-    createCylinder(nodeData, material) {
+    createCylinder(nodeData, inheritedParams) {
         const geometry = new THREE.CylinderGeometry(
             nodeData.base,
             nodeData.top,
@@ -378,14 +398,17 @@ class Parser {
             nodeData.thetalength || Math.PI * 2
         );
 
-        const cylinder = new THREE.Mesh(geometry, material);
+        const cylinder = new THREE.Mesh(geometry, inheritedParams.material);
+        cylinder.castShadow = inheritedParams.castShadow;
+        cylinder.receiveShadow = inheritedParams.receiveShadow;
+
         this.applyTransforms(cylinder, nodeData.transforms);
 
         return cylinder;
     }
 
     // Utility to create a sphere
-    createSphere(nodeData, material) {
+    createSphere(nodeData, inheritedParams) {
         const geometry = new THREE.SphereGeometry(
             nodeData.radius,
             nodeData.slices,
@@ -396,13 +419,16 @@ class Parser {
             nodeData.philength || Math.PI
         );
 
-        const sphere = new THREE.Mesh(geometry, material);
+        const sphere = new THREE.Mesh(geometry, inheritedParams.material);
+        sphere.castShadow = inheritedParams.castShadow;
+        sphere.receiveShadow = inheritedParams.receiveShadow;
+
         this.applyTransforms(sphere, nodeData.transforms);
 
         return sphere;
     }
 
-    createNURBS(nodeData, material) {
+    createNURBS(nodeData, inheritedParams) {
 
         const degree_u = nodeData.degree_u;
         const degree_v = nodeData.degree_v;
@@ -429,15 +455,18 @@ class Parser {
         }
     
     
-        const geometry = this.nurbsBuilder.build(controlPointRows, degree_u, degree_v, parts_u, parts_v, material);
+        const geometry = this.nurbsBuilder.build(controlPointRows, degree_u, degree_v, parts_u, parts_v, inheritedParams.material);
     
         const nurbsMesh = new THREE.Mesh(geometry, material);
+        nurbsMesh.castShadow = inheritedParams.castShadow;
+        nurbsMesh.receiveShadow = inheritedParams.receiveShadow;
+
         this.applyTransforms(nurbsMesh, nodeData.transforms);
     
         return nurbsMesh;
     }
 
-    createPolygon(nodeData) { // TODO: color_c para que?
+    createPolygon(nodeData, inheritedParams) { // TODO: color_c para que?
         const radius = nodeData.radius;
         const slices = nodeData.slices;
         const color_c = new THREE.Color(nodeData.color_c.r, nodeData.color_c.g, nodeData.color_c.b);
@@ -463,6 +492,8 @@ class Parser {
         });
     
         const polygon = new THREE.Mesh(geometry, material);
+        polygon.castShadow = inheritedParams.castShadow;
+        polygon.receiveShadow = inheritedParams.receiveShadow;
     
         return polygon;
     }
@@ -502,7 +533,7 @@ class Parser {
             pointLight.shadow.mapSize.height = shadowMapSize;
         }
 
-        pointLight.visible = enabled;
+        pointLight.enabled = enabled;
         
         return pointLight;
     }

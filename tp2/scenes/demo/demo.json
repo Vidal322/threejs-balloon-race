@@ -513,7 +513,7 @@
                             "g": 0.6,
                             "b": 0.8
                         },
-                        "intensity": 1.0,
+                        "intensity": 10.0,
                         "distance": 1000,
                         "decay": 2.0,
                         "castshadow": false,
