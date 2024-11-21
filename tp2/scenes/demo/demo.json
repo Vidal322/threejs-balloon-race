@@ -123,7 +123,7 @@
                     "g": 0.0,
                     "b": 0.0
                 },
-                "shininess": 10,
+                "shininess": 15,
                 "transparent": false,
                 "opacity": 1.0,
                 "textureref": "blueTex",
@@ -1749,7 +1749,7 @@
                         "amount": {
                             "x": -60,
                             "y": 0.0,
-                            "z": -14.5
+                            "z": 0
                         }
                     },
                     {
@@ -1802,7 +1802,7 @@
                         "type": "noderef",
                         "nodeId": "bar_cylinders"
                     },
-                    "bar_cylinder": {
+                    "bar_cylinders": {
                         "type": "noderef",
                         "nodeId": "bar_cylinders"
                     }
@@ -1868,6 +1868,14 @@
                     "support_obstacle4": {
                         "type": "noderef",
                         "nodeId": "base"
+                    },
+                    "bar_cylinders": {
+                        "type": "noderef",
+                        "nodeId": "bar_cylinders"
+                    },
+                    "bar_cylinders2": {
+                        "type": "noderef",
+                        "nodeId": "bar_cylinders"
                     }
                 }
             },
@@ -1917,6 +1925,10 @@
                         "nodeId": "bar_cylinders"
                     },
                     "s_obstacle2": {
+                        "type": "noderef",
+                        "nodeId": "bar_cylinders"
+                    },
+                    "bar_cylinders": {
                         "type": "noderef",
                         "nodeId": "bar_cylinders"
                     }
@@ -2340,15 +2352,99 @@
                     }
                 }
             },
-            "bar_cylinder": {
+            "bar_cylinders": {
                 "type": "node",
                 "transforms": [
                     {
                         "type": "translate",
                         "amount": {
-                            "x": -0.65,
+                            "x": 0,
+                            "y": 0,
+                            "z": 0
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0,
+                            "z": 0
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 1,
+                            "y": 1,
+                            "z": 1
+                        }
+                    }
+                ],
+                "materialref": {
+                    "materialId": "metalApp"
+                },
+                "children": {
+                    "bar_cylinder1": {
+                        "type": "noderef",
+                        "nodeId": "base"
+                    },
+                    "bar_cylinder2": {
+                        "type": "noderef",
+                        "nodeId": "base"
+                    }
+                }
+            },
+            "bar_cylinders2": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": 0,
+                            "y": 7.5,
+                            "z": 0
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0,
+                            "z": 0
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 1,
+                            "y": 1,
+                            "z": 1
+                        }
+                    }
+                ],
+                "materialref": {
+                    "materialId": "metalApp"
+                },
+                "children": {
+                    "bar_cylinder1": {
+                        "type": "noderef",
+                        "nodeId": "base"
+                    },
+                    "bar_cylinder2": {
+                        "type": "noderef",
+                        "nodeId": "base"
+                    }
+                }
+            },
+            "bar_cylinder1": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": 0,
                             "y": 6.5,
-                            "z": 2.5
+                            "z": 3.2
                         }
                     },
                     {
@@ -2362,9 +2458,48 @@
                     {
                         "type": "scale",
                         "amount": {
-                            "x": 1,
-                            "y": 2,
-                            "z": 1
+                            "x": 0.8,
+                            "y": 1.8,
+                            "z": 0.8
+                        }
+                    }
+                ],
+                "materialref": {
+                    "materialId": "metalApp"
+                },
+                "children": {
+                    "cylinder": {
+                        "type": "noderef",
+                        "nodeId": "base"
+                    }
+                }
+
+            },
+            "bar_cylinder2": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": 0,
+                            "y": 6.5,
+                            "z": -3.2
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0,
+                            "z": 90
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 0.8,
+                            "y": 1.8,
+                            "z": 0.8
                         }
                     }
                 ],
@@ -2536,15 +2671,121 @@
                     }
                 }
             },
+            "container2": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": -27,
+                            "y": 0,
+                            "z": 0
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0.0,
+                            "z": 0.0
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 1,
+                            "y": 1,
+                            "z": 1
+                        }
+                    }
+                ],
+                "materialref": {
+                    "materialId": "blueApp"
+                },
+                "children": {
+                    "container_blue": {
+                        "type": "noderef",
+                        "nodeId": "container"
+                    },
+                    "blue_bar1": {
+                        "type": "noderef",
+                        "nodeId": "blue_bar1"
+                    },
+                    "blue_bar2": {
+                        "type": "noderef",
+                        "nodeId": "blue_bar2"
+                    },
+                    "blue_bar3": {
+                        "type": "noderef",
+                        "nodeId": "blue_bar3"
+                    },
+                    "blue_bar4": {
+                        "type": "noderef",
+                        "nodeId": "blue_bar4"
+                    },
+                    "blue_bar5": {
+                        "type": "noderef",
+                        "nodeId": "blue_bar5"
+                    },
+                    "blue_bar6": {
+                        "type": "noderef",
+                        "nodeId": "blue_bar6"
+                    },
+                    "blue_bar7": {
+                        "type": "noderef",
+                        "nodeId": "blue_bar7"
+                    },
+                    "blue_bar8": {
+                        "type": "noderef",
+                        "nodeId": "blue_bar8"
+                    },
+                    "blue_bar9": {
+                        "type": "noderef",
+                        "nodeId": "blue_bar5"
+                    },
+                    "blue_bar10": {
+                        "type": "noderef",
+                        "nodeId": "blue_bar6"
+                    },
+                    "blue_bar11": {
+                        "type": "noderef",
+                        "nodeId": "blue_bar7"
+                    },
+                    "blue_bar12": {
+                        "type": "noderef",
+                        "nodeId": "blue_bar8"
+                    },
+                    "blue_bar13": {
+                        "type": "noderef",
+                        "nodeId": "blue_bar5"
+                    },
+                    "blue_bar14": {
+                        "type": "noderef",
+                        "nodeId": "blue_bar6"
+                    },
+                    "blue_bar15": {
+                        "type": "noderef",
+                        "nodeId": "blue_bar7"
+                    },
+                    "blue_bar16": {
+                        "type": "noderef",
+                        "nodeId": "blue_bar6"
+                    },
+                    "blue_bar17": {
+                        "type": "noderef",
+                        "nodeId": "blue_bar7"
+                    }
+                }
+            },
             "train": {
                 "type": "node",
                 "transforms": [
                     {
                         "type": "translate",
                         "amount": {
-                            "x": -30,
+                            "x": -40,
                             "y": 8.8,
-                            "z": 0
+                            "z": -14.5
                         }
                     },
                     {
@@ -2579,6 +2820,10 @@
                     "container": {
                         "type": "noderef",
                         "nodeId": "container"
+                    },
+                    "container2": {
+                        "type": "noderef",
+                        "nodeId": "train1"
                     },
                     "container_bar1": {
                         "type": "noderef",
