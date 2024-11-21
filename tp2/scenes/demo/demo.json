@@ -59,7 +59,7 @@
                 "filepath": "scenes/textures/train_side.jpg"
             },
             "blueTex": {
-                "filepath": "scenes/textures/train_front.jpg"
+                "filepath": "scenes/textures/blue.jpg"
             },
             "crimeWeaponTex": {
                 "filepath": "scenes/textures/bloodyPrints.jpg"
@@ -104,6 +104,29 @@
                 "transparent": false,
                 "opacity": 1.0,
                 "textureref": "subway_surfers",
+                "texlength_s": 1,
+                "texlength_t": 1
+            },
+            "blueApp": {
+                "color": {
+                    "r": 0.8,
+                    "g": 0.8,
+                    "b": 0.8
+                },
+                "emissive": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0
+                },
+                "specular": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0
+                },
+                "shininess": 10,
+                "transparent": false,
+                "opacity": 1.0,
+                "textureref": "blueTex",
                 "texlength_s": 1,
                 "texlength_t": 1
             },
@@ -631,27 +654,27 @@
                     },
                     "train": {
                         "type": "noderef",
-                        "nodeId": "train1"
+                        "nodeId": "train"
                     },
                     "side_walk": {
                         "type": "noderef",
-                        "nodeId": "train1"
+                        "nodeId": "sidewalk1"
                     },
                     "side_walk_left": {
                         "type": "noderef",
-                        "nodeId": "train1"
+                        "nodeId": "sidewalk1"
                     },
                     "subway_surfers": {
                         "type": "noderef",
-                        "nodeId": "train1"
+                        "nodeId": "sidewalk1"
                     },  
                     "walk_left": {
                         "type": "noderef",
-                        "nodeId": "train1"
+                        "nodeId": "sidewalk1"
                     },
                     "walk_right": {
                         "type": "noderef",
-                        "nodeId": "train1"
+                        "nodeId": "sidewalk1"
                     },                             
                     "pointLight": {
                         "type": "pointlight",
@@ -661,7 +684,7 @@
                             "g": 1,
                             "b": 1
                         },
-                        "intensity": 500.0,
+                        "intensity": 100.0,
                         "distance": 1000,
                         "decay": 1.0,
                         "castshadow": true,
@@ -821,59 +844,59 @@
                 "children": {
                     "side_walk10": {
                         "type": "noderef",
-                        "nodeId": "train1"
+                        "nodeId": "sidewalk1"
                     },
                     "side_walk1": {
                         "type": "noderef",
-                        "nodeId": "train1"
+                        "nodeId": "sidewalk1"
                     },
                     "side_walk2": {
                         "type": "noderef",
-                        "nodeId": "train1"
+                        "nodeId": "sidewalk1"
                     },
                     "side_walk3": {
                         "type": "noderef",
-                        "nodeId": "train1"
+                        "nodeId": "sidewalk1"
                     },
                     "side_walk4": {
                         "type": "noderef",
-                        "nodeId": "train1"
+                        "nodeId": "sidewalk1"
                     },
                     "side_walk5": {
                         "type": "noderef",
-                        "nodeId": "train1"
+                        "nodeId": "sidewalk1"
                     },
                     "side_walk6": {
                         "type": "noderef",
-                        "nodeId": "train1"
+                        "nodeId": "sidewalk1"
                     },
                     "side_walk7": {
                         "type": "noderef",
-                        "nodeId": "train1"
+                        "nodeId": "sidewalk1"
                     },
                     "side_walk8": {
                         "type": "noderef",
-                        "nodeId": "train1"
+                        "nodeId": "sidewalk1"
                     },
                     "side_walk9": {
                         "type": "noderef",
-                        "nodeId": "train1"
+                        "nodeId": "sidewalk1"
                     },
                     "side_walk11": {
                         "type": "noderef",
-                        "nodeId": "train1"
+                        "nodeId": "sidewalk1"
                     },
                     "side_walk12": {
                         "type": "noderef",
-                        "nodeId": "train1"
+                        "nodeId": "sidewalk1"
                     },
                     "side_walk13": {
                         "type": "noderef",
-                        "nodeId": "train1"
+                        "nodeId": "sidewalk1"
                     },
                     "side_walk14": {
                         "type": "noderef",
-                        "nodeId": "train1"
+                        "nodeId": "sidewalk1"
                     }
                 }
             },
@@ -911,59 +934,59 @@
                 "children": {
                     "side_walk10": {
                         "type": "noderef",
-                        "nodeId": "train1"
+                        "nodeId": "sidewalk1"
                     },
                     "side_walk1": {
                         "type": "noderef",
-                        "nodeId": "train1"
+                        "nodeId": "sidewalk1"
                     },
                     "side_walk2": {
                         "type": "noderef",
-                        "nodeId": "train1"
+                        "nodeId": "sidewalk1"
                     },
                     "side_walk3": {
                         "type": "noderef",
-                        "nodeId": "train1"
+                        "nodeId": "sidewalk1"
                     },
                     "side_walk4": {
                         "type": "noderef",
-                        "nodeId": "train1"
+                        "nodeId": "sidewalk1"
                     },
                     "side_walk5": {
                         "type": "noderef",
-                        "nodeId": "train1"
+                        "nodeId": "sidewalk1"
                     },
                     "side_walk6": {
                         "type": "noderef",
-                        "nodeId": "train1"
+                        "nodeId": "sidewalk1"
                     },
                     "side_walk7": {
                         "type": "noderef",
-                        "nodeId": "train1"
+                        "nodeId": "sidewalk1"
                     },
                     "side_walk8": {
                         "type": "noderef",
-                        "nodeId": "train1"
+                        "nodeId": "sidewalk1"
                     },
                     "side_walk9": {
                         "type": "noderef",
-                        "nodeId": "train1"
+                        "nodeId": "sidewalk1"
                     },
                     "side_walk11": {
                         "type": "noderef",
-                        "nodeId": "train1"
+                        "nodeId": "sidewalk1"
                     },
                     "side_walk12": {
                         "type": "noderef",
-                        "nodeId": "train1"
+                        "nodeId": "sidewalk1"
                     },
                     "side_walk13": {
                         "type": "noderef",
-                        "nodeId": "train1"
+                        "nodeId": "sidewalk1"
                     },
                     "side_walk14": {
                         "type": "noderef",
-                        "nodeId": "train1"
+                        "nodeId": "sidewalk1"
                     }
                 }
             },
@@ -1001,15 +1024,15 @@
                 "children": {
                     "stone": {
                         "type": "noderef",
-                        "nodeId": "train1"
+                        "nodeId": "sidewalk1"
                     },
                     "stone1": {
                         "type": "noderef",
-                        "nodeId": "train1"
+                        "nodeId": "sidewalk1"
                     },
                     "stone2": {
                         "type": "noderef",
-                        "nodeId": "train1"
+                        "nodeId": "sidewalk1"
                     }
                 }
             },
@@ -1047,15 +1070,15 @@
                 "children": {
                     "stone": {
                         "type": "noderef",
-                        "nodeId": "train1"
+                        "nodeId": "sidewalk1"
                     },
                     "stone1": {
                         "type": "noderef",
-                        "nodeId": "train1"
+                        "nodeId": "sidewalk1"
                     },
                     "stone2": {
                         "type": "noderef",
-                        "nodeId": "train1"
+                        "nodeId": "sidewalk1"
                     }
                 }
             },
@@ -1093,15 +1116,15 @@
                 "children": {
                     "stone": {
                         "type": "noderef",
-                        "nodeId": "train1"
+                        "nodeId": "sidewalk1"
                     },
                     "stone1": {
                         "type": "noderef",
-                        "nodeId": "train1"
+                        "nodeId": "sidewalk1"
                     },
                     "stone2": {
                         "type": "noderef",
-                        "nodeId": "train1"
+                        "nodeId": "sidewalk1"
                     }
                 }
             },
@@ -1139,15 +1162,15 @@
                 "children": {
                     "stone": {
                         "type": "noderef",
-                        "nodeId": "train1"
+                        "nodeId": "sidewalk1"
                     },
                     "stone1": {
                         "type": "noderef",
-                        "nodeId": "train1"
+                        "nodeId": "sidewalk1"
                     },
                     "stone2": {
                         "type": "noderef",
-                        "nodeId": "train1"
+                        "nodeId": "sidewalk1"
                     }
                 }
             },
@@ -1185,15 +1208,15 @@
                 "children": {
                     "stone": {
                         "type": "noderef",
-                        "nodeId": "train1"
+                        "nodeId": "sidewalk1"
                     },
                     "stone1": {
                         "type": "noderef",
-                        "nodeId": "train1"
+                        "nodeId": "sidewalk1"
                     },
                     "stone2": {
                         "type": "noderef",
-                        "nodeId": "train1"
+                        "nodeId": "sidewalk1"
                     }
                 }
             },
@@ -1231,15 +1254,15 @@
                 "children": {
                     "stone": {
                         "type": "noderef",
-                        "nodeId": "train1"
+                        "nodeId": "sidewalk1"
                     },
                     "stone1": {
                         "type": "noderef",
-                        "nodeId": "train1"
+                        "nodeId": "sidewalk1"
                     },
                     "stone2": {
                         "type": "noderef",
-                        "nodeId": "train1"
+                        "nodeId": "sidewalk1"
                     }
                 }
             },
@@ -1277,15 +1300,15 @@
                 "children": {
                     "stone": {
                         "type": "noderef",
-                        "nodeId": "train1"
+                        "nodeId": "sidewalk1"
                     },
                     "stone1": {
                         "type": "noderef",
-                        "nodeId": "train1"
+                        "nodeId": "sidewalk1"
                     },
                     "stone2": {
                         "type": "noderef",
-                        "nodeId": "train1"
+                        "nodeId": "sidewalk1"
                     }
                 }
             },
@@ -1323,15 +1346,15 @@
                 "children": {
                     "stone": {
                         "type": "noderef",
-                        "nodeId": "train1"
+                        "nodeId": "sidewalk1"
                     },
                     "stone1": {
                         "type": "noderef",
-                        "nodeId": "train1"
+                        "nodeId": "sidewalk1"
                     },
                     "stone2": {
                         "type": "noderef",
-                        "nodeId": "train1"
+                        "nodeId": "sidewalk1"
                     }
                 }
             },
@@ -1369,15 +1392,15 @@
                 "children": {
                     "stone": {
                         "type": "noderef",
-                        "nodeId": "train1"
+                        "nodeId": "sidewalk1"
                     },
                     "stone1": {
                         "type": "noderef",
-                        "nodeId": "train1"
+                        "nodeId": "sidewalk1"
                     },
                     "stone2": {
                         "type": "noderef",
-                        "nodeId": "train1"
+                        "nodeId": "sidewalk1"
                     }
                 }
             },
@@ -1415,15 +1438,15 @@
                 "children": {
                     "stone": {
                         "type": "noderef",
-                        "nodeId": "train1"
+                        "nodeId": "sidewalk1"
                     },
                     "stone1": {
                         "type": "noderef",
-                        "nodeId": "train1"
+                        "nodeId": "sidewalk1"
                     },
                     "stone2": {
                         "type": "noderef",
-                        "nodeId": "train1"
+                        "nodeId": "sidewalk1"
                     }
                 }
             },
@@ -1461,15 +1484,15 @@
                 "children": {
                     "stone": {
                         "type": "noderef",
-                        "nodeId": "train1"
+                        "nodeId": "sidewalk1"
                     },
                     "stone1": {
                         "type": "noderef",
-                        "nodeId": "train1"
+                        "nodeId": "sidewalk1"
                     },
                     "stone2": {
                         "type": "noderef",
-                        "nodeId": "train1"
+                        "nodeId": "sidewalk1"
                     }
                 }
             },
@@ -1507,15 +1530,15 @@
                 "children": {
                     "stone": {
                         "type": "noderef",
-                        "nodeId": "train1"
+                        "nodeId": "sidewalk1"
                     },
                     "stone1": {
                         "type": "noderef",
-                        "nodeId": "train1"
+                        "nodeId": "sidewalk1"
                     },
                     "stone2": {
                         "type": "noderef",
-                        "nodeId": "train1"
+                        "nodeId": "sidewalk1"
                     }
                 }
             },
@@ -1553,15 +1576,15 @@
                 "children": {
                     "stone": {
                         "type": "noderef",
-                        "nodeId": "train1"
+                        "nodeId": "sidewalk1"
                     },
                     "stone1": {
                         "type": "noderef",
-                        "nodeId": "train1"
+                        "nodeId": "sidewalk1"
                     },
                     "stone2": {
                         "type": "noderef",
-                        "nodeId": "train1"
+                        "nodeId": "sidewalk1"
                     }
                 }
             },
@@ -1599,11 +1622,11 @@
                 "children": {
                     "stone2": {
                         "type": "noderef",
-                        "nodeId": "train1"
+                        "nodeId": "sidewalk1"
                     },
                     "stone1": {
                         "type": "noderef",
-                        "nodeId": "train1"
+                        "nodeId": "sidewalk1"
                     }
                 }
             },
@@ -2436,7 +2459,7 @@
                     }
                 ],
                 "materialref": {
-                    "materialId": "containerApp"
+                    "materialId": "blueApp"
                 },
                 "children": {
                     "container_blue": {
@@ -2487,9 +2510,29 @@
                         "type": "noderef",
                         "nodeId": "blue_bar7"
                     },
-                    "container_bar12": {
+                    "blue_bar12": {
                         "type": "noderef",
-                        "nodeId": "container_bar8"
+                        "nodeId": "blue_bar8"
+                    },
+                    "blue_bar13": {
+                        "type": "noderef",
+                        "nodeId": "blue_bar5"
+                    },
+                    "blue_bar14": {
+                        "type": "noderef",
+                        "nodeId": "blue_bar6"
+                    },
+                    "blue_bar15": {
+                        "type": "noderef",
+                        "nodeId": "blue_bar7"
+                    },
+                    "blue_bar16": {
+                        "type": "noderef",
+                        "nodeId": "blue_bar6"
+                    },
+                    "blue_bar17": {
+                        "type": "noderef",
+                        "nodeId": "blue_bar7"
                     }
                 }
             },
@@ -2521,6 +2564,9 @@
                         }
                     }
                 ],
+                "materialref": {
+                    "materialId": "containerApp"
+                },
                 "children": {
                     "train_front": {
                         "type": "noderef",
@@ -2579,6 +2625,26 @@
                         "nodeId": "container_bar7"
                     },
                     "container_bar12": {
+                        "type": "noderef",
+                        "nodeId": "container_bar8"
+                    },
+                    "container_bar13": {
+                        "type": "noderef",
+                        "nodeId": "container_bar8"
+                    },
+                    "container_bar14": {
+                        "type": "noderef",
+                        "nodeId": "container_bar8"
+                    },
+                    "container_bar15": {
+                        "type": "noderef",
+                        "nodeId": "container_bar8"
+                    },
+                    "container_bar16": {
+                        "type": "noderef",
+                        "nodeId": "container_bar8"
+                    },
+                    "container_bar17": {
                         "type": "noderef",
                         "nodeId": "container_bar8"
                     }
@@ -2676,7 +2742,7 @@
                     {
                         "type": "scale",
                         "amount": {
-                            "x": 24,
+                            "x": 25,
                             "y": 1,
                             "z": 1
                         }
@@ -2711,7 +2777,7 @@
                     {
                         "type": "scale",
                         "amount": {
-                            "x": 24,
+                            "x": 25,
                             "y": 1,
                             "z": 1
                         }
@@ -3074,7 +3140,181 @@
                     }
                 }
             },
-
+            "container_bar13": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": -12,
+                            "y": 7,
+                            "z": 0
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0.0,
+                            "z": 0.0
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 1,
+                            "y": 1,
+                            "z": 10
+                        }
+                    }
+                ],
+                "children": {
+                    "unitCube_container": {
+                        "type": "noderef",
+                        "nodeId": "unitCube_container"
+                    }
+                }
+            },
+            "container_bar14": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": 12,
+                            "y": 7,
+                            "z": 0
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0.0,
+                            "z": 0.0
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 1,
+                            "y": 1,
+                            "z": 10
+                        }
+                    }
+                ],
+                "children": {
+                    "unitCube_container": {
+                        "type": "noderef",
+                        "nodeId": "unitCube_container"
+                    }
+                }
+            },
+            "container_bar15": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": 0,
+                            "y": 7,
+                            "z": 0
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0.0,
+                            "z": 0.0
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 1,
+                            "y": 1,
+                            "z": 10
+                        }
+                    }
+                ],
+                "children": {
+                    "unitCube_container": {
+                        "type": "noderef",
+                        "nodeId": "unitCube_container"
+                    }
+                }
+            },
+            "container_bar16": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": 6,
+                            "y": 7,
+                            "z": 0
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0.0,
+                            "z": 0.0
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 1,
+                            "y": 1,
+                            "z": 10
+                        }
+                    }
+                ],
+                "children": {
+                    "unitCube_container": {
+                        "type": "noderef",
+                        "nodeId": "unitCube_container"
+                    }
+                }
+            },
+            "container_bar17": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": -6,
+                            "y": 7,
+                            "z": 0
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0.0,
+                            "z": 0.0
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 1,
+                            "y": 1,
+                            "z": 10
+                        }
+                    }
+                ],
+                "children": {
+                    "unitCube_container": {
+                        "type": "noderef",
+                        "nodeId": "unitCube_container"
+                    }
+                }
+            },
             "container_blue": {
                 "type": "node",
                 "transforms": [
@@ -3132,7 +3372,7 @@
                     {
                         "type": "scale",
                         "amount": {
-                            "x": 24,
+                            "x": 25,
                             "y": 1,
                             "z": 1
                         }
@@ -3167,7 +3407,7 @@
                     {
                         "type": "scale",
                         "amount": {
-                            "x": 24,
+                            "x": 25,
                             "y": 1,
                             "z": 1
                         }
@@ -3520,6 +3760,181 @@
                             "x": 1,
                             "y": 14,
                             "z": 1
+                        }
+                    }
+                ],
+                "children": {
+                    "unitCube_blue": {
+                        "type": "noderef",
+                        "nodeId": "unitCube_blue"
+                    }
+                }
+            },
+            "blue_bar13": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": -12,
+                            "y": 7,
+                            "z": 0
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0.0,
+                            "z": 0.0
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 1,
+                            "y": 1,
+                            "z": 10
+                        }
+                    }
+                ],
+                "children": {
+                    "unitCube_blue": {
+                        "type": "noderef",
+                        "nodeId": "unitCube_blue"
+                    }
+                }
+            },
+            "blue_bar14": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": 12,
+                            "y": 7,
+                            "z": 0
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0.0,
+                            "z": 0.0
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 1,
+                            "y": 1,
+                            "z": 10
+                        }
+                    }
+                ],
+                "children": {
+                    "unitCube_blue": {
+                        "type": "noderef",
+                        "nodeId": "unitCube_blue"
+                    }
+                }
+            },
+            "blue_bar15": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": 0,
+                            "y": 7,
+                            "z": 0
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0.0,
+                            "z": 0.0
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 1,
+                            "y": 1,
+                            "z": 10
+                        }
+                    }
+                ],
+                "children": {
+                    "unitCube_blue": {
+                        "type": "noderef",
+                        "nodeId": "unitCube_blue"
+                    }
+                }
+            },
+            "blue_bar16": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": 6,
+                            "y": 7,
+                            "z": 0
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0.0,
+                            "z": 0.0
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 1,
+                            "y": 1,
+                            "z": 10
+                        }
+                    }
+                ],
+                "children": {
+                    "unitCube_blue": {
+                        "type": "noderef",
+                        "nodeId": "unitCube_blue"
+                    }
+                }
+            },
+            "blue_bar17": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": -6,
+                            "y": 7,
+                            "z": 0
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0.0,
+                            "z": 0.0
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 1,
+                            "y": 1,
+                            "z": 10
                         }
                     }
                 ],
@@ -7208,6 +7623,26 @@
                         "nodeId": "container_ss_bar5"
                     },
                     "container_bar10": {
+                        "type": "noderef",
+                        "nodeId": "container_ss_bar6"
+                    },
+                    "container_bar13": {
+                        "type": "noderef",
+                        "nodeId": "container_ss_bar7"
+                    },
+                    "container_bar14": {
+                        "type": "noderef",
+                        "nodeId": "container_ss_bar8"
+                    },
+                    "container_bar15": {
+                        "type": "noderef",
+                        "nodeId": "container_ss_bar5"
+                    },
+                    "container_bar16": {
+                        "type": "noderef",
+                        "nodeId": "container_ss_bar6"
+                    },
+                    "container_bar17": {
                         "type": "noderef",
                         "nodeId": "container_ss_bar6"
                     }
