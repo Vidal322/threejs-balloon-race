@@ -61,6 +61,9 @@
             "blueTex": {
                 "filepath": "scenes/textures/blue.jpg"
             },
+            "blackTex": {
+                "filepath": "scenes/textures/black.jpg"
+            },
             "crimeWeaponTex": {
                 "filepath": "scenes/textures/bloodyPrints.jpg"
             },
@@ -104,6 +107,29 @@
                 "transparent": false,
                 "opacity": 1.0,
                 "textureref": "subway_surfers",
+                "texlength_s": 1,
+                "texlength_t": 1
+            },
+            "blackApp": {
+                "color": {
+                    "r": 0.8,
+                    "g": 0.8,
+                    "b": 0.8
+                },
+                "emissive": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0
+                },
+                "specular": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0
+                },
+                "shininess": 15,
+                "transparent": false,
+                "opacity": 1.0,
+                "textureref": "blackTex",
                 "texlength_s": 1,
                 "texlength_t": 1
             },
@@ -675,7 +701,7 @@
                     "walk_right": {
                         "type": "noderef",
                         "nodeId": "sidewalk1"
-                    },                             
+                    },                           
                     "pointLight": {
                         "type": "pointlight",
                         "enabled": true,
@@ -2017,7 +2043,7 @@
                         "type": "translate",
                         "amount": {
                             "x": 28,
-                            "y": -7,
+                            "y": -8,
                             "z": 0
                         }
                     },
@@ -2526,6 +2552,428 @@
                 "thetaste": 0,
                 "thetalength": 6.28
             },
+            "weels": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0,
+                            "z": 0
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0,
+                            "z": 0
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 1,
+                            "y": 1,
+                            "z": 1
+                        }
+                    }
+                ],
+                "materialref": {
+                    "materialId": "blackApp"
+                },
+                "children": {
+                    "weels1": {
+                        "type": "noderef",
+                        "nodeId": "weel_cylinder"
+                    },
+                    "weels2": {
+                        "type": "noderef",
+                        "nodeId": "weel_cylinder"
+                    },
+                    "weels3": {
+                        "type": "noderef",
+                        "nodeId": "weel_cylinder"
+                    }
+                }
+            },
+            "weels_train_front": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": 16.5,
+                            "y": 0,
+                            "z": 0
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0,
+                            "z": 0
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 1,
+                            "y": 1,
+                            "z": 1
+                        }
+                    }
+                ],
+                "materialref": {
+                    "materialId": "blackApp"
+                },
+                "children": {
+                    "weels1": {
+                        "type": "noderef",
+                        "nodeId": "weel_cylinder"
+                    },
+                    "weels2": {
+                        "type": "noderef",
+                        "nodeId": "weel_cylinder"
+                    }
+                }
+            },
+            "weels_train1": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": 0,
+                            "y": -8.7,
+                            "z": 0
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0,
+                            "z": 0
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 1,
+                            "y": 1,
+                            "z": 1
+                        }
+                    }
+                ],
+                "materialref": {
+                    "materialId": "blackApp"
+                },
+                "children": {
+                    "weel_right": {
+                        "type": "noderef",
+                        "nodeId": "weel_cylinder"
+                    },
+                    "weel_left": {
+                        "type": "noderef",
+                        "nodeId": "weel_cylinder"
+                    }
+                }
+            },
+            "weels1": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": 9,
+                            "y": -8.7,
+                            "z": 0
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0,
+                            "z": 0
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 1,
+                            "y": 1,
+                            "z": 1
+                        }
+                    }
+                ],
+                "materialref": {
+                    "materialId": "blackApp"
+                },
+                "children": {
+                    "weel_right": {
+                        "type": "noderef",
+                        "nodeId": "weel_cylinder"
+                    },
+                    "weel_left": {
+                        "type": "noderef",
+                        "nodeId": "weel_cylinder"
+                    }
+                }
+            },
+            "weels2": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": 0,
+                            "y": -8.7,
+                            "z": 0
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0,
+                            "z": 0
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 1,
+                            "y": 1,
+                            "z": 1
+                        }
+                    }
+                ],
+                "materialref": {
+                    "materialId": "blackApp"
+                },
+                "children": {
+                    "weel_right": {
+                        "type": "noderef",
+                        "nodeId": "weel_cylinder"
+                    },
+                    "weel_left": {
+                        "type": "noderef",
+                        "nodeId": "weel_cylinder"
+                    }
+                }
+            },
+            "weels3": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": -9,
+                            "y": -8.7,
+                            "z": 0
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0,
+                            "z": 0
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 1,
+                            "y": 1,
+                            "z": 1
+                        }
+                    }
+                ],
+                "materialref": {
+                    "materialId": "blackApp"
+                },
+                "children": {
+                    "weel_right": {
+                        "type": "noderef",
+                        "nodeId": "weel_cylinder"
+                    },
+                    "weel_left": {
+                        "type": "noderef",
+                        "nodeId": "weel_cylinder"
+                    }
+                }
+            },
+            "weel_left": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0,
+                            "z": 2.8
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0,
+                            "z": 0
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 1,
+                            "y": 1,
+                            "z": 1
+                        }
+                    }
+                ],
+                "materialref": {
+                    "materialId": "blackApp"
+                },
+                "children": {
+                    "weel1": {
+                        "type": "noderef",
+                        "nodeId": "weel_cylinder"
+                    },
+                    "weel2": {
+                        "type": "noderef",
+                        "nodeId": "weel_cylinder"
+                    }
+                }
+            },
+            "weel_right": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0,
+                            "z": -2.2
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0,
+                            "z": 0
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 1,
+                            "y": 1,
+                            "z": 1
+                        }
+                    }
+                ],
+                "materialref": {
+                    "materialId": "blackApp"
+                },
+                "children": {
+                    "weel1": {
+                        "type": "noderef",
+                        "nodeId": "weel_cylinder"
+                    },
+                    "weel2": {
+                        "type": "noderef",
+                        "nodeId": "weel_cylinder"
+                    }
+                }
+            },
+            "weel1": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0,
+                            "z": 0
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": -90,
+                            "y": 0,
+                            "z": 0
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 1,
+                            "y": 0.5,
+                            "z": 1
+                        }
+                    }
+                ],
+                "children": {
+                    "weel_cylinder": {
+                        "type": "noderef",
+                        "nodeId": "weel_cylinder"
+                    }
+                }
+            },
+            "weel2": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0,
+                            "z": -0.7
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": -90,
+                            "y": 0,
+                            "z": 0
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 1,
+                            "y": 0.5,
+                            "z": 1
+                        }
+                    }
+                ],
+                "children": {
+                    "weel_cylinder": {
+                        "type": "noderef",
+                        "nodeId": "weel_cylinder"
+                    }
+                }
+            },
+            "weel_cylinder":
+            {
+                "type": "cylinder",
+                "base": 1,
+                "top": 1,
+                "height": 1.0,
+                "slices": 32,
+                "stacks": 1,
+                "capsclose": true,
+                "thetaste": 0,
+                "thetalength": 6.28
+            },
             
             "base_obstacle": {
                 "type": "node",
@@ -2668,6 +3116,14 @@
                     "blue_bar17": {
                         "type": "noderef",
                         "nodeId": "blue_bar7"
+                    },
+                    "container_base": {
+                        "type": "noderef",
+                        "nodeId": "container_base"
+                    },
+                    "weels":{
+                        "type": "noderef",
+                        "nodeId": "wheel"
                     }
                 }
             },
@@ -2774,6 +3230,14 @@
                     "blue_bar17": {
                         "type": "noderef",
                         "nodeId": "blue_bar7"
+                    },
+                    "container_base": {
+                        "type": "noderef",
+                        "nodeId": "container_base"
+                    },
+                    "weels":{
+                        "type": "noderef",
+                        "nodeId": "wheel"
                     }
                 }
             },
@@ -2784,7 +3248,7 @@
                         "type": "translate",
                         "amount": {
                             "x": -44,
-                            "y": 8.8,
+                            "y": 10,
                             "z": -14.5
                         }
                     },
@@ -2892,6 +3356,18 @@
                     "container_bar17": {
                         "type": "noderef",
                         "nodeId": "container_bar8"
+                    },
+                    "container_base": {
+                        "type": "noderef",
+                        "nodeId": "container_base"
+                    },
+                    "weels":{
+                        "type": "noderef",
+                        "nodeId": "wheel"
+                    },
+                    "weels_train_front":{
+                        "type": "noderef",
+                        "nodeId": "weels_train1"
                     }
                 }
             },
@@ -2902,7 +3378,7 @@
                         "type": "translate",
                         "amount": {
                             "x": 21.5,
-                            "y": 0.0,
+                            "y": -1,
                             "z": 0
                         }
                     },
@@ -2962,6 +3438,44 @@
                     "unitCube_container": {
                         "type": "noderef",
                         "nodeId": "unitCube_container"
+                    }
+                }
+            },
+            "container_base": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": 0,
+                            "y": -7.5,
+                            "z": 0
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0.0,
+                            "z": 0.0
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 25,
+                            "y": 1.5,
+                            "z": 10
+                        }
+                    }
+                ],
+                "materialref": {
+                    "materialId": "blackApp"
+                },
+                "children": {
+                    "unitCube_black": {
+                        "type": "noderef",
+                        "nodeId": "unitCube_black"
                     }
                 }
             },
@@ -4946,60 +5460,6 @@
                     }
                 }
             },
-            "track3": {
-                "type": "node",
-                "transforms": [
-                    {
-                        "type": "translate",
-                        "amount": {
-                            "x": 0,
-                            "y": 0,
-                            "z": 3
-                        }
-                    },
-                    {
-                        "type": "scale",
-                        "amount": {
-                            "x": 70,
-                            "y": 1.0,
-                            "z": 1.0
-                        }
-                    }
-                ],
-                "children": {
-                    "unitCube1": {
-                        "type": "noderef",
-                        "nodeId": "unitCube1"
-                    }
-                }
-            },
-            "track4": {
-                "type": "node",
-                "transforms": [
-                    {
-                        "type": "translate",
-                        "amount": {
-                            "x": 0,
-                            "y": 0,
-                            "z": -3
-                        }
-                    },
-                    {
-                        "type": "scale",
-                        "amount": {
-                            "x": 70,
-                            "y": 1.0,
-                            "z": 1.0
-                        }
-                    }
-                ],
-                "children": {
-                    "unitCube1": {
-                        "type": "noderef",
-                        "nodeId": "unitCube1"
-                    }
-                }
-            },
             "track5": {
                 "type": "node",
                 "transforms": [
@@ -5250,6 +5710,35 @@
                     "rectangle6_container": {
                         "type": "noderef",
                         "nodeId": "rectangle6_container"
+                    }
+                }
+            },
+            "unitCube_black": {
+                "type": "node",
+                "children": {
+                    "rectangle1_black": {
+                        "type": "noderef",
+                        "nodeId": "rectangle1_black"
+                    },
+                    "rectangle2_black": {
+                        "type": "noderef",
+                        "nodeId": "rectangle2_black"
+                    },
+                    "rectangle3_black": {
+                        "type": "noderef",
+                        "nodeId": "rectangle3_black"
+                    },
+                    "rectangle4_black": {
+                        "type": "noderef",
+                        "nodeId": "rectangle4_black"
+                    },
+                    "rectangle5_black": {
+                        "type": "noderef",
+                        "nodeId": "rectangle5_black"
+                    },
+                    "rectangle6_black": {
+                        "type": "noderef",
+                        "nodeId": "rectangle6_black"
                     }
                 }
             },
@@ -5786,6 +6275,202 @@
                 }
             },
             "rectangle6_stone": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": 0.5,
+                            "y": 0,
+                            "z": 0
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 0,
+                            "y": 90,
+                            "z": 0
+                        }
+                    }
+                ],
+                "children": {
+                    "rectanglePrim": {
+                        "type": "rectangle",
+                        "xy1": {
+                            "x": -0.5,
+                            "y": -0.5
+                        },
+                        "xy2": {
+                            "x": 0.5,
+                            "y": 0.5
+                        }
+                    }
+                }
+            },
+            "rectangle1_black": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0,
+                            "z": -0.5
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 0,
+                            "y": 180,
+                            "z": 0
+                        }
+                    }
+                ],
+                "children": {
+                    "rectanglePrim": {
+                        "type": "rectangle",
+                        "xy1": {
+                            "x": -0.5,
+                            "y": -0.5
+                        },
+                        "xy2": {
+                            "x": 0.5,
+                            "y": 0.5
+                        }
+                    }
+                }
+            },
+            "rectangle2_black": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0,
+                            "z": 0.5
+                        }
+                    }
+                ],
+                "children": {
+                    "rectanglePrim": {
+                        "type": "rectangle",
+                        "xy1": {
+                            "x": -0.5,
+                            "y": -0.5
+                        },
+                        "xy2": {
+                            "x": 0.5,
+                            "y": 0.5
+                        }
+                    }
+                }
+            },
+            "rectangle3_black": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": 0,
+                            "y": -0.5,
+                            "z": 0
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 90,
+                            "y": 0,
+                            "z": 0
+                        }
+                    }
+                ],
+                "children": {
+                    "rectanglePrim": {
+                        "type": "rectangle",
+                        "xy1": {
+                            "x": -0.5,
+                            "y": -0.5
+                        },
+                        "xy2": {
+                            "x": 0.5,
+                            "y": 0.5
+                        }
+                    }
+                }
+            },
+            "rectangle4_black": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0.5,
+                            "z": 0
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": -90,
+                            "y": 0,
+                            "z": 0
+                        }
+                    }
+                ],
+                "children": {
+                    "rectanglePrim": {
+                        "type": "rectangle",
+                        "xy1": {
+                            "x": -0.5,
+                            "y": -0.5
+                        },
+                        "xy2": {
+                            "x": 0.5,
+                            "y": 0.5
+                        }
+                    }
+                }
+            },
+            "rectangle5_black": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": -0.5,
+                            "y": 0,
+                            "z": 0
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 0,
+                            "y": -90,
+                            "z": 0
+                        }
+                    }
+                ],
+                "children": {
+                    "rectanglePrim": {
+                        "type": "rectangle",
+                        "xy1": {
+                            "x": -0.5,
+                            "y": -0.5
+                        },
+                        "xy2": {
+                            "x": 0.5,
+                            "y": 0.5
+                        }
+                    }
+                }
+            },
+            "rectangle6_black": {
                 "type": "node",
                 "transforms": [
                     {
@@ -7890,6 +8575,14 @@
                     "container_bar17": {
                         "type": "noderef",
                         "nodeId": "container_ss_bar6"
+                    },
+                    "container_base": {
+                        "type": "noderef",
+                        "nodeId": "container"
+                    },
+                    "weels":{
+                        "type": "noderef",
+                        "nodeId": "wheel"
                     }
                 }
             },
