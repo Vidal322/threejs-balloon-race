@@ -29,6 +29,9 @@ class MyGuiInterface  {
      * Initialize the gui interface
      */
     init() {
+        const cameraFolder = this.datgui.addFolder('Camera')
+        cameraFolder.add(this.app, 'activeCameraName', [ 'Perspective', 'Top'] ).name("active camera");
+        cameraFolder.close()
     }
 }
 

@@ -573,6 +573,23 @@
                 "right": 5,
                 "bottom": -5,
                 "top": 5
+            },
+            "camObstacle": {
+                "type": "perspective",
+                "angle": 60,
+                "near": 0.1,
+                "far": 1000,
+                "location": {
+                    "x": 15,
+                    "y": 15,
+                    "z": 15
+                },
+                "target": {
+                    "x": 0,
+                    "y": 0,
+                    "z": 0
+                }
+
             }
         },
         "graph": {

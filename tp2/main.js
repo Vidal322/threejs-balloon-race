@@ -18,7 +18,7 @@ app.setContents(contents);
 let gui = new MyGuiInterface(app)
 // set the contents object in the gui interface object
 gui.setContents(contents)
-
+app.setGui(gui)
 // we call the gui interface init 
 // after contents were created because
 // interface elements may control contents items

@@ -225,7 +225,11 @@ class Parser {
                 return this.createPolygon(nodeData);
             case "noderef":
                 if (loadedNodes[nodeKey]) {
-                    return loadedNodes[nodeKey].clone();
+                    const node = loadedNodes[nodeKey].clone();
+                    node.material = inheritedParams.material;
+                    node.castShadow = inheritedParams.castShadow;
+                    node.receiveShadow = inheritedParams.receiveShadow;
+                    return node;
                 }
     
                 const nodeRef = this.processNode(graphData[nodeKey], graphData, false, inheritedParams, nodeKey);
