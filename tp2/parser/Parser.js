@@ -393,7 +393,7 @@ class Parser {
             nodeData.height,
             nodeData.slices,
             nodeData.stacks,
-            nodeData.capsclose || false,
+            !nodeData.capsclose || false,
             nodeData.thetastart || 0,
             nodeData.thetalength || Math.PI * 2
         );
@@ -401,7 +401,6 @@ class Parser {
         const cylinder = new THREE.Mesh(geometry, inheritedParams.material);
         cylinder.castShadow = inheritedParams.castShadow;
         cylinder.receiveShadow = inheritedParams.receiveShadow;
-
         this.applyTransforms(cylinder, nodeData.transforms);
 
         return cylinder;
@@ -535,6 +534,11 @@ class Parser {
 
         pointLight.enabled = enabled;
         
+        // create an helper and add it directly to the scene
+        const helper = new THREE.PointLightHelper(pointLight);
+        this.context.scene.add(helper);
+        
+
         return pointLight;
     }
     createSpotLight(nodeData) {
