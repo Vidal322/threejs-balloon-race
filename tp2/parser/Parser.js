@@ -253,33 +253,74 @@ class Parser {
     }
 
     processNode(nodeData, graphData, isRoot = false, inheritedParams, nodeKey) { 
-
         if (!nodeData || !nodeData.type) {
             console.error("Invalid nodeData: Missing or undefined 'type'.", { nodeData, nodeKey });
             return null; 
         }
+    
         let node;
-
+    
         switch (nodeData.type) {
             case "node":
                 node = new THREE.Group();
                 this.applyTransforms(node, nodeData.transforms);
-
-                const nodeMaterial = nodeData.materialref ? this.materials[nodeData.materialref.materialId] : inheritedParams.material;
-                const receiveShadow = nodeData.receiveShadow !== undefined ? nodeData.receiveShadow : inheritedParams.receiveShadow;
-                const castShadow = nodeData.castShadow !== undefined ? nodeData.castShadow : inheritedParams.castShadow;
-
+    
+                const nodeMaterial = nodeData.materialref
+                    ? this.materials[nodeData.materialref.materialId]
+                    : inheritedParams.material;
+                const receiveShadow = nodeData.receiveShadow !== undefined
+                    ? nodeData.receiveShadow
+                    : inheritedParams.receiveShadow;
+                const castShadow = nodeData.castShadow !== undefined
+                    ? nodeData.castShadow
+                    : inheritedParams.castShadow;
+    
                 const params = {
                     material: nodeMaterial,
                     receiveShadow: receiveShadow,
-                    castShadow: castShadow
+                    castShadow: castShadow,
                 };
+    
+                // Process children from nodesList
+                if (Array.isArray(nodeData.nodesList)) {
+                    for (const childKey of nodeData.nodesList) {
+                        if (!graphData[childKey]) {
+                            console.warn(`Child node '${childKey}' not found in graphData.`);
+                            continue;
+                        }
 
-                for (const childKey in nodeData.children) {
-                    const childData = nodeData.children[childKey];
-                    const childNode = this.processNode(childData, graphData, false, params, childKey);
-                    if (childNode) node.add(childNode);
+                        if (this.loadedNodes.includes(childKey)) {
+                            const childNode = this.loadedNodes[childKey].clone();
+                            childNode.material = nodeMaterial;
+                            childNode.receiveShadow = receiveShadow;
+                            childNode.castShadow = castShadow;
+                            node.add(childNode);
+                        }
+
+                        const childData = graphData[childKey];
+                        const childNode = this.processNode(childData, graphData, false, params, childKey);
+                        if (childNode) node.add(childNode);
+                    }
                 }
+                // TODO: LODS
+                // Process LODs from lodsList
+                // if (Array.isArray(nodeData.lodsList)) {
+                //     const lod = new THREE.LOD();
+                //     for (const lodKey of nodeData.lodsList) {
+                //         if (!graphData[lodKey]) {
+                //             console.warn(`LOD node '${lodKey}' not found in graphData.`);
+                //             continue;
+                //         }
+                //         const lodData = graphData[lodKey];
+                //         const lodNode = this.processNode(lodData, graphData, false, params, lodKey);
+                //         if (lodNode) {
+                //             // Example: Assign LOD levels based on distance (customize as needed)
+                //             const distance = lodData.lodDistance || 10;
+                //             lod.addLevel(lodNode, distance);
+                //         }
+                //     }
+                //     node.add(lod);
+                // }
     
                 if (isRoot) {
                     this.app.scene.add(node);
@@ -290,7 +331,7 @@ class Parser {
     
             case "pointlight":
                 return this.createPointLight(nodeData);
-
+    
             case "spotlight":
                 return this.createSpotLight(nodeData);
             
@@ -311,34 +352,21 @@ class Parser {
     
             case "sphere":
                 return this.createSphere(nodeData, inheritedParams);
-
+    
             case "trapezoid":
                 return this.createTrapezoid(nodeData, inheritedParams);
-        
+    
             case "nurbs":
                 return this.createNURBS(nodeData, inheritedParams);
                 
             case "polygon":
                 return this.createPolygon(nodeData);
-            case "noderef":
-                if (this.loadedNodes[nodeKey]) {
-                    const node = this.loadedNodes[nodeKey].clone();
-                    node.material = inheritedParams.material;
-                    node.castShadow = inheritedParams.castShadow;
-                    node.receiveShadow = inheritedParams.receiveShadow;
-                    return node;
-                }
-    
-                const nodeRef = this.processNode(graphData[nodeKey], graphData, false, inheritedParams, nodeKey);
-                this.loadedNodes[nodeKey] = nodeRef;
-                return nodeRef.clone();
     
             default:
                 console.warn(`Unknown node type: ${nodeData.type}`);
                 return null;
         }
     }
-
     applyTransforms(node, transforms = []) {
         for (const transform of transforms) {
             switch (transform.type) {
