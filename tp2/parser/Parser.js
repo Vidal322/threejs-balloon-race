@@ -2,9 +2,12 @@ import * as THREE from 'three';
 import { MyNurbsBuilder } from './MyNurbsBuilder.js';
 
 class Parser {
-    constructor(context) {
-        this.context = context;
-        this.nurbsBuilder = new MyNurbsBuilder(this.context.app);
+    constructor(app) {
+        this.app = app;
+        this.materials = [];
+        this.textures = [];
+        this.loadedNodes = [];
+        this.nurbsBuilder = new MyNurbsBuilder(this.app);
     }
 
     async parseScene(sceneData) {
@@ -23,14 +26,13 @@ class Parser {
         this.processFog(sceneData.fog);
 
         // Load and store textures
-        this.context.textures = await this.processTextures(sceneData.textures);
+        this.textures = await this.processTextures(sceneData.textures);
 
         // Create and store materials
-        this.context.materials = this.processMaterials(sceneData.materials, this.context.textures);
+        this.materials = this.processMaterials(sceneData.materials, this.textures);
 
         // Create and store cameras
-        this.context.cameras = this.processCameras(sceneData.cameras);
-
+        this.app.cameras = this.processCameras(sceneData.cameras);
         // Process the scene graph (root node and children)
         const rootNodeKey = sceneData.graph?.rootid;
         const inheritedParams = {
@@ -44,13 +46,14 @@ class Parser {
             console.warn("No root node found in the scene graph.");
         }
 
-        console.info("Scene parsing completed.");
+
+        return;
     }
 
     processGlobals(globals) {
         if (!globals) return;
 
-        this.context.scene.background = new THREE.Color(
+        this.app.scene.background = new THREE.Color(
             globals.background.r,
             globals.background.g,
             globals.background.b
@@ -62,12 +65,12 @@ class Parser {
             globals.ambient.b
         );
         const ambientLight = new THREE.AmbientLight(ambientColor, 1);
-        this.context.scene.add(ambientLight);
+        this.app.scene.add(ambientLight);
     }
 
     processFog(fog) {
         if (!fog) return;
-        this.context.scene.fog = new THREE.FogExp2(fog.color, fog.density);
+        this.app.scene.fog = new THREE.FogExp2(fog.color, fog.density);
     }
 
     async processTextures(textures) {
@@ -154,8 +157,7 @@ class Parser {
         return loadedCameras;
     }
 
-    processNode(nodeData, graphData, isRoot = false, inheritedParams, nodeKey) { // TODO: pass shadows
-        const { scene, materials, loadedNodes } = this.context;
+    processNode(nodeData, graphData, isRoot = false, inheritedParams, nodeKey) { 
 
         if (!nodeData || !nodeData.type) {
             console.error("Invalid nodeData: Missing or undefined 'type'.", { nodeData, nodeKey });
@@ -168,7 +170,7 @@ class Parser {
                 node = new THREE.Group();
                 this.applyTransforms(node, nodeData.transforms);
 
-                const nodeMaterial = nodeData.materialref ? materials[nodeData.materialref.materialId] : inheritedParams.material;
+                const nodeMaterial = nodeData.materialref ? this.materials[nodeData.materialref.materialId] : inheritedParams.material;
                 const receiveShadow = nodeData.receiveShadow !== undefined ? nodeData.receiveShadow : inheritedParams.receiveShadow;
                 const castShadow = nodeData.castShadow !== undefined ? nodeData.castShadow : inheritedParams.castShadow;
 
@@ -185,7 +187,7 @@ class Parser {
                 }
     
                 if (isRoot) {
-                    scene.add(node);
+                    this.app.scene.add(node);
                     return;
                 }
     
@@ -224,8 +226,8 @@ class Parser {
             case "polygon":
                 return this.createPolygon(nodeData);
             case "noderef":
-                if (loadedNodes[nodeKey]) {
-                    const node = loadedNodes[nodeKey].clone();
+                if (this.loadedNodes[nodeKey]) {
+                    const node = this.loadedNodes[nodeKey].clone();
                     node.material = inheritedParams.material;
                     node.castShadow = inheritedParams.castShadow;
                     node.receiveShadow = inheritedParams.receiveShadow;
@@ -233,7 +235,7 @@ class Parser {
                 }
     
                 const nodeRef = this.processNode(graphData[nodeKey], graphData, false, inheritedParams, nodeKey);
-                loadedNodes[nodeKey] = nodeRef;
+                this.loadedNodes[nodeKey] = nodeRef;
                 return nodeRef.clone();
     
             default:
@@ -540,7 +542,7 @@ class Parser {
         
         // create an helper and add it directly to the scene
         const helper = new THREE.PointLightHelper(pointLight);
-        this.context.scene.add(helper);
+        this.app.scene.add(helper);
         
 
         return pointLight;
