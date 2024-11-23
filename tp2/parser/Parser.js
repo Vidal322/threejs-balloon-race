@@ -29,7 +29,7 @@ class Parser {
         this.textures = await this.processTextures(sceneData.textures);
 
         // Create and store materials
-        this.materials = this.processMaterials(sceneData.materials, this.textures);
+        this.materials = this.processMaterials(sceneData.materials);
 
         // Create and store cameras
         this.app.cameras = this.processCameras(sceneData.cameras);
@@ -102,30 +102,125 @@ class Parser {
         return loadedTextures;
     }
 
-    processMaterials(materials, textures) {
+    processMaterials(materials) {
         if (!materials) return {};
         const loadedMaterials = {};
 
-        for (let materialKey in materials) {
-            let materialData = materials[materialKey];
-            let material = new THREE.MeshStandardMaterial({
-                color: new THREE.Color(materialData.color.r, materialData.color.g, materialData.color.b),
-                emissive: new THREE.Color(materialData.emissive.r, materialData.emissive.g, materialData.emissive.b),
-                roughness: 1 - materialData.shininess,
-                opacity: materialData.opacity,
-                transparent: materialData.transparent || false,
-            });
-
-            if (materialData.textureref) {
-                material.map = textures[materialData.textureref];
-            }
-
-            loadedMaterials[materialKey] = material;
+        for (const materialKey in materials) {
+            const materialData = materials[materialKey];
+            const material = this.createMaterial(materialData);
+            if (material) loadedMaterials[materialKey] = material;
         }
 
         return loadedMaterials;
-    }
+    } 
 
+    createMaterial(materialData) {
+        // Validate required properties
+        if (!materialData.color) {
+            console.warn("Material requires a 'color' property.");
+            return null;
+        }
+        if (!materialData.specular) {
+            console.warn("Material requires a 'specular' property.");
+            return null;
+        }
+        if (typeof materialData.shininess === "undefined") {
+            console.warn("Material requires a 'shininess' property.");
+            return null;
+        }
+    
+        // Parse required properties
+        const color = new THREE.Color(
+            materialData.color.r ,
+            materialData.color.g,
+            materialData.color.b
+        );
+        const specular = new THREE.Color(
+            materialData.specular.r,
+            materialData.specular.g,
+            materialData.specular.b
+        );
+        const shininess = materialData.shininess;
+    
+        // Optional properties with default values
+        const emissive = materialData.emissive
+            ? new THREE.Color(
+                  materialData.emissive.r,
+                  materialData.emissive.g,
+                  materialData.emissive.b
+              )
+            : new THREE.Color(0x000000); // Default emissive is black
+        const transparent = materialData.transparent !== undefined ? materialData.transparent : false;
+        const opacity = materialData.opacity !== undefined ? materialData.opacity : 1;
+        const wireframe = materialData.wireframe !== undefined ? materialData.wireframe : false;
+        const shading = materialData.shading !== undefined ? materialData.shading : false; // Default is smooth shading
+        const flatShading = shading; // Translate to Three.js flat/smooth shading
+        const twosided = materialData.twosided !== undefined ? materialData.twosided : false;
+        const textureref = materialData.textureref !== undefined ? materialData.textureref : null;
+        const texlength_s = materialData.texlength_s !== undefined ? materialData.texlength_s : 1;
+        const texlength_t = materialData.texlength_t !== undefined ? materialData.texlength_t : 1;
+        const bumpref = materialData.bumpref !== undefined ? materialData.bumpref : null;
+        const bumpscale = materialData.bumpscale !== undefined ? materialData.bumpscale : 1.0;
+        const specularref = materialData.specularref !== undefined ? materialData.specularref : null;
+    
+        // Configure the material
+        const materialProps = {
+            color,
+            //specular,
+            //shininess,
+            emissive,
+            transparent,
+            opacity,
+            wireframe,
+            flatShading,
+        };
+    
+        let material = new THREE.MeshStandardMaterial(materialProps);
+    
+        // Apply texture if specified
+        if (textureref) {
+            // Assuming `textures` is a preloaded map of texture objects by ID
+            const texture = this.textures?.[textureref];
+            if (texture) {
+                material.map = texture;
+                //material.map.wrapS = THREE.RepeatWrapping;
+                //material.map.wrapT = THREE.RepeatWrapping;
+                //material.map.repeat.set(texlength_s, texlength_t);
+            } else {
+                console.warn(`Texture '${textureref}' not found.`);
+            }
+        }
+    
+        // Apply bump map if specified
+        if (bumpref) {
+            const bumpTexture = this.textures?.[bumpref];
+            if (bumpTexture) {
+                material.bumpMap = bumpTexture;
+                material.bumpScale = bumpscale;
+            } else {
+                console.warn(`Bump map '${bumpref}' not found.`);
+            }
+        }
+    
+        // Apply specular map if specified
+        if (specularref) {
+            const specularTexture = this.textures?.[specularref];
+            if (specularTexture) {
+                material.specularMap = specularTexture;
+            } else {
+                console.warn(`Specular map '${specularref}' not found.`);
+            }
+        }
+    
+        // Handle double-sided rendering
+        if (twosided) {
+            material.side = THREE.DoubleSide;
+        }
+    
+        return material;
+    }
+    
     processCameras(cameras) {
         if (!cameras) return {};
         const loadedCameras = {};
