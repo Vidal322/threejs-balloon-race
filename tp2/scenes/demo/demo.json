@@ -352,7 +352,7 @@
                 "textureref": "wallTex",
                 "texlength_s": 15,
                 "texlength_t": 15,
-                "twosided": true
+                "twosided": false
             },
             "stoneApp": {
                 "emissive": {
@@ -10556,6 +10556,45 @@
                 "children": {
                     "nodesList": [
                         "container_ss",
+                        "subway_surfers_base",
+                        "container_base",
+                        "weels"
+                    ]
+                }
+            },
+            "subway_surfers_base": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0,
+                            "z": 0
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0.0,
+                            "z": 0.0
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 1,
+                            "y": 1,
+                            "z": 1
+                        }
+                    }
+                ],
+                "materialref": {
+                    "materialId": "containerApp"
+                },
+                "children": {
+                    "nodesList": [
                         "container_bar1",
                         "container_bar2",
                         "container_bar3",
@@ -10569,9 +10608,7 @@
                         "container_bar14",
                         "container_bar15",
                         "container_bar16",
-                        "container_bar17",
-                        "container_base",
-                        "weels"
+                        "container_bar17"
                     ]
                 }
             },
