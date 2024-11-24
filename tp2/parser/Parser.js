@@ -217,6 +217,9 @@ class Parser {
 
             case "trapezoid":
                 return this.createTrapezoid(nodeData, inheritedParams);
+
+            case "arc":
+                return this.createArc(nodeData, inheritedParams);
         
             case "nurbs":
                 return this.createNURBS(nodeData, inheritedParams);
@@ -362,10 +365,6 @@ class Parser {
         // Retorna o objeto mesh do trapezoide
         return trapezoid;
     }
-    
-    
-    
-    
 
     // Utility to create a box
     createBox(nodeData, inheritedParams) {
@@ -430,6 +429,51 @@ class Parser {
 
         return sphere;
     }
+
+    createArc(nodeData, inheritedParams) {
+        if (!nodeData.radius || nodeData.startAngle === undefined || nodeData.endAngle === undefined) {
+            console.warn(`Arc node is missing radius, startAngle, or endAngle.`);
+            return null;
+        }
+    
+        // Get material from inherited parameters or create a default one
+        const material = inheritedParams.material || new THREE.MeshBasicMaterial({ color: 0x000000 });
+    
+        // Extract thickness from nodeData, default to 0.05 if not provided
+        const thickness = nodeData.thickness || 0.05;
+    
+        // Create the arc curve
+        const curve = new THREE.ArcCurve(
+            0, 0, nodeData.radius,
+            nodeData.startAngle, nodeData.endAngle,
+            false
+        );
+    
+        // Convert 2D points into a 3D curve
+        const points = curve.getPoints(50);
+        const wheel3DCurve = new THREE.CatmullRomCurve3(
+            points.map(p => new THREE.Vector3(p.x, p.y, 0))
+        );
+    
+        // Create tube geometry using the thickness
+        const tubeGeometry = new THREE.TubeGeometry(wheel3DCurve, 64, thickness, 8, false);
+    
+        // Create the mesh
+        const mesh = new THREE.Mesh(tubeGeometry, material);
+    
+        // Set position and rotation from nodeData or default values
+        mesh.position.set(
+            nodeData.position?.x || 0,
+            nodeData.position?.y || 0,
+            nodeData.position?.z || 0
+        );
+        mesh.rotation.set(0, Math.PI / 2, 0);
+        mesh.castShadow = inheritedParams.castShadow;
+        mesh.receiveShadow = inheritedParams.receiveShadow;
+    
+        return mesh;
+    }
+       
 
     createNURBS(nodeData, inheritedParams) {
 
