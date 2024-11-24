@@ -797,7 +797,7 @@ class Parser {
         }
         
         const helper = new THREE.SpotLightHelper(spotLight);
-        this.app.scene.add(helper);
+        // this.app.scene.add(helper);
 
         const spotLightGroup = new THREE.Group();
 
