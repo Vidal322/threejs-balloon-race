@@ -50,6 +50,16 @@ class Parser {
         }
 
         console.log(this.app.scene);
+        const spotLights = [];
+
+        // Traverse the scene to find SpotLights
+        this.app.scene.traverse((object) => {
+            if (object.isSpotLight) {
+                spotLights.push(object);
+            }
+        });
+
+        console.log(spotLights); 
         return;
     }
 
@@ -769,6 +779,14 @@ class Parser {
     
         const target = new THREE.Object3D();
         target.position.set(targetPosition.x, targetPosition.y, targetPosition.z);
+        const targetMarker = new THREE.Mesh(
+            new THREE.SphereGeometry(0.1, 16, 16),
+            new THREE.MeshBasicMaterial({ color: 0xff0000 })
+        );
+        targetMarker.position.copy(target.position);
+        target.add(targetMarker);
+
+        this.app.scene.add(target);
         spotLight.target = target;
     
         spotLight.castShadow = castShadow;
@@ -777,10 +795,18 @@ class Parser {
             spotLight.shadow.mapSize.width = shadowMapSize;
             spotLight.shadow.mapSize.height = shadowMapSize;
         }
-    
+        
+        const helper = new THREE.SpotLightHelper(spotLight);
+        this.app.scene.add(helper);
+
+        const spotLightGroup = new THREE.Group();
+
+        spotLightGroup.add(spotLight);
+        spotLightGroup.add(target);
+
         spotLight.visible = enabled;
     
-        return spotLight;
+        return spotLightGroup;
     }
     
     createDirectionalLight(nodeData) {

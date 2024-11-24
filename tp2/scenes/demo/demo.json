@@ -3633,7 +3633,7 @@
                         "type": "translate",
                         "amount": {
                             "x": 0,
-                            "y": 3.2,
+                            "y": 4.2,
                             "z": 6.1
                         }
                     },
@@ -3671,13 +3671,13 @@
                     "g": 0.85,
                     "b": 0.6
                 },
-                "intensity": 100.0,
-                "distance": 45,
+                "intensity": 50.0,
+                "distance": 40,
                 "decay": 0.5,
                 "castshadow": true,
                 "position": {
                     "x": 0,
-                    "y": 30,
+                    "y": 35,
                     "z": 0
                 },
                 "target": {
