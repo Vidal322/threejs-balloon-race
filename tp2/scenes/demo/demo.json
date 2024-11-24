@@ -1565,18 +1565,11 @@
                     "materialId": "stoneApp"
                 },
                 "children": {
-                    "stone": {
-                        "type": "noderef",
-                        "nodeId": "sidewalk1"
-                    },
-                    "stone1": {
-                        "type": "noderef",
-                        "nodeId": "sidewalk1"
-                    },
-                    "stone2": {
-                        "type": "noderef",
-                        "nodeId": "sidewalk1"
-                    }
+                    "nodesList": [
+                        "stone",
+                        "stone1",
+                        "stone2"
+                    ]
                 }
             },
             "gate2": {
@@ -1611,18 +1604,11 @@
                     "materialId": "stoneApp"
                 },
                 "children": {
-                    "stone": {
-                        "type": "noderef",
-                        "nodeId": "sidewalk1"
-                    },
-                    "stone1": {
-                        "type": "noderef",
-                        "nodeId": "sidewalk1"
-                    },
-                    "stone2": {
-                        "type": "noderef",
-                        "nodeId": "sidewalk1"
-                    }
+                    "nodesList": [
+                        "stone",
+                        "stone1",
+                        "stone2"
+                    ]
                 }
             },
             "gate3": {
@@ -1657,18 +1643,11 @@
                     "materialId": "stoneApp"
                 },
                 "children": {
-                    "stone": {
-                        "type": "noderef",
-                        "nodeId": "sidewalk1"
-                    },
-                    "stone1": {
-                        "type": "noderef",
-                        "nodeId": "sidewalk1"
-                    },
-                    "stone2": {
-                        "type": "noderef",
-                        "nodeId": "sidewalk1"
-                    }
+                    "nodesList": [
+                        "stone",
+                        "stone1",
+                        "stone2"
+                    ]
                 }
             },
             "gate4": {
@@ -1703,18 +1682,11 @@
                     "materialId": "stoneApp"
                 },
                 "children": {
-                    "stone": {
-                        "type": "noderef",
-                        "nodeId": "sidewalk1"
-                    },
-                    "stone1": {
-                        "type": "noderef",
-                        "nodeId": "sidewalk1"
-                    },
-                    "stone2": {
-                        "type": "noderef",
-                        "nodeId": "sidewalk1"
-                    }
+                    "nodesList": [
+                        "stone",
+                        "stone1",
+                        "stone2"
+                    ]
                 }
             },
             "gate5": {
@@ -1749,10 +1721,9 @@
                     "materialId": "stoneApp"
                 },
                 "children": {
-                    "stone": {
-                        "type": "noderef",
-                        "nodeId": "sidewalk1"
-                    }
+                    "nodesList": [
+                        "stone"
+                ]
                 }
             },
             "gate6": {
@@ -1787,10 +1758,9 @@
                     "materialId": "stoneApp"
                 },
                 "children": {
-                    "stone1": {
-                        "type": "noderef",
-                        "nodeId": "sidewalk1"
-                    }
+                    "nodesList": [
+                        "stone1"
+                    ]
                 }
             },
             "gate7": {
@@ -1825,10 +1795,9 @@
                     "materialId": "stoneApp"
                 },
                 "children": {
-                    "stone2": {
-                        "type": "noderef",
-                        "nodeId": "sidewalk1"
-                    }
+                    "nodesList": [
+                        "stone2"
+                    ]
                 }
             },
             "gate8": {
@@ -1863,10 +1832,9 @@
                     "materialId": "stoneApp"
                 },
                 "children": {
-                    "stone": {
-                        "type": "noderef",
-                        "nodeId": "sidewalk1"
-                    }
+                    "nodesList": [
+                        "stone"
+                    ]
                 }
             },
             "gate9": {
@@ -1901,10 +1869,9 @@
                     "materialId": "stoneApp"
                 },
                 "children": {
-                    "stone1": {
-                        "type": "noderef",
-                        "nodeId": "sidewalk1"
-                    }
+                    "nodesList": [
+                        "stone1"
+                    ]
                 }
             },
             "gate10": {
@@ -1939,10 +1906,9 @@
                     "materialId": "stoneApp"
                 },
                 "children": {
-                    "stone2": {
-                        "type": "noderef",
-                        "nodeId": "sidewalk1"
-                    }
+                    "nodesList":[
+                        "stone2"
+                    ]
                 }
             },
             "gate11": {
@@ -1977,18 +1943,11 @@
                     "materialId": "stoneApp"
                 },
                 "children": {
-                    "stone": {
-                        "type": "noderef",
-                        "nodeId": "sidewalk1"
-                    },
-                    "stone1": {
-                        "type": "noderef",
-                        "nodeId": "sidewalk1"
-                    },
-                    "stone2": {
-                        "type": "noderef",
-                        "nodeId": "sidewalk1"
-                    }
+                    "nodesList": [
+                        "stone",
+                        "stone1",
+                        "stone2"
+                    ]
                 }
             },
             "gate12": {
@@ -2023,18 +1982,11 @@
                     "materialId": "stoneApp"
                 },
                 "children": {
-                    "stone": {
-                        "type": "noderef",
-                        "nodeId": "sidewalk1"
-                    },
-                    "stone1": {
-                        "type": "noderef",
-                        "nodeId": "sidewalk1"
-                    },
-                    "stone2": {
-                        "type": "noderef",
-                        "nodeId": "sidewalk1"
-                    }
+                    "nodesList": [
+                        "stone",
+                        "stone1",
+                        "stone2"
+                    ]
                 }
             },
 
@@ -2070,22 +2022,12 @@
                     "materialId": "walkApp"
                 },
                 "children": {
-                    "walk_left": {
-                        "type": "noderef",
-                        "nodeId": "walk_left"
-                    },
-                    "walk_right": {
-                        "type": "noderef",
-                        "nodeId": "walk_right"
-                    },
-                    "sideWalk_right": {
-                        "type": "noderef",
-                        "nodeId": "walk_right"
-                    },
-                    "sideWalk_left": {
-                        "type": "noderef",
-                        "nodeId": "walk_right"
-                    }
+                    "nodesList": [
+                        "walk_left",
+                        "walk_right",
+                        "sideWalk_right",
+                        "sideWalk_left"
+                    ]
                 }
             },
             "walk_left": {
@@ -2120,10 +2062,9 @@
                     "materialId": "walkApp"
                 },
                 "children": {
-                    "unitCube_walk": {
-                        "type": "noderef",
-                        "nodeId": "unitCube"
-                    }
+                    "nodesList": [
+                        "unitCube_walk"
+                    ]
                 }
             },
             "walk_right": {
@@ -2158,10 +2099,9 @@
                     "materialId": "walkApp"
                 },
                 "children": {
-                    "unitCube_walk": {
-                        "type": "noderef",
-                        "nodeId": "unitCube"
-                    }
+                    "nodesList": [
+                        "unitCube_walk"
+                    ]
                 }
             },
             "sideWalk_right": {
@@ -2196,62 +2136,22 @@
                     "materialId": "stoneApp"
                 },
                 "children": {
-                    "side_walk10": {
-                        "type": "noderef",
-                        "nodeId": "sidewalk1"
-                    },
-                    "side_walk1": {
-                        "type": "noderef",
-                        "nodeId": "sidewalk1"
-                    },
-                    "side_walk2": {
-                        "type": "noderef",
-                        "nodeId": "sidewalk1"
-                    },
-                    "side_walk3": {
-                        "type": "noderef",
-                        "nodeId": "sidewalk1"
-                    },
-                    "side_walk4": {
-                        "type": "noderef",
-                        "nodeId": "sidewalk1"
-                    },
-                    "side_walk5": {
-                        "type": "noderef",
-                        "nodeId": "sidewalk1"
-                    },
-                    "side_walk6": {
-                        "type": "noderef",
-                        "nodeId": "sidewalk1"
-                    },
-                    "side_walk7": {
-                        "type": "noderef",
-                        "nodeId": "sidewalk1"
-                    },
-                    "side_walk8": {
-                        "type": "noderef",
-                        "nodeId": "sidewalk1"
-                    },
-                    "side_walk9": {
-                        "type": "noderef",
-                        "nodeId": "sidewalk1"
-                    },
-                    "side_walk11": {
-                        "type": "noderef",
-                        "nodeId": "sidewalk1"
-                    },
-                    "side_walk12": {
-                        "type": "noderef",
-                        "nodeId": "sidewalk1"
-                    },
-                    "side_walk13": {
-                        "type": "noderef",
-                        "nodeId": "sidewalk1"
-                    },
-                    "side_walk14": {
-                        "type": "noderef",
-                        "nodeId": "sidewalk1"
-                    }
+                    "nodesList": [
+                        "side_walk1",
+                        "side_walk2",
+                        "side_walk3",
+                        "side_walk4",
+                        "side_walk5",
+                        "side_walk6",
+                        "side_walk7",
+                        "side_walk8",
+                        "side_walk9",
+                        "side_walk10",
+                        "side_walk11",
+                        "side_walk12",
+                        "side_walk13",
+                        "side_walk14"
+                    ]
                 }
             },
             "sideWalk_left": {
@@ -2286,10 +2186,7 @@
                     "materialId": "stoneApp"
                 },
                 "children": {
-                    "sideWalk_right": {
-                        "type": "noderef",
-                        "nodeId": "sidewalk"
-                    }
+                    "nodesList": ["sideWalk_right"]
                 }
             },
             "side_walk1": {
@@ -2321,18 +2218,11 @@
                     }
                 ],
                 "children": {
-                    "stone": {
-                        "type": "noderef",
-                        "nodeId": "sidewalk1"
-                    },
-                    "stone1": {
-                        "type": "noderef",
-                        "nodeId": "sidewalk1"
-                    },
-                    "stone2": {
-                        "type": "noderef",
-                        "nodeId": "sidewalk1"
-                    }
+                    "nodesList": [
+                        "stone",
+                        "stone1",
+                        "stone2"
+                    ]
                 }
             },
             "side_walk2": {
@@ -2364,10 +2254,9 @@
                     }
                 ],
                 "children": {
-                    "side_walk1": {
-                        "type": "noderef",
-                        "nodeId": "sidewalk1"
-                    }
+                    "nodesList": [
+                        "side_walk1"
+                    ]
                 }
             },
             "side_walk3": {
@@ -2399,10 +2288,9 @@
                     }
                 ],
                 "children": {
-                    "side_walk2": {
-                        "type": "noderef",
-                        "nodeId": "sidewalk2"
-                    }
+                    "nodesList": [
+                        "side_walk2"
+                    ]   
                 }
             },
             "side_walk4": {
@@ -2434,10 +2322,9 @@
                     }
                 ],
                 "children": {
-                    "side_walk3": {
-                        "type": "noderef",
-                        "nodeId": "sidewalk3"
-                    }
+                    "nodesList": [
+                        "side_walk3"
+                    ]
                 }
             },
             "side_walk5": {
@@ -2469,10 +2356,10 @@
                     }
                 ],
                 "children": {
-                    "side_walk4": {
-                        "type": "noderef",
-                        "nodeId": "sidewalk4"
-                    }
+                    "nodesList": [
+                        "side_walk4"
+                    ]
+                
                 }
             },
             "side_walk6": {
@@ -2504,10 +2391,9 @@
                     }
                 ],
                 "children": {
-                    "side_walk5": {
-                        "type": "noderef",
-                        "nodeId": "sidewalk5"
-                    }
+                    "nodesList": [
+                        "side_walk5"
+                    ]
                 }
             },
             "side_walk7": {
@@ -2539,10 +2425,9 @@
                     }
                 ],
                 "children": {
-                    "side_walk6": {
-                        "type": "noderef",
-                        "nodeId": "sidewalk6"
-                    }
+                    "nodesList": [
+                        "side_walk6"
+                    ]
                 }
             },
             "side_walk8": {
@@ -2574,10 +2459,9 @@
                     }
                 ],
                 "children": {
-                    "side_walk7": {
-                        "type": "noderef",
-                        "nodeId": "sidewalk7"
-                    }
+                    "nodesList": [
+                        "side_walk7"
+                    ]
                 }
             },
             "side_walk9": {
@@ -2609,10 +2493,9 @@
                     }
                 ],
                 "children": {
-                    "side_walk8": {
-                        "type": "noderef",
-                        "nodeId": "sidewalk8"
-                    }
+                    "nodesList": [
+                        "side_walk8"
+                    ]
                 }
             },
             "side_walk10": {
