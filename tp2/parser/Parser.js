@@ -15,8 +15,10 @@ class Parser {
             console.warn("No scene data provided to parse.");
             return;
         }
-        if (!sceneData.graph) {
+
+        if (!sceneData.globals) {
             this.parseScene(sceneData.yasf);
+            return;
         }
 
         // Process globals 
@@ -34,7 +36,8 @@ class Parser {
         // Create and store cameras
         this.app.cameras = this.processCameras(sceneData.cameras);
         // Process the scene graph (root node and children)
-        const rootNodeKey = sceneData.graph?.rootid;
+        
+        const rootNodeKey = sceneData.graph.rootid;
         const inheritedParams = {
             material: null,
             castShadow: false,
@@ -46,7 +49,7 @@ class Parser {
             console.warn("No root node found in the scene graph.");
         }
 
-
+        console.log(this.app.scene);
         return;
     }
 
@@ -262,6 +265,7 @@ class Parser {
     
         switch (nodeData.type) {
             case "node":
+
                 node = new THREE.Group();
                 this.applyTransforms(node, nodeData.transforms);
     
@@ -281,27 +285,37 @@ class Parser {
                     castShadow: castShadow,
                 };
     
-                // Process children from nodesList
-                if (Array.isArray(nodeData.nodesList)) {
-                    for (const childKey of nodeData.nodesList) {
-                        if (!graphData[childKey]) {
-                            console.warn(`Child node '${childKey}' not found in graphData.`);
-                            continue;
-                        }
+                for (const childKey in nodeData.children) {
+                    
+                    if (childKey == "nodesList") {
+                        for (const referencedNodeKey of nodeData.children.nodesList) { // iterate over nodesList
+                            if (!graphData[referencedNodeKey]) { // node não existe
+                                console.warn(`Child node '${referencedNodeKey}' not found in graphData.`);
+                                continue;
+                            }
+                            if (this.loadedNodes.includes(referencedNodeKey)) { // node já foi carregado
+                                const referencedNode = this.loadedNodes[referencedNodeKey].clone();
+                                referencedNode.material = nodeMaterial;
+                                referencedNode.receiveShadow = receiveShadow;
+                                referencedNode.castShadow = castShadow;
+                                node.add(referencedNode);
+                            }
+                            else {  // node ainda não foi carregado
+                                const referencedNodeData = graphData[referencedNodeKey];
+                                const childNode = this.processNode(referencedNodeData, graphData, false, params, referencedNodeKey);
+                                if (childNode) node.add(childNode);
 
-                        if (this.loadedNodes.includes(childKey)) {
-                            const childNode = this.loadedNodes[childKey].clone();
-                            childNode.material = nodeMaterial;
-                            childNode.receiveShadow = receiveShadow;
-                            childNode.castShadow = castShadow;
-                            node.add(childNode);
+                            }
                         }
-
-                        const childData = graphData[childKey];
+                    }
+                    else { // Primitive or Light chamada recursiva 
+                        const childData = nodeData.children[childKey];
                         const childNode = this.processNode(childData, graphData, false, params, childKey);
                         if (childNode) node.add(childNode);
                     }
                 }
+
+               
                 // TODO: LODS
                 // Process LODs from lodsList
                 // if (Array.isArray(nodeData.lodsList)) {

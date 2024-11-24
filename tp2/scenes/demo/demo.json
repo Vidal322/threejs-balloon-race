@@ -645,54 +645,20 @@
             "scene": {
                 "type": "node",
                 "children": {
-                    "floor": {
-                        "type": "noderef",
-                        "nodeId": "floor"
-                    },
-                    "walls": {
-                        "type": "noderef",
-                        "nodeId": "train"
-                    },
-                    "lines": {
-                        "type": "noderef",
-                        "nodeId": "lines"
-                    },
-                    "walk": {
-                        "type": "noderef",
-                        "nodeId": "walk"
-                    },
-                    "obstacle1": {
-                        "type": "noderef",
-                        "nodeId": "obstacle1"
-                    },
-                    "obstacle2": {
-                        "type": "noderef",
-                        "nodeId": "obstacle2"
-                    },
-                    "obstacle3": {
-                        "type": "noderef",
-                        "nodeId": "obstacle2"
-                    },    
-                    "train1": {
-                        "type": "noderef",
-                        "nodeId": "train1"
-                    },
-                    "train": {
-                        "type": "noderef",
-                        "nodeId": "train"
-                    },
-                    "lamps": {
-                        "type": "noderef",
-                        "nodeId": "arc"
-                    },                  
-                    "subway_surfers": {
-                        "type": "noderef",
-                        "nodeId": "sidewalk1"
-                    },   
-                    "train2": {
-                        "type": "noderef",
-                        "nodeId": "top_train"
-                    },                       
+                    "nodesList": [
+                        "floor",
+                        "walls",
+                        "lines",
+                        "walk",
+                        "obstacle1",
+                        "obstacle2",
+                        "obstacle3",
+                        "train1",
+                        "train",
+                        "lamps",
+                        "subway_surfers",
+                        "train2"
+                    ],
                     "pointLight": {
                         "type": "pointlight",
                         "enabled": true,
@@ -746,40 +712,23 @@
                     "materialId": "floorApp"
                 },
                 "children": {
-                    "unitCube_floor": {
-                        "type": "noderef",
-                        "nodeId": "unitCube"
-                    }
+                    "nodesList": [
+                        "unitCube_floor"
+                    ]
                 }
             },
 
             "unitCube_floor": {
                 "type": "node",
                 "children": {
-                    "rectangle1": {
-                        "type": "noderef",
-                        "nodeId": "rectangle1"
-                    },
-                    "rectangle2": {
-                        "type": "noderef",
-                        "nodeId": "rectangle2"
-                    },
-                    "rectangle3": {
-                        "type": "noderef",
-                        "nodeId": "rectangle3"
-                    },
-                    "rectangle4": {
-                        "type": "noderef",
-                        "nodeId": "rectangle4"
-                    },
-                    "rectangle5": {
-                        "type": "noderef",
-                        "nodeId": "rectangle5"
-                    },
-                    "rectangle6": {
-                        "type": "noderef",
-                        "nodeId": "rectangle6"
-                    }
+                    "nodesList": [
+                        "rectangle1",
+                        "rectangle2",
+                        "rectangle3",
+                        "rectangle4",
+                        "rectangle5",
+                        "rectangle6"
+                    ]
                 }
             },
 
@@ -815,13 +764,12 @@
                     "materialId": "skyApp"
                 },
                 "children": {
-                    "rectangle_sky": {
-                        "type": "noderef",
-                        "nodeId": "sky"
-                    }
+                    "nodesList": [
+                        "rectangle_sky"
+                    ]
                 }
             },
-
+            
             "rectangle_sky": {
                 "type": "node",
                 "transforms": [
@@ -886,29 +834,15 @@
                     }
                 ],
                 "children": {
-                    "wall": {
-                        "type": "noderef",
-                        "nodeId": "wall"
-                    },
-                    "another_wall": {
-                        "type": "noderef",
-                        "nodeId": "wall"
-                    },
-                    "wall2": {
-                        "type": "noderef",
-                        "nodeId": "wall"
-                    },
-                    "wall3": {
-                        "type": "noderef",
-                        "nodeId": "wall"
-                    },
-                    "bricks_wall": {
-                        "type": "noderef",
-                        "nodeId": "sidewalk1"
-                    }
+                    "nodesList": [
+                        "wall",
+                        "another_wall",
+                        "wall2",
+                        "wall3",
+                        "bricks_wall"
+                    ]
                 }
             },
-
             "wall": {
                 "type": "node",
                 "transforms": [
@@ -941,37 +875,17 @@
                     "materialId": "wallApp"
                 },
                 "children": {
-                    "wall_right": {
-                        "type": "noderef",
-                        "nodeId": "wall"
-                    },
-                    "wall_left": {
-                        "type": "noderef",
-                        "nodeId": "wall"
-                    },
-                    "wall_top": {
-                        "type": "noderef",
-                        "nodeId": "wall"
-                    },
-                    "wall_space1": {
-                        "type": "noderef",
-                        "nodeId": "wall"
-                    },
-                    "wall_space2": {
-                        "type": "noderef",
-                        "nodeId": "wall"
-                    },
-                    "gate": {
-                        "type": "noderef",
-                        "nodeId": "gate"
-                    },
-                    "sky": {
-                        "type": "noderef",
-                        "nodeId": "top_train"
-                    }
+                    "nodesList": [
+                        "wall_right",
+                        "wall_left",
+                        "wall_top",
+                        "wall_space1",
+                        "wall_space2",
+                        "gate",
+                        "sky"
+                    ]
                 }
             },
-
             "another_wall": {
                 "type": "node",
                 "transforms": [
@@ -1004,13 +918,11 @@
                     "materialId": "wallApp"
                 },
                 "children": {
-                    "rectangle_wall": {
-                        "type": "noderef",
-                        "nodeId": "sky"
-                    }
+                    "nodesList": [
+                        "rectangle_wall"
+                    ]
                 }
             },
-
             "rectangle_wall": {
                 "type": "node",
                 "transforms": [
@@ -1045,7 +957,6 @@
                     }
                 }
             },
-
             "wall2": {
                 "type": "node",
                 "transforms": [
@@ -1078,13 +989,11 @@
                     "materialId": "wallApp"
                 },
                 "children": {
-                    "unitCube_wall": {
-                        "type": "noderef",
-                        "nodeId": "wall"
-                    }
+                    "nodesList": [
+                        "unitCube_wall"
+                    ]
                 }
             },
-
             "wall3": {
                 "type": "node",
                 "transforms": [
@@ -1117,13 +1026,11 @@
                     "materialId": "wallApp"
                 },
                 "children": {
-                    "unitCube_wall": {
-                        "type": "noderef",
-                        "nodeId": "wall"
-                    }
+                    "nodesList": [
+                        "unitCube_wall"
+                    ]
                 }
             },
-
             "wall_right": {
                 "type": "node",
                 "transforms": [
@@ -1153,13 +1060,11 @@
                     }
                 ],
                 "children": {
-                    "unitCube_wall": {
-                        "type": "noderef",
-                        "nodeId": "unitCube"
-                    }
+                    "nodesList": [
+                        "unitCube_wall"
+                    ]
                 }
             },
-
             "wall_left": {
                 "type": "node",
                 "transforms": [
@@ -1189,13 +1094,11 @@
                     }
                 ],
                 "children": {
-                    "unitCube_wall": {
-                        "type": "noderef",
-                        "nodeId": "unitCube"
-                    }
+                    "nodesList": [
+                        "unitCube_wall"
+                    ]
                 }
             },
-
             "wall_top": {
                 "type": "node",
                 "transforms": [
@@ -1225,13 +1128,11 @@
                     }
                 ],
                 "children": {
-                    "unitCube_wall": {
-                        "type": "noderef",
-                        "nodeId": "unitCube"
-                    }
+                    "nodesList": [
+                        "unitCube_wall"
+                    ]
                 }
             },
-
             "wall_space1": {
                 "type": "node",
                 "transforms": [
@@ -1261,13 +1162,11 @@
                     }
                 ],
                 "children": {
-                    "unitCube_wall": {
-                        "type": "noderef",
-                        "nodeId": "unitCube"
-                    }
+                    "nodesList": [
+                        "unitCube_wall"
+                    ]
                 }
             },
-
             "wall_space2": {
                 "type": "node",
                 "transforms": [
@@ -1297,43 +1196,24 @@
                     }
                 ],
                 "children": {
-                    "unitCube_wall": {
-                        "type": "noderef",
-                        "nodeId": "unitCube"
-                    }
+                    "nodesList": [
+                        "unitCube_wall"
+                    ]
                 }
             },
-
             "unitCube_wall": {
                 "type": "node",
                 "children": {
-                    "rectangle1_wall": {
-                        "type": "noderef",
-                        "nodeId": "rectangle1_wall"
-                    },
-                    "rectangle2_wall": {
-                        "type": "noderef",
-                        "nodeId": "rectangle2_wall"
-                    },
-                    "rectangle3_wall": {
-                        "type": "noderef",
-                        "nodeId": "rectangle3_wall"
-                    },
-                    "rectangle4_wall": {
-                        "type": "noderef",
-                        "nodeId": "rectangle4_wall"
-                    },
-                    "rectangle5_wall": {
-                        "type": "noderef",
-                        "nodeId": "rectangle5_wall"
-                    },
-                    "rectangle6_wall": {
-                        "type": "noderef",
-                        "nodeId": "rectangle6_wall"
-                    }
+                    "nodesList": [
+                        "rectangle1_wall",
+                        "rectangle2_wall",
+                        "rectangle3_wall",
+                        "rectangle4_wall",
+                        "rectangle5_wall",
+                        "rectangle6_wall"
+                    ]
                 }
             },
-
             "rectangle1_wall": {
                 "type": "node",
                 "transforms": [
@@ -1368,7 +1248,6 @@
                     }
                 }
             },
-
             "rectangle2_wall": {
                 "type": "node",
                 "transforms": [
@@ -1395,7 +1274,6 @@
                     }
                 }
             },
-
             "rectangle3_wall": {
                 "type": "node",
                 "transforms": [
@@ -1430,7 +1308,6 @@
                     }
                 }
             },
-
             "rectangle4_wall": {
                 "type": "node",
                 "transforms": [
@@ -1465,7 +1342,6 @@
                     }
                 }
             },
-
             "rectangle5_wall": {
                 "type": "node",
                 "transforms": [
@@ -1500,7 +1376,6 @@
                     }
                 }
             },
-
             "rectangle6_wall": {
                 "type": "node",
                 "transforms": [
@@ -1535,7 +1410,6 @@
                     }
                 }
             },
-
             "gate": {
                 "type": "node",
                 "transforms": [
@@ -1568,14 +1442,10 @@
                     "materialId": "stoneApp"
                 },
                 "children": {
-                    "gate_right": {
-                        "type": "noderef",
-                        "nodeId": "train"
-                    },
-                    "gate_left": {
-                        "type": "noderef",
-                        "nodeId": "train"
-                    }
+                    "nodesList": [
+                        "gate_right",
+                        "gate_left" 
+                    ]
                 }
             },
             "gate_right": {
@@ -1610,55 +1480,20 @@
                     "materialId": "stoneApp"
                 },
                 "children": {
-                    "gate1": {
-                        "type": "noderef",
-                        "nodeId": "sidewalk1"
-                    },
-                    "gate2": {
-                        "type": "noderef",
-                        "nodeId": "sidewalk1"
-                    },
-                    "gate3": {
-                        "type": "noderef",
-                        "nodeId": "sidewalk1"
-                    },
-                    "gate4": {
-                        "type": "noderef",
-                        "nodeId": "sidewalk1"
-                    },
-                    "gate5": {
-                        "type": "noderef",
-                        "nodeId": "sidewalk1"
-                    },
-                    "gate6": {
-                        "type": "noderef",
-                        "nodeId": "sidewalk1"
-                    },
-                    "gate7": {
-                        "type": "noderef",
-                        "nodeId": "sidewalk1"
-                    },
-                    "gate8": {
-                        "type": "noderef",
-                        "nodeId": "sidewalk1"
-                    },
-                    "gate9": {
-                        "type": "noderef",
-                        "nodeId": "sidewalk1"
-                    },
-                    "gate10": {
-                        "type": "noderef",
-                        "nodeId": "sidewalk1"
-                    },
-                    "gate11": {
-                        "type": "noderef",
-                        "nodeId": "sidewalk1"
-                    },
-                    "gate12": {
-                        "type": "noderef",
-                        "nodeId": "sidewalk1"
-                    }
-                    
+                    "nodesList": [
+                        "gate1",
+                        "gate2",
+                        "gate3",
+                        "gate4",
+                        "gate5",
+                        "gate6",
+                        "gate7",
+                        "gate8",
+                        "gate9",
+                        "gate10",
+                        "gate11",
+                        "gate12"
+                    ]                    
                 }
             },
             "gate_left": {
@@ -1693,10 +1528,9 @@
                     "materialId": "stoneApp"
                 },
                 "children": {
-                    "gate_right": {
-                        "type": "noderef",
-                        "nodeId": "sidewalk1"
-                    }
+                    "nodesList": [
+                        "gate_right"
+                    ]
                 }
             },
             "gate1": {

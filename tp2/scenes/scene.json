@@ -1,0 +1,122 @@
+{
+    "children": {
+
+                    "rectanglePrim(id)": {
+                        "type": "rectangle",
+                        "xy1": {"x": "ff", "y": "ff"},,
+                        "xy2": {"x": "ff", "y": "ff"},,  # z is zero
+                        "parts_x": "ii", # Optional. Default = 1
+                        "parts_y": "ii"  # Optional. Default = 1
+                    },
+                    "trianglePrim(id)": {
+                        "type": "triangle",
+                        "xyz1": {"x": "ff", "y": "ff", "z": "ff"},
+                        "xyz2": {"x": "ff", "y": "ff", "z": "ff"},
+                        "xyz3": {"x": "ff", "y": "ff", "z": "ff"}
+                    },
+                    "boxPrim(id)": {
+                        "type": "box",
+                        "xyz1": {"x": "ff", "y": "ff", "z": "ff"},
+                        "xyz2": {"x": "ff", "y": "ff", "z": "ff"},
+                        "parts_x": "ii",    # Optional. Default = 1
+                        "parts_y": "ii",    # Optional. Default = 1
+                        "parts_z": "ii"     # Optional. Default = 1
+                     },
+                     "cylinderPrim(id)": {
+                        # Similar to ThreeJS
+                        "type": "cylinder",
+                        "base": "ff",
+                        "top": "ff",
+                        "height": "ff",
+                        "slices": "ii",
+                        "stacks": "ii",
+                        "capsclose": "bb",   # Optional. Default = false
+                        "thetastart": "ff",  # Optional.
+                        "thetalength": "ff"  # Optional.
+                    },
+                    "spherePrim(id)": {
+                        # Similar to ThreeJS
+                                "type": "sphere",        
+                        "radius": "ff",
+                        "slices": "ii",
+                        "stacks": "ii",
+                        "thetastart": "ff",         
+                        "thetalength": "ff",        
+                        "phistart": "ff",          
+                        "philength": "ff"          
+                    },
+
+                    "nurbsPrim(id)": {
+                        "type": "nurbs",
+                        "degree_u": "ii",
+                        "degree_v": "ii",
+                        "parts_u": "ii",
+                        "parts_v": "ii",
+                        "controlpoints": [
+    
+                                {"x": "ff", "y": "ff", "z": "ff"}
+                        ]
+                    },
+                    "polygonPrim(id)": {
+                        "type": "polygon",
+                        "radius": "ff",
+                        "stacks": "ii",
+                        "slices": "ii",
+                        "color_c": {"r": "ff", "g": "ff", "b": "ff"},
+                        "color_p": {"r": "ff", "g": "ff", "b": "ff"}
+                    }
+                    },
+                    "pointlightId(ss)": {
+                    "type": "pointlight",
+                    "enabled": "bb",          
+                    "color": {"r": "ff", "g": "ff", "b": "ff"},
+                    "intensity": "ff",        
+                    "distance": "ff",         
+                    "decay": "ff",            
+                    "position": {"x": "ff", "y": "ff", "z": "ff"},
+                    "castshadow": "bb",       
+                    "shadowfar": "ff",        
+                    "shadowmapsize": "ii"     
+                    },
+                    "spotlightId(ss)": {
+                    "type": "spotlight",
+                    "enabled": "bb",          
+                    "color": {"r": "ff", "g": "ff", "b": "ff"},
+                    "intensity": "ff",        
+                    "distance": "ff",         
+                    "angle": "ff",
+                    "decay": "ff",          
+                    "penumbra": "ff",        
+                    "position": {"x": "ff", "y": "ff", "z": "ff"},
+                    "target": {"x": "ff", "y": "ff", "z": "ff"},
+                    "castshadow": "bb",     
+                    "shadowfar": "ff",        
+                    "shadowmapsize": "ii"     
+                    },
+                    "directionallightId(ss)": {
+                    "type": "directionallight",
+                    "enabled": "bb",               
+                    "color": {"r": "ff", "g": "ff", "b": "ff"},
+                    "intensity": "ff",             
+                    "position": {"x": "ff", "y": "ff", "z": "ff"},
+                    "castshadow": "bb",           
+                    "shadowleft": "ff",             
+                    "shadowright": "ff",            
+                    "shadowbottom": "ff",           
+                    "shadowtop": "ff",             
+                    "shadowfar": "ff",             
+                    "shadowmapsize": "ii"           
+                    },
+                    # CHILDREN = OTHER NODES AND / OR LODs
+                    # a descendant refer to another node; all the
+            # descendents are structured in an array.
+                    # REMINDER: a node referenced here can be
+                    # declared further down (the order of declaration
+                    # is irrelevant)
+            "nodesList": [
+                          "ss",      # repeat as necessary
+            ]
+            "lodsList": [
+                          "ss",      # repeat as necessary
+            ]
+        }
