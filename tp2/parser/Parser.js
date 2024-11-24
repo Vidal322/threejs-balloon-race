@@ -466,7 +466,7 @@ class Parser {
     }
 
     createTrapezoid(nodeData, inheritedParams) {
-        // Verifica se os vértices foram fornecidos e se existem 4 vértices
+        // Validate vertices and ensure exactly 4 are provided
         if (!nodeData.vertices || nodeData.vertices.length !== 4) {
             console.error("Trapezoid must have exactly 4 vertices.");
             return null;
@@ -474,46 +474,45 @@ class Parser {
     
         const vertices = nodeData.vertices;
     
-        // Define os vértices da geometria
+        // Define the geometry's vertices (positions)
         const positions = new Float32Array([
-            vertices[0].x, vertices[0].y, vertices[0].z, // Vértice 0
-            vertices[1].x, vertices[1].y, vertices[1].z, // Vértice 1
-            vertices[2].x, vertices[2].y, vertices[2].z, // Vértice 2
-            vertices[3].x, vertices[3].y, vertices[3].z  // Vértice 3
+            vertices[0].x, vertices[0].y, vertices[0].z, // Vertex 0
+            vertices[1].x, vertices[1].y, vertices[1].z, // Vertex 1
+            vertices[2].x, vertices[2].y, vertices[2].z, // Vertex 2
+            vertices[3].x, vertices[3].y, vertices[3].z  // Vertex 3
         ]);
     
-        // Índices para criar os triângulos das faces
+        // Correct indices to form two triangles with consistent winding
         const indices = [
-            0, 1, 2, // Triângulo 1
-            2, 3, 0, // Triângulo 2
-            2, 1, 0, // Triângulo invertido 1
-            0, 3, 2  // Triângulo invertido 2
+            0, 1, 2, // Triangle 1
+            0, 2, 3  // Triangle 2
         ];
     
-        // Cria a geometria do buffer
+        // Create the geometry
         const geometry = new THREE.BufferGeometry();
         geometry.setAttribute("position", new THREE.BufferAttribute(positions, 3));
         geometry.setIndex(indices);
     
-        // Computa as normais para iluminação correta
+        // Ensure normals are computed correctly
         geometry.computeVertexNormals();
     
-        // Configura o material
+        // Configure the material
         const material = inheritedParams.material || new THREE.MeshStandardMaterial({
-            color: 0xcccccc,         // Cor padrão
-            side: THREE.DoubleSide,  // Renderiza ambos os lados
-            metalness: 0.5,          // Reflexividade metálica
-            roughness: 0.8           // Rugosidade para luz difusa
+            color: 0xcccccc,        // Default color
+            metalness: 0.5,         // Reflectivity
+            roughness: 0.8          // Surface roughness
         });
     
-        // Cria o mesh com a geometria e o material
+        // Create the trapezoid mesh
         const trapezoid = new THREE.Mesh(geometry, material);
-        trapezoid.receiveShadow = inheritedParams.receiveShadow;
-        trapezoid.castShadow = inheritedParams.castShadow;
+        trapezoid.receiveShadow = inheritedParams.receiveShadow || false;
+        trapezoid.castShadow = inheritedParams.castShadow || false;
     
-        // Retorna o objeto mesh do trapezoide
+    
         return trapezoid;
     }
+    
+    
 
     // Utility to create a box
     createBox(nodeData, inheritedParams) {
