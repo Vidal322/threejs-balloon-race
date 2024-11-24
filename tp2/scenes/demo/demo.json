@@ -2527,10 +2527,9 @@
                     }
                 ],
                 "children": {
-                    "side_walk9": {
-                        "type": "noderef",
-                        "nodeId": "sidewalk9"
-                    }
+                    "nodesList": [
+                        "side_walk9"
+                    ]
                 }
             },
             "side_walk11": {
@@ -2562,10 +2561,9 @@
                     }
                 ],
                 "children": {
-                    "side_walk10": {
-                        "type": "noderef",
-                        "nodeId": "sidewalk10"
-                    }
+                    "nodesList": [
+                        "side_walk10"
+                    ]
                 }
             },
             "side_walk12": {
@@ -2597,10 +2595,9 @@
                     }
                 ],
                 "children": {
-                    "side_walk11": {
-                        "type": "noderef",
-                        "nodeId": "sidewalk11"
-                    }
+                    "nodesList": [
+                        "side_walk11"
+                    ]
                 }
             },
             "side_walk13": {
@@ -2632,10 +2629,9 @@
                     }
                 ],
                 "children": {
-                    "side_walk12": {
-                        "type": "noderef",
-                        "nodeId": "sidewalk12"
-                    }
+                    "nodesList": [
+                        "side_walk12"
+                    ]
                 }
             },
             "side_walk14": {
@@ -2667,10 +2663,9 @@
                     }
                 ],
                 "children": {
-                    "side_walk13": {
-                        "type": "noderef",
-                        "nodeId": "sidewalk13"
-                    }
+                    "nodesList": [
+                        "side_walk13"
+                    ]
                 }
             },
             "stone": {
@@ -2705,10 +2700,9 @@
                     "materialId": "stoneApp"
                 },
                 "children": {
-                    "unitCube_stone": {
-                        "type": "noderef",
-                        "nodeId": "unitCube"
-                    }
+                    "nodesList": [
+                        "unitCube_stone"
+                    ]
                 }
             },
             "stone1": {
@@ -2743,10 +2737,9 @@
                     "materialId": "stoneApp"
                 },
                 "children": {
-                    "unitCube_stone": {
-                        "type": "noderef",
-                        "nodeId": "unitCube"
-                    }
+                    "nodesList": [
+                        "unitCube_stone"
+                    ]
                 }
             },
             "stone2": {
@@ -2778,10 +2771,9 @@
                     }
                 ],
                 "children": {
-                    "unitCube_stone": {
-                        "type": "noderef",
-                        "nodeId": "unitCube"
-                    }
+                    "nodesList": [
+                        "unitCube_stone"
+                    ]
                 }
             },
             "bricks_wall": {
@@ -2813,14 +2805,10 @@
                     }
                 ],
                 "children": {
-                    "bricks_wall_left": {
-                        "type": "noderef",
-                        "nodeId": "sidewalk1"
-                    },
-                    "bricks_wall_right": {
-                        "type": "noderef",
-                        "nodeId": "sidewalk1"
-                    }
+                    "nodesList": [
+                        "bricks_wall_left",
+                        "bricks_wall_right"
+                    ]
                 }
             },
             "bricks_wall_left": {
@@ -2852,10 +2840,9 @@
                     }
                 ],
                 "children": {
-                    "bricks_wall_right": {
-                        "type": "noderef",
-                        "nodeId": "sidewalk1"
-                    }
+                    "nodesList": [
+                        "bricks_wall_right"
+                    ]
                 }
             },
             "bricks_wall_right": {
@@ -2887,14 +2874,10 @@
                     }
                 ],
                 "children": {
-                    "bricks_wall1": {
-                        "type": "noderef",
-                        "nodeId": "sidewalk1"
-                    },
-                    "bricks_wall2": {
-                        "type": "noderef",
-                        "nodeId": "sidewalk1"
-                    }
+                    "nodesList": [
+                        "bricks_wall1",
+                        "bricks_wall2"
+                    ]
                 }
             },
             "bricks_wall1": {
@@ -2926,18 +2909,11 @@
                     }
                 ],
                 "children": {
-                    "brick_wall": {
-                        "type": "noderef",
-                        "nodeId": "sidewalk1"
-                    },
-                    "brick_wall1": {
-                        "type": "noderef",
-                        "nodeId": "sidewalk1"
-                    },
-                    "brick_wall2": {
-                        "type": "noderef",
-                        "nodeId": "sidewalk1"
-                    }
+                    "nodesList": [
+                        "brick_wall",
+                        "brick_wall1",
+                        "brick_wall2"
+                    ]
                 }
             },
             "bricks_wall2": {
@@ -2969,10 +2945,9 @@
                     }
                 ],
                 "children": {
-                    "bricks_wall1": {
-                        "type": "noderef",
-                        "nodeId": "sidewalk1"
-                    }
+                    "nodesList": [
+                        "bricks_wall1"
+                    ]
                 }
             },
             "brick_wall": {
@@ -3004,14 +2979,10 @@
                     }
                 ],
                 "children": {
-                    "stone": {
-                        "type": "noderef",
-                        "nodeId": "sidewalk1"
-                    },
-                    "stone1": {
-                        "type": "noderef",
-                        "nodeId": "sidewalk1"
-                    }
+                    "nodesList": [
+                        "stone",
+                        "stone1"
+                    ]
                 }
             },
             "brick_wall1": {
@@ -3043,10 +3014,9 @@
                     }
                 ],
                 "children": {
-                    "brick_wall": {
-                        "type": "noderef",
-                        "nodeId": "sidewalk1"
-                    }
+                    "nodesList": [
+                        "brick_wall"
+                    ]
                 }
             },
             "brick_wall2": {
@@ -3078,10 +3048,9 @@
                     }
                 ],
                 "children": {
-                    "brick_wall": {
-                        "type": "noderef",
-                        "nodeId": "sidewalk1"
-                    }
+                    "nodesList": [
+                        "brick_wall"
+                    ]
                 }
             },
 
@@ -3114,14 +3083,10 @@
                     }
                 ],
                 "children": {
-                    "lamps_left": {
-                        "type": "noderef",
-                        "nodeId": "unitCube"
-                    },
-                    "lamps_right": {
-                        "type": "noderef",
-                        "nodeId": "unitCube"
-                    }
+                    "nodesList": [
+                        "lamps_left",
+                        "lamps_right"
+                    ]
                 }
             },
             "lamps_left": {
@@ -3153,22 +3118,12 @@
                     }
                 ],
                 "children": {
-                    "lamps_1": {
-                        "type": "noderef",
-                        "nodeId": "unitCube"
-                    },
-                    "lamps_2": {
-                        "type": "noderef",
-                        "nodeId": "unitCube"
-                    },
-                    "lamps_3": {
-                        "type": "noderef",
-                        "nodeId": "unitCube"
-                    },
-                    "lamps_4": {
-                        "type": "noderef",
-                        "nodeId": "unitCube"
-                    }
+                    "nodesList": [
+                        "lamps_1",
+                        "lamps_2",
+                        "lamps_3",
+                        "lamps_4"
+                    ]
                 }
             },
             "lamps_right": {
@@ -3200,10 +3155,9 @@
                     }
                 ],
                 "children": {
-                    "lamps_left": {
-                        "type": "noderef",
-                        "nodeId": "unitCube"
-                    }
+                    "nodesList": [
+                        "lamps_left"
+                    ]
                 }
             },
             "lamp": {
@@ -3235,46 +3189,18 @@
                     }
                 ],
                 "children": {
-                    "lamp1": {
-                        "type": "noderef",
-                        "nodeId": "unitCube"
-                    },
-                    "lamp2": {
-                        "type": "noderef",
-                        "nodeId": "unitCube"
-                    },
-                    "lamp3": {
-                        "type": "noderef",
-                        "nodeId": "unitCube"
-                    },
-                    "lamp4": {
-                        "type": "noderef",
-                        "nodeId": "unitCube"
-                    },
-                    "lamp_cylinder": {
-                        "type": "noderef",
-                        "nodeId": "cylinder"
-                    },
-                    "lamp_cylinder2": {
-                        "type": "noderef",
-                        "nodeId": "unitCube"
-                    },
-                    "lamp_cylinder3": {
-                        "type": "noderef",
-                        "nodeId": "unitCube"
-                    },
-                    "lamp_support": {
-                        "type": "noderef",
-                        "nodeId": "unitCube"
-                    },
-                    "lamp_top_light": {
-                        "type": "noderef",
-                        "nodeId": "unitCube"
-                    },
-                    "spotLight_lamp": {
-                        "type": "noderef",
-                        "nodeId": "unitCube"
-                    }
+                    "nodesList": [
+                        "lamp1",
+                        "lamp2",
+                        "lamp3",
+                        "lamp4",
+                        "lamp_cylinder",
+                        "lamp_cylinder2",
+                        "lamp_cylinder3",
+                        "lamp_support",
+                        "lamp_top_light",
+                        "spotLight_lamp"
+                    ]
                 }
             },
             "lamps_1": {
@@ -3306,10 +3232,9 @@
                     }
                 ],
                 "children": {
-                    "lamp": {
-                        "type": "noderef",
-                        "nodeId": "unitCube"
-                    }
+                    "nodesList": [
+                        "lamp"
+                    ]
                 }
             },
             "lamps_2": {
@@ -3341,10 +3266,9 @@
                     }
                 ],
                 "children": {
-                    "lamp": {
-                        "type": "noderef",
-                        "nodeId": "unitCube"
-                    }
+                    "nodesList":[
+                        "lamp"
+                    ]
                 }
             },
             "lamps_3": {
@@ -3376,10 +3300,9 @@
                     }
                 ],
                 "children": {
-                    "lamp": {
-                        "type": "noderef",
-                        "nodeId": "unitCube"
-                    }
+                    "nodesList": [
+                        "lamp"
+                    ]
                 }
             },
             "lamps_4": {
@@ -3411,10 +3334,9 @@
                     }
                 ],
                 "children": {
-                    "lamp": {
-                        "type": "noderef",
-                        "nodeId": "unitCube"
-                    }
+                    "nodesList": [
+                        "lamp"
+                    ]
                 }
             },
             "lamp_support": {
@@ -3449,10 +3371,9 @@
                     "materialId": "blackApp"
                 },
                 "children": {
-                    "cylinder": {
-                        "type": "noderef",
-                        "nodeId": "unitCube"
-                    }
+                    "nodesList": [
+                        "cylinder"
+                    ]
                 }
             },
             "lamp1": {
@@ -3484,22 +3405,12 @@
                     }
                 ],
                 "children": {
-                    "lamp_light": {
-                        "type": "noderef",
-                        "nodeId": "unitCube"
-                    },
-                    "lamp_arc": {
-                        "type": "noderef",
-                        "nodeId": "unitCube"
-                    },
-                    "lamp_bar1": {
-                        "type": "noderef",
-                        "nodeId": "unitCube"
-                    },
-                    "lamp_bar2": {
-                        "type": "noderef",
-                        "nodeId": "unitCube"
-                    }
+                    "nodesList": [
+                        "lamp_light",
+                        "lamp_arc",
+                        "lamp_bar1",
+                        "lamp_bar2"
+                    ]
                 }
             },
             "lamp2": {
@@ -3531,10 +3442,9 @@
                     }
                 ],
                 "children": {
-                    "lamp1": {
-                        "type": "noderef",
-                        "nodeId": "unitCube"
-                    }
+                    "nodesList": [
+                        "lamp1"
+                    ]
                 }
             },
             "lamp3": {
@@ -3566,10 +3476,9 @@
                     }
                 ],
                 "children": {
-                    "lamp1": {
-                        "type": "noderef",
-                        "nodeId": "unitCube"
-                    }
+                    "nodesList": [
+                        "lamp1"
+                    ]
                 }
             },
             "lamp4": {
@@ -3601,10 +3510,9 @@
                     }
                 ],
                 "children": {
-                    "lamp1": {
-                        "type": "noderef",
-                        "nodeId": "unitCube"
-                    }
+                    "nodesList": [
+                        "lamp1"
+                    ]
                 }
             },
             "lamp_cylinder": {
@@ -3639,10 +3547,9 @@
                     "materialId": "blackApp"
                 },
                 "children": {
-                    "cylinder": {
-                        "type": "noderef",
-                        "nodeId": "unitCube"
-                    }
+                    "nodesList": [
+                        "cylinder"
+                    ]
                 }
             },
             "lamp_cylinder2": {
@@ -3677,10 +3584,9 @@
                     "materialId": "blackApp"
                 },
                 "children": {
-                    "cylinder": {
-                        "type": "noderef",
-                        "nodeId": "unitCube"
-                    }
+                    "nodesList": [
+                        "cylinder"
+                    ]
                 }
             },
             "lamp_cylinder3": {
@@ -3715,10 +3621,9 @@
                     "materialId": "blackApp"
                 },
                 "children": {
-                    "cylinder": {
-                        "type": "noderef",
-                        "nodeId": "unitCube"
-                    }
+                    "nodesList": [
+                        "cylinder"
+                    ]
                 }
             },
             "lamp_light": {
@@ -3753,10 +3658,9 @@
                     "materialId": "lightApp"
                 },
                 "children": {
-                    "sphere": {
-                        "type": "noderef",
-                        "nodeId": "unitCube"
-                    }
+                    "nodesList": [
+                        "sphere"
+                    ]
                 }
             },
             "spotLight_lamp": {
@@ -3816,10 +3720,9 @@
                     "materialId": "lightApp"
                 },
                 "children": {
-                    "sphere": {
-                        "type": "noderef",
-                        "nodeId": "unitCube"
-                    }
+                    "nodesList": [
+                        "sphere"
+                    ]
                 }
             },
             "sphere": {
@@ -3864,10 +3767,9 @@
                     "materialId": "blackApp"
                 },
                 "children": {
-                    "unitCube_black": {
-                        "type": "noderef",
-                        "nodeId": "unitCube"
-                    }
+                    "nodesList": [
+                        "unitCube_black"
+                    ]
                 }
             },
             "lamp_bar2": {
@@ -3902,10 +3804,9 @@
                     "materialId": "blackApp"
                 },
                 "children": {
-                    "unitCube_black": {
-                        "type": "noderef",
-                        "nodeId": "unitCube"
-                    }
+                    "nodesList": [
+                        "unitCube_black"
+                    ]
                 }
             },
             "lamp_arc": {
@@ -3940,10 +3841,9 @@
                     "materialId": "blackApp"
                 },
                 "children": {
-                    "arc": {
-                        "type": "noderef",
-                        "nodeId": "unitCube"
-                    }
+                    "nodesList": [
+                        "arc"
+                    ]
                 }
             },     
             "arc": {
@@ -3984,42 +3884,17 @@
                     }
                 ],
                 "children": {
-                    "base_obstacle": {
-                        "type": "noderef",
-                        "nodeId": "base"
-                    },
-                    "bar_obstacle": {
-                        "type": "noderef",
-                        "nodeId": "base"
-                    },
-                    "support_obstacle1": {
-                        "type": "noderef",
-                        "nodeId": "base"
-                    },
-                    "support_obstacle2": {
-                        "type": "noderef",
-                        "nodeId": "base"
-                    },
-                    "support_obstacle3": {
-                        "type": "noderef",
-                        "nodeId": "base"
-                    },
-                    "support_obstacle4": {
-                        "type": "noderef",
-                        "nodeId": "base"
-                    },
-                    "s_obstacle1": {
-                        "type": "noderef",
-                        "nodeId": "bar_cylinders"
-                    },
-                    "s_obstacle2": {
-                        "type": "noderef",
-                        "nodeId": "bar_cylinders"
-                    },
-                    "bar_cylinders": {
-                        "type": "noderef",
-                        "nodeId": "bar_cylinders"
-                    }
+                    "nodesList": [
+                        "base_obstacle",
+                        "bar_obstacle",
+                        "support_obstacle1",
+                        "support_obstacle2",
+                        "support_obstacle3",
+                        "support_obstacle4",
+                        "s_obstacle1",
+                        "s_obstacle2",
+                        "bar_cylinders"
+                    ]
                 }
             },
             "obstacle2": {
@@ -4051,46 +3926,18 @@
                     }
                 ],
                 "children": {
-                    "base_obstacle": {
-                        "type": "noderef",
-                        "nodeId": "base"
-                    },
-                    "bar_obstacle": {
-                        "type": "noderef",
-                        "nodeId": "base"
-                    },
-                    "bar_obstacle2": {
-                        "type": "noderef",
-                        "nodeId": "base"
-                    },
-                    "signaldown": {
-                        "type": "noderef",
-                        "nodeId": "base"
-                    },
-                    "support_obstacle1": {
-                        "type": "noderef",
-                        "nodeId": "base"
-                    },
-                    "support_obstacle2": {
-                        "type": "noderef",
-                        "nodeId": "base"
-                    },
-                    "support_obstacle3": {
-                        "type": "noderef",
-                        "nodeId": "base"
-                    },
-                    "support_obstacle4": {
-                        "type": "noderef",
-                        "nodeId": "base"
-                    },
-                    "bar_cylinders": {
-                        "type": "noderef",
-                        "nodeId": "bar_cylinders"
-                    },
-                    "bar_cylinders2": {
-                        "type": "noderef",
-                        "nodeId": "bar_cylinders"
-                    }
+                    "nodesList": [
+                        "base_obstacle",
+                        "bar_obstacle",
+                        "bar_obstacle2",
+                        "signaldown",
+                        "support_obstacle1",
+                        "support_obstacle2",
+                        "support_obstacle3",
+                        "support_obstacle4",
+                        "bar_cylinders",
+                        "bar_cylinders2"
+                    ]
                 }
             },
             "obstacle3": {
@@ -4122,30 +3969,14 @@
                     }
                 ],
                 "children": {
-                    "base_obstacle": {
-                        "type": "noderef",
-                        "nodeId": "base"
-                    },
-                    "bar_obstacle": {
-                        "type": "noderef",
-                        "nodeId": "base"
-                    },
-                    "signalup": {
-                        "type": "noderef",
-                        "nodeId": "base"
-                    },
-                    "s_obstacle1": {
-                        "type": "noderef",
-                        "nodeId": "bar_cylinders"
-                    },
-                    "s_obstacle2": {
-                        "type": "noderef",
-                        "nodeId": "bar_cylinders"
-                    },
-                    "bar_cylinders": {
-                        "type": "noderef",
-                        "nodeId": "bar_cylinders"
-                    }
+                    "nodesList": [
+                        "base_obstacle",
+                        "bar_obstacle",
+                        "signalup",
+                        "s_obstacle1",
+                        "s_obstacle2",
+                        "bar_cylinders"
+                    ]
                 }
             },
             "bar_obstacle": {
@@ -4180,10 +4011,9 @@
                     "materialId": "barApp"
                 },
                 "children": {
-                    "unitCube_bar": {
-                        "type": "noderef",
-                        "nodeId": "base"
-                    }
+                    "nodesList": [
+                        "unitCube_bar"
+                    ]
                 }
             },
             "bar_obstacle2": {
@@ -4218,10 +4048,9 @@
                     "materialId": "barApp"
                 },
                 "children": {
-                    "unitCube_bar": {
-                        "type": "noderef",
-                        "nodeId": "base"
-                    }
+                    "nodesList": [
+                        "unitCube_bar"
+                    ]
                 }
             },
             "bar_train": {
@@ -4256,10 +4085,9 @@
                     "materialId": "barApp"
                 },
                 "children": {
-                    "unitCube_bar": {
-                        "type": "noderef",
-                        "nodeId": "base"
-                    }
+                    "nodesList": [
+                        "unitCube_bar"
+                    ]
                 }
             },
             "signaldown": {
@@ -4294,10 +4122,9 @@
                     "materialId": "signaldownApp"
                 },
                 "children": {
-                    "unitCube_down": {
-                        "type": "noderef",
-                        "nodeId": "base"
-                    }
+                    "nodesList": [
+                        "unitCube_down"
+                    ]
                 }
             },
             "signalup": {
@@ -4332,10 +4159,9 @@
                     "materialId": "signalupApp"
                 },
                 "children": {
-                    "unitCube_up": {
-                        "type": "noderef",
-                        "nodeId": "base"
-                    }
+                    "nodesList": [
+                        "unitCube_up"
+                    ]
                 }
             },
             "support_obstacle1": {
@@ -4370,10 +4196,9 @@
                     "materialId": "tableApp"
                 },
                 "children": {
-                    "unitCube1": {
-                        "type": "noderef",
-                        "nodeId": "base"
-                    }
+                    "nodesList": [
+                        "unitCube1"
+                    ]
                 }
             },
             "support_obstacle2": {
@@ -4408,10 +4233,9 @@
                     "materialId": "tableApp"
                 },
                 "children": {
-                    "unitCube1": {
-                        "type": "noderef",
-                        "nodeId": "base"
-                    }
+                    "nodesList": [
+                        "unitCube1"
+                    ]
                 }
             },
             "support_obstacle3": {
@@ -4446,10 +4270,9 @@
                     "materialId": "tableApp"
                 },
                 "children": {
-                    "unitCube1": {
-                        "type": "noderef",
-                        "nodeId": "base"
-                    }
+                    "nodesList": [
+                        "unitCube1"
+                    ]
                 }
             },
             "support_obstacle4": {
@@ -4484,10 +4307,9 @@
                     "materialId": "tableApp"
                 },
                 "children": {
-                    "unitCube1": {
-                        "type": "noderef",
-                        "nodeId": "base"
-                    }
+                    "nodesList": [
+                        "unitCube1"
+                    ]
                 }
             },
             "s_obstacle1": {
@@ -4522,10 +4344,9 @@
                     "materialId": "tableApp"
                 },
                 "children": {
-                    "unitCube1": {
-                        "type": "noderef",
-                        "nodeId": "base"
-                    }
+                    "nodesList": [
+                        "unitCube1"
+                    ]
                 }
             },
             "s_obstacle2": {
@@ -4560,10 +4381,9 @@
                     "materialId": "tableApp"
                 },
                 "children": {
-                    "unitCube1": {
-                        "type": "noderef",
-                        "nodeId": "base"
-                    }
+                    "nodesList": [
+                        "unitCube1"
+                    ]
                 }
             },
             "bar_cylinders": {
@@ -4598,14 +4418,10 @@
                     "materialId": "metalApp"
                 },
                 "children": {
-                    "bar_cylinder1": {
-                        "type": "noderef",
-                        "nodeId": "base"
-                    },
-                    "bar_cylinder2": {
-                        "type": "noderef",
-                        "nodeId": "base"
-                    }
+                    "nodesList": [
+                        "bar_cylinder1",
+                        "bar_cylinder2"
+                    ]
                 }
             },
             "bar_cylinders2": {
@@ -4640,14 +4456,10 @@
                     "materialId": "metalApp"
                 },
                 "children": {
-                    "bar_cylinder1": {
-                        "type": "noderef",
-                        "nodeId": "base"
-                    },
-                    "bar_cylinder2": {
-                        "type": "noderef",
-                        "nodeId": "base"
-                    }
+                    "nodesList": [
+                        "bar_cylinder1",
+                        "bar_cylinder2"
+                    ]
                 }
             },
             "bar_cylinder1": {
@@ -4682,10 +4494,9 @@
                     "materialId": "metalApp"
                 },
                 "children": {
-                    "cylinder": {
-                        "type": "noderef",
-                        "nodeId": "base"
-                    }
+                    "nodesList": [
+                        "cylinder"
+                    ]
                 }
 
             },
@@ -4721,10 +4532,9 @@
                     "materialId": "metalApp"
                 },
                 "children": {
-                    "cylinder": {
-                        "type": "noderef",
-                        "nodeId": "base"
-                    }
+                    "nodesList": [
+                        "cylinder"
+                    ]
                 }
 
             },
@@ -4757,26 +4567,13 @@
                     }
                 ],
                 "children": {
-                    "carriage1": {
-                        "type": "noderef",
-                        "nodeId": "unitCube_train"
-                    },
-                    "top_train": {
-                        "type": "noderef",
-                        "nodeId": "unitCube_train"
-                    },
-                    "train2_base": {
-                        "type": "noderef",
-                        "nodeId": "unitCube_train"
-                    },
-                    "weels_train2": {
-                        "type": "noderef",
-                        "nodeId": "weels"
-                    },
-                    "carriage2_group": {
-                        "type": "noderef",
-                        "nodeId": "unitCube_train"
-                    }
+                    "nodesList": [
+                        "train2_base",
+                        "carriage1",
+                        "carriage2_group",
+                        "weels_train2",
+                        "top_train"
+                    ]
                 }
             },
             "weels_train2": {
@@ -4808,10 +4605,10 @@
                     }
                 ],
                 "children": {
-                    "weels": {
-                        "type": "noderef",
-                        "nodeId": "weels"
-                    }
+                    "nodesList": [
+                        "weels"
+                    ]
+
                 }
             },
             "carriage1": {
@@ -4843,10 +4640,9 @@
                     }
                 ],
                 "children": {
-                    "unitCube_train2": {
-                        "type": "noderef",
-                        "nodeId": "unitCube_train"
-                    }
+                    "nodesList": [
+                        "unitCube_train2"
+                    ]
                 }
             },
             "carriage2_group": {
@@ -4878,22 +4674,12 @@
                     }
                 ],
                 "children": {
-                    "carriage2": {
-                        "type": "noderef",
-                        "nodeId": "unitCube_train"
-                    },
-                    "top_train": {
-                        "type": "noderef",
-                        "nodeId": "unitCube_train"
-                    },
-                    "train2_base": {
-                        "type": "noderef",
-                        "nodeId": "unitCube_train"
-                    },
-                    "weels_train2": {
-                        "type": "noderef",
-                        "nodeId": "weels"
-                    }
+                    "nodesList": [
+                        "carriage2",
+                        "top_train",
+                        "train2_base",
+                        "weels_train2"
+                    ]
                 }
             },
             "carriage2": {
@@ -4925,10 +4711,9 @@
                     }
                 ],
                 "children": {
-                    "unitCube_carriage2": {
-                        "type": "noderef",
-                        "nodeId": "unitCube_train"
-                    }
+                    "nodesList":[
+                        "unitCube_carriage2"
+                    ]
                 }
             },
             "top_train": {
@@ -4963,10 +4748,9 @@
                     "materialId": "toptrainApp"
                 },
                 "children": {
-                    "half_cylinder": {
-                        "type": "noderef",
-                        "nodeId": "weel_cylinder"
-                    }
+                    "nodesList": [
+                        "half_cylinder"
+                    ]
                 }
 
             },
@@ -5002,10 +4786,9 @@
                     "materialId": "blackApp"
                 },
                 "children": {
-                    "unitCube_black": {
-                        "type": "noderef",
-                        "nodeId": "unitCube_black"
-                    }
+                    "nodesList": [
+                        "unitCube_black"
+                    ]
                 }
             },
             "half_cylinder":
@@ -5020,7 +4803,7 @@
                 "thetaste": 0,
                 "thetalength": 3.14
             },
-            "cylinder":
+            "cylinder":     
             {
                 "type": "cylinder",
                 "base": 1,
@@ -5064,18 +4847,11 @@
                     "materialId": "blackApp"
                 },
                 "children": {
-                    "weels1": {
-                        "type": "noderef",
-                        "nodeId": "weel_cylinder"
-                    },
-                    "weels2": {
-                        "type": "noderef",
-                        "nodeId": "weel_cylinder"
-                    },
-                    "weels3": {
-                        "type": "noderef",
-                        "nodeId": "weel_cylinder"
-                    }
+                    "nodesList": [
+                        "weels1",
+                        "weels2",
+                        "weels3"
+                    ]
                 }
             },
             "weels_train_front": {
@@ -5110,14 +4886,10 @@
                     "materialId": "blackApp"
                 },
                 "children": {
-                    "weels1": {
-                        "type": "noderef",
-                        "nodeId": "weel_cylinder"
-                    },
-                    "weels2": {
-                        "type": "noderef",
-                        "nodeId": "weel_cylinder"
-                    }
+                    "nodesList": [
+                        "weels1",
+                        "weels2"
+                    ]
                 }
             },
             "weels_train1": {
@@ -5152,14 +4924,10 @@
                     "materialId": "blackApp"
                 },
                 "children": {
-                    "weel_right": {
-                        "type": "noderef",
-                        "nodeId": "weel_cylinder"
-                    },
-                    "weel_left": {
-                        "type": "noderef",
-                        "nodeId": "weel_cylinder"
-                    }
+                    "nodesList": [
+                        "weel_right",
+                        "weel_left"
+                    ]
                 }
             },
             "weels1": {
@@ -5194,14 +4962,10 @@
                     "materialId": "blackApp"
                 },
                 "children": {
-                    "weel_right": {
-                        "type": "noderef",
-                        "nodeId": "weel_cylinder"
-                    },
-                    "weel_left": {
-                        "type": "noderef",
-                        "nodeId": "weel_cylinder"
-                    }
+                    "nodesList": [
+                        "weel_right",
+                        "weel_left"
+                    ]
                 }
             },
             "weels2": {
@@ -5236,14 +5000,10 @@
                     "materialId": "blackApp"
                 },
                 "children": {
-                    "weel_right": {
-                        "type": "noderef",
-                        "nodeId": "weel_cylinder"
-                    },
-                    "weel_left": {
-                        "type": "noderef",
-                        "nodeId": "weel_cylinder"
-                    }
+                    "nodesList": [
+                        "weel_right",
+                        "weel_left"
+                    ]
                 }
             },
             "weels3": {
@@ -5278,14 +5038,10 @@
                     "materialId": "blackApp"
                 },
                 "children": {
-                    "weel_right": {
-                        "type": "noderef",
-                        "nodeId": "weel_cylinder"
-                    },
-                    "weel_left": {
-                        "type": "noderef",
-                        "nodeId": "weel_cylinder"
-                    }
+                    "nodesList": [
+                        "weel_right",
+                        "weel_left"
+                    ]
                 }
             },
             "weel_left": {
@@ -5320,14 +5076,10 @@
                     "materialId": "blackApp"
                 },
                 "children": {
-                    "weel1": {
-                        "type": "noderef",
-                        "nodeId": "weel_cylinder"
-                    },
-                    "weel2": {
-                        "type": "noderef",
-                        "nodeId": "weel_cylinder"
-                    }
+                    "nodesList": [
+                        "weel1",
+                        "weel2"
+                    ]
                 }
             },
             "weel_right": {
@@ -5362,14 +5114,10 @@
                     "materialId": "blackApp"
                 },
                 "children": {
-                    "weel1": {
-                        "type": "noderef",
-                        "nodeId": "weel_cylinder"
-                    },
-                    "weel2": {
-                        "type": "noderef",
-                        "nodeId": "weel_cylinder"
-                    }
+                    "nodesList": [
+                        "weel1",
+                        "weel2"
+                    ]
                 }
             },
             "weel1": {
@@ -5401,10 +5149,9 @@
                     }
                 ],
                 "children": {
-                    "weel_cylinder": {
-                        "type": "noderef",
-                        "nodeId": "weel_cylinder"
-                    }
+                    "nodesList": [
+                        "weel_cylinder"
+                    ]
                 }
             },
             "weel2": {
@@ -5436,10 +5183,9 @@
                     }
                 ],
                 "children": {
-                    "weel_cylinder": {
-                        "type": "noderef",
-                        "nodeId": "weel_cylinder"
-                    }
+                    "nodesList": [
+                        "weel_cylinder"
+                    ]
                 }
             },
             "weel_cylinder":
@@ -5487,10 +5233,9 @@
                     "materialId": "metalApp"
                 },
                 "children": {
-                    "base": {
-                        "type": "noderef",
-                        "nodeId": "base"
-                    }
+                    "nodesList": [
+                        "base"
+                    ]
                 }
             },
             "container_blue": {
@@ -5525,86 +5270,28 @@
                     "materialId": "blueApp"
                 },
                 "children": {
-                    "base_blue": {
-                        "type": "noderef",
-                        "nodeId": "container"
-                    },
-                    "blue_bar1": {
-                        "type": "noderef",
-                        "nodeId": "blue_bar1"
-                    },
-                    "blue_bar2": {
-                        "type": "noderef",
-                        "nodeId": "blue_bar2"
-                    },
-                    "blue_bar3": {
-                        "type": "noderef",
-                        "nodeId": "blue_bar3"
-                    },
-                    "blue_bar4": {
-                        "type": "noderef",
-                        "nodeId": "blue_bar4"
-                    },
-                    "blue_bar5": {
-                        "type": "noderef",
-                        "nodeId": "blue_bar5"
-                    },
-                    "blue_bar6": {
-                        "type": "noderef",
-                        "nodeId": "blue_bar6"
-                    },
-                    "blue_bar7": {
-                        "type": "noderef",
-                        "nodeId": "blue_bar7"
-                    },
-                    "blue_bar8": {
-                        "type": "noderef",
-                        "nodeId": "blue_bar8"
-                    },
-                    "blue_bar9": {
-                        "type": "noderef",
-                        "nodeId": "blue_bar5"
-                    },
-                    "blue_bar10": {
-                        "type": "noderef",
-                        "nodeId": "blue_bar6"
-                    },
-                    "blue_bar11": {
-                        "type": "noderef",
-                        "nodeId": "blue_bar7"
-                    },
-                    "blue_bar12": {
-                        "type": "noderef",
-                        "nodeId": "blue_bar8"
-                    },
-                    "blue_bar13": {
-                        "type": "noderef",
-                        "nodeId": "blue_bar5"
-                    },
-                    "blue_bar14": {
-                        "type": "noderef",
-                        "nodeId": "blue_bar6"
-                    },
-                    "blue_bar15": {
-                        "type": "noderef",
-                        "nodeId": "blue_bar7"
-                    },
-                    "blue_bar16": {
-                        "type": "noderef",
-                        "nodeId": "blue_bar6"
-                    },
-                    "blue_bar17": {
-                        "type": "noderef",
-                        "nodeId": "blue_bar7"
-                    },
-                    "container_base": {
-                        "type": "noderef",
-                        "nodeId": "container_base"
-                    },
-                    "weels":{
-                        "type": "noderef",
-                        "nodeId": "wheel"
-                    }
+                    "nodesList": [
+                        "base_blue",
+                        "blue_bar1",
+                        "blue_bar2",
+                        "blue_bar3",
+                        "blue_bar4",
+                        "blue_bar5",
+                        "blue_bar6",
+                        "blue_bar7",
+                        "blue_bar8",
+                        "blue_bar9",
+                        "blue_bar10",
+                        "blue_bar11",
+                        "blue_bar12",
+                        "blue_bar13",
+                        "blue_bar14",
+                        "blue_bar15",
+                        "blue_bar16",
+                        "blue_bar17",
+                        "container_base",
+                        "weels"
+                    ]
                 }
             },
             "train1": {
@@ -5636,10 +5323,9 @@
                     }
                 ],
                 "children": {
-                    "container_blue": {
-                        "type": "noderef",
-                        "nodeId": "container"
-                    }
+                    "nodesList": [
+                        "container_blue"
+                    ]
                 }
             },
             "container2": {
@@ -5674,10 +5360,9 @@
                     "materialId": "blueApp"
                 },
                 "children": {
-                    "container_blue": {
-                        "type": "noderef",
-                        "nodeId": "container"
-                    }
+                    "nodesList": [
+                        "container_blue"
+                    ]
                 }
             },
             "train": {
@@ -5712,26 +5397,13 @@
                     "materialId": "containerApp"
                 },
                 "children": {
-                    "train_front": {
-                        "type": "noderef",
-                        "nodeId": "container"
-                    },
-                    "bar_train": {
-                        "type": "noderef",
-                        "nodeId": "container"
-                    },
-                    "container_green": {
-                        "type": "noderef",
-                        "nodeId": "container"
-                    },
-                    "container2": {
-                        "type": "noderef",
-                        "nodeId": "train1"
-                    },
-                    "weels_train_front":{
-                        "type": "noderef",
-                        "nodeId": "weels_train1"
-                    }
+                    "nodesList": [
+                        "train_front",
+                        "bar_train",
+                        "container_green",
+                        "container2",
+                        "weels_train_front"
+                    ]
                 }
             },
             "train_front": {
@@ -5763,10 +5435,9 @@
                     }
                 ],
                 "children": {
-                    "unitCube_train": {
-                        "type": "noderef",
-                        "nodeId": "unitCube_train"
-                    }
+                    "nodesList": [
+                        "unitCube_train"
+                    ]
                 }
             },
             "base_green": {
@@ -5798,10 +5469,9 @@
                     }
                 ],
                 "children": {
-                    "unitCube_container": {
-                        "type": "noderef",
-                        "nodeId": "unitCube_container"
-                    }
+                    "nodesList": [
+                        "unitCube_container"
+                    ]
                 }
             },
             "container_green": {
@@ -5833,86 +5503,28 @@
                     }
                 ],
                 "children": {
-                    "base_green": {
-                        "type": "noderef",
-                        "nodeId": "container"
-                    },
-                    "container_bar1": {
-                        "type": "noderef",
-                        "nodeId": "container_bar1"
-                    },
-                    "container_bar2": {
-                        "type": "noderef",
-                        "nodeId": "container_bar2"
-                    },
-                    "container_bar3": {
-                        "type": "noderef",
-                        "nodeId": "container_bar3"
-                    },
-                    "container_bar4": {
-                        "type": "noderef",
-                        "nodeId": "container_bar4"
-                    },
-                    "container_bar5": {
-                        "type": "noderef",
-                        "nodeId": "container_bar5"
-                    },
-                    "container_bar6": {
-                        "type": "noderef",
-                        "nodeId": "container_bar6"
-                    },
-                    "container_bar7": {
-                        "type": "noderef",
-                        "nodeId": "container_bar7"
-                    },
-                    "container_bar8": {
-                        "type": "noderef",
-                        "nodeId": "container_bar8"
-                    },
-                    "container_bar9": {
-                        "type": "noderef",
-                        "nodeId": "container_bar5"
-                    },
-                    "container_bar10": {
-                        "type": "noderef",
-                        "nodeId": "container_bar6"
-                    },
-                    "container_bar11": {
-                        "type": "noderef",
-                        "nodeId": "container_bar7"
-                    },
-                    "container_bar12": {
-                        "type": "noderef",
-                        "nodeId": "container_bar8"
-                    },
-                    "container_bar13": {
-                        "type": "noderef",
-                        "nodeId": "container_bar8"
-                    },
-                    "container_bar14": {
-                        "type": "noderef",
-                        "nodeId": "container_bar8"
-                    },
-                    "container_bar15": {
-                        "type": "noderef",
-                        "nodeId": "container_bar8"
-                    },
-                    "container_bar16": {
-                        "type": "noderef",
-                        "nodeId": "container_bar8"
-                    },
-                    "container_bar17": {
-                        "type": "noderef",
-                        "nodeId": "container_bar8"
-                    },
-                    "container_base": {
-                        "type": "noderef",
-                        "nodeId": "container_base"
-                    },
-                    "weels":{
-                        "type": "noderef",
-                        "nodeId": "wheel"
-                    }
+                    "nodesList": [
+                        "base_green",
+                        "container_bar1",
+                        "container_bar2",
+                        "container_bar3",
+                        "container_bar4",
+                        "container_bar5",
+                        "container_bar6",
+                        "container_bar7",
+                        "container_bar8",
+                        "container_bar9",
+                        "container_bar10",
+                        "container_bar11",
+                        "container_bar12",
+                        "container_bar13",
+                        "container_bar14",
+                        "container_bar15",
+                        "container_bar16",
+                        "container_bar17",
+                        "container_base",
+                        "weels"
+                    ]
                 }
             },
             "container_base": {
@@ -5947,10 +5559,9 @@
                     "materialId": "blackApp"
                 },
                 "children": {
-                    "unitCube_black": {
-                        "type": "noderef",
-                        "nodeId": "unitCube_black"
-                    }
+                    "nodesList": [
+                        "unitCube_black"
+                    ]
                 }
             },
             "container_bar1": {
@@ -5982,10 +5593,9 @@
                     }
                 ],
                 "children": {
-                    "unitCube_container": {
-                        "type": "noderef",
-                        "nodeId": "unitCube_container"
-                    }
+                    "nodesList": [
+                        "unitCube_container"
+                    ]
                 }
             },
             "container_bar2": {
@@ -6017,10 +5627,9 @@
                     }
                 ],
                 "children": {
-                    "unitCube_container": {
-                        "type": "noderef",
-                        "nodeId": "unitCube_container"
-                    }
+                    "nodesList": [
+                        "unitCube_container"
+                    ]
                 }
             },
             "container_bar3": {
@@ -6052,10 +5661,9 @@
                     }
                 ],
                 "children": {
-                    "unitCube_container": {
-                        "type": "noderef",
-                        "nodeId": "unitCube_container"
-                    }
+                    "nodesList": [
+                        "unitCube_container"
+                    ]
                 }
             },
             "container_bar4": {
@@ -6087,10 +5695,9 @@
                     }
                 ],
                 "children": {
-                    "unitCube_container": {
-                        "type": "noderef",
-                        "nodeId": "unitCube_container"
-                    }
+                    "nodesList": [
+                        "unitCube_container"
+                    ]
                 }
             },
             "container_bar5": {
@@ -6122,10 +5729,9 @@
                     }
                 ],
                 "children": {
-                    "unitCube_container": {
-                        "type": "noderef",
-                        "nodeId": "unitCube_container"
-                    }
+                    "nodesList": [
+                        "unitCube_container"
+                    ]
                 }
             },
             "container_bar6": {
@@ -6157,10 +5763,9 @@
                     }
                 ],
                 "children": {
-                    "unitCube_container": {
-                        "type": "noderef",
-                        "nodeId": "unitCube_container"
-                    }
+                    "nodesList": [
+                        "unitCube_container"
+                    ]
                 }
             },
             "container_bar7": {
@@ -6192,10 +5797,9 @@
                     }
                 ],
                 "children": {
-                    "unitCube_container": {
-                        "type": "noderef",
-                        "nodeId": "unitCube_container"
-                    }
+                    "nodesList": [
+                        "unitCube_container"
+                    ]
                 }
             },
             "container_bar8": {
@@ -6227,10 +5831,9 @@
                     }
                 ],
                 "children": {
-                    "unitCube_container": {
-                        "type": "noderef",
-                        "nodeId": "unitCube_container"
-                    }
+                    "nodesList": [
+                        "unitCube_container"
+                    ]
                 }
             },
             "container_bar9": {
@@ -6262,10 +5865,9 @@
                     }
                 ],
                 "children": {
-                    "unitCube_container": {
-                        "type": "noderef",
-                        "nodeId": "unitCube_container"
-                    }
+                    "nodesList": [
+                        "unitCube_container"
+                    ]
                 }
             },
             "container_bar10": {
@@ -6297,10 +5899,9 @@
                     }
                 ],
                 "children": {
-                    "unitCube_container": {
-                        "type": "noderef",
-                        "nodeId": "unitCube_container"
-                    }
+                    "nodesList": [
+                        "unitCube_container"
+                    ]
                 }
             },
             "container_bar11": {
@@ -6332,10 +5933,9 @@
                     }
                 ],
                 "children": {
-                    "unitCube_container": {
-                        "type": "noderef",
-                        "nodeId": "unitCube_container"
-                    }
+                    "nodesList": [
+                        "unitCube_container"
+                    ]
                 }
             },
             "container_bar12": {
@@ -6367,10 +5967,9 @@
                     }
                 ],
                 "children": {
-                    "unitCube_container": {
-                        "type": "noderef",
-                        "nodeId": "unitCube_container"
-                    }
+                    "nodesList": [
+                        "unitCube_container"
+                    ]
                 }
             },
             "container_bar13": {
@@ -6402,10 +6001,9 @@
                     }
                 ],
                 "children": {
-                    "unitCube_container": {
-                        "type": "noderef",
-                        "nodeId": "unitCube_container"
-                    }
+                    "nodesList": [
+                        "unitCube_container"
+                    ]
                 }
             },
             "container_bar14": {
@@ -6437,10 +6035,9 @@
                     }
                 ],
                 "children": {
-                    "unitCube_container": {
-                        "type": "noderef",
-                        "nodeId": "unitCube_container"
-                    }
+                    "nodesList": [
+                        "unitCube_container"
+                    ]
                 }
             },
             "container_bar15": {
@@ -6472,10 +6069,9 @@
                     }
                 ],
                 "children": {
-                    "unitCube_container": {
-                        "type": "noderef",
-                        "nodeId": "unitCube_container"
-                    }
+                    "nodesList": [
+                        "unitCube_container"
+                    ]
                 }
             },
             "container_bar16": {
@@ -6507,10 +6103,9 @@
                     }
                 ],
                 "children": {
-                    "unitCube_container": {
-                        "type": "noderef",
-                        "nodeId": "unitCube_container"
-                    }
+                    "nodesList": [
+                        "unitCube_container"
+                    ]
                 }
             },
             "container_bar17": {
@@ -6542,10 +6137,9 @@
                     }
                 ],
                 "children": {
-                    "unitCube_container": {
-                        "type": "noderef",
-                        "nodeId": "unitCube_container"
-                    }
+                    "nodesList": [
+                        "unitCube_container"
+                    ]
                 }
             },
             "base_blue": {
@@ -6577,10 +6171,9 @@
                     }
                 ],
                 "children": {
-                    "unitCube_blue": {
-                        "type": "noderef",
-                        "nodeId": "unitCube_blue"
-                    }
+                    "nodesList": [
+                        "unitCube_blue"
+                    ]
                 }
             },
             "blue_bar1": {
@@ -6612,10 +6205,9 @@
                     }
                 ],
                 "children": {
-                    "unitCube_blue": {
-                        "type": "noderef",
-                        "nodeId": "unitCube_blue"
-                    }
+                    "nodesList": [
+                        "unitCube_blue"
+                    ]
                 }
             },
             "blue_bar2": {
@@ -6647,10 +6239,9 @@
                     }
                 ],
                 "children": {
-                    "unitCube_blue": {
-                        "type": "noderef",
-                        "nodeId": "unitCube_blue"
-                    }
+                    "nodesList": [
+                        "unitCube_blue"
+                    ]
                 }
             },
             "blue_bar3": {
@@ -6682,10 +6273,9 @@
                     }
                 ],
                 "children": {
-                    "unitCube_blue": {
-                        "type": "noderef",
-                        "nodeId": "unitCube_blue"
-                    }
+                    "nodesList": [
+                        "unitCube_blue"
+                    ]
                 }
             },
             "blue_bar4": {
@@ -6717,10 +6307,9 @@
                     }
                 ],
                 "children": {
-                    "unitCube_blue": {
-                        "type": "noderef",
-                        "nodeId": "unitCube_blue"
-                    }
+                    "nodesList": [
+                        "unitCube_blue"
+                    ]
                 }
             },
             "blue_bar5": {
@@ -6752,10 +6341,9 @@
                     }
                 ],
                 "children": {
-                    "unitCube_blue": {
-                        "type": "noderef",
-                        "nodeId": "unitCube_blue"
-                    }
+                    "nodesList": [
+                        "unitCube_blue"
+                    ]
                 }
             },
             "blue_bar6": {
@@ -6787,10 +6375,9 @@
                     }
                 ],
                 "children": {
-                    "unitCube_blue": {
-                        "type": "noderef",
-                        "nodeId": "unitCube_blue"
-                    }
+                    "nodesList": [
+                        "unitCube_blue"
+                    ]
                 }
             },
             "blue_bar7": {
@@ -6822,10 +6409,9 @@
                     }
                 ],
                 "children": {
-                    "unitCube_blue": {
-                        "type": "noderef",
-                        "nodeId": "unitCube_blue"
-                    }
+                    "nodesList": [
+                        "unitCube_blue"
+                    ]
                 }
             },
             "blue_bar8": {
@@ -6857,10 +6443,9 @@
                     }
                 ],
                 "children": {
-                    "unitCube_blue": {
-                        "type": "noderef",
-                        "nodeId": "unitCube_blue"
-                    }
+                    "nodesList": [
+                        "unitCube_blue"
+                    ]
                 }
             },
             "blue_bar9": {
@@ -6892,10 +6477,9 @@
                     }
                 ],
                 "children": {
-                    "unitCube_blue": {
-                        "type": "noderef",
-                        "nodeId": "unitCube_container"
-                    }
+                    "nodesList": [
+                        "unitCube_blue"
+                    ]
                 }
             },
             "blue_bar10": {
@@ -6927,10 +6511,9 @@
                     }
                 ],
                 "children": {
-                    "unitCube_blue": {
-                        "type": "noderef",
-                        "nodeId": "unitCube_blue"
-                    }
+                    "nodesList": [
+                        "unitCube_blue"
+                    ]
                 }
             },
             "blue_bar11": {
@@ -6962,10 +6545,9 @@
                     }
                 ],
                 "children": {
-                    "unitCube_blue": {
-                        "type": "noderef",
-                        "nodeId": "unitCube_blue"
-                    }
+                    "nodesList": [
+                        "unitCube_blue"
+                    ]
                 }
             },
             "blue_bar12": {
@@ -6997,10 +6579,9 @@
                     }
                 ],
                 "children": {
-                    "unitCube_blue": {
-                        "type": "noderef",
-                        "nodeId": "unitCube_blue"
-                    }
+                    "nodesList": [
+                        "unitCube_blue"
+                    ]
                 }
             },
             "blue_bar13": {
@@ -7032,10 +6613,9 @@
                     }
                 ],
                 "children": {
-                    "unitCube_blue": {
-                        "type": "noderef",
-                        "nodeId": "unitCube_blue"
-                    }
+                    "nodesList": [
+                        "unitCube_blue"
+                    ]
                 }
             },
             "blue_bar14": {
@@ -7067,10 +6647,9 @@
                     }
                 ],
                 "children": {
-                    "unitCube_blue": {
-                        "type": "noderef",
-                        "nodeId": "unitCube_blue"
-                    }
+                    "nodesList": [
+                        "unitCube_blue"
+                    ]
                 }
             },
             "blue_bar15": {
@@ -7102,10 +6681,9 @@
                     }
                 ],
                 "children": {
-                    "unitCube_blue": {
-                        "type": "noderef",
-                        "nodeId": "unitCube_blue"
-                    }
+                    "nodesList": [
+                        "unitCube_blue"
+                    ]
                 }
             },
             "blue_bar16": {
@@ -7137,10 +6715,9 @@
                     }
                 ],
                 "children": {
-                    "unitCube_blue": {
-                        "type": "noderef",
-                        "nodeId": "unitCube_blue"
-                    }
+                    "nodesList": [
+                        "unitCube_blue"
+                    ]
                 }
             },
             "blue_bar17": {
@@ -7172,10 +6749,9 @@
                     }
                 ],
                 "children": {
-                    "unitCube_blue": {
-                        "type": "noderef",
-                        "nodeId": "unitCube_blue"
-                    }
+                    "nodesList": [
+                        "unitCube_blue"
+                    ]
                 }
             },
 
@@ -7208,18 +6784,11 @@
                     }
                 ],
                 "children": {
-                    "ties1": {
-                        "type": "noderef",
-                        "nodeId": "tie1"
-                    },
-                    "ties2": {
-                        "type": "noderef",
-                        "nodeId": "tie1"
-                    },
-                    "ties3": {
-                        "type": "noderef",
-                        "nodeId": "tie1"
-                    }
+                    "nodesList": [
+                        "ties1",
+                        "ties2",
+                        "ties3"
+                    ]
                 }
             },
 
@@ -7252,47 +6821,18 @@
                     }
                 ],
                 "children": {
-                    "tie1": {
-                        "type": "noderef",
-                        "nodeId": "tie1"
-                    },
-                    "tie2": {
-                        "type": "noderef",
-                        "nodeId": "tie2"
-                    },
-                    "tie3": {
-                        "type": "noderef",
-                        "nodeId": "tie3"
-                    },
-                    "tie4": {
-                        "type": "noderef",
-                        "nodeId": "tie4"
-                    },
-                    "tie5": {
-                        "type": "noderef",
-                        "nodeId": "tie5"
-                    },
-                    "tie6": {
-                        "type": "noderef",
-                        "nodeId": "tie6"
-                    }
-                    ,
-                    "tie7": {
-                        "type": "noderef",
-                        "nodeId": "tie6"
-                    },
-                    "tie8": {
-                        "type": "noderef",
-                        "nodeId": "tie6"
-                    },
-                    "tie9": {
-                        "type": "noderef",
-                        "nodeId": "tie6"
-                    },
-                    "tie10": {
-                        "type": "noderef",
-                        "nodeId": "tie6"
-                    }
+                    "nodesList": [
+                        "tie1",
+                        "tie2",
+                        "tie3",
+                        "tie4",
+                        "tie5",
+                        "tie6",
+                        "tie7",
+                        "tie8",
+                        "tie9",
+                        "tie10"
+                    ]
                 }
             },
 
@@ -7325,10 +6865,9 @@
                     }
                 ],
                 "children": {
-                    "ties1": {
-                        "type": "noderef",
-                        "nodeId": "tie1"
-                    }
+                    "nodesList": [
+                        "ties1"
+                ]
                 }
             },
             "ties3": {
@@ -7360,10 +6899,9 @@
                     }
                 ],
                 "children": {
-                    "ties1": {
-                        "type": "noderef",
-                        "nodeId": "tie1"
-                    }
+                    "nodesList": [
+                        "ties1"
+                    ]
                 }
             },
 
@@ -7404,18 +6942,11 @@
                     }
                 ],
                 "children": {
-                    "line1": {
-                        "type": "noderef",
-                        "nodeId": "line1"
-                    },
-                    "line2": {
-                        "type": "noderef",
-                        "nodeId": "line2"
-                    },
-                    "line3": {
-                        "type": "noderef",
-                        "nodeId": "line3"
-                    }
+                    "nodesList": [
+                        "line1",
+                        "line2",
+                        "line3"
+                    ]
                 }
             },
             
@@ -7456,18 +6987,11 @@
                     }
                 ],
                 "children": {
-                    "track1": {
-                        "type": "noderef",
-                        "nodeId": "track1"
-                    },
-                    "track2": {
-                        "type": "noderef",
-                        "nodeId": "track2"
-                    },
-                    "ties": {
-                        "type": "noderef",
-                        "nodeId": "tie6"
-                    }
+                    "nodesList": [
+                        "track1",
+                        "track2",
+                        "ties"
+                    ]
                 }
             },
             "line2": {
@@ -7507,10 +7031,9 @@
                     }
                 ],
                 "children": {
-                    "line1": {
-                        "type": "noderef",
-                        "nodeId": "track1"
-                    }
+                    "nodesList": [
+                        "line1"
+                    ]
                 }
             },
             "line3": {
@@ -7550,10 +7073,9 @@
                     }
                 ],
                 "children": {
-                    "line1": {
-                        "type": "noderef",
-                        "nodeId": "track1"
-                    }
+                    "nodesList": [
+                        "line1"
+                    ]
                 }
             },
             "track1": {
@@ -7580,10 +7102,9 @@
                     "materialId": "metalApp"
                 },
                 "children": {
-                    "unitCube2": {
-                        "type": "noderef",
-                        "nodeId": "unitCube2"
-                    }
+                    "nodesList": [
+                        "unitCube2"
+                    ]
                 }
             },
             "track2": {
@@ -7610,10 +7131,9 @@
                     "materialId": "metalApp"
                 },
                 "children": {
-                    "unitCube2": {
-                        "type": "noderef",
-                        "nodeId": "unitCube2"
-                    }
+                    "nodesList": [
+                        "unitCube2"
+                    ]
                 }
             },
             "tie1": {
@@ -7640,10 +7160,9 @@
                     "materialId": "tableApp"
                 },
                 "children": {
-                    "unitCube1": {
-                        "type": "noderef",
-                        "nodeId": "unitCube1"
-                    }
+                    "nodesList": [
+                        "unitCube1"
+                    ]
                 }
             },
             "tie2": {
@@ -7670,10 +7189,9 @@
                     "materialId": "tableApp"
                 },
                 "children": {
-                    "unitCube1": {
-                        "type": "noderef",
-                        "nodeId": "unitCube1"
-                    }
+                    "nodesList": [
+                        "unitCube1"
+                    ]
                 }
             },
             "tie3": {
@@ -7700,10 +7218,9 @@
                     "materialId": "tableApp"
                 },
                 "children": {
-                    "unitCube1": {
-                        "type": "noderef",
-                        "nodeId": "unitCube1"
-                    }
+                    "nodesList": [
+                        "unitCube1"
+                    ]
                 }
             },
             "tie4": {
@@ -7730,10 +7247,9 @@
                     "materialId": "tableApp"
                 },
                 "children": {
-                    "unitCube1": {
-                        "type": "noderef",
-                        "nodeId": "unitCube1"
-                    }
+                    "nodesList": [
+                        "unitCube1"
+                    ]
                 }
             },
             "tie5": {
@@ -7760,10 +7276,9 @@
                     "materialId": "tableApp"
                 },
                 "children": {
-                    "unitCube1": {
-                        "type": "noderef",
-                        "nodeId": "unitCube1"
-                    }
+                    "nodesList": [
+                        "unitCube1"
+                    ]
                 }
             },
             "tie6": {
@@ -7790,10 +7305,9 @@
                     "materialId": "tableApp"
                 },
                 "children": {
-                    "unitCube1": {
-                        "type": "noderef",
-                        "nodeId": "unitCube1"
-                    }
+                    "nodesList": [
+                        "unitCube1"
+                    ]
                 }
             },
             "tie7": {
@@ -7820,10 +7334,9 @@
                     "materialId": "tableApp"
                 },
                 "children": {
-                    "unitCube1": {
-                        "type": "noderef",
-                        "nodeId": "unitCube1"
-                    }
+                    "nodesList": [
+                        "unitCube1"
+                    ]
                 }
             },
             "tie8": {
@@ -7850,10 +7363,9 @@
                     "materialId": "tableApp"
                 },
                 "children": {
-                    "unitCube1": {
-                        "type": "noderef",
-                        "nodeId": "unitCube1"
-                    }
+                    "nodesList": [
+                        "unitCube1"
+                    ]
                 }
             },
             "tie9": {
@@ -7880,10 +7392,9 @@
                     "materialId": "tableApp"
                 },
                 "children": {
-                    "unitCube1": {
-                        "type": "noderef",
-                        "nodeId": "unitCube1"
-                    }
+                    "nodesList": [
+                        "unitCube1"
+                    ]
                 }
             },
             "tie10": {
@@ -7910,10 +7421,9 @@
                     "materialId": "tableApp"
                 },
                 "children": {
-                    "unitCube1": {
-                        "type": "noderef",
-                        "nodeId": "unitCube1"
-                    }
+                    "nodesList": [
+                        "unitCube1"
+                    ]
                 }
             },
             "track5": {
@@ -7937,10 +7447,9 @@
                     }
                 ],
                 "children": {
-                    "unitCube1": {
-                        "type": "noderef",
-                        "nodeId": "unitCube1"
-                    }
+                    "nodesList": [
+                        "unitCube1"
+                    ]
                 }
             },
             "track6": {
@@ -7964,10 +7473,9 @@
                     }
                 ],
                 "children": {
-                    "unitCube1": {
-                        "type": "noderef",
-                        "nodeId": "unitCube1"
-                    }
+                    "nodesList": [
+                        "unitCube1"
+                    ]
                 }
             },
             "base": {
@@ -8027,379 +7535,172 @@
             "unitCube_stone": {
                 "type": "node",
                 "children": {
-                    "rectangle1_stone": {
-                        "type": "noderef",
-                        "nodeId": "rectangle1"
-                    },
-                    "rectangle2_stone": {
-                        "type": "noderef",
-                        "nodeId": "rectangle2"
-                    },
-                    "rectangle3_stone": {
-                        "type": "noderef",
-                        "nodeId": "rectangle3"
-                    },
-                    "rectangle4_stone": {
-                        "type": "noderef",
-                        "nodeId": "rectangle4"
-                    },
-                    "rectangle5_stone": {
-                        "type": "noderef",
-                        "nodeId": "rectangle5"
-                    },
-                    "rectangle6_stone": {
-                        "type": "noderef",
-                        "nodeId": "rectangle6"
-                    }
+                    "nodesList": [
+                        "rectangle1_stone",
+                        "rectangle2_stone",
+                        "rectangle3_stone",
+                        "rectangle4_stone",
+                        "rectangle5_stone",
+                        "rectangle6_stone"
+                    ]
                 }
             },
             "unitCube_train2": {
                 "type": "node",
                 "children": {
-                    "rectangle1_train2": {
-                        "type": "noderef",
-                        "nodeId": "rectangle1"
-                    },
-                    "rectangle2_train2": {
-                        "type": "noderef",
-                        "nodeId": "rectangle2"
-                    },
-                    "rectangle3_train2": {
-                        "type": "noderef",
-                        "nodeId": "rectangle3"
-                    },
-                    "rectangle4_train2": {
-                        "type": "noderef",
-                        "nodeId": "rectangle4"
-                    },
-                    "rectangle5_train2": {
-                        "type": "noderef",
-                        "nodeId": "rectangle5"
-                    },
-                    "rectangle6_train2": {
-                        "type": "noderef",
-                        "nodeId": "rectangle6"
-                    }
+                    "nodesList": [
+                        "rectangle1_train2",
+                        "rectangle2_train2",
+                        "rectangle3_train2",
+                        "rectangle4_train2",
+                        "rectangle5_train2",
+                        "rectangle6_train2"
+                    ]
                 }
             },
             "unitCube_carriage2": {
                 "type": "node",
                 "children": {
-                    "rectangle1_train2": {
-                        "type": "noderef",
-                        "nodeId": "rectangle1"
-                    },
-                    "rectangle2_train2": {
-                        "type": "noderef",
-                        "nodeId": "rectangle2"
-                    },
-                    "rectangle3_carriage2": {
-                        "type": "noderef",
-                        "nodeId": "rectangle3"
-                    },
-                    "rectangle4_train2": {
-                        "type": "noderef",
-                        "nodeId": "rectangle4"
-                    },
-                    "rectangle5_train2": {
-                        "type": "noderef",
-                        "nodeId": "rectangle5"
-                    },
-                    "rectangle6_train2": {
-                        "type": "noderef",
-                        "nodeId": "rectangle6"
-                    }
+                    "nodesList": [
+                        "rectangle1_train2",
+                        "rectangle2_train2",
+                        "rectangle3_train2",
+                        "rectangle4_train2",
+                        "rectangle5_train2",
+                        "rectangle6_train2"
+                    ]
                 }
             },
 
             "unitCube1": {
                 "type": "node",
                 "children": {
-                    "rectangle7": {
-                        "type": "noderef",
-                        "nodeId": "rectangle7"
-                    },
-                    "rectangle8": {
-                        "type": "noderef",
-                        "nodeId": "rectangle8"
-                    },
-                    "rectangle9": {
-                        "type": "noderef",
-                        "nodeId": "rectangle9"
-                    },
-                    "rectangle10": {
-                        "type": "noderef",
-                        "nodeId": "rectangle10"
-                    },
-                    "rectangle11": {
-                        "type": "noderef",
-                        "nodeId": "rectangle11"
-                    },
-                    "rectangle12": {
-                        "type": "noderef",
-                        "nodeId": "rectangle12"
-                    }
+                    "nodesList": [
+                        "rectangle7",
+                        "rectangle8",
+                        "rectangle9",
+                        "rectangle10",
+                        "rectangle11",
+                        "rectangle12"
+                    ]
                 }
             },
             "unitCube2": {
                 "type": "node",
                 "children": {
-                    "rectangle1_metal": {
-                        "type": "noderef",
-                        "nodeId": "rectangle1_metal"
-                    },
-                    "rectangle2_metal": {
-                        "type": "noderef",
-                        "nodeId": "rectangle2_metal"
-                    },
-                    "rectangle3_metal": {
-                        "type": "noderef",
-                        "nodeId": "rectangle3_metal"
-                    },
-                    "rectangle4_metal": {
-                        "type": "noderef",
-                        "nodeId": "rectangle4_metal"
-                    },
-                    "rectangle5_metal": {
-                        "type": "noderef",
-                        "nodeId": "rectangle5_metal"
-                    },
-                    "rectangle6_metal": {
-                        "type": "noderef",
-                        "nodeId": "rectangle6_metal"
-                    }
+                    "nodesList": [
+                        "rectangle1_metal",
+                        "rectangle2_metal",
+                        "rectangle3_metal",
+                        "rectangle4_metal",
+                        "rectangle5_metal",
+                        "rectangle6_metal"
+                    ]
                 }
             },
             "unitCube_container": {
                 "type": "node",
                 "children": {
-                    "rectangle1_container": {
-                        "type": "noderef",
-                        "nodeId": "rectangle1_container"
-                    },
-                    "rectangle2_container": {
-                        "type": "noderef",
-                        "nodeId": "rectangle2_container"
-                    },
-                    "rectangle3_container": {
-                        "type": "noderef",
-                        "nodeId": "rectangle3_container"
-                    },
-                    "rectangle4_container": {
-                        "type": "noderef",
-                        "nodeId": "rectangle4_container"
-                    },
-                    "rectangle5_container": {
-                        "type": "noderef",
-                        "nodeId": "rectangle5_container"
-                    },
-                    "rectangle6_container": {
-                        "type": "noderef",
-                        "nodeId": "rectangle6_container"
-                    }
+                    "nodesList": [
+                        "rectangle1_container",
+                        "rectangle2_container",
+                        "rectangle3_container",
+                        "rectangle4_container",
+                        "rectangle5_container",
+                        "rectangle6_container"
+                    ]
                 }
             },
             "unitCube_black": {
                 "type": "node",
                 "children": {
-                    "rectangle1_black": {
-                        "type": "noderef",
-                        "nodeId": "rectangle1_black"
-                    },
-                    "rectangle2_black": {
-                        "type": "noderef",
-                        "nodeId": "rectangle2_black"
-                    },
-                    "rectangle3_black": {
-                        "type": "noderef",
-                        "nodeId": "rectangle3_black"
-                    },
-                    "rectangle4_black": {
-                        "type": "noderef",
-                        "nodeId": "rectangle4_black"
-                    },
-                    "rectangle5_black": {
-                        "type": "noderef",
-                        "nodeId": "rectangle5_black"
-                    },
-                    "rectangle6_black": {
-                        "type": "noderef",
-                        "nodeId": "rectangle6_black"
-                    }
+                    "nodesList": [
+                        "rectangle1_black",
+                        "rectangle2_black",
+                        "rectangle3_black",
+                        "rectangle4_black",
+                        "rectangle5_black",
+                        "rectangle6_black"
+                    ]
                 }
             },
             "unitCube_walk": {
                 "type": "node",
                 "children": {
-                    "rectangle1_walk": {
-                        "type": "noderef",
-                        "nodeId": "rectangle1_container"
-                    },
-                    "rectangle2_walk": {
-                        "type": "noderef",
-                        "nodeId": "rectangle2_container"
-                    },
-                    "rectangle3_walk": {
-                        "type": "noderef",
-                        "nodeId": "rectangle3_container"
-                    },
-                    "rectangle4_walk": {
-                        "type": "noderef",
-                        "nodeId": "rectangle4_container"
-                    },
-                    "rectangle5_walk": {
-                        "type": "noderef",
-                        "nodeId": "rectangle5_container"
-                    },
-                    "rectangle6_walk": {
-                        "type": "noderef",
-                        "nodeId": "rectangle6_container"
-                    }
+                    "nodesList":
+                    [
+                        "rectangle1_walk",
+                        "rectangle2_walk",
+                        "rectangle3_walk",
+                        "rectangle4_walk",
+                        "rectangle5_walk",
+                        "rectangle6_walk"
+                    ]
                 }
             },
             "unitCube_blue": {
                 "type": "node",
                 "children": {
-                    "rectangle1_blue": {
-                        "type": "noderef",
-                        "nodeId": "rectangle1_blue"
-                    },
-                    "rectangle2_blue": {
-                        "type": "noderef",
-                        "nodeId": "rectangle2_blue"
-                    },
-                    "rectangle3_blue": {
-                        "type": "noderef",
-                        "nodeId": "rectangle3_blue"
-                    },
-                    "rectangle4_blue": {
-                        "type": "noderef",
-                        "nodeId": "rectangle4_blue"
-                    },
-                    "rectangle5_blue": {
-                        "type": "noderef",
-                        "nodeId": "rectangle5_blue"
-                    },
-                    "rectangle6_blue": {
-                        "type": "noderef",
-                        "nodeId": "rectangle6_blue"
-                    }
+                    "nodesList": [
+                        "rectangle1_blue",
+                        "rectangle2_blue",
+                        "rectangle3_blue",
+                        "rectangle4_blue",
+                        "rectangle5_blue",
+                        "rectangle6_blue"
+                    ]
                 }
             },
             "unitCube_train": {
                 "type": "node",
                 "children": {
-                    "rectangle1_train": {
-                        "type": "noderef",
-                        "nodeId": "rectangle1_train"
-                    },
-                    "rectangle2_train": {
-                        "type": "noderef",
-                        "nodeId": "rectangle2_train"
-                    },
-                    "rectangle3_train": {
-                        "type": "noderef",
-                        "nodeId": "rectangle3_train"
-                    },
-                    "rectangle4_train": {
-                        "type": "noderef",
-                        "nodeId": "rectangle4_train"
-                    },
-                    "rectangle5_train": {
-                        "type": "noderef",
-                        "nodeId": "rectangle5_train"
-                    },
-                    "rectangle6_train": {
-                        "type": "noderef",
-                        "nodeId": "rectangle6_train"
-                    }
+                    "nodesList": [
+                        "rectangle1_train",
+                        "rectangle2_train",
+                        "rectangle3_train",
+                        "rectangle4_train",
+                        "rectangle5_train",
+                        "rectangle6_train"
+                    ]
                 }
             },
             "unitCube_bar": {
                 "type": "node",
                 "children": {
-                    "rectangle1_bar": {
-                        "type": "noderef",
-                        "nodeId": "rectangle1_bar"
-                    },
-                    "rectangle2_bar": {
-                        "type": "noderef",
-                        "nodeId": "rectangle2_bar"
-                    },
-                    "rectangle3_bar": {
-                        "type": "noderef",
-                        "nodeId": "rectangle3_bar"
-                    },
-                    "rectangle4_bar": {
-                        "type": "noderef",
-                        "nodeId": "rectangle4_bar"
-                    },
-                    "rectangle5_bar": {
-                        "type": "noderef",
-                        "nodeId": "rectangle5_bar"
-                    },
-                    "rectangle6_bar": {
-                        "type": "noderef",
-                        "nodeId": "rectangle6_container"
-                    }
+                    "nodesList": [
+                        "rectangle1_bar",
+                        "rectangle2_bar",
+                        "rectangle3_bar",
+                        "rectangle4_bar",
+                        "rectangle5_bar",
+                        "rectangle6_bar"
+                    ]
                 }
             },
             "unitCube_down": {
                 "type": "node",
                 "children": {
-                    "rectangle1_down": {
-                        "type": "noderef",
-                        "nodeId": "rectangle1_down"
-                    },
-                    "rectangle2_down": {
-                        "type": "noderef",
-                        "nodeId": "rectangle2_down"
-                    },
-                    "rectangle3_down": {
-                        "type": "noderef",
-                        "nodeId": "rectangle3_down"
-                    },
-                    "rectangle4_down": {
-                        "type": "noderef",
-                        "nodeId": "rectangle4_down"
-                    },
-                    "rectangle5_down": {
-                        "type": "noderef",
-                        "nodeId": "rectangle5_down"
-                    },
-                    "rectangle6_down": {
-                        "type": "noderef",
-                        "nodeId": "rectangle6_container"
-                    }
+                    "nodesList": [
+                        "rectangle1_down",
+                        "rectangle2_down",
+                        "rectangle3_down",
+                        "rectangle4_down",
+                        "rectangle5_down",
+                        "rectangle6_down"
+                    ]
                 }
             },
             "unitCube_up": {
                 "type": "node",
                 "children": {
-                    "rectangle1_up": {
-                        "type": "noderef",
-                        "nodeId": "rectangle1_up"
-                    },
-                    "rectangle2_up": {
-                        "type": "noderef",
-                        "nodeId": "rectangle2_up"
-                    },
-                    "rectangle3_up": {
-                        "type": "noderef",
-                        "nodeId": "rectangle3_up"
-                    },
-                    "rectangle4_up": {
-                        "type": "noderef",
-                        "nodeId": "rectangle4_up"
-                    },
-                    "rectangle5_up": {
-                        "type": "noderef",
-                        "nodeId": "rectangle5_up"
-                    },
-                    "rectangle6_up": {
-                        "type": "noderef",
-                        "nodeId": "rectangle6_container"
-                    }
+                    "nodesList": [
+                        "rectangle1_up",
+                        "rectangle2_up",
+                        "rectangle3_up",
+                        "rectangle4_up",
+                        "rectangle5_up",
+                        "rectangle6_up"
+                    ]
                 }
             },
             "rectangle1": {
@@ -11253,74 +10554,25 @@
                     }
                 ],
                 "children": {
-                    "container_ss": {
-                        "type": "noderef",
-                        "nodeId": "container_ss"
-                    },
-                    "container_bar1": {
-                        "type": "noderef",
-                        "nodeId": "container_ss_bar1"
-                    },
-                    "container_bar2": {
-                        "type": "noderef",
-                        "nodeId": "container_ss_bar2"
-                    },
-                    "container_bar3": {
-                        "type": "noderef",
-                        "nodeId": "container_ss_bar3"
-                    },
-                    "container_bar5": {
-                        "type": "noderef",
-                        "nodeId": "container_ss_bar5"
-                    },
-                    "container_bar6": {
-                        "type": "noderef",
-                        "nodeId": "container_ss_bar6"
-                    },
-                    "container_bar7": {
-                        "type": "noderef",
-                        "nodeId": "container_ss_bar7"
-                    },
-                    "container_bar8": {
-                        "type": "noderef",
-                        "nodeId": "container_ss_bar8"
-                    },
-                    "container_bar9": {
-                        "type": "noderef",
-                        "nodeId": "container_ss_bar5"
-                    },
-                    "container_bar10": {
-                        "type": "noderef",
-                        "nodeId": "container_ss_bar6"
-                    },
-                    "container_bar13": {
-                        "type": "noderef",
-                        "nodeId": "container_ss_bar7"
-                    },
-                    "container_bar14": {
-                        "type": "noderef",
-                        "nodeId": "container_ss_bar8"
-                    },
-                    "container_bar15": {
-                        "type": "noderef",
-                        "nodeId": "container_ss_bar5"
-                    },
-                    "container_bar16": {
-                        "type": "noderef",
-                        "nodeId": "container_ss_bar6"
-                    },
-                    "container_bar17": {
-                        "type": "noderef",
-                        "nodeId": "container_ss_bar6"
-                    },
-                    "container_base": {
-                        "type": "noderef",
-                        "nodeId": "container"
-                    },
-                    "weels":{
-                        "type": "noderef",
-                        "nodeId": "wheel"
-                    }
+                    "nodesList": [
+                        "container_ss",
+                        "container_bar1",
+                        "container_bar2",
+                        "container_bar3",
+                        "container_bar5",
+                        "container_bar6",
+                        "container_bar7",
+                        "container_bar8",
+                        "container_bar9",
+                        "container_bar10",
+                        "container_bar13",
+                        "container_bar14",
+                        "container_bar15",
+                        "container_bar16",
+                        "container_bar17",
+                        "container_base",
+                        "weels"
+                    ]
                 }
             },
             "container_ss": {
@@ -11352,39 +10604,22 @@
                     }
                 ],
                 "children": {
-                    "unitCube_container_ss": {
-                        "type": "noderef",
-                        "nodeId": "unitCube_container_ss"
-                    }
+                    "nodesList": [
+                        "unitCube_container_ss"
+                    ]
                 }
             },
             "unitCube_container_ss": {
                 "type": "node",
                 "children": {
-                    "rectangle1_container_ss": {
-                        "type": "noderef",
-                        "nodeId": "rectangle1_container_ss"
-                    },
-                    "rectangle2_container_ss": {
-                        "type": "noderef",
-                        "nodeId": "rectangle2_container_ss"
-                    },
-                    "rectangle3_container_ss": {
-                        "type": "noderef",
-                        "nodeId": "rectangle3_container_ss"
-                    },
-                    "rectangle4_container_ss": {
-                        "type": "noderef",
-                        "nodeId": "rectangle4_container_ss"
-                    },
-                    "rectangle5_container_ss": {
-                        "type": "noderef",
-                        "nodeId": "rectangle5_container_ss"
-                    },
-                    "rectangle6_container_ss": {
-                        "type": "noderef",
-                        "nodeId": "rectangle6_container_ss"
-                    }
+                    "nodesList": [
+                        "rectangle1_container_ss",
+                        "rectangle2_container_ss",
+                        "rectangle3_container_ss",
+                        "rectangle4_container_ss",
+                        "rectangle5_container_ss",
+                        "rectangle6_container_ss"
+                    ]
                 }
             },
             "rectangle1_container_ss": {
