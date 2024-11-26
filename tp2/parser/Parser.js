@@ -67,12 +67,12 @@ class Parser {
         // Load textures for each face
         const loader = new THREE.TextureLoader();
         const materials = [
-            new THREE.MeshBasicMaterial({ map: this.textures[front], side: THREE.BackSide }), // front
-            new THREE.MeshBasicMaterial({ map: this.textures[back], side: THREE.BackSide }),  // back
-            new THREE.MeshBasicMaterial({ map: this.textures[up], side: THREE.BackSide }),    // up
-            new THREE.MeshBasicMaterial({ map: this.textures[down], side: THREE.BackSide }),  // down
-            new THREE.MeshBasicMaterial({ map: this.textures[left], side: THREE.BackSide }),  // left
-            new THREE.MeshBasicMaterial({ map: this.textures[right], side: THREE.BackSide }), // right
+            new THREE.MeshBasicMaterial({ map: loader.load(front), side: THREE.BackSide }), // front
+            new THREE.MeshBasicMaterial({ map: loader.load(back), side: THREE.BackSide }),  // back
+            new THREE.MeshBasicMaterial({ map: loader.load(up), side: THREE.BackSide }),    // up
+            new THREE.MeshBasicMaterial({ map: loader.load(down), side: THREE.BackSide }),  // down
+            new THREE.MeshBasicMaterial({ map: loader.load(left), side: THREE.BackSide }),  // left
+            new THREE.MeshBasicMaterial({ map: loader.load(right), side: THREE.BackSide }), // right
         ];
     
         // Create geometry and mesh

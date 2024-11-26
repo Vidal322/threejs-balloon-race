@@ -26,12 +26,12 @@
             "center": { "x": 0, "y": 0, "z": 0 },
             "emissive": { "r": 0, "g": 0, "b": 0 },
             "intensity": 1.0,
-            "front": "skyTex",
-            "back": "skyTex",
-            "up": "skyTex",
-            "down": "metalTex",
-            "left": "skyTex",
-            "right": "skyTex"
+            "front": "scenes/textures/sky.jpg",
+            "back": "scenes/textures/sky.jpg",
+            "up": "scenes/textures/sky.jpg",
+            "down": "scenes/textures/sky.jpg",
+            "left":"scenes/textures/sky.jpg",
+            "right":"scenes/textures/sky.jpg"
         },
         "textures": {
             "subway_surfers": {
