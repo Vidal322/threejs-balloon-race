@@ -39,8 +39,7 @@
                 "isVideo": false,                             
                 "mipmap0": "scenes/textures/subway_surfers.jpg",      
                 "mipmap1": "scenes/textures/subway_surfers_2.jpg",      
-                "mipmap2": "scenes/textures/subway_surfers_3.jpg", 
-                "mipmap3": "scenes/textures/subway_surfers_4.jpg"
+                "mipmap2": "scenes/textures/subway_surfers_3.jpg"
             },
             "leftWallTex": {
                 "filepath": "scenes/textures/scratchedWall.jpg"
@@ -646,8 +645,8 @@
                 },
                 "target": {
                     "x": 0,
-                    "y": 20,
-                    "z": 20
+                    "y": 40,
+                    "z": 0
                 }
 
             }

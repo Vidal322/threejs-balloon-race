@@ -112,7 +112,8 @@ class Parser {
     async processTextures(textures) {
         if (!textures) return {};
         const loadedTextures = {};
-
+    
+        // Function to load an image texture
         const loadTexture = (filepath) => {
             return new Promise((resolve, reject) => {
                 const loader = new THREE.TextureLoader();
@@ -120,23 +121,90 @@ class Parser {
                     filepath,
                     (texture) => resolve(texture),
                     undefined,
-                    (error) => reject(new Error(`Failed to load texture: ${filepath}`))
+                    (error) => {
+                        console.error(`Failed to load texture at ${filepath}:`, error);
+                        reject(new Error(`Failed to load texture: ${filepath}`));
+                    }
                 );
             });
         };
-
+    
+        // Function to create a video texture
+        const loadVideoTexture = (filepath) => {
+            return new Promise((resolve, reject) => {
+                const video = document.createElement('video');
+                video.src = filepath;
+                video.crossOrigin = 'anonymous';
+                video.load();
+                video.play();
+                video.oncanplaythrough = () => {
+                    const texture = new THREE.VideoTexture(video);
+                    texture.minFilter = THREE.LinearFilter; 
+                    texture.magFilter = THREE.LinearFilter;
+                    texture.format = THREE.RGBFormat;
+                    texture.generateMipmaps = false; // Disable mipmaps for video textures
+                    resolve(texture);
+                };
+                video.onerror = (error) => reject(new Error(`Failed to load video: ${filepath}`));
+            });
+        };
+    
+        // Function to load mipmaps manually up to level N
+        const loadMipmaps = async (textureData) => {
+            const mipmaps = [];
+            for (let i = 0; i <= 7; i++) {
+                const mipmapKey = `mipmap${i}`;
+                if (textureData[mipmapKey]) {
+                    const mipmapTexture = await loadTexture(textureData[mipmapKey]);
+                    mipmaps.push(mipmapTexture.image);
+                } else {
+                    break;
+                }
+            }
+            return mipmaps;
+        };
+    
         try {
             for (const textureKey of Object.keys(textures)) {
                 const textureData = textures[textureKey];
-                const texture = await loadTexture(textureData.filepath);
+                let texture;
+    
+                if (textureData.isVideo) {
+                    texture = await loadVideoTexture(textureData.filepath);
+                } else {
+                    texture = await loadTexture(textureData.filepath);
+                }
+    
+                // mipmaps 
+                if (textureData.mipmap0) {
+                    const mipmaps = await loadMipmaps(textureData);
+    
+                    if (mipmaps.length > 0) {
+                        texture.mipmaps = mipmaps;
+                        texture.generateMipmaps = false; // Handle manually
+                        texture.minFilter = THREE.LinearMipMapLinearFilter;
+                    } else {
+                        // no mipmap
+                        texture.generateMipmaps = true; // Handle automatically
+                        texture.minFilter = THREE.LinearMipMapLinearFilter;
+                    }
+                } else {
+                    texture.generateMipmaps = true;
+                    texture.minFilter = THREE.LinearMipMapLinearFilter; // Use linear mipmap filtering
+                }
+    
+                texture.magFilter = THREE.LinearFilter;
+    
                 loadedTextures[textureKey] = texture;
             }
         } catch (error) {
             console.error("Error loading textures:", error);
         }
-
+    
         return loadedTextures;
     }
+    
+    
 
     processMaterials(materials) {
         if (!materials) return {};
@@ -274,7 +342,8 @@ class Parser {
                 );
                 camera.position.set(cameraData.location.x, cameraData.location.y, cameraData.location.z);
 
-                camera.lookAt(new THREE.Vector3(cameraData.target.x, cameraData.target.y, cameraData.target.z));
+                const target  = new THREE.Vector3(cameraData.target.x, cameraData.target.y, cameraData.target.z);
+                camera.lookAt(target);
 
             } else if (cameraData.type === "orthogonal") {
                 camera = new THREE.OrthographicCamera(
