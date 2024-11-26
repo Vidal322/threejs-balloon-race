@@ -258,8 +258,6 @@ class Parser {
         const transparent = materialData.transparent !== undefined ? materialData.transparent : false;
         const opacity = materialData.opacity !== undefined ? materialData.opacity : 1;
         const wireframe = materialData.wireframe !== undefined ? materialData.wireframe : false;
-        const shading = materialData.shading !== undefined ? materialData.shading : false; // Default is smooth shading
-        const flatShading = shading; // Translate to Three.js flat/smooth shading
         const twosided = materialData.twosided !== undefined ? materialData.twosided : false;
         const textureref = materialData.textureref !== undefined ? materialData.textureref : null;
         const texlength_s = materialData.texlength_s !== undefined ? materialData.texlength_s : 1;
@@ -267,12 +265,14 @@ class Parser {
         const bumpref = materialData.bumpref !== undefined ? materialData.bumpref : null;
         const bumpscale = materialData.bumpscale !== undefined ? materialData.bumpscale : 1.0;
         const specularref = materialData.specularref !== undefined ? materialData.specularref : null;
-    
+        const flatShading = materialData.flatShading !== undefined ? materialData.flatShading : false;
+
         // Configure the material
         const materialProps = {
             color,
             //specular,
             //shininess,
+            flatShading,
             emissive,
             transparent,
             opacity,
