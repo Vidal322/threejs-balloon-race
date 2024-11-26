@@ -1,0 +1,674 @@
+{
+    "yasf": {
+        "globals": {
+            "background": {
+                "r": 0.0,
+                "g": 0.0,
+                "b": 0.0
+            },
+            "ambient": {
+                "r": 1.0,
+                "g": 1.0,
+                "b": 1.0
+            }
+        },
+        "fog": {
+            "color": {
+                "r": 1.0,
+                "g": 1.0,
+                "b": 1.0
+            },
+            "near": 1.0,
+            "far": 100.0
+        },
+        "skybox": {
+            "size": { "x": 1000, "y": 1000, "z": 1000 },
+            "center": { "x": 0, "y": 0, "z": 0 },
+            "emissive": { "r": 0, "g": 0, "b": 0 },
+            "intensity": 1.0,
+            "front": "scenes/textures/sky.jpg",
+            "back": "scenes/textures/sky.jpg",
+            "up": "scenes/textures/sky.jpg",
+            "down": "scenes/textures/sky.jpg",
+            "left":"scenes/textures/sky.jpg",
+            "right":"scenes/textures/sky.jpg"
+        },
+        "textures": {
+            "subway_surfers": {
+                "filepath": "scenes/textures/subway_surfers.jpg",
+                "isVideo": false,                             
+                "mipmap0": "scenes/textures/subway_surfers.jpg",      
+                "mipmap1": "scenes/textures/subway_surfers_2.jpg",      
+                "mipmap2": "scenes/textures/subway_surfers_3.jpg"
+            },
+            "leftWallTex": {
+                "filepath": "scenes/textures/scratchedWall.jpg"
+            },
+            "wallTex": {
+                "filepath": "scenes/textures/wall.jpg"
+            },
+            "walkTex": {
+                "filepath": "scenes/textures/walk.jpg"
+            },
+            "rightWallTex": {
+                "filepath": "scenes/textures/bloodyWall.jpg"
+            },
+            "floorTex": {
+                "filepath": "scenes/textures/floor.jpg"
+            },
+            "metalTex": {
+                "filepath": "scenes/textures/metal.jpg"
+            },
+            "barTex": {
+                "filepath": "scenes/textures/bar.jpg"
+            },
+            "signaldownTex": {
+                "filepath": "scenes/textures/signal_down.jpg"
+            },
+            "signalupTex": {
+                "filepath": "scenes/textures/signal.jpg"
+            },
+            "tableTex": {
+                "filepath": "scenes/textures/table.png"
+            },
+            "trainTex": {
+                "filepath": "scenes/textures/train_front.jpg"
+            },
+            "train2Tex": {
+                "filepath": "scenes/textures/train2_front.jpg"
+            },
+            "trainsideTex": {
+                "filepath": "scenes/textures/train_side.jpg"
+            },
+            "blueTex": {
+                "filepath": "scenes/textures/blue.jpg"
+            },
+            "blackTex": {
+                "filepath": "scenes/textures/black.jpg"
+            },
+            "lightTex": {
+                "filepath": "scenes/textures/light.jpg"
+            },
+            "containerTex": {
+                "filepath": "scenes/textures/container.jpg"
+            },
+            "stoneTex": {
+                "filepath": "scenes/textures/stone.jpg"
+            },
+            "toptrainTex": {
+                "filepath": "scenes/textures/toptrain.jpg"
+            },
+            "skyTex": {
+                "filepath": "scenes/textures/sky.jpg",  
+                "isVideo": false,                             
+                "mipmap0": "scenes/textures/sky.jpg",      
+                "mipmap1": "scenes/textures/sky_2.jpg",      
+                "mipmap2": "scenes/textures/sky_3.jpg"        
+            }
+        },
+        "materials": {
+            "subway_surfersApp": {
+                "color": {
+                    "r": 0.8,
+                    "g": 0.8,
+                    "b": 0.8
+                },
+                "emissive": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0
+                },
+                "specular": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0
+                },
+                "shininess": 10,
+                "transparent": false,
+                "opacity": 1.0,
+                "textureref": "subway_surfers",
+                "texlength_s": 1,
+                "texlength_t": 1
+            },
+            "blackApp": {
+                "color": {
+                    "r": 0.8,
+                    "g": 0.8,
+                    "b": 0.8
+                },
+                "emissive": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0
+                },
+                "specular": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0
+                },
+                "shininess": 15,
+                "transparent": false,
+                "opacity": 1.0,
+                "textureref": "blackTex",
+                "texlength_s": 1,
+                "texlength_t": 1
+            },
+            "lightApp": {
+                "color": {
+                    "r": 0.8,
+                    "g": 0.8,
+                    "b": 0.8
+                },
+                "emissive": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0
+                },
+                "specular": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0
+                },
+                "shininess": 30,
+                "transparent": false,
+                "opacity": 0.5,
+                "textureref": "lightTex",
+                "texlength_s": 1,
+                "texlength_t": 1
+            },
+            "blueApp": {
+                "color": {
+                    "r": 0.8,
+                    "g": 0.8,
+                    "b": 0.8
+                },
+                "emissive": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0
+                },
+                "specular": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0
+                },
+                "shininess": 15,
+                "transparent": false,
+                "opacity": 1.0,
+                "textureref": "blueTex",
+                "texlength_s": 1,
+                "texlength_t": 1
+            },
+            "toptrainApp": {
+                "color": {
+                    "r": 0.8,
+                    "g": 0.8,
+                    "b": 0.8
+                },
+                "emissive": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0
+                },
+                "specular": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0
+                },
+                "shininess": 15,
+                "transparent": false,
+                "opacity": 1.0,
+                "textureref": "toptrainTex",
+                "texlength_s": 1,
+                "texlength_t": 1
+            },
+            "tableApp": {
+                "color": {
+                    "r": 0.8,
+                    "g": 0.8,
+                    "b": 0.8
+                },
+                "emissive": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0
+                },
+                "specular": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0
+                },
+                "shininess": 10,
+                "transparent": false,
+                "opacity": 1.0,
+                "textureref": "tableTex",
+                "texlength_s": 1,
+                "texlength_t": 1
+            },
+            "leftWallApp": {
+                "emissive": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0
+                },
+                "color": {
+                    "r": 0.8,
+                    "g": 0.8,
+                    "b": 0.8
+                },
+                "specular": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0
+                },
+                "shininess": 0.0,
+                "transparent": false,
+                "opacity": 1.0,
+                "textureref": "leftWallTex",
+                "texlength_s": 15,
+                "texlength_t": 8,
+                "twosided": true
+            },
+            "rightWallApp": {
+                "emissive": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0
+                },
+                "color": {
+                    "r": 0.8,
+                    "g": 0.8,
+                    "b": 0.8
+                },
+                "specular": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0
+                },
+                "shininess": 0.0,
+                "transparent": false,
+                "opacity": 1.0,
+                "textureref": "rightWallTex",
+                "texlength_s": 15,
+                "texlength_t": 8,
+                "twosided": true
+            },
+            "floorApp": {
+                "emissive": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0
+                },
+                "color": {
+                    "r": 0.8,
+                    "g": 0.8,
+                    "b": 0.8
+                },
+                "specular": {
+                    "r": 0,
+                    "g": 0,
+                    "b": 0
+                },
+                "shininess": 0.0,
+                "transparent": false,
+                "opacity": 1.0,
+                "textureref": "floorTex",
+                "texlength_s": 15,
+                "texlength_t": 15,
+                "twosided": true
+            },
+            "walkApp": {
+                "emissive": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0
+                },
+                "color": {
+                    "r": 0.8,
+                    "g": 0.8,
+                    "b": 0.8
+                },
+                "specular": {
+                    "r": 0,
+                    "g": 0,
+                    "b": 0
+                },
+                "shininess": 0.0,
+                "transparent": false,
+                "opacity": 1.0,
+                "textureref": "walkTex",
+                "texlength_s": 15,
+                "texlength_t": 15,
+                "twosided": true
+            },
+            "wallApp": {
+                "emissive": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0
+                },
+                "color": {
+                    "r": 0.8,
+                    "g": 0.8,
+                    "b": 0.8
+                },
+                "specular": {
+                    "r": 0,
+                    "g": 0,
+                    "b": 0
+                },
+                "shininess": 0.0,
+                "transparent": false,
+                "opacity": 1.0,
+                "textureref": "wallTex",
+                "texlength_s": 15,
+                "texlength_t": 15,
+                "twosided": false
+            },
+            "stoneApp": {
+                "emissive": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0
+                },
+                "color": {
+                    "r": 0.8,
+                    "g": 0.8,
+                    "b": 0.8
+                },
+                "specular": {
+                    "r": 0,
+                    "g": 0,
+                    "b": 0
+                },
+                "shininess": 0.0,
+                "transparent": false,
+                "opacity": 1.0,
+                "textureref": "stoneTex",
+                "texlength_s": 15,
+                "texlength_t": 15,
+                "twosided": true
+            },
+            "barApp": {
+                "emissive": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0
+                },
+                "color": {
+                    "r": 0.8,
+                    "g": 0.8,
+                    "b": 0.8
+                },
+                "specular": {
+                    "r": 0,
+                    "g": 0,
+                    "b": 0
+                },
+                "shininess": 0.0,
+                "transparent": false,
+                "opacity": 1.0,
+                "textureref": "barTex",
+                "texlength_s": 15,
+                "texlength_t": 15,
+                "twosided": true
+            },
+            "signaldownApp": {
+                "emissive": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0
+                },
+                "color": {
+                    "r": 0.8,
+                    "g": 0.8,
+                    "b": 0.8
+                },
+                "specular": {
+                    "r": 0,
+                    "g": 0,
+                    "b": 0
+                },
+                "shininess": 0.0,
+                "transparent": false,
+                "opacity": 1.0,
+                "textureref": "signaldownTex",
+                "texlength_s": 15,
+                "texlength_t": 15,
+                "twosided": true
+            },
+            "signalupApp": {
+                "emissive": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0
+                },
+                "color": {
+                    "r": 0.8,
+                    "g": 0.8,
+                    "b": 0.8
+                },
+                "specular": {
+                    "r": 0,
+                    "g": 0,
+                    "b": 0
+                },
+                "shininess": 0.0,
+                "transparent": false,
+                "opacity": 1.0,
+                "textureref": "signalupTex",
+                "texlength_s": 15,
+                "texlength_t": 15,
+                "twosided": true
+            },
+            "trainApp": {
+                "emissive": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0
+                },
+                "color": {
+                    "r": 1,
+                    "g": 1,
+                    "b": 1
+                },
+                "specular": {
+                    "r": 1,
+                    "g": 1,
+                    "b": 1
+                },
+                "shininess": 0.0,
+                "transparent": false,
+                "opacity": 1.0,
+                "textureref": "trainTex",
+                "texlength_s": 15,
+                "texlength_t": 15,
+                "twosided": true
+            },
+            "train2App": {
+                "emissive": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0
+                },
+                "color": {
+                    "r": 1,
+                    "g": 1,
+                    "b": 1
+                },
+                "specular": {
+                    "r": 1,
+                    "g": 1,
+                    "b": 1
+                },
+                "shininess": 0.0,
+                "transparent": false,
+                "opacity": 1.0,
+                "textureref": "train2Tex",
+                "texlength_s": 15,
+                "texlength_t": 15,
+                "twosided": true
+            },
+            "trainsideApp": {
+                "emissive": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0
+                },
+                "color": {
+                    "r": 1,
+                    "g": 1,
+                    "b": 1
+                },
+                "specular": {
+                    "r": 1,
+                    "g": 1,
+                    "b": 1
+                },
+                "shininess": 0.0,
+                "transparent": false,
+                "opacity": 1.0,
+                "textureref": "trainsideTex",
+                "texlength_s": 15,
+                "texlength_t": 15,
+                "twosided": true
+            },
+            "metalApp": {
+                "emissive": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0
+                },
+                "color": {
+                    "r": 0.8,
+                    "g": 0.8,
+                    "b": 0.8
+                },
+                "specular": {
+                    "r": 0,
+                    "g": 0,
+                    "b": 0
+                },
+                "shininess": 0.0,
+                "transparent": false,
+                "opacity": 1.0,
+                "textureref": "metalTex",
+                "texlength_s": 15,
+                "texlength_t": 15,
+                "twosided": true
+            },
+            "containerApp": {
+                "emissive": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0
+                },
+                "color": {
+                    "r": 0.8,
+                    "g": 0.8,
+                    "b": 0.8
+                },
+                "specular": {
+                    "r": 0,
+                    "g": 0,
+                    "b": 0
+                },
+                "shininess": 0.0,
+                "transparent": false,
+                "opacity": 1.0,
+                "textureref": "containerTex",
+                "texlength_s": 15,
+                "texlength_t": 15,
+                "twosided": true
+            },
+            "skyApp": {
+                "color": {"r": 0.8, "g": 0.8, "b": 0.8},
+                "specular": {"r": 0, "g": 0, "b": 0},
+                "shininess": 0,
+                "emissive": {"r": 0, "g": 0, "b": 0},
+                "transparent": false,
+                "opacity": 1.0,
+                "wireframe": false,
+                "shading": false,
+                "textureref": "skyTex", 
+                "texlength_s": 1,
+                "texlength_t": 1,
+                "twosided": false
+            }
+        },
+        "cameras": {
+            "initial": "camObstacle",
+            "cam1": {
+                "type": "perspective",
+                "angle": 60,
+                "near": 0.1,
+                "far": 1000,
+                "location": {
+                    "x": 15,
+                    "y": 15,
+                    "z": 15
+                },
+                "target": {
+                    "x": 0,
+                    "y": 0,
+                    "z": 0
+                }
+            },
+            "cam2": {
+                "type": "orthogonal",
+                "near": 0.1,
+                "far": 1000,
+                "location": {
+                    "x": 0,
+                    "y": 15,
+                    "z": 15
+                },
+                "target": {
+                    "x": 0,
+                    "y": 15,
+                    "z": 0
+                },
+                "left": -5,
+                "right": 5,
+                "bottom": -5,
+                "top": 5
+            },
+            "camObstacle": {
+                "type": "perspective",
+                "angle": 60,
+                "near": 0.1,
+                "far": 1000,
+                "location": {
+                    "x": 70,
+                    "y": 10,
+                    "z": 0
+                },
+                "target": {
+                    "x": 0,
+                    "y": 40,
+                    "z": 0
+                }
+
+            }
+        },
+        "graph": {
+            "rootid": "scene",
+            "scene": {
+                "type": "node",
+                "children": {
+                    "polygon": {
+                        "type": "polygon",
+
+                        "radius": 10,
+                        "stacks": 3,
+                        "slices": 5,
+                        "color_c": {"r": 1, "g": 0, "b": 0},
+                        "color_p": {"r": 0, "g": 0, "b": 1}
+
+                    }
+                    
+                }
+            }
+        }
+    }
+}

@@ -219,7 +219,7 @@ class Parser {
         return loadedMaterials;
     } 
 
-    createMaterial(materialData) {
+    createMaterial(materialData) {  //TODO: specular shininess t_length s_length
         // Validate required properties
         if (!materialData.color) {
             console.warn("Material requires a 'color' property.");
@@ -762,37 +762,81 @@ class Parser {
         return nurbsMesh;
     }
 
-    createPolygon(nodeData, inheritedParams) { // TODO: color_c para que?
-        const radius = nodeData.radius;
-        const slices = nodeData.slices;
-        const color_c = new THREE.Color(nodeData.color_c.r, nodeData.color_c.g, nodeData.color_c.b);
-        const color_p = new THREE.Color(nodeData.color_p.r, nodeData.color_p.g, nodeData.color_p.b);
+    createPolygon({ radius, stacks, slices, color_c, color_p }) {
+        const geometry = new THREE.BufferGeometry();
+        const positions = [];
+        const colors = [];
+        const indices = [];
     
-        const shape = new THREE.Shape();
+        //TODO: we're assuming colors are from 0 to 1, but can they be 255?
+
+        const centerColor = new THREE.Color(
+            color_c.r,
+            color_c.g,
+            color_c.b,
+        );
     
-        shape.moveTo(0, 0);
+        const peripheryColor = new THREE.Color(
+            color_p.r,
+            color_p.g,
+            color_p.b
+        );
     
-        for (let i = 0; i < slices; i++) {
-            const angle = (i / slices) * 2 * Math.PI;
-            const x = radius * Math.cos(angle);
-            const y = radius * Math.sin(angle);
-            shape.lineTo(x, y); 
+        // Helper to interpolate between two colors
+        const interpolateColor = (startColor, endColor, factor) => {
+            const r = startColor.r + (endColor.r - startColor.r) * factor;
+            const g = startColor.g + (endColor.g - startColor.g) * factor;
+            const b = startColor.b + (endColor.b - startColor.b) * factor;
+            return new THREE.Color(r, g, b);
+        };
+    
+        // Generate vertices and colors
+        for (let stack = 0; stack <= stacks; stack++) {
+            const stackFactor = stack / stacks; 
+            const currentRadius = stackFactor * radius;
+    
+            for (let slice = 0; slice <= slices; slice++) {
+                const sliceAngle = (slice / slices) * Math.PI * 2;
+    
+                const x = Math.cos(sliceAngle) * currentRadius;
+                const y = Math.sin(sliceAngle) * currentRadius;
+                const z = 0;
+    
+                const color = interpolateColor(centerColor, peripheryColor, stackFactor);
+    
+                positions.push(x, y, z);
+                colors.push(color.r, color.g, color.b);
+            }
         }
-        shape.closePath(); 
     
-        const geometry = new THREE.ShapeGeometry(shape);
+        for (let stack = 0; stack < stacks; stack++) {
+            for (let slice = 0; slice < slices; slice++) {
+                const first = stack * (slices + 1) + slice;
+                const second = first + slices + 1;
     
-        const material = new THREE.MeshBasicMaterial({
-            color: color_p,
-            side: THREE.DoubleSide
-        });
+                indices.push(first, second, first + 1);
+                indices.push(second, second + 1, first + 1);
+            }
+        }
+
+        geometry.setAttribute(
+            'position',
+            new THREE.Float32BufferAttribute(positions, 3)
+        );
+        geometry.setAttribute(
+            'color',
+            new THREE.Float32BufferAttribute(colors, 3)
+        );
+        geometry.setIndex(indices);
     
-        const polygon = new THREE.Mesh(geometry, material);
-        polygon.castShadow = inheritedParams.castShadow;
-        polygon.receiveShadow = inheritedParams.receiveShadow;
+        const material = new THREE.MeshBasicMaterial({ vertexColors: true });
     
-        return polygon;
+        const mesh = new THREE.Mesh(geometry, material);
+    
+        // Return the mesh directly
+        return mesh;
     }
+    
     
     createPointLight(nodeData) {
         if (!nodeData.color) {
