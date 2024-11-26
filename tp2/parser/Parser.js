@@ -178,19 +178,15 @@ class Parser {
                 // mipmaps 
                 if (textureData.mipmap0) {
                     const mipmaps = await loadMipmaps(textureData);
-    
-                    if (mipmaps.length > 0) {
-                        texture.mipmaps = mipmaps;
-                        texture.generateMipmaps = false; // Handle manually
-                        texture.minFilter = THREE.LinearMipMapLinearFilter;
-                    } else {
-                        // no mipmap
-                        texture.generateMipmaps = true; // Handle automatically
-                        texture.minFilter = THREE.LinearMipMapLinearFilter;
-                    }
-                } else {
+
+                    texture.mipmaps = mipmaps;
+                    texture.generateMipmaps = false; // Handle manually
+                    texture.minFilter = THREE.LinearMipMapLinearFilter;
+                    console.log("Mipmaps loaded for texture:", textureKey);
+                    console.log("Mipmaps:", texture.mipmaps);
+                } else { // no mipmap
                     texture.generateMipmaps = true;
-                    texture.minFilter = THREE.LinearMipMapLinearFilter; // Use linear mipmap filtering
+                    texture.minFilter = THREE.LinearMipMapLinearFilter; 
                 }
     
                 texture.magFilter = THREE.LinearFilter;
@@ -204,8 +200,8 @@ class Parser {
         return loadedTextures;
     }
     
-    
 
+    
     processMaterials(materials) {
         if (!materials) return {};
         const loadedMaterials = {};
@@ -379,7 +375,8 @@ class Parser {
 
                 node = new THREE.Group();
                 this.applyTransforms(node, nodeData.transforms);
-    
+                
+                // Check if needs to change inherited properties
                 const nodeMaterial = nodeData.materialref
                     ? this.materials[nodeData.materialref.materialId]
                     : inheritedParams.material;
@@ -419,6 +416,7 @@ class Parser {
                             }
                         }
                     }
+                    //else if (childKey == "") {}
                     else { // Primitive or Light chamada recursiva 
                         const childData = nodeData.children[childKey];
                         const childNode = this.processNode(childData, graphData, false, params, childKey);

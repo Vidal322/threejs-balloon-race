@@ -26,20 +26,22 @@
             "center": { "x": 0, "y": 0, "z": 0 },
             "emissive": { "r": 0, "g": 0, "b": 0 },
             "intensity": 1.0,
-            "front": "scenes/textures/sky.jpg",
-            "back": "scenes/textures/sky.jpg",
-            "up": "scenes/textures/sky.jpg",
-            "down": "scenes/textures/sky.jpg",
-            "left":"scenes/textures/sky.jpg",
-            "right":"scenes/textures/sky.jpg"
+            "front": "scenes/textures/sky_0.jpg",
+            "back": "scenes/textures/sky_0.jpg",
+            "up": "scenes/textures/sky_0.jpg",
+            "down": "scenes/textures/sky_0.jpg",
+            "left":"scenes/textures/sky_0.jpg",
+            "right":"scenes/textures/sky_0.jpg"
         },
         "textures": {
             "subway_surfers": {
-                "filepath": "scenes/textures/subway_surfers.jpg",
+                "filepath": "scenes/textures/subway_surfers_0.jpg",
                 "isVideo": false,                             
-                "mipmap0": "scenes/textures/subway_surfers.jpg",      
-                "mipmap1": "scenes/textures/subway_surfers_2.jpg",      
-                "mipmap2": "scenes/textures/subway_surfers_3.jpg"
+                "mipmap0": "scenes/textures/subway_surfers_0.jpg",      
+                "mipmap1": "scenes/textures/subway_surfers_1.jpg",      
+                "mipmap2": "scenes/textures/subway_surfers_2.jpg",
+                "mipmap3": "scenes/textures/subway_surfers_3.jpg",
+                "mipmap4": "scenes/textures/subway_surfers_4.jpg"
             },
             "leftWallTex": {
                 "filepath": "scenes/textures/scratchedWall.jpg"
@@ -99,11 +101,11 @@
                 "filepath": "scenes/textures/toptrain.jpg"
             },
             "skyTex": {
-                "filepath": "scenes/textures/sky.jpg",  
+                "filepath": "scenes/textures/sky_0.jpg",  
                 "isVideo": false,                             
-                "mipmap0": "scenes/textures/sky.jpg",      
-                "mipmap1": "scenes/textures/sky_2.jpg",      
-                "mipmap2": "scenes/textures/sky_3.jpg"        
+                "mipmap0": "scenes/textures/sky_0.jpg",      
+                "mipmap1": "scenes/textures/sky_1.jpg",      
+                "mipmap2": "scenes/textures/sky_2.jpg"        
             }
         },
         "materials": {
