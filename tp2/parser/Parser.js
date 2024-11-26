@@ -30,6 +30,9 @@ class Parser {
         // Load and store textures
         this.textures = await this.processTextures(sceneData.textures);
 
+        // Process skybox
+        this.processSkybox(sceneData.skybox);
+
         // Create and store materials
         this.materials = this.processMaterials(sceneData.materials);
 
@@ -48,20 +51,41 @@ class Parser {
         } else {
             console.warn("No root node found in the scene graph.");
         }
-
-        console.log(this.app.scene);
-        const spotLights = [];
-
-        // Traverse the scene to find SpotLights
-        this.app.scene.traverse((object) => {
-            if (object.isSpotLight) {
-                spotLights.push(object);
-            }
-        });
-
-        console.log(spotLights); 
+ 
         return;
     }
+
+    processSkybox(skyboxData) {
+        if (!skyboxData) {
+            console.warn("No skybox data provided.");
+            return;
+        }
+    
+        const { front, back, up, down, left, right, size, center } = skyboxData;
+        console.log(this.textures)
+        console.log("Skybox data:", { front, back, up, down, left, right, size, center });
+        // Load textures for each face
+        const loader = new THREE.TextureLoader();
+        const materials = [
+            new THREE.MeshBasicMaterial({ map: this.textures[front], side: THREE.BackSide }), // front
+            new THREE.MeshBasicMaterial({ map: this.textures[back], side: THREE.BackSide }),  // back
+            new THREE.MeshBasicMaterial({ map: this.textures[up], side: THREE.BackSide }),    // up
+            new THREE.MeshBasicMaterial({ map: this.textures[down], side: THREE.BackSide }),  // down
+            new THREE.MeshBasicMaterial({ map: this.textures[left], side: THREE.BackSide }),  // left
+            new THREE.MeshBasicMaterial({ map: this.textures[right], side: THREE.BackSide }), // right
+        ];
+    
+        // Create geometry and mesh
+        const geometry = new THREE.BoxGeometry(size.x, size.y, size.z);
+        const skybox = new THREE.Mesh(geometry, materials);
+    
+        // Position the skybox
+        skybox.position.set(center.x, center.y, center.z);
+    
+        // Add to the scene
+        this.app.scene.add(skybox);
+    }
+    
 
     processGlobals(globals) {
         if (!globals) return;

@@ -21,6 +21,18 @@
             "near": 1.0,
             "far": 100.0
         },
+        "skybox": {
+            "size": { "x": 1000, "y": 1000, "z": 1000 },
+            "center": { "x": 0, "y": 0, "z": 0 },
+            "emissive": { "r": 0, "g": 0, "b": 0 },
+            "intensity": 1.0,
+            "front": "skyTex",
+            "back": "skyTex",
+            "up": "skyTex",
+            "down": "metalTex",
+            "left": "skyTex",
+            "right": "skyTex"
+        },
         "textures": {
             "subway_surfers": {
                 "filepath": "scenes/textures/subway_surfers.jpg",
@@ -3830,7 +3842,7 @@
             "lamp_arc": {
                 "type": "node",
                 "transforms": [
-                    {
+                    {   
                         "type": "translate",
                         "amount": {
                             "x": 0,
@@ -4589,12 +4601,12 @@
                         "train2_base",
                         "carriage1",
                         "carriage2_group",
-                        "weels_train2",
+                        "wheels_train2",
                         "top_train"
                     ]
                 }
             },
-            "weels_train2": {
+            "wheels_train2": {
                 "type": "node",
                 "transforms": [
                     {
@@ -4624,7 +4636,7 @@
                 ],
                 "children": {
                     "nodesList": [
-                        "weels"
+                        "wheels"
                     ]
 
                 }
@@ -4696,7 +4708,7 @@
                         "carriage2",
                         "top_train",
                         "train2_base",
-                        "weels_train2"
+                        "wheels_train2"
                     ]
                 }
             },
@@ -4833,7 +4845,7 @@
                 "thetaste": 0,
                 "thetalength": 6.28
             },
-            "weels": {
+            "wheels": {
                 "type": "node",
                 "transforms": [
                     {
@@ -4866,13 +4878,13 @@
                 },
                 "children": {
                     "nodesList": [
-                        "weels1",
-                        "weels2",
-                        "weels3"
+                        "wheels1",
+                        "wheels2",
+                        "wheels3"
                     ]
                 }
             },
-            "weels_train_front": {
+            "wheels_train_front": {
                 "type": "node",
                 "transforms": [
                     {
@@ -4905,12 +4917,12 @@
                 },
                 "children": {
                     "nodesList": [
-                        "weels1",
-                        "weels2"
+                        "wheels1",
+                        "wheels2"
                     ]
                 }
             },
-            "weels_train1": {
+            "wheels_train1": {
                 "type": "node",
                 "transforms": [
                     {
@@ -4948,7 +4960,7 @@
                     ]
                 }
             },
-            "weels1": {
+            "wheels1": {
                 "type": "node",
                 "transforms": [
                     {
@@ -4986,7 +4998,7 @@
                     ]
                 }
             },
-            "weels2": {
+            "wheels2": {
                 "type": "node",
                 "transforms": [
                     {
@@ -5024,7 +5036,7 @@
                     ]
                 }
             },
-            "weels3": {
+            "wheels3": {
                 "type": "node",
                 "transforms": [
                     {
@@ -5308,7 +5320,7 @@
                         "blue_bar16",
                         "blue_bar17",
                         "container_base",
-                        "weels"
+                        "wheels"
                     ]
                 }
             },
@@ -5420,7 +5432,7 @@
                         "bar_train",
                         "container_green",
                         "container2",
-                        "weels_train_front"
+                        "wheels_train_front"
                     ]
                 }
             },
@@ -5541,7 +5553,7 @@
                         "container_bar16",
                         "container_bar17",
                         "container_base",
-                        "weels"
+                        "wheels"
                     ]
                 }
             },
@@ -10577,7 +10589,7 @@
                         "container_ss",
                         "subway_surfers_base",
                         "container_base",
-                        "weels"
+                        "wheels"
                     ]
                 }
             },
