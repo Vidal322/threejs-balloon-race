@@ -395,7 +395,7 @@ class Parser {
     
                 for (const childKey in nodeData.children) {
                     
-                    if (childKey == "nodesList") {
+                    if (childKey == "nodesList" || childKey == "lodsList") { 
                         for (const referencedNodeKey of nodeData.children.nodesList) { // iterate over nodesList
                             if (!graphData[referencedNodeKey]) { // node não existe
                                 console.warn(`Child node '${referencedNodeKey}' not found in graphData.`);
@@ -416,34 +416,12 @@ class Parser {
                             }
                         }
                     }
-                    //else if (childKey == "") {}
                     else { // Primitive or Light chamada recursiva 
                         const childData = nodeData.children[childKey];
                         const childNode = this.processNode(childData, graphData, false, params, childKey);
                         if (childNode) node.add(childNode);
                     }
                 }
-
-               
-                // TODO: LODS
-                // Process LODs from lodsList
-                // if (Array.isArray(nodeData.lodsList)) {
-                //     const lod = new THREE.LOD();
-                //     for (const lodKey of nodeData.lodsList) {
-                //         if (!graphData[lodKey]) {
-                //             console.warn(`LOD node '${lodKey}' not found in graphData.`);
-                //             continue;
-                //         }
-                //         const lodData = graphData[lodKey];
-                //         const lodNode = this.processNode(lodData, graphData, false, params, lodKey);
-                //         if (lodNode) {
-                //             // Example: Assign LOD levels based on distance (customize as needed)
-                //             const distance = lodData.lodDistance || 10;
-                //             lod.addLevel(lodNode, distance);
-                //         }
-                //     }
-                //     node.add(lod);
-                // }
     
                 if (isRoot) {
                     this.app.scene.add(node);
@@ -487,12 +465,16 @@ class Parser {
                 
             case "polygon":
                 return this.createPolygon(nodeData);
+            
+            case "lod":
+                return this.createLod(nodeData, inheritedParams);
     
             default:
                 console.warn(`Unknown node type: ${nodeData.type}`);
                 return null;
         }
     }
+    
     applyTransforms(node, transforms = []) {
         for (const transform of transforms) {
             switch (transform.type) {
@@ -835,6 +817,50 @@ class Parser {
         return mesh;
     }
     
+    createLod(nodeData, inheritedParams) {
+        if (!nodeData || nodeData.type !== "lod" || !Array.isArray(nodeData.lodNodes)) {
+            console.error("Invalid nodeData provided for LOD creation.", nodeData);
+            return null;
+        }
+    
+        // Create the LOD object
+        const lod = new THREE.LOD();
+    
+        // Loop through each LOD node
+        nodeData.lodNodes.forEach((lodNode) => {
+            const { nodeId, mindist } = lodNode;
+    
+            if (!nodeId || typeof mindist !== "number") {
+                console.warn("LOD node is missing required properties:", lodNode);
+                return;
+            }
+    
+            // Attempt to resolve the node from graphData
+            if (!this.graphData[nodeId]) {
+                console.warn(`LOD node with ID '${nodeId}' not found in graphData.`);
+                return;
+            }
+            let childNode;
+            if (this.loadedNodes.includes(nodeId)) {
+                childNode = this.loadedNodes[nodeId].clone();
+                childNode.material = inheritedParams.material;
+                childNode.receiveShadow = inheritedParams.receiveShadow;
+                childNode.castShadow = inheritedParams.castShadow;
+            }
+            else {
+                childNode = this.processNode(this.graphData[nodeId], this.graphData, false, inheritedParams, nodeId);
+            }
+            
+            if (childNode) {
+                lod.addLevel(childNode, mindist);
+            } else {
+                console.warn(`Failed to process LOD node with ID: ${nodeId}`);
+            }
+        });
+    
+        return lod;
+    }
+
     
     createPointLight(nodeData) {
         if (!nodeData.color) {
