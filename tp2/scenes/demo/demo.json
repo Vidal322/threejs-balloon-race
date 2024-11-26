@@ -598,7 +598,7 @@
             }
         },
         "cameras": {
-            "initial": "cam1",
+            "initial": "camObstacle",
             "cam1": {
                 "type": "perspective",
                 "angle": 60,
@@ -640,14 +640,14 @@
                 "near": 0.1,
                 "far": 1000,
                 "location": {
-                    "x": 15,
-                    "y": 15,
-                    "z": 15
+                    "x": 70,
+                    "y": 10,
+                    "z": 0
                 },
                 "target": {
                     "x": 0,
-                    "y": 0,
-                    "z": 0
+                    "y": 20,
+                    "z": 20
                 }
 
             }

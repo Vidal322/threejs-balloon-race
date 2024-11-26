@@ -36,10 +36,10 @@ class Parser {
         // Create and store materials
         this.materials = this.processMaterials(sceneData.materials);
 
-        // Create and store cameras
-        this.app.cameras = this.processCameras(sceneData.cameras);
-        // Process the scene graph (root node and children)
+        // Process cameras
+        this.processCameras(sceneData.cameras);
         
+        // Process the scene graph (root node and children)       
         const rootNodeKey = sceneData.graph.rootid;
         const inheritedParams = {
             material: null,
@@ -62,8 +62,7 @@ class Parser {
         }
     
         const { front, back, up, down, left, right, size, center } = skyboxData;
-        console.log(this.textures)
-        console.log("Skybox data:", { front, back, up, down, left, right, size, center });
+
         // Load textures for each face
         const loader = new THREE.TextureLoader();
         const materials = [
@@ -261,7 +260,7 @@ class Parser {
     processCameras(cameras) {
         if (!cameras) return {};
         const loadedCameras = {};
-
+        const activeCamera = cameras.initial;
         for (let cameraKey in cameras) {
             let cameraData = cameras[cameraKey];
             let camera;
@@ -274,6 +273,9 @@ class Parser {
                     cameraData.far
                 );
                 camera.position.set(cameraData.location.x, cameraData.location.y, cameraData.location.z);
+
+                camera.lookAt(new THREE.Vector3(cameraData.target.x, cameraData.target.y, cameraData.target.z));
+
             } else if (cameraData.type === "orthogonal") {
                 camera = new THREE.OrthographicCamera(
                     cameraData.left, cameraData.right, cameraData.top, cameraData.bottom,
@@ -282,9 +284,15 @@ class Parser {
                 camera.position.set(cameraData.location.x, cameraData.location.y, cameraData.location.z);
                 camera.lookAt(new THREE.Vector3(cameraData.target.x, cameraData.target.y, cameraData.target.z));
             }
+            else {
+                continue;
+            }
 
             loadedCameras[cameraKey] = camera;
         }
+        this.app.setCameras(loadedCameras);
+        this.app.setActiveCamera(activeCamera);
+        this.app.gui.refreshCameraControls();
 
         return loadedCameras;
     }

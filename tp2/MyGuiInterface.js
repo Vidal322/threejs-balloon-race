@@ -1,37 +1,55 @@
 import { GUI } from 'three/addons/libs/lil-gui.module.min.js';
-import { MyApp } from './MyApp.js';
-import { MyContents } from './MyContents.js';
 
-/**
-    This class customizes the gui interface for the app
-*/
-class MyGuiInterface  {
-
-    /**
-     * 
-     * @param {MyApp} app The application object 
-     */
+class MyGuiInterface {
     constructor(app) {
-        this.app = app
-        this.datgui =  new GUI();
-        this.contents = null
+        this.app = app;
+        this.datgui = new GUI();
+        this.contents = null;
+        this.cameraFolder = null; // Reference to the Camera folder
     }
 
     /**
      * Set the contents object
-     * @param {MyContents} contents the contents objects 
+     * @param {MyContents} contents - The contents instance
      */
     setContents(contents) {
-        this.contents = contents
+        this.contents = contents;
     }
 
     /**
-     * Initialize the gui interface
+     * Initialize the GUI
      */
     init() {
-        const cameraFolder = this.datgui.addFolder('Camera')
-        cameraFolder.add(this.app, 'activeCameraName', [ 'Perspective', 'Top'] ).name("active camera");
-        cameraFolder.close()
+        this.addCameraControls(); // Initial setup of camera controls
+    }
+
+    /**
+     * Add or refresh camera controls
+     */
+    addCameraControls() {
+        // If a camera folder exists, remove it manually
+        if (this.cameraFolder) {
+            this.cameraFolder.domElement.parentNode.removeChild(this.cameraFolder.domElement); // Remove DOM
+            this.cameraFolder = null; // Clear reference
+        }
+
+        // Create a new Camera folder
+        this.cameraFolder = this.datgui.addFolder('Camera');
+
+        // Add a dropdown for selecting the active camera
+        this.cameraFolder
+            .add(this.app, 'activeCameraName', Object.keys(this.app.cameras))
+            .name('Active Camera')
+            .onChange((value) => this.app.setActiveCamera(value));
+
+        this.cameraFolder.open(); // Ensure the folder is expanded
+    }
+
+    /**
+     * Refresh the camera controls dynamically
+     */
+    refreshCameraControls() {
+        this.addCameraControls(); // Recreate the folder with updated data
     }
 }
 

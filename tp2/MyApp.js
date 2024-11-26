@@ -2,7 +2,7 @@
     import * as THREE from 'three';
     import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
     import { MyContents } from './MyContents.js';
-    import { MyGuiInterface } from './MyGuiInterface.js';
+    import { MyGuiInterface } from './MyGuiInterface.js'; 
     import Stats from 'three/addons/libs/stats.module.js'
 
     /**
@@ -109,6 +109,10 @@
         setActiveCamera(cameraName) {   
             this.activeCameraName = cameraName
             this.activeCamera = this.cameras[this.activeCameraName]
+        }
+
+        setCameras(cameras) {
+            this.cameras = cameras;
         }
 
         /**

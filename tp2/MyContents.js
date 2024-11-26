@@ -7,7 +7,7 @@
         constructor(app) {
             this.app = app;
             this.axis = null;
-            this.parser = new Parser(this.app);
+            this.parser = new Parser(app);
 
             this.reader = new MyFileReader(this.onSceneLoaded.bind(this));
             this.reader.open("scenes/demo/demo.json");
@@ -22,12 +22,16 @@
 
         async onSceneLoaded(data) {
             console.log("Scene loaded");
-            console.log(data)
+            //console.log(data)
             await this.onAfterSceneLoadedAndBeforeRender(data);
         }
 
         async onAfterSceneLoadedAndBeforeRender(data) {
-            await this.parser.parseScene(data);       
+            await this.parser.parseScene(data);
+            // if (this.app.gui) {
+            //     console.log(this.app.cameras);
+            //     this.app.gui.refreshCameraControls();
+            // }   
         }
 
         update() {}
