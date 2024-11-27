@@ -4515,7 +4515,7 @@
                         "amount": {
                             "x": 2,
                             "y": 6,
-                            "z": 1.5
+                            "z": 2.2
                         }
                     }
                 ],
@@ -6585,19 +6585,43 @@
             "base": {
                 "type": "node",
                 "children": {
+                    "nodesList": [
+                        "base_larger",
+                        "base_smaller",
+                        "face_1",
+                        "face_2",
+                        "face_3",
+                        "face_4"
+                    ]
+                }
+            },
+            "base_larger": {
+                "type": "node",
+                "children": {
                     "baseLarger": {
-                        "type": "rectangle",
-                        "xy1": { "x": -1, "y": -1 },
-                        "xy2": { "x": 1, "y": 1 }
-                    },
+                    "type": "rectangle",
+                    "xy1": { "x": -1, "y": -1 },
+                    "xy2": { "x": 1, "y": 1 }
+                    }
+                }
+            },
+            "base_smaller": {
+                "type": "node",
+                "transforms": [{ 
+                    "type": "translate", 
+                    "amount": { "x": 0, "y": 0, "z": 1 } }
+                ],
+                "children": {
                     "baseSmaller": {
-                        "type": "rectangle",
-                        "xy1": { "x": -0.75, "y": -0.75 },
-                        "xy2": { "x": 0.75, "y": 0.75 },
-                        "transforms": [
-                            { "type": "translate", "amount": { "x": 0, "y": 0, "z": 1 } }
-                        ]
-                    },
+                    "type": "rectangle",
+                    "xy1": { "x": -0.75, "y": -0.75 },
+                    "xy2": { "x": 0.75, "y": 0.75 }
+                    }
+                }
+            },
+            "face_1": {
+                "type": "node",
+                "children": {
                     "face1": {
                         "type": "trapezoid",
                         "vertices": [
@@ -6606,7 +6630,12 @@
                             { "x": -0.75, "y": 0.75, "z": 1 },
                             { "x": -0.75, "y": -0.75, "z": 1 }
                         ]
-                    },
+                    }
+                }
+            },
+            "face_2": {
+                "type": "node",
+                "children": {
                     "face2": {
                         "type": "trapezoid",
                         "vertices": [
@@ -6615,7 +6644,12 @@
                             { "x": 0.75, "y": 0.75, "z": 1 },
                             { "x": 0.75, "y": -0.75, "z": 1 }
                         ]
-                    },
+                    }
+                }
+            },
+            "face_3": {
+                "type": "node",
+                "children": {
                     "face3": {
                         "type": "trapezoid",
                         "vertices": [
@@ -6624,7 +6658,12 @@
                             { "x": 0.75, "y": 0.75, "z": 1 },
                             { "x": -0.75, "y": 0.75, "z": 1 }
                         ]
-                    },
+                    }
+                }
+            },
+            "face_4": {
+                "type": "node",
+                "children": {
                     "face4": {
                         "type": "trapezoid",
                         "vertices": [
@@ -6634,9 +6673,9 @@
                             { "x": -0.75, "y": -0.75, "z": 1 }
                         ]
                     }
-
                 }
             },
+            
             "unitCube_stone": {
                 "type": "node",
                 "children": {
