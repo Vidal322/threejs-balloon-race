@@ -175,8 +175,8 @@
             "blueApp": {
                 "color": {
                     "r": 0.5,
-                    "g": 0.4,
-                    "b": 0.3
+                    "g": 0.5,
+                    "b": 0.5
                 },
                 "emissive": {
                     "r": 0.0,
@@ -4848,6 +4848,16 @@
             },
             "container_blue": {
                 "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": 1.6,
+                            "y": 0,
+                            "z": 0
+                        }
+                    }
+                ],
                 "materialref": {
                     "materialId": "blueApp"
                 },
@@ -4856,7 +4866,90 @@
                         "base_blue",
                         "blue_bars",
                         "container_base",
+                        "container_cylinders",
                         "wheels"
+                    ]
+                }
+            },
+            "container_cylinders": {
+                "type": "node",
+                "children": {
+                    "nodesList": [
+                        "container_cylinder1",
+                        "container_cylinder2"
+                    ]
+                }
+            },
+            "container_cylinder": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": 13,
+                            "y": -7.5,
+                            "z": 0
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0,
+                            "z": 90
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 1,
+                            "y": 1.8,
+                            "z": 1
+                        }
+                    }
+                ],
+                "materialref": {
+                    "materialId": "blackApp"
+                },
+                "children": {
+                    "nodesList": [
+                        "cylinder"
+                    ]
+                }
+            },
+            "container_cylinder1": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0,
+                            "z": -2.5
+                        }
+                    }
+                ],
+                "children": {
+                    "nodesList": [
+                        "container_cylinder"
+                    ]
+                }
+            },
+            "container_cylinder2": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0,
+                            "z": 2.5
+                        }
+                    }
+                ],
+                "children": {
+                    "nodesList": [
+                        "container_cylinder"
                     ]
                 }
             },
@@ -4884,7 +4977,7 @@
                     {
                         "type": "translate",
                         "amount": {
-                            "x": -27,
+                            "x": -28,
                             "y": 0,
                             "z": 0
                         }
@@ -4931,7 +5024,7 @@
                     {
                         "type": "translate",
                         "amount": {
-                            "x": 21.4,
+                            "x": 20,
                             "y": 6,
                             "z": 0
                         }
@@ -4968,7 +5061,7 @@
                     {
                         "type": "translate",
                         "amount": {
-                            "x": 21.5,
+                            "x": 20,
                             "y": -1,
                             "z": 0
                         }
@@ -5037,6 +5130,7 @@
                         "base_green",
                         "green_bars",
                         "container_base",
+                        "container_cylinders",
                         "wheels"
                     ]
                 }
