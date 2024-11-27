@@ -631,8 +631,8 @@
                     {
                         "type": "translate",
                         "amount": {
-                            "x": 0,
-                            "y": 0.0,
+                            "x": -5,
+                            "y": 0.2,
                             "z": 0
                         }
                     },
@@ -647,7 +647,7 @@
                     {
                         "type": "scale",
                         "amount": {
-                            "x": 138,
+                            "x": 148,
                             "y": 1,
                             "z": 50
                         }
@@ -725,7 +725,7 @@
                         "wall_left",
                         "wall_top",
                         "wall_spaces",
-                        "gate"
+                        "gates"
                     ]
                 }
             },
@@ -737,7 +737,7 @@
                         "amount": {
                             "x": 0,
                             "y": 37,
-                            "z": 51
+                            "z": 55.5
                         }
                     },
                     {
@@ -753,7 +753,7 @@
                         "amount": {
                             "x": 138,
                             "y": 74,
-                            "z": 1
+                            "z": 9
                         }
                     }
                 ],
@@ -774,7 +774,7 @@
                         "amount": {
                             "x": 0,
                             "y": 37,
-                            "z": -51
+                            "z": -55.5
                         }
                     },
                     {
@@ -790,7 +790,7 @@
                         "amount": {
                             "x": 138,
                             "y": 74,
-                            "z": 1
+                            "z": 9
                         }
                     }
                 ],
@@ -809,9 +809,9 @@
                     {
                         "type": "translate",
                         "amount": {
-                            "x": 0,
+                            "x": -4.5,
                             "y": 30,
-                            "z": -38
+                            "z": -42.5
                         }
                     },
                     {
@@ -825,9 +825,9 @@
                     {
                         "type": "scale",
                         "amount": {
-                            "x": 1,
+                            "x": 9,
                             "y": 60,
-                            "z": 26
+                            "z": 35
                         }
                     }
                 ],
@@ -843,9 +843,9 @@
                     {
                         "type": "translate",
                         "amount": {
-                            "x": 0,
+                            "x": -4.5,
                             "y": 30,
-                            "z": 38
+                            "z": 42.5
                         }
                     },
                     {
@@ -859,9 +859,9 @@
                     {
                         "type": "scale",
                         "amount": {
-                            "x": 1,
+                            "x": 9,
                             "y": 60,
-                            "z": 26
+                            "z": 35
                         }
                     }
                 ],
@@ -877,8 +877,8 @@
                     {
                         "type": "translate",
                         "amount": {
-                            "x": 0,
-                            "y": 65.8,
+                            "x": -4.5,
+                            "y": 66.8,
                             "z": 0
                         }
                     },
@@ -893,9 +893,9 @@
                     {
                         "type": "scale",
                         "amount": {
-                            "x": 1,
-                            "y": 16,
-                            "z": 102
+                            "x": 9,
+                            "y": 15,
+                            "z": 120
                         }
                     }
                 ],
@@ -920,7 +920,7 @@
                     {
                         "type": "translate",
                         "amount": {
-                            "x": 0,
+                            "x": -4.5,
                             "y": 58.5,
                             "z": -22.5
                         }
@@ -936,7 +936,7 @@
                     {
                         "type": "scale",
                         "amount": {
-                            "x": 1,
+                            "x": 9,
                             "y": 11,
                             "z": 6
                         }
@@ -954,7 +954,7 @@
                     {
                         "type": "translate",
                         "amount": {
-                            "x": 0,
+                            "x": -4.5,
                             "y": 58.5,
                             "z": 22.5
                         }
@@ -970,9 +970,111 @@
                     {
                         "type": "scale",
                         "amount": {
-                            "x": 1,
+                            "x": 9,
                             "y": 11,
                             "z": 6
+                        }
+                    }
+                ],
+                "children": {
+                    "nodesList": [
+                        "unitCube_wall"
+                    ]
+                }
+            },
+            "wall_left_gate": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": -4.5,
+                            "y": 26.5,
+                            "z": 25.3
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0.0,
+                            "z": 0.0
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 9,
+                            "y": 53,
+                            "z": 1
+                        }
+                    }
+                ],
+                "children": {
+                    "nodesList": [
+                        "unitCube_wall"
+                    ]
+                }
+            },
+            "wall_right_gate": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": -4.5,
+                            "y": 26.5,
+                            "z": -25.3
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0.0,
+                            "z": 0.0
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 9,
+                            "y": 53,
+                            "z": 1
+                        }
+                    }
+                ],
+                "children": {
+                    "nodesList": [
+                        "unitCube_wall"
+                    ]
+                }
+            },
+            "wall_top_gate": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": -4.5,
+                            "y": 59,
+                            "z": 0
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0.0,
+                            "z": 0.0
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 9,
+                            "y": 1,
+                            "z": 36
                         }
                     }
                 ],
@@ -992,6 +1094,83 @@
                         "rectangle4_wall",
                         "rectangle5_wall",
                         "rectangle6_wall"
+                    ]
+                }
+            },
+            "wall_space_gate": {
+                "type": "node",
+                "children": {
+                    "nodesList": [
+                        "wall_space1_gate",
+                        "wall_space2_gate"
+                    ]
+                }
+            },
+            "wall_space1_gate": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": -4.2,
+                            "y": 56,
+                            "z": -20
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 55,
+                            "y": 0.0,
+                            "z": 0.0
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 8.8,
+                            "y": 10.5,
+                            "z": 1
+                        }
+                    }
+                ],
+                "children": {
+                    "nodesList": [
+                        "unitCube_stone"
+                    ]
+                }
+            },
+            "wall_space2_gate": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": -4.2,
+                            "y": 56,
+                            "z": 20
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": -55,
+                            "y": 0.0,
+                            "z": 0.0
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 8.8,
+                            "y": 10.5,
+                            "z": 1
+                        }
+                    }
+                ],
+                "children": {
+                    "nodesList": [
+                        "unitCube_stone"
                     ]
                 }
             },
@@ -1200,6 +1379,56 @@
                     "nodesList": [
                         "gate_right",
                         "gate_left" 
+                    ]
+                }
+            },
+            "gate_": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": -9,
+                            "y": 0,
+                            "z": 0
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0.0,
+                            "z": 0.0
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 1,
+                            "y": 1,
+                            "z": 1
+                        }
+                    }
+                ],
+                "children": {
+                    "nodesList": [
+                        "gate"
+                    ]
+                }
+            },
+            "gates": {
+                "type": "node",
+                "materialref": {
+                    "materialId": "stoneApp"
+                },
+                "children": {
+                    "nodesList": [
+                        "gate",
+                        "gate_",
+                        "wall_space_gate",
+                        "wall_left_gate",
+                        "wall_right_gate",
+                        "wall_top_gate"
                     ]
                 }
             },
@@ -1839,7 +2068,7 @@
                     {
                         "type": "translate",
                         "amount": {
-                            "x": 76,
+                            "x": 75,
                             "y": 1,
                             "z": 25
                         }
@@ -1879,7 +2108,8 @@
                         "side_walk11",
                         "side_walk12",
                         "side_walk13",
-                        "side_walk14"
+                        "side_walk14",
+                        "side_walk15"
                     ]
                 }
             },
@@ -2170,6 +2400,24 @@
                     ]
                 }
             },
+            "side_walk15": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": -8,
+                            "y": 0,
+                            "z": 0
+                        }
+                    }
+                ],
+                "children": {
+                    "nodesList": [
+                        "side_walk14"
+                    ]
+                }
+            },
             "stones": {
                 "type": "node",
                 "transforms": [
@@ -2312,6 +2560,15 @@
             },
             "bricks_wall_left": {
                 "type": "node",
+                "children": {
+                    "nodesList": [
+                        "bricks_wall_left1",
+                        "bricks_wall_left2"
+                    ]
+                }
+            },
+            "bricks_wall_left1": {
+                "type": "node",
                 "transforms": [
                     {
                         "type": "translate",
@@ -2319,6 +2576,40 @@
                             "x": 0,
                             "y": 0,
                             "z": 52
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 1,
+                            "y": 1,
+                            "z": 1
+                        }
+                    }
+                ],
+                "children": {
+                    "nodesList": [
+                        "bricks"
+                    ]
+                }
+            },
+            "bricks_wall_left2": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0,
+                            "z": 61
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 1,
+                            "y": 1,
+                            "z": 1
                         }
                     }
                 ],
@@ -2330,6 +2621,15 @@
             },
             "bricks_wall_right": {
                 "type": "node",
+                "children": {
+                    "nodesList": [
+                        "bricks_wall_right1",
+                        "bricks_wall_right2"
+                    ]
+                }
+            },
+            "bricks_wall_right1": {
+                "type": "node",
                 "transforms": [
                     {
                         "type": "translate",
@@ -2337,6 +2637,24 @@
                             "x": 0,
                             "y": 0,
                             "z": -50
+                        }
+                    }
+                ],
+                "children": {
+                    "nodesList": [
+                        "bricks"
+                    ]
+                }
+            },
+            "bricks_wall_right2": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0,
+                            "z": -59
                         }
                     }
                 ],
@@ -3973,7 +4291,7 @@
                     {
                         "type": "translate",
                         "amount": {
-                            "x": -25,
+                            "x": -31.5,
                             "y": 0,
                             "z": 0
                         }
@@ -6011,7 +6329,8 @@
                         "tie7",
                         "tie8",
                         "tie9",
-                        "tie10"
+                        "tie10",
+                        "tie11"
                     ]
                 }
             },
@@ -6022,7 +6341,7 @@
                     {
                         "type": "translate",
                         "amount": {
-                            "x": -45,
+                            "x": -49.5,
                             "y": 0,
                             "z": 0
                         }
@@ -6056,7 +6375,7 @@
                     {
                         "type": "translate",
                         "amount": {
-                            "x": -90,
+                            "x": -99,
                             "y": 0,
                             "z": 0
                         }
@@ -6080,7 +6399,16 @@
                 ],
                 "children": {
                     "nodesList": [
-                        "ties1"
+                        "tie1",
+                        "tie2",
+                        "tie3",
+                        "tie4",
+                        "tie5",
+                        "tie6",
+                        "tie7",
+                        "tie8",
+                        "tie9",
+                        "tie10"
                     ]
                 }
             },
@@ -6240,7 +6568,7 @@
                     {
                         "type": "translate",
                         "amount": {
-                            "x": 0,
+                            "x": -5,
                             "y": 0,
                             "z": -2.5
                         }
@@ -6248,7 +6576,7 @@
                     {
                         "type": "scale",
                         "amount": {
-                            "x":136,
+                            "x":146,
                             "y": 1.0,
                             "z": 1.0
                         }
@@ -6269,7 +6597,7 @@
                     {
                         "type": "translate",
                         "amount": {
-                            "x": 0,
+                            "x": -5,
                             "y": 0,
                             "z": 2.5
                         }
@@ -6277,7 +6605,7 @@
                     {
                         "type": "scale",
                         "amount": {
-                            "x": 136,
+                            "x": 146,
                             "y": 1.0,
                             "z": 1.0
                         }
@@ -6560,6 +6888,35 @@
                         "type": "translate",
                         "amount": {
                             "x": -9,
+                            "y": 0,
+                            "z": 0
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 1,
+                            "y": 1,
+                            "z": 1
+                        }
+                    }
+                ],
+                "materialref": {
+                    "materialId": "tableApp"
+                },
+                "children": {
+                    "nodesList": [
+                        "tie1"
+                    ]
+                }
+            },
+            "tie11": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": -13.5,
                             "y": 0,
                             "z": 0
                         }
