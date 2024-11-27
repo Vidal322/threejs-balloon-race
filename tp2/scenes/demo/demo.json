@@ -43,17 +43,11 @@
                 "mipmap3": "scenes/textures/subway_surfers_3.jpg",
                 "mipmap4": "scenes/textures/subway_surfers_4.jpg"
             },
-            "leftWallTex": {
-                "filepath": "scenes/textures/scratchedWall.jpg"
-            },
             "wallTex": {
                 "filepath": "scenes/textures/wall.jpg"
             },
             "walkTex": {
                 "filepath": "scenes/textures/walk.jpg"
-            },
-            "rightWallTex": {
-                "filepath": "scenes/textures/bloodyWall.jpg"
             },
             "floorTex": {
                 "filepath": "scenes/textures/floor.jpg"
@@ -246,54 +240,6 @@
                 "textureref": "tableTex",
                 "texlength_s": 1,
                 "texlength_t": 1
-            },
-            "leftWallApp": {
-                "emissive": {
-                    "r": 0.0,
-                    "g": 0.0,
-                    "b": 0.0
-                },
-                "color": {
-                    "r": 0.8,
-                    "g": 0.8,
-                    "b": 0.8
-                },
-                "specular": {
-                    "r": 0.0,
-                    "g": 0.0,
-                    "b": 0.0
-                },
-                "shininess": 0.0,
-                "transparent": false,
-                "opacity": 1.0,
-                "textureref": "leftWallTex",
-                "texlength_s": 15,
-                "texlength_t": 8,
-                "twosided": true
-            },
-            "rightWallApp": {
-                "emissive": {
-                    "r": 0.0,
-                    "g": 0.0,
-                    "b": 0.0
-                },
-                "color": {
-                    "r": 0.8,
-                    "g": 0.8,
-                    "b": 0.8
-                },
-                "specular": {
-                    "r": 0.0,
-                    "g": 0.0,
-                    "b": 0.0
-                },
-                "shininess": 0.0,
-                "transparent": false,
-                "opacity": 1.0,
-                "textureref": "rightWallTex",
-                "texlength_s": 15,
-                "texlength_t": 8,
-                "twosided": true
             },
             "floorApp": {
                 "emissive": {
