@@ -10,7 +10,7 @@
             this.parser = new Parser(app);
 
             this.reader = new MyFileReader(this.onSceneLoaded.bind(this));
-            this.reader.open("scenes/demo/teste.json");
+            this.reader.open("scenes/demo/demo.json");
         }
 
         init() {
