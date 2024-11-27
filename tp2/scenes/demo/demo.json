@@ -4920,7 +4920,45 @@
                         "bar_train",
                         "container_green",
                         "container2",
-                        "wheels_train_front"
+                        "wheels_train_front",
+                        "train_top"
+                    ]
+                }
+            },
+            "train_top": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": 21.5,
+                            "y": 6,
+                            "z": 0
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": -90,
+                            "y": 0,
+                            "z": 0
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 6.5,
+                            "y": 5,
+                            "z": 1
+                        }
+                    }
+                ],
+                "materialref": {
+                    "materialId": "containerApp"
+                },
+                "children": {
+                    "nodesList": [
+                        "base"
                     ]
                 }
             },
