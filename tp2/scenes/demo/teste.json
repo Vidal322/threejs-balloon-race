@@ -26,20 +26,20 @@
             "center": { "x": 0, "y": 0, "z": 0 },
             "emissive": { "r": 0, "g": 0, "b": 0 },
             "intensity": 1.0,
-            "front": "scenes/textures/sky.jpg",
-            "back": "scenes/textures/sky.jpg",
-            "up": "scenes/textures/sky.jpg",
-            "down": "scenes/textures/sky.jpg",
-            "left":"scenes/textures/sky.jpg",
-            "right":"scenes/textures/sky.jpg"
+            "front": "scenes/textures/sky_0.jpg",
+            "back": "scenes/textures/sky_0.jpg",
+            "up": "scenes/textures/sky_0.jpg",
+            "down": "scenes/textures/sky_0.jpg",
+            "left":"scenes/textures/sky_0.jpg",
+            "right":"scenes/textures/sky_0.jpg"
         },
         "textures": {
             "subway_surfers": {
-                "filepath": "scenes/textures/subway_surfers.jpg",
+                "filepath": "scenes/textures/subway_surfers_0.jpg",
                 "isVideo": false,                             
-                "mipmap0": "scenes/textures/subway_surfers.jpg",      
-                "mipmap1": "scenes/textures/subway_surfers_2.jpg",      
-                "mipmap2": "scenes/textures/subway_surfers_3.jpg"
+                "mipmap0": "scenes/textures/subway_surfers_0.jpg",      
+                "mipmap1": "scenes/textures/subway_surfers_1.jpg",      
+                "mipmap2": "scenes/textures/subway_surfers_2.jpg"
             },
             "leftWallTex": {
                 "filepath": "scenes/textures/scratchedWall.jpg"
@@ -99,11 +99,11 @@
                 "filepath": "scenes/textures/toptrain.jpg"
             },
             "skyTex": {
-                "filepath": "scenes/textures/sky.jpg",  
+                "filepath": "scenes/textures/sky_0.jpg",  
                 "isVideo": false,                             
-                "mipmap0": "scenes/textures/sky.jpg",      
-                "mipmap1": "scenes/textures/sky_2.jpg",      
-                "mipmap2": "scenes/textures/sky_3.jpg"        
+                "mipmap0": "scenes/textures/sky_0.jpg",      
+                "mipmap1": "scenes/textures/sky_1.jpg",      
+                "mipmap2": "scenes/textures/sky_2.jpg"        
             }
         },
         "materials": {
@@ -652,23 +652,87 @@
             }
         },
         "graph": {
-            "rootid": "scene",
-            "scene": {
-                "type": "node",
-                "children": {
-                    "polygon": {
-                        "type": "polygon",
-
-                        "radius": 10,
-                        "stacks": 3,
-                        "slices": 5,
-                        "color_c": {"r": 1, "g": 0, "b": 0},
-                        "color_p": {"r": 0, "g": 0, "b": 1}
-
-                    }
-                    
+        "rootid": "scene",
+        "scene": {
+            "type": "node",
+            "children": {
+                "lodNode": {
+                    "type": "lod",
+                    "lodNodes": [
+                        {
+                            "nodeId": "highDetailSphere",
+                            "mindist": 10
+                        },
+                        {
+                            "nodeId": "mediumDetailBox",
+                            "mindist": 50
+                        },
+                        {
+                            "nodeId": "lowDetailPlane",
+                            "mindist": 100
+                        }
+                    ]
                 }
             }
+        },
+        "highDetailSphere": {
+            "type": "node",
+            "translations": [],
+            "materialref": {
+                "materialId": "metalApp"
+            },
+            "children": {
+                "spherePrim": {
+                    "type": "sphere",
+                    "radius": 1,
+                    "widthSegments": 32,
+                    "heightSegments": 32
+                }
+            }
+        },
+        "mediumDetailBox": {
+            "type": "node",
+            "transforms": [],
+            "materialref": {
+                "materialId": "tableApp"
+            },
+            "children": {
+                "boxPrim": {
+                    "type": "box",
+                    "xyz1": {
+                        "x": 1,
+                        "y": 1,
+                        "z": 1
+                    },
+                    "xyz2": {
+                        "x": -1,
+                        "y": -1,
+                        "z": -1
+                    }
+                }
+            }
+        },
+        "lowDetailPlane": {
+            "type": "node",
+            "translations": [],
+            "materialref": {
+                "materialId": "signaldownApp"
+            },
+            "children": {
+                "rectanglePrim": {
+                    "type": "rectangle",
+                    "xy1": {
+                        "x": -10,
+                        "y": -10
+                    },
+                    "xy2": {
+                        "x": 10,
+                        "y": 10
+                    }
+                }
+            }
+
         }
+    }
     }
 }

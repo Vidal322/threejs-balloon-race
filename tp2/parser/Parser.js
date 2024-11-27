@@ -467,7 +467,7 @@ class Parser {
                 return this.createPolygon(nodeData);
             
             case "lod":
-                return this.createLod(nodeData, inheritedParams);
+                return this.createLod(nodeData, inheritedParams, graphData);
     
             default:
                 console.warn(`Unknown node type: ${nodeData.type}`);
@@ -817,7 +817,7 @@ class Parser {
         return mesh;
     }
     
-    createLod(nodeData, inheritedParams) {
+    createLod(nodeData, inheritedParams, graphData) {
         if (!nodeData || nodeData.type !== "lod" || !Array.isArray(nodeData.lodNodes)) {
             console.error("Invalid nodeData provided for LOD creation.", nodeData);
             return null;
@@ -836,10 +836,11 @@ class Parser {
             }
     
             // Attempt to resolve the node from graphData
-            if (!this.graphData[nodeId]) {
+            if (!graphData[nodeId]) {
                 console.warn(`LOD node with ID '${nodeId}' not found in graphData.`);
                 return;
             }
+
             let childNode;
             if (this.loadedNodes.includes(nodeId)) {
                 childNode = this.loadedNodes[nodeId].clone();
@@ -848,7 +849,7 @@ class Parser {
                 childNode.castShadow = inheritedParams.castShadow;
             }
             else {
-                childNode = this.processNode(this.graphData[nodeId], this.graphData, false, inheritedParams, nodeId);
+                childNode = this.processNode(graphData[nodeId], this.graphData, false, inheritedParams, nodeId);
             }
             
             if (childNode) {
