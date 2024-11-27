@@ -602,7 +602,8 @@
                         "train",
                         "train1",
                         "train2",
-                        "lamps"
+                        "lamps",
+                        "coin"
                     ],
                     "pointLight": {
                         "type": "pointlight",
@@ -677,2173 +678,40 @@
                 }
             },
 
-            "walls": {
-                "type": "node",
-                "children": {
-                    "nodesList": [
-                        "wall",
-                        "wall2",
-                        "wall3",
-                        "bricks_wall"
-                    ]
-                }
-            },
-            "wall": {
+            "coin": {
                 "type": "node",
                 "transforms": [
                     {
                         "type": "translate",
                         "amount": {
-                            "x": -69,
-                            "y": 0,
+                            "x": 0,
+                            "y": 5,
                             "z": 0
                         }
                     },
                     {
                         "type": "rotate",
-                        "amount": {
-                            "x": 0,
-                            "y": 0.0,
-                            "z": 0.0
-                        }
-                    },
-                    {
-                        "type": "scale",
-                        "amount": {
-                            "x": 1,
-                            "y": 1,
-                            "z": 1
-                        }
-                    }
-                ],
-                "materialref": {
-                    "materialId": "wallApp"
-                },
-                "children": {
-                    "nodesList": [
-                        "wall_right",
-                        "wall_left",
-                        "wall_top",
-                        "wall_spaces",
-                        "gates"
-                    ]
-                }
-            },
-            "wall2": {
-                "type": "node",
-                "transforms": [
-                    {
-                        "type": "translate",
-                        "amount": {
-                            "x": 0,
-                            "y": 37,
-                            "z": 55.5
-                        }
-                    },
-                    {
-                        "type": "rotate",
-                        "amount": {
-                            "x": 0,
-                            "y": 0.0,
-                            "z": 0.0
-                        }
-                    },
-                    {
-                        "type": "scale",
-                        "amount": {
-                            "x": 138,
-                            "y": 74,
-                            "z": 9
-                        }
-                    }
-                ],
-                "materialref": {
-                    "materialId": "wallApp"
-                },
-                "children": {
-                    "nodesList": [
-                        "unitCube_wall"
-                    ]
-                }
-            },
-            "wall3": {
-                "type": "node",
-                "transforms": [
-                    {
-                        "type": "translate",
-                        "amount": {
-                            "x": 0,
-                            "y": 37,
-                            "z": -55.5
-                        }
-                    },
-                    {
-                        "type": "rotate",
-                        "amount": {
-                            "x": 0,
-                            "y": 0.0,
-                            "z": 0.0
-                        }
-                    },
-                    {
-                        "type": "scale",
-                        "amount": {
-                            "x": 138,
-                            "y": 74,
-                            "z": 9
-                        }
-                    }
-                ],
-                "materialref": {
-                    "materialId": "wallApp"
-                },
-                "children": {
-                    "nodesList": [
-                        "unitCube_wall"
-                    ]
-                }
-            },
-            "wall_right": {
-                "type": "node",
-                "transforms": [
-                    {
-                        "type": "translate",
-                        "amount": {
-                            "x": -4.5,
-                            "y": 30,
-                            "z": -42.5
-                        }
-                    },
-                    {
-                        "type": "rotate",
-                        "amount": {
-                            "x": 0,
-                            "y": 0.0,
-                            "z": 0.0
-                        }
-                    },
-                    {
-                        "type": "scale",
-                        "amount": {
-                            "x": 9,
-                            "y": 60,
-                            "z": 35
-                        }
-                    }
-                ],
-                "children": {
-                    "nodesList": [
-                        "unitCube_wall"
-                    ]
-                }
-            },
-            "wall_left": {
-                "type": "node",
-                "transforms": [
-                    {
-                        "type": "translate",
-                        "amount": {
-                            "x": -4.5,
-                            "y": 30,
-                            "z": 42.5
-                        }
-                    },
-                    {
-                        "type": "rotate",
-                        "amount": {
-                            "x": 0,
-                            "y": 0.0,
-                            "z": 0.0
-                        }
-                    },
-                    {
-                        "type": "scale",
-                        "amount": {
-                            "x": 9,
-                            "y": 60,
-                            "z": 35
-                        }
-                    }
-                ],
-                "children": {
-                    "nodesList": [
-                        "unitCube_wall"
-                    ]
-                }
-            },
-            "wall_top": {
-                "type": "node",
-                "transforms": [
-                    {
-                        "type": "translate",
-                        "amount": {
-                            "x": -4.5,
-                            "y": 66.8,
-                            "z": 0
-                        }
-                    },
-                    {
-                        "type": "rotate",
-                        "amount": {
-                            "x": 0,
-                            "y": 0.0,
-                            "z": 0.0
-                        }
-                    },
-                    {
-                        "type": "scale",
-                        "amount": {
-                            "x": 9,
-                            "y": 15,
-                            "z": 120
-                        }
-                    }
-                ],
-                "children": {
-                    "nodesList": [
-                        "unitCube_wall"
-                    ]
-                }
-            },
-            "wall_spaces": {
-                "type": "node",
-                "children": {
-                    "nodesList": [
-                        "wall_space1",
-                        "wall_space2"
-                    ]
-                }
-            },
-            "wall_space1": {
-                "type": "node",
-                "transforms": [
-                    {
-                        "type": "translate",
-                        "amount": {
-                            "x": -4.5,
-                            "y": 58.5,
-                            "z": -22.5
-                        }
-                    },
-                    {
-                        "type": "rotate",
-                        "amount": {
-                            "x": 45,
-                            "y": 0.0,
-                            "z": 0.0
-                        }
-                    },
-                    {
-                        "type": "scale",
-                        "amount": {
-                            "x": 9,
-                            "y": 11,
-                            "z": 6
-                        }
-                    }
-                ],
-                "children": {
-                    "nodesList": [
-                        "unitCube_wall"
-                    ]
-                }
-            },
-            "wall_space2": {
-                "type": "node",
-                "transforms": [
-                    {
-                        "type": "translate",
-                        "amount": {
-                            "x": -4.5,
-                            "y": 58.5,
-                            "z": 22.5
-                        }
-                    },
-                    {
-                        "type": "rotate",
-                        "amount": {
-                            "x": -45,
-                            "y": 0.0,
-                            "z": 0.0
-                        }
-                    },
-                    {
-                        "type": "scale",
-                        "amount": {
-                            "x": 9,
-                            "y": 11,
-                            "z": 6
-                        }
-                    }
-                ],
-                "children": {
-                    "nodesList": [
-                        "unitCube_wall"
-                    ]
-                }
-            },
-            "wall_left_gate": {
-                "type": "node",
-                "transforms": [
-                    {
-                        "type": "translate",
-                        "amount": {
-                            "x": -4.5,
-                            "y": 26.5,
-                            "z": 25.3
-                        }
-                    },
-                    {
-                        "type": "rotate",
-                        "amount": {
-                            "x": 0,
-                            "y": 0.0,
-                            "z": 0.0
-                        }
-                    },
-                    {
-                        "type": "scale",
-                        "amount": {
-                            "x": 9,
-                            "y": 53,
-                            "z": 1
-                        }
-                    }
-                ],
-                "children": {
-                    "nodesList": [
-                        "unitCube_wall"
-                    ]
-                }
-            },
-            "wall_right_gate": {
-                "type": "node",
-                "transforms": [
-                    {
-                        "type": "translate",
-                        "amount": {
-                            "x": -4.5,
-                            "y": 26.5,
-                            "z": -25.3
-                        }
-                    },
-                    {
-                        "type": "rotate",
-                        "amount": {
-                            "x": 0,
-                            "y": 0.0,
-                            "z": 0.0
-                        }
-                    },
-                    {
-                        "type": "scale",
-                        "amount": {
-                            "x": 9,
-                            "y": 53,
-                            "z": 1
-                        }
-                    }
-                ],
-                "children": {
-                    "nodesList": [
-                        "unitCube_wall"
-                    ]
-                }
-            },
-            "wall_top_gate": {
-                "type": "node",
-                "transforms": [
-                    {
-                        "type": "translate",
-                        "amount": {
-                            "x": -4.5,
-                            "y": 59,
-                            "z": 0
-                        }
-                    },
-                    {
-                        "type": "rotate",
-                        "amount": {
-                            "x": 0,
-                            "y": 0.0,
-                            "z": 0.0
-                        }
-                    },
-                    {
-                        "type": "scale",
-                        "amount": {
-                            "x": 9,
-                            "y": 1,
-                            "z": 36
-                        }
-                    }
-                ],
-                "children": {
-                    "nodesList": [
-                        "unitCube_wall"
-                    ]
-                }
-            },
-            "unitCube_wall": {
-                "type": "node",
-                "children": {
-                    "nodesList": [
-                        "rectangle1_wall",
-                        "rectangle2_wall",
-                        "rectangle3_wall",
-                        "rectangle4_wall",
-                        "rectangle5_wall",
-                        "rectangle6_wall"
-                    ]
-                }
-            },
-            "wall_space_gate": {
-                "type": "node",
-                "children": {
-                    "nodesList": [
-                        "wall_space1_gate",
-                        "wall_space2_gate"
-                    ]
-                }
-            },
-            "wall_space1_gate": {
-                "type": "node",
-                "transforms": [
-                    {
-                        "type": "translate",
-                        "amount": {
-                            "x": -4.2,
-                            "y": 56,
-                            "z": -20
-                        }
-                    },
-                    {
-                        "type": "rotate",
-                        "amount": {
-                            "x": 55,
-                            "y": 0.0,
-                            "z": 0.0
-                        }
-                    },
-                    {
-                        "type": "scale",
-                        "amount": {
-                            "x": 8.8,
-                            "y": 10.5,
-                            "z": 1
-                        }
-                    }
-                ],
-                "children": {
-                    "nodesList": [
-                        "unitCube_stone"
-                    ]
-                }
-            },
-            "wall_space2_gate": {
-                "type": "node",
-                "transforms": [
-                    {
-                        "type": "translate",
-                        "amount": {
-                            "x": -4.2,
-                            "y": 56,
-                            "z": 20
-                        }
-                    },
-                    {
-                        "type": "rotate",
-                        "amount": {
-                            "x": -55,
-                            "y": 0.0,
-                            "z": 0.0
-                        }
-                    },
-                    {
-                        "type": "scale",
-                        "amount": {
-                            "x": 8.8,
-                            "y": 10.5,
-                            "z": 1
-                        }
-                    }
-                ],
-                "children": {
-                    "nodesList": [
-                        "unitCube_stone"
-                    ]
-                }
-            },
-            "rectangle1_wall": {
-                "type": "node",
-                "transforms": [
-                    {
-                        "type": "translate",
                         "amount": {
                             "x": 0,
                             "y": 0,
-                            "z": -0.5
-                        }
-                    },
-                    {
-                        "type": "rotate",
-                        "amount": {
-                            "x": 0,
-                            "y": 180,
-                            "z": 0
-                        }
-                    }
-                ],
-                "children": {
-                    "rectanglePrim": {
-                        "type": "rectangle",
-                        "xy1": {
-                            "x": -0.5,
-                            "y": -0.5
-                        },
-                        "xy2": {
-                            "x": 0.5,
-                            "y": 0.5
-                        }
-                    }
-                }
-            },
-            "rectangle2_wall": {
-                "type": "node",
-                "transforms": [
-                    {
-                        "type": "translate",
-                        "amount": {
-                            "x": 0,
-                            "y": 0,
-                            "z": 0.5
-                        }
-                    }
-                ],
-                "children": {
-                    "rectanglePrim": {
-                        "type": "rectangle",
-                        "xy1": {
-                            "x": -0.5,
-                            "y": -0.5
-                        },
-                        "xy2": {
-                            "x": 0.5,
-                            "y": 0.5
-                        }
-                    }
-                }
-            },
-            "rectangle3_wall": {
-                "type": "node",
-                "transforms": [
-                    {
-                        "type": "translate",
-                        "amount": {
-                            "x": 0,
-                            "y": -0.5,
-                            "z": 0
-                        }
-                    },
-                    {
-                        "type": "rotate",
-                        "amount": {
-                            "x": 90,
-                            "y": 0,
-                            "z": 0
-                        }
-                    }
-                ],
-                "children": {
-                    "rectanglePrim": {
-                        "type": "rectangle",
-                        "xy1": {
-                            "x": -0.5,
-                            "y": -0.5
-                        },
-                        "xy2": {
-                            "x": 0.5,
-                            "y": 0.5
-                        }
-                    }
-                }
-            },
-            "rectangle4_wall": {
-                "type": "node",
-                "transforms": [
-                    {
-                        "type": "translate",
-                        "amount": {
-                            "x": 0,
-                            "y": 0.5,
-                            "z": 0
-                        }
-                    },
-                    {
-                        "type": "rotate",
-                        "amount": {
-                            "x": -90,
-                            "y": 0,
-                            "z": 0
-                        }
-                    }
-                ],
-                "children": {
-                    "rectanglePrim": {
-                        "type": "rectangle",
-                        "xy1": {
-                            "x": -0.5,
-                            "y": -0.5
-                        },
-                        "xy2": {
-                            "x": 0.5,
-                            "y": 0.5
-                        }
-                    }
-                }
-            },
-            "rectangle5_wall": {
-                "type": "node",
-                "transforms": [
-                    {
-                        "type": "translate",
-                        "amount": {
-                            "x": -0.5,
-                            "y": 0,
-                            "z": 0
-                        }
-                    },
-                    {
-                        "type": "rotate",
-                        "amount": {
-                            "x": 0,
-                            "y": -90,
-                            "z": 0
-                        }
-                    }
-                ],
-                "children": {
-                    "rectanglePrim": {
-                        "type": "rectangle",
-                        "xy1": {
-                            "x": -0.5,
-                            "y": -0.5
-                        },
-                        "xy2": {
-                            "x": 0.5,
-                            "y": 0.5
-                        }
-                    }
-                }
-            },
-            "rectangle6_wall": {
-                "type": "node",
-                "transforms": [
-                    {
-                        "type": "translate",
-                        "amount": {
-                            "x": 0.5,
-                            "y": 0,
-                            "z": 0
-                        }
-                    },
-                    {
-                        "type": "rotate",
-                        "amount": {
-                            "x": 0,
-                            "y": 90,
-                            "z": 0
-                        }
-                    }
-                ],
-                "children": {
-                    "rectanglePrim": {
-                        "type": "rectangle",
-                        "xy1": {
-                            "x": -0.5,
-                            "y": -0.5
-                        },
-                        "xy2": {
-                            "x": 0.5,
-                            "y": 0.5
-                        }
-                    }
-                }
-            },
-            "gate": {
-                "type": "node",
-                "materialref": {
-                    "materialId": "stoneApp"
-                },
-                "children": {
-                    "nodesList": [
-                        "gate_right",
-                        "gate_left" 
-                    ]
-                }
-            },
-            "gate_": {
-                "type": "node",
-                "transforms": [
-                    {
-                        "type": "translate",
-                        "amount": {
-                            "x": -9,
-                            "y": 0,
-                            "z": 0
-                        }
-                    },
-                    {
-                        "type": "rotate",
-                        "amount": {
-                            "x": 0,
-                            "y": 0.0,
-                            "z": 0.0
-                        }
-                    },
-                    {
-                        "type": "scale",
-                        "amount": {
-                            "x": 1,
-                            "y": 1,
-                            "z": 1
-                        }
-                    }
-                ],
-                "children": {
-                    "nodesList": [
-                        "gate"
-                    ]
-                }
-            },
-            "gates": {
-                "type": "node",
-                "materialref": {
-                    "materialId": "stoneApp"
-                },
-                "children": {
-                    "nodesList": [
-                        "gate",
-                        "gate_",
-                        "wall_space_gate",
-                        "wall_left_gate",
-                        "wall_right_gate",
-                        "wall_top_gate"
-                    ]
-                }
-            },
-            "half_gate": {
-                "type": "node",
-                "transforms": [
-                    {
-                        "type": "translate",
-                        "amount": {
-                            "x": 0,
-                            "y": 0,
-                            "z": 25
-                        }
-                    },
-                    {
-                        "type": "rotate",
-                        "amount": {
-                            "x": 0,
-                            "y": 0.0,
-                            "z": 0.0
-                        }
-                    },
-                    {
-                        "type": "scale",
-                        "amount": {
-                            "x": 1,
-                            "y": 1,
-                            "z": 1
-                        }
-                    }
-                ],
-                "materialref": {
-                    "materialId": "stoneApp"
-                },
-                "children": {
-                    "nodesList": [
-                        "gate1",
-                        "gate2",
-                        "gate3",
-                        "gate4",
-                        "gate5",
-                        "gate6",
-                        "gate7",
-                        "gate8",
-                        "gate9",
-                        "gate10",
-                        "gate11",
-                        "gate12"
-                    ]                    
-                }
-            },
-            "gate_right": {
-                "type": "node",
-                "transforms": [
-                    {
-                        "type": "translate",
-                        "amount": {
-                            "x": 0,
-                            "y": 0,
-                            "z": -25
-                        }
-                    }
-                ],
-                "children": {
-                    "nodesList": [
-                        "half_gate"
-                    ]                    
-                }
-            },
-            "gate_left": {
-                "type": "node",
-                "transforms": [
-                    {
-                        "type": "translate",
-                        "amount": {
-                            "x": 0,
-                            "y": 0,
-                            "z": 25
-                        }
-                    },
-                    {
-                        "type": "rotate",
-                        "amount": {
-                            "x": 0,
-                            "y": 0.0,
-                            "z": 0.0
-                        }
-                    },
-                    {
-                        "type": "scale",
-                        "amount": {
-                            "x": 1,
-                            "y": 1,
-                            "z": -1
-                        }
-                    }
-                ],
-                "children": {
-                    "nodesList": [
-                        "half_gate"
-                    ]
-                }
-            },
-            "gate1": {
-                "type": "node",
-                "transforms": [
-                    {
-                        "type": "translate",
-                        "amount": {
-                            "x": 0,
-                            "y": 7.8,
-                            "z": -25
-                        }
-                    },
-                    {
-                        "type": "rotate",
-                        "amount": {
-                            "x": 0,
-                            "y": 0.0,
                             "z": 90
                         }
                     },
                     {
                         "type": "scale",
                         "amount": {
-                            "x": 1,
-                            "y": 1,
-                            "z": 1
-                        }
-                    }
-                ],
-                "children": {
-                    "nodesList": [
-                        "stones"
-                    ]
-                }
-            },
-            "gate2": {
-                "type": "node",
-                "transforms": [
-                    {
-                        "type": "translate",
-                        "amount": {
-                            "x": 0,
-                            "y": 18,
-                            "z": -25
-                        }
-                    },
-                    {
-                        "type": "rotate",
-                        "amount": {
-                            "x": 0,
-                            "y": 0.0,
-                            "z": 90
-                        }
-                    },
-                    {
-                        "type": "scale",
-                        "amount": {
-                            "x": 1,
-                            "y": 1,
-                            "z": 1
-                        }
-                    }
-                ],
-                "children": {
-                    "nodesList": [
-                        "stones"
-                    ]
-                }
-            },
-            "gate3": {
-                "type": "node",
-                "transforms": [
-                    {
-                        "type": "translate",
-                        "amount": {
-                            "x": 0,
-                            "y": 28.2,
-                            "z": -25
-                        }
-                    },
-                    {
-                        "type": "rotate",
-                        "amount": {
-                            "x": 0,
-                            "y": 0.0,
-                            "z": 90
-                        }
-                    },
-                    {
-                        "type": "scale",
-                        "amount": {
-                            "x": 1,
-                            "y": 1,
-                            "z": 1
-                        }
-                    }
-                ],
-                "children": {
-                    "nodesList": [
-                        "stones"
-                    ]
-                }
-            },
-            "gate4": {
-                "type": "node",
-                "transforms": [
-                    {
-                        "type": "translate",
-                        "amount": {
-                            "x": 0,
-                            "y": 38.4,
-                            "z": -25
-                        }
-                    },
-                    {
-                        "type": "rotate",
-                        "amount": {
-                            "x": 0,
-                            "y": 0.0,
-                            "z": 90
-                        }
-                    },
-                    {
-                        "type": "scale",
-                        "amount": {
-                            "x": 1,
-                            "y": 1,
-                            "z": 1
-                        }
-                    }
-                ],
-                "children": {
-                    "nodesList": [
-                        "stones"
-                    ]
-                }
-            },
-            "gate5": {
-                "type": "node",
-                "transforms": [
-                    {
-                        "type": "translate",
-                        "amount": {
-                            "x": 0,
-                            "y": 48.6,
-                            "z": -25
-                        }
-                    },
-                    {
-                        "type": "rotate",
-                        "amount": {
-                            "x": 0,
-                            "y": 0.0,
-                            "z": 90
-                        }
-                    },
-                    {
-                        "type": "scale",
-                        "amount": {
-                            "x": 2,
-                            "y": 2,
-                            "z": 2
-                        }
-                    }
-                ],
-                "materialref": {
-                    "materialId": "stoneApp"
-                },
-                "children": {
-                    "nodesList": [
-                        "stone"
-                ]
-                }
-            },
-            "gate6": {
-                "type": "node",
-                "transforms": [
-                    {
-                        "type": "translate",
-                        "amount": {
-                            "x": 0,
-                            "y": 48.6,
-                            "z": -25
-                        }
-                    },
-                    {
-                        "type": "rotate",
-                        "amount": {
-                            "x": 20,
-                            "y": 0.0,
-                            "z": 90
-                        }
-                    },
-                    {
-                        "type": "scale",
-                        "amount": {
-                            "x": 2,
-                            "y": 2,
-                            "z": 2
-                        }
-                    }
-                ],
-                "materialref": {
-                    "materialId": "stoneApp"
-                },
-                "children": {
-                    "nodesList": [
-                        "stone1"
-                    ]
-                }
-            },
-            "gate7": {
-                "type": "node",
-                "transforms": [
-                    {
-                        "type": "translate",
-                        "amount": {
-                            "x": 0,
-                            "y": 48.6,
-                            "z": -25
-                        }
-                    },
-                    {
-                        "type": "rotate",
-                        "amount": {
-                            "x": 25,
-                            "y": 0.0,
-                            "z": 90
-                        }
-                    },
-                    {
-                        "type": "scale",
-                        "amount": {
-                            "x": 2,
-                            "y": 2,
-                            "z": 2
-                        }
-                    }
-                ],
-                "materialref": {
-                    "materialId": "stoneApp"
-                },
-                "children": {
-                    "nodesList": [
-                        "stone2"
-                    ]
-                }
-            },
-            "gate8": {
-                "type": "node",
-                "transforms": [
-                    {
-                        "type": "translate",
-                        "amount": {
-                            "x": 0,
-                            "y": 57,
-                            "z": -19.5
-                        }
-                    },
-                    {
-                        "type": "rotate",
-                        "amount": {
-                            "x": 45,
-                            "y": 0.0,
-                            "z": 90
-                        }
-                    },
-                    {
-                        "type": "scale",
-                        "amount": {
-                            "x": 2,
-                            "y": 2,
-                            "z": 2
-                        }
-                    }
-                ],
-                "materialref": {
-                    "materialId": "stoneApp"
-                },
-                "children": {
-                    "nodesList": [
-                        "stone"
-                    ]
-                }
-            },
-            "gate9": {
-                "type": "node",
-                "transforms": [
-                    {
-                        "type": "translate",
-                        "amount": {
-                            "x": 0,
-                            "y": 56.5,
-                            "z": -19.6
-                        }
-                    },
-                    {
-                        "type": "rotate",
-                        "amount": {
-                            "x": 65,
-                            "y": 0.0,
-                            "z": 90
-                        }
-                    },
-                    {
-                        "type": "scale",
-                        "amount": {
-                            "x": 2,
-                            "y": 2,
-                            "z": 2
-                        }
-                    }
-                ],
-                "materialref": {
-                    "materialId": "stoneApp"
-                },
-                "children": {
-                    "nodesList": [
-                        "stone1"
-                    ]
-                }
-            },
-            "gate10": {
-                "type": "node",
-                "transforms": [
-                    {
-                        "type": "translate",
-                        "amount": {
-                            "x": 0,
-                            "y": 56.6,
-                            "z": -19.2
-                        }
-                    },
-                    {
-                        "type": "rotate",
-                        "amount": {
-                            "x": 65,
-                            "y": 0.0,
-                            "z": 90
-                        }
-                    },
-                    {
-                        "type": "scale",
-                        "amount": {
-                            "x": 2,
-                            "y": 2,
-                            "z": 2
-                        }
-                    }
-                ],
-                "materialref": {
-                    "materialId": "stoneApp"
-                },
-                "children": {
-                    "nodesList":[
-                        "stone2"
-                    ]
-                }
-            },
-            "gate11": {
-                "type": "node",
-                "transforms": [
-                    {
-                        "type": "translate",
-                        "amount": {
-                            "x": 0,
-                            "y": 59,
-                            "z": -10
-                        }
-                    },
-                    {
-                        "type": "rotate",
-                        "amount": {
-                            "x": 0,
-                            "y": 90.0,
-                            "z": 0
-                        }
-                    },
-                    {
-                        "type": "scale",
-                        "amount": {
-                            "x": 1,
-                            "y": 1,
-                            "z": 1
-                        }
-                    }
-                ],
-                "children": {
-                    "nodesList": [
-                        "stones"
-                    ]
-                }
-            },
-            "gate12": {
-                "type": "node",
-                "transforms": [
-                    {
-                        "type": "translate",
-                        "amount": {
-                            "x": 0,
-                            "y": 59,
-                            "z": 0
-                        }
-                    },
-                    {
-                        "type": "rotate",
-                        "amount": {
-                            "x": 0,
-                            "y": 90.0,
-                            "z": 0
-                        }
-                    },
-                    {
-                        "type": "scale",
-                        "amount": {
-                            "x": 1,
-                            "y": 1,
-                            "z": 1
-                        }
-                    }
-                ],
-                "children": {
-                    "nodesList": [
-                        "stones"
-                    ]
-                }
-            },
-
-            "walk": {
-                "type": "node",
-                "materialref": {
-                    "materialId": "walkApp"
-                },
-                "children": {
-                    "nodesList": [
-                        "walk_left",
-                        "walk_right",
-                        "sideWalk_right",
-                        "sideWalk_left"
-                    ]
-                }
-            },
-            "walkway": {
-                "type": "node",
-                "transforms": [
-                    {
-                        "type": "translate",
-                        "amount": {
-                            "x": 0,
-                            "y": 0.8,
-                            "z": 0
-                        }
-                    },
-                    {
-                        "type": "rotate",
-                        "amount": {
-                            "x": 0,
-                            "y": 0.0,
-                            "z": 0.0
-                        }
-                    },
-                    {
-                        "type": "scale",
-                        "amount": {
-                            "x": 138,
-                            "y": 2,
-                            "z": 26
-                        }
-                    }
-                ],
-                "materialref": {
-                    "materialId": "walkApp"
-                },
-                "children": {
-                    "nodesList": [
-                        "unitCube_walk"
-                    ]
-                }
-            },
-            "walk_left": {
-                "type": "node",
-                "transforms": [
-                    {
-                        "type": "translate",
-                        "amount": {
-                            "x": 0,
-                            "y": 0,
-                            "z": -38
-                        }
-                    }
-                ],
-                "children": {
-                    "nodesList": [
-                        "walkway"
-                    ]
-                }
-            },
-            "walk_right": {
-                "type": "node",
-                "transforms": [
-                    {
-                        "type": "translate",
-                        "amount": {
-                            "x": 0,
-                            "y": 0,
-                            "z": 38
-                        }
-                    },
-                    {
-                        "type": "rotate",
-                        "amount": {
-                            "x": 0,
-                            "y": 0.0,
-                            "z": 0.0
-                        }
-                    },
-                    {
-                        "type": "scale",
-                        "amount": {
-                            "x": 1,
-                            "y": 1,
-                            "z": 1
-                        }
-                    }
-                ],
-                "children": {
-                    "nodesList": [
-                        "walkway"
-                    ]
-                }
-            },
-            "sideWalk": {
-                "type": "node",
-                "transforms": [
-                    {
-                        "type": "translate",
-                        "amount": {
-                            "x": 75,
-                            "y": 1,
-                            "z": 25
-                        }
-                    },
-                    {
-                        "type": "rotate",
-                        "amount": {
-                            "x": 0,
-                            "y": 0.0,
-                            "z": 0.0
-                        }
-                    },
-                    {
-                        "type": "scale",
-                        "amount": {
-                            "x": 1,
-                            "y": 1,
-                            "z": 1
-                        }
-                    }
-                ],
-                "materialref": {
-                    "materialId": "stoneApp"
-                },
-                "children": {
-                    "nodesList": [
-                        "side_walk1",
-                        "side_walk2",
-                        "side_walk3",
-                        "side_walk4",
-                        "side_walk5",
-                        "side_walk6",
-                        "side_walk7",
-                        "side_walk8",
-                        "side_walk9",
-                        "side_walk10",
-                        "side_walk11",
-                        "side_walk12",
-                        "side_walk13",
-                        "side_walk14",
-                        "side_walk15"
-                    ]
-                }
-            },
-            "sideWalk_right": {
-                "type": "node",
-                "transforms": [
-                    {
-                        "type": "translate",
-                        "amount": {
-                            "x": 0,
-                            "y": 0,
-                            "z": -25
-                        }
-                    }
-                ],
-                "children": {
-                    "nodesList": [
-                        "sideWalk"
-                    ]
-                }
-            },
-            "sideWalk_left": {
-                "type": "node",
-                "transforms": [
-                    {
-                        "type": "translate",
-                        "amount": {
-                            "x": 0,
-                            "y": 0,
-                            "z": 25
-                        }
-                    }
-                ],
-                "children": {
-                    "nodesList": ["sideWalk"]
-                }
-            },
-            "side_walk1": {
-                "type": "node",
-                "transforms": [
-                    {
-                        "type": "translate",
-                        "amount": {
-                            "x": -10.2,
-                            "y": 0,
-                            "z": -25
-                        }
-                    }
-                ],
-                "children": {
-                    "nodesList": [
-                        "stones"
-                    ]
-                }
-            },
-            "side_walk2": {
-                "type": "node",
-                "transforms": [
-                    {
-                        "type": "translate",
-                        "amount": {
-                            "x": -10.2,
-                            "y": 0,
-                            "z": 0
-                        }
-                    }
-                ],
-                "children": {
-                    "nodesList": [
-                        "side_walk1"
-                    ]
-                }
-            },
-            "side_walk3": {
-                "type": "node",
-                "transforms": [
-                    {
-                        "type": "translate",
-                        "amount": {
-                            "x": -10.2,
-                            "y": 0,
-                            "z": 0
-                        }
-                    }
-                ],
-                "children": {
-                    "nodesList": [
-                        "side_walk2"
-                    ]   
-                }
-            },
-            "side_walk4": {
-                "type": "node",
-                "transforms": [
-                    {
-                        "type": "translate",
-                        "amount": {
-                            "x": -10.2,
-                            "y": 0,
-                            "z": 0
-                        }
-                    }
-                ],
-                "children": {
-                    "nodesList": [
-                        "side_walk3"
-                    ]
-                }
-            },
-            "side_walk5": {
-                "type": "node",
-                "transforms": [
-                    {
-                        "type": "translate",
-                        "amount": {
-                            "x": -10.2,
-                            "y": 0,
-                            "z": 0
-                        }
-                    }
-                ],
-                "children": {
-                    "nodesList": [
-                        "side_walk4"
-                    ]
-                
-                }
-            },
-            "side_walk6": {
-                "type": "node",
-                "transforms": [
-                    {
-                        "type": "translate",
-                        "amount": {
-                            "x": -10.2,
-                            "y": 0,
-                            "z": 0
-                        }
-                    }
-                ],
-                "children": {
-                    "nodesList": [
-                        "side_walk5"
-                    ]
-                }
-            },
-            "side_walk7": {
-                "type": "node",
-                "transforms": [
-                    {
-                        "type": "translate",
-                        "amount": {
-                            "x": -10.2,
-                            "y": 0,
-                            "z": 0
-                        }
-                    }
-                ],
-                "children": {
-                    "nodesList": [
-                        "side_walk6"
-                    ]
-                }
-            },
-            "side_walk8": {
-                "type": "node",
-                "transforms": [
-                    {
-                        "type": "translate",
-                        "amount": {
-                            "x": -10.2,
-                            "y": 0,
-                            "z": 0
-                        }
-                    }
-                ],
-                "children": {
-                    "nodesList": [
-                        "side_walk7"
-                    ]
-                }
-            },
-            "side_walk9": {
-                "type": "node",
-                "transforms": [
-                    {
-                        "type": "translate",
-                        "amount": {
-                            "x": -10.2,
-                            "y": 0,
-                            "z": 0
-                        }
-                    }
-                ],
-                "children": {
-                    "nodesList": [
-                        "side_walk8"
-                    ]
-                }
-            },
-            "side_walk10": {
-                "type": "node",
-                "transforms": [
-                    {
-                        "type": "translate",
-                        "amount": {
-                            "x": -10.2,
-                            "y": 0,
-                            "z": 0
-                        }
-                    }
-                ],
-                "children": {
-                    "nodesList": [
-                        "side_walk9"
-                    ]
-                }
-            },
-            "side_walk11": {
-                "type": "node",
-                "transforms": [
-                    {
-                        "type": "translate",
-                        "amount": {
-                            "x": -10.2,
-                            "y": 0,
-                            "z": 0
-                        }
-                    }
-                ],
-                "children": {
-                    "nodesList": [
-                        "side_walk10"
-                    ]
-                }
-            },
-            "side_walk12": {
-                "type": "node",
-                "transforms": [
-                    {
-                        "type": "translate",
-                        "amount": {
-                            "x": -10.2,
-                            "y": 0,
-                            "z": 0
-                        }
-                    }
-                ],
-                "children": {
-                    "nodesList": [
-                        "side_walk11"
-                    ]
-                }
-            },
-            "side_walk13": {
-                "type": "node",
-                "transforms": [
-                    {
-                        "type": "translate",
-                        "amount": {
-                            "x": -10.2,
-                            "y": 0,
-                            "z": 0
-                        }
-                    }
-                ],
-                "children": {
-                    "nodesList": [
-                        "side_walk12"
-                    ]
-                }
-            },
-            "side_walk14": {
-                "type": "node",
-                "transforms": [
-                    {
-                        "type": "translate",
-                        "amount": {
-                            "x": -8,
-                            "y": 0,
-                            "z": 0
-                        }
-                    }
-                ],
-                "children": {
-                    "nodesList": [
-                        "side_walk13"
-                    ]
-                }
-            },
-            "side_walk15": {
-                "type": "node",
-                "transforms": [
-                    {
-                        "type": "translate",
-                        "amount": {
-                            "x": -8,
-                            "y": 0,
-                            "z": 0
-                        }
-                    }
-                ],
-                "children": {
-                    "nodesList": [
-                        "side_walk14"
-                    ]
-                }
-            },
-            "stones": {
-                "type": "node",
-                "transforms": [
-                    {
-                        "type": "scale",
-                        "amount": {
-                            "x": 2,
-                            "y": 2,
-                            "z": 2
-                        }
-                    }
-                ],
-                "materialref": {
-                    "materialId": "stoneApp"
-                },
-                "children": {
-                    "nodesList": [
-                        "stone",
-                        "stone1",
-                        "stone2"
-                    ]
-                }
-            },
-            "stone": {
-                "type": "node",
-                "transforms": [
-                    {
-                        "type": "translate",
-                        "amount": {
-                            "x": -1.8,
-                            "y": 0,
-                            "z": 0
-                        }
-                    },
-                    {
-                        "type": "rotate",
-                        "amount": {
-                            "x": 0,
-                            "y": 0.0,
-                            "z": 0.0
-                        }
-                    },
-                    {
-                        "type": "scale",
-                        "amount": {
-                            "x": 2,
+                            "x": 2.5,
                             "y": 1.2,
-                            "z": 1
+                            "z": 2.5
                         }
                     }
                 ],
                 "materialref": {
-                    "materialId": "stoneApp"
+                    "materialId": "metalApp"
                 },
                 "children": {
                     "nodesList": [
-                        "unitCube_stone"
-                    ]
-                }
-            },
-            "stone1": {
-                "type": "node",
-                "transforms": [
-                    {
-                        "type": "translate",
-                        "amount": {
-                            "x": 0,
-                            "y": 0,
-                            "z": 0
-                        }
-                    },
-                    {
-                        "type": "rotate",
-                        "amount": {
-                            "x": 0,
-                            "y": 10,
-                            "z": 0.0
-                        }
-                    },
-                    {
-                        "type": "scale",
-                        "amount": {
-                            "x": 1.5,
-                            "y": 1,
-                            "z": 1
-                        }
-                    }
-                ],
-                "materialref": {
-                    "materialId": "stoneApp"
-                },
-                "children": {
-                    "nodesList": [
-                        "unitCube_stone"
-                    ]
-                }
-            },
-            "stone2": {
-                "type": "node",
-                "transforms": [
-                    {
-                        "type": "translate",
-                        "amount": {
-                            "x": 1.5,
-                            "y": 0,
-                            "z": -0.2
-                        }
-                    },
-                    {
-                        "type": "rotate",
-                        "amount": {
-                            "x": 0,
-                            "y": 0,
-                            "z": 0.0
-                        }
-                    },
-                    {
-                        "type": "scale",
-                        "amount": {
-                            "x": 1.8,
-                            "y": 1.2,
-                            "z": 1.2
-                        }
-                    }
-                ],
-                "children": {
-                    "nodesList": [
-                        "unitCube_stone"
-                    ]
-                }
-            },
-            "bricks_wall": {
-                "type": "node",
-                "children": {
-                    "nodesList": [
-                        "bricks_wall_left",
-                        "bricks_wall_right"
-                    ]
-                }
-            },
-            "bricks_wall_left": {
-                "type": "node",
-                "children": {
-                    "nodesList": [
-                        "bricks_wall_left1",
-                        "bricks_wall_left2"
-                    ]
-                }
-            },
-            "bricks_wall_left1": {
-                "type": "node",
-                "transforms": [
-                    {
-                        "type": "translate",
-                        "amount": {
-                            "x": 0,
-                            "y": 0,
-                            "z": 52
-                        }
-                    },
-                    {
-                        "type": "scale",
-                        "amount": {
-                            "x": 1,
-                            "y": 1,
-                            "z": 1
-                        }
-                    }
-                ],
-                "children": {
-                    "nodesList": [
-                        "bricks"
-                    ]
-                }
-            },
-            "bricks_wall_left2": {
-                "type": "node",
-                "transforms": [
-                    {
-                        "type": "translate",
-                        "amount": {
-                            "x": 0,
-                            "y": 0,
-                            "z": 61
-                        }
-                    },
-                    {
-                        "type": "scale",
-                        "amount": {
-                            "x": 1,
-                            "y": 1,
-                            "z": 1
-                        }
-                    }
-                ],
-                "children": {
-                    "nodesList": [
-                        "bricks"
-                    ]
-                }
-            },
-            "bricks_wall_right": {
-                "type": "node",
-                "children": {
-                    "nodesList": [
-                        "bricks_wall_right1",
-                        "bricks_wall_right2"
-                    ]
-                }
-            },
-            "bricks_wall_right1": {
-                "type": "node",
-                "transforms": [
-                    {
-                        "type": "translate",
-                        "amount": {
-                            "x": 0,
-                            "y": 0,
-                            "z": -50
-                        }
-                    }
-                ],
-                "children": {
-                    "nodesList": [
-                        "bricks"
-                    ]
-                }
-            },
-            "bricks_wall_right2": {
-                "type": "node",
-                "transforms": [
-                    {
-                        "type": "translate",
-                        "amount": {
-                            "x": 0,
-                            "y": 0,
-                            "z": -59
-                        }
-                    }
-                ],
-                "children": {
-                    "nodesList": [
-                        "bricks"
-                    ]
-                }
-            },
-            "bricks": {
-                "type": "node",
-                "children": {
-                    "nodesList": [
-                        "bricks_wall1",
-                        "bricks_wall2"
-                    ]
-                }
-            },
-
-            "bricks_wall1": {
-                "type": "node",
-                "transforms": [
-                    {
-                        "type": "translate",
-                        "amount": {
-                            "x": 0,
-                            "y": 0,
-                            "z": -1
-                        }
-                    },
-                    {
-                        "type": "rotate",
-                        "amount": {
-                            "x": 0,
-                            "y": 0.0,
-                            "z": 0.0
-                        }
-                    },
-                    {
-                        "type": "scale",
-                        "amount": {
-                            "x": 1,
-                            "y": 1,
-                            "z": 1
-                        }
-                    }
-                ],
-                "children": {
-                    "nodesList": [
-                        "brick_wall",
-                        "brick_wall1",
-                        "brick_wall2"
-                    ]
-                }
-            },
-            "bricks_wall2": {
-                "type": "node",
-                "transforms": [
-                    {
-                        "type": "translate",
-                        "amount": {
-                            "x": 56,
-                            "y": 0,
-                            "z": 0
-                        }
-                    },
-                    {
-                        "type": "rotate",
-                        "amount": {
-                            "x": 0,
-                            "y": 0.0,
-                            "z": 0.0
-                        }
-                    },
-                    {
-                        "type": "scale",
-                        "amount": {
-                            "x": 1,
-                            "y": 1,
-                            "z": 1
-                        }
-                    }
-                ],
-                "children": {
-                    "nodesList": [
-                        "bricks_wall1"
-                    ]
-                }
-            },
-            "brick_wall": {
-                "type": "node",
-                "transforms": [
-                    {
-                        "type": "translate",
-                        "amount": {
-                            "x": -40.2,
-                            "y": 10,
-                            "z": 0
-                        }
-                    },
-                    {
-                        "type": "rotate",
-                        "amount": {
-                            "x": 0,
-                            "y": 0.0,
-                            "z": 0.0
-                        }
-                    },
-                    {
-                        "type": "scale",
-                        "amount": {
-                            "x": 2,
-                            "y": 2,
-                            "z": 2
-                        }
-                    }
-                ],
-                "children": {
-                    "nodesList": [
-                        "stone",
-                        "stone1"
-                    ]
-                }
-            },
-            "brick_wall1": {
-                "type": "node",
-                "transforms": [
-                    {
-                        "type": "translate",
-                        "amount": {
-                            "x": 40.2,
-                            "y": 19,
-                            "z": 0
-                        }
-                    },
-                    {
-                        "type": "rotate",
-                        "amount": {
-                            "x": 0,
-                            "y": 0.0,
-                            "z": 0.0
-                        }
-                    },
-                    {
-                        "type": "scale",
-                        "amount": {
-                            "x": 1,
-                            "y": 1,
-                            "z": 1
-                        }
-                    }
-                ],
-                "children": {
-                    "nodesList": [
-                        "brick_wall"
-                    ]
-                }
-            },
-            "brick_wall2": {
-                "type": "node",
-                "transforms": [
-                    {
-                        "type": "translate",
-                        "amount": {
-                            "x": 20.2,
-                            "y": 40,
-                            "z": 0
-                        }
-                    },
-                    {
-                        "type": "rotate",
-                        "amount": {
-                            "x": 0,
-                            "y": 0.0,
-                            "z": 0.0
-                        }
-                    },
-                    {
-                        "type": "scale",
-                        "amount": {
-                            "x": 1,
-                            "y": 1,
-                            "z": 1
-                        }
-                    }
-                ],
-                "children": {
-                    "nodesList": [
-                        "brick_wall"
+                        "cylinder"
                     ]
                 }
             },
@@ -10504,6 +8372,2176 @@
                             "y": 0.5
                         }
                     }
+                }
+            },
+            "walls": {
+                "type": "node",
+                "children": {
+                    "nodesList": [
+                        "wall",
+                        "wall2",
+                        "wall3",
+                        "bricks_wall"
+                    ]
+                }
+            },
+            "wall": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": -69,
+                            "y": 0,
+                            "z": 0
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0.0,
+                            "z": 0.0
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 1,
+                            "y": 1,
+                            "z": 1
+                        }
+                    }
+                ],
+                "materialref": {
+                    "materialId": "wallApp"
+                },
+                "children": {
+                    "nodesList": [
+                        "wall_right",
+                        "wall_left",
+                        "wall_top",
+                        "wall_spaces",
+                        "gates"
+                    ]
+                }
+            },
+            "wall2": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": 0,
+                            "y": 37,
+                            "z": 55.5
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0.0,
+                            "z": 0.0
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 138,
+                            "y": 74,
+                            "z": 9
+                        }
+                    }
+                ],
+                "materialref": {
+                    "materialId": "wallApp"
+                },
+                "children": {
+                    "nodesList": [
+                        "unitCube_wall"
+                    ]
+                }
+            },
+            "wall3": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": 0,
+                            "y": 37,
+                            "z": -55.5
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0.0,
+                            "z": 0.0
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 138,
+                            "y": 74,
+                            "z": 9
+                        }
+                    }
+                ],
+                "materialref": {
+                    "materialId": "wallApp"
+                },
+                "children": {
+                    "nodesList": [
+                        "unitCube_wall"
+                    ]
+                }
+            },
+            "wall_right": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": -4.5,
+                            "y": 30,
+                            "z": -42.5
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0.0,
+                            "z": 0.0
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 9,
+                            "y": 60,
+                            "z": 35
+                        }
+                    }
+                ],
+                "children": {
+                    "nodesList": [
+                        "unitCube_wall"
+                    ]
+                }
+            },
+            "wall_left": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": -4.5,
+                            "y": 30,
+                            "z": 42.5
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0.0,
+                            "z": 0.0
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 9,
+                            "y": 60,
+                            "z": 35
+                        }
+                    }
+                ],
+                "children": {
+                    "nodesList": [
+                        "unitCube_wall"
+                    ]
+                }
+            },
+            "wall_top": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": -4.5,
+                            "y": 66.8,
+                            "z": 0
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0.0,
+                            "z": 0.0
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 9,
+                            "y": 15,
+                            "z": 120
+                        }
+                    }
+                ],
+                "children": {
+                    "nodesList": [
+                        "unitCube_wall"
+                    ]
+                }
+            },
+            "wall_spaces": {
+                "type": "node",
+                "children": {
+                    "nodesList": [
+                        "wall_space1",
+                        "wall_space2"
+                    ]
+                }
+            },
+            "wall_space1": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": -4.5,
+                            "y": 58.5,
+                            "z": -22.5
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 45,
+                            "y": 0.0,
+                            "z": 0.0
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 9,
+                            "y": 11,
+                            "z": 6
+                        }
+                    }
+                ],
+                "children": {
+                    "nodesList": [
+                        "unitCube_wall"
+                    ]
+                }
+            },
+            "wall_space2": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": -4.5,
+                            "y": 58.5,
+                            "z": 22.5
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": -45,
+                            "y": 0.0,
+                            "z": 0.0
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 9,
+                            "y": 11,
+                            "z": 6
+                        }
+                    }
+                ],
+                "children": {
+                    "nodesList": [
+                        "unitCube_wall"
+                    ]
+                }
+            },
+            "wall_left_gate": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": -4.5,
+                            "y": 26.5,
+                            "z": 25.3
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0.0,
+                            "z": 0.0
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 9,
+                            "y": 53,
+                            "z": 1
+                        }
+                    }
+                ],
+                "children": {
+                    "nodesList": [
+                        "unitCube_wall"
+                    ]
+                }
+            },
+            "wall_right_gate": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": -4.5,
+                            "y": 26.5,
+                            "z": -25.3
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0.0,
+                            "z": 0.0
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 9,
+                            "y": 53,
+                            "z": 1
+                        }
+                    }
+                ],
+                "children": {
+                    "nodesList": [
+                        "unitCube_wall"
+                    ]
+                }
+            },
+            "wall_top_gate": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": -4.5,
+                            "y": 59,
+                            "z": 0
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0.0,
+                            "z": 0.0
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 9,
+                            "y": 1,
+                            "z": 36
+                        }
+                    }
+                ],
+                "children": {
+                    "nodesList": [
+                        "unitCube_wall"
+                    ]
+                }
+            },
+            "unitCube_wall": {
+                "type": "node",
+                "children": {
+                    "nodesList": [
+                        "rectangle1_wall",
+                        "rectangle2_wall",
+                        "rectangle3_wall",
+                        "rectangle4_wall",
+                        "rectangle5_wall",
+                        "rectangle6_wall"
+                    ]
+                }
+            },
+            "wall_space_gate": {
+                "type": "node",
+                "children": {
+                    "nodesList": [
+                        "wall_space1_gate",
+                        "wall_space2_gate"
+                    ]
+                }
+            },
+            "wall_space1_gate": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": -4.2,
+                            "y": 56,
+                            "z": -20
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 55,
+                            "y": 0.0,
+                            "z": 0.0
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 8.8,
+                            "y": 10.5,
+                            "z": 1
+                        }
+                    }
+                ],
+                "children": {
+                    "nodesList": [
+                        "unitCube_stone"
+                    ]
+                }
+            },
+            "wall_space2_gate": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": -4.2,
+                            "y": 56,
+                            "z": 20
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": -55,
+                            "y": 0.0,
+                            "z": 0.0
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 8.8,
+                            "y": 10.5,
+                            "z": 1
+                        }
+                    }
+                ],
+                "children": {
+                    "nodesList": [
+                        "unitCube_stone"
+                    ]
+                }
+            },
+            "rectangle1_wall": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0,
+                            "z": -0.5
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 0,
+                            "y": 180,
+                            "z": 0
+                        }
+                    }
+                ],
+                "children": {
+                    "rectanglePrim": {
+                        "type": "rectangle",
+                        "xy1": {
+                            "x": -0.5,
+                            "y": -0.5
+                        },
+                        "xy2": {
+                            "x": 0.5,
+                            "y": 0.5
+                        }
+                    }
+                }
+            },
+            "rectangle2_wall": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0,
+                            "z": 0.5
+                        }
+                    }
+                ],
+                "children": {
+                    "rectanglePrim": {
+                        "type": "rectangle",
+                        "xy1": {
+                            "x": -0.5,
+                            "y": -0.5
+                        },
+                        "xy2": {
+                            "x": 0.5,
+                            "y": 0.5
+                        }
+                    }
+                }
+            },
+            "rectangle3_wall": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": 0,
+                            "y": -0.5,
+                            "z": 0
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 90,
+                            "y": 0,
+                            "z": 0
+                        }
+                    }
+                ],
+                "children": {
+                    "rectanglePrim": {
+                        "type": "rectangle",
+                        "xy1": {
+                            "x": -0.5,
+                            "y": -0.5
+                        },
+                        "xy2": {
+                            "x": 0.5,
+                            "y": 0.5
+                        }
+                    }
+                }
+            },
+            "rectangle4_wall": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0.5,
+                            "z": 0
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": -90,
+                            "y": 0,
+                            "z": 0
+                        }
+                    }
+                ],
+                "children": {
+                    "rectanglePrim": {
+                        "type": "rectangle",
+                        "xy1": {
+                            "x": -0.5,
+                            "y": -0.5
+                        },
+                        "xy2": {
+                            "x": 0.5,
+                            "y": 0.5
+                        }
+                    }
+                }
+            },
+            "rectangle5_wall": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": -0.5,
+                            "y": 0,
+                            "z": 0
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 0,
+                            "y": -90,
+                            "z": 0
+                        }
+                    }
+                ],
+                "children": {
+                    "rectanglePrim": {
+                        "type": "rectangle",
+                        "xy1": {
+                            "x": -0.5,
+                            "y": -0.5
+                        },
+                        "xy2": {
+                            "x": 0.5,
+                            "y": 0.5
+                        }
+                    }
+                }
+            },
+            "rectangle6_wall": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": 0.5,
+                            "y": 0,
+                            "z": 0
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 0,
+                            "y": 90,
+                            "z": 0
+                        }
+                    }
+                ],
+                "children": {
+                    "rectanglePrim": {
+                        "type": "rectangle",
+                        "xy1": {
+                            "x": -0.5,
+                            "y": -0.5
+                        },
+                        "xy2": {
+                            "x": 0.5,
+                            "y": 0.5
+                        }
+                    }
+                }
+            },
+            "gate": {
+                "type": "node",
+                "materialref": {
+                    "materialId": "stoneApp"
+                },
+                "children": {
+                    "nodesList": [
+                        "gate_right",
+                        "gate_left" 
+                    ]
+                }
+            },
+            "gate_": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": -9,
+                            "y": 0,
+                            "z": 0
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0.0,
+                            "z": 0.0
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 1,
+                            "y": 1,
+                            "z": 1
+                        }
+                    }
+                ],
+                "children": {
+                    "nodesList": [
+                        "gate"
+                    ]
+                }
+            },
+            "gates": {
+                "type": "node",
+                "materialref": {
+                    "materialId": "stoneApp"
+                },
+                "children": {
+                    "nodesList": [
+                        "gate",
+                        "gate_",
+                        "wall_space_gate",
+                        "wall_left_gate",
+                        "wall_right_gate",
+                        "wall_top_gate"
+                    ]
+                }
+            },
+            "half_gate": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0,
+                            "z": 25
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0.0,
+                            "z": 0.0
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 1,
+                            "y": 1,
+                            "z": 1
+                        }
+                    }
+                ],
+                "materialref": {
+                    "materialId": "stoneApp"
+                },
+                "children": {
+                    "nodesList": [
+                        "gate1",
+                        "gate2",
+                        "gate3",
+                        "gate4",
+                        "gate5",
+                        "gate6",
+                        "gate7",
+                        "gate8",
+                        "gate9",
+                        "gate10",
+                        "gate11",
+                        "gate12"
+                    ]                    
+                }
+            },
+            "gate_right": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0,
+                            "z": -25
+                        }
+                    }
+                ],
+                "children": {
+                    "nodesList": [
+                        "half_gate"
+                    ]                    
+                }
+            },
+            "gate_left": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0,
+                            "z": 25
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0.0,
+                            "z": 0.0
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 1,
+                            "y": 1,
+                            "z": -1
+                        }
+                    }
+                ],
+                "children": {
+                    "nodesList": [
+                        "half_gate"
+                    ]
+                }
+            },
+            "gate1": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": 0,
+                            "y": 7.8,
+                            "z": -25
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0.0,
+                            "z": 90
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 1,
+                            "y": 1,
+                            "z": 1
+                        }
+                    }
+                ],
+                "children": {
+                    "nodesList": [
+                        "stones"
+                    ]
+                }
+            },
+            "gate2": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": 0,
+                            "y": 18,
+                            "z": -25
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0.0,
+                            "z": 90
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 1,
+                            "y": 1,
+                            "z": 1
+                        }
+                    }
+                ],
+                "children": {
+                    "nodesList": [
+                        "stones"
+                    ]
+                }
+            },
+            "gate3": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": 0,
+                            "y": 28.2,
+                            "z": -25
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0.0,
+                            "z": 90
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 1,
+                            "y": 1,
+                            "z": 1
+                        }
+                    }
+                ],
+                "children": {
+                    "nodesList": [
+                        "stones"
+                    ]
+                }
+            },
+            "gate4": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": 0,
+                            "y": 38.4,
+                            "z": -25
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0.0,
+                            "z": 90
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 1,
+                            "y": 1,
+                            "z": 1
+                        }
+                    }
+                ],
+                "children": {
+                    "nodesList": [
+                        "stones"
+                    ]
+                }
+            },
+            "gate5": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": 0,
+                            "y": 48.6,
+                            "z": -25
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0.0,
+                            "z": 90
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 2,
+                            "y": 2,
+                            "z": 2
+                        }
+                    }
+                ],
+                "materialref": {
+                    "materialId": "stoneApp"
+                },
+                "children": {
+                    "nodesList": [
+                        "stone"
+                ]
+                }
+            },
+            "gate6": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": 0,
+                            "y": 48.6,
+                            "z": -25
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 20,
+                            "y": 0.0,
+                            "z": 90
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 2,
+                            "y": 2,
+                            "z": 2
+                        }
+                    }
+                ],
+                "materialref": {
+                    "materialId": "stoneApp"
+                },
+                "children": {
+                    "nodesList": [
+                        "stone1"
+                    ]
+                }
+            },
+            "gate7": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": 0,
+                            "y": 48.6,
+                            "z": -25
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 25,
+                            "y": 0.0,
+                            "z": 90
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 2,
+                            "y": 2,
+                            "z": 2
+                        }
+                    }
+                ],
+                "materialref": {
+                    "materialId": "stoneApp"
+                },
+                "children": {
+                    "nodesList": [
+                        "stone2"
+                    ]
+                }
+            },
+            "gate8": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": 0,
+                            "y": 57,
+                            "z": -19.5
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 45,
+                            "y": 0.0,
+                            "z": 90
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 2,
+                            "y": 2,
+                            "z": 2
+                        }
+                    }
+                ],
+                "materialref": {
+                    "materialId": "stoneApp"
+                },
+                "children": {
+                    "nodesList": [
+                        "stone"
+                    ]
+                }
+            },
+            "gate9": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": 0,
+                            "y": 56.5,
+                            "z": -19.6
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 65,
+                            "y": 0.0,
+                            "z": 90
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 2,
+                            "y": 2,
+                            "z": 2
+                        }
+                    }
+                ],
+                "materialref": {
+                    "materialId": "stoneApp"
+                },
+                "children": {
+                    "nodesList": [
+                        "stone1"
+                    ]
+                }
+            },
+            "gate10": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": 0,
+                            "y": 56.6,
+                            "z": -19.2
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 65,
+                            "y": 0.0,
+                            "z": 90
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 2,
+                            "y": 2,
+                            "z": 2
+                        }
+                    }
+                ],
+                "materialref": {
+                    "materialId": "stoneApp"
+                },
+                "children": {
+                    "nodesList":[
+                        "stone2"
+                    ]
+                }
+            },
+            "gate11": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": 0,
+                            "y": 59,
+                            "z": -10
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 0,
+                            "y": 90.0,
+                            "z": 0
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 1,
+                            "y": 1,
+                            "z": 1
+                        }
+                    }
+                ],
+                "children": {
+                    "nodesList": [
+                        "stones"
+                    ]
+                }
+            },
+            "gate12": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": 0,
+                            "y": 59,
+                            "z": 0
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 0,
+                            "y": 90.0,
+                            "z": 0
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 1,
+                            "y": 1,
+                            "z": 1
+                        }
+                    }
+                ],
+                "children": {
+                    "nodesList": [
+                        "stones"
+                    ]
+                }
+            },
+
+            "walk": {
+                "type": "node",
+                "materialref": {
+                    "materialId": "walkApp"
+                },
+                "children": {
+                    "nodesList": [
+                        "walk_left",
+                        "walk_right",
+                        "sideWalk_right",
+                        "sideWalk_left"
+                    ]
+                }
+            },
+            "walkway": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0.8,
+                            "z": 0
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0.0,
+                            "z": 0.0
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 138,
+                            "y": 2,
+                            "z": 26
+                        }
+                    }
+                ],
+                "materialref": {
+                    "materialId": "walkApp"
+                },
+                "children": {
+                    "nodesList": [
+                        "unitCube_walk"
+                    ]
+                }
+            },
+            "walk_left": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0,
+                            "z": -38
+                        }
+                    }
+                ],
+                "children": {
+                    "nodesList": [
+                        "walkway"
+                    ]
+                }
+            },
+            "walk_right": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0,
+                            "z": 38
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0.0,
+                            "z": 0.0
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 1,
+                            "y": 1,
+                            "z": 1
+                        }
+                    }
+                ],
+                "children": {
+                    "nodesList": [
+                        "walkway"
+                    ]
+                }
+            },
+            "sideWalk": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": 75,
+                            "y": 1,
+                            "z": 25
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0.0,
+                            "z": 0.0
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 1,
+                            "y": 1,
+                            "z": 1
+                        }
+                    }
+                ],
+                "materialref": {
+                    "materialId": "stoneApp"
+                },
+                "children": {
+                    "nodesList": [
+                        "side_walk1",
+                        "side_walk2",
+                        "side_walk3",
+                        "side_walk4",
+                        "side_walk5",
+                        "side_walk6",
+                        "side_walk7",
+                        "side_walk8",
+                        "side_walk9",
+                        "side_walk10",
+                        "side_walk11",
+                        "side_walk12",
+                        "side_walk13",
+                        "side_walk14",
+                        "side_walk15"
+                    ]
+                }
+            },
+            "sideWalk_right": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0,
+                            "z": -25
+                        }
+                    }
+                ],
+                "children": {
+                    "nodesList": [
+                        "sideWalk"
+                    ]
+                }
+            },
+            "sideWalk_left": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0,
+                            "z": 25
+                        }
+                    }
+                ],
+                "children": {
+                    "nodesList": ["sideWalk"]
+                }
+            },
+            "side_walk1": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": -10.2,
+                            "y": 0,
+                            "z": -25
+                        }
+                    }
+                ],
+                "children": {
+                    "nodesList": [
+                        "stones"
+                    ]
+                }
+            },
+            "side_walk2": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": -10.2,
+                            "y": 0,
+                            "z": 0
+                        }
+                    }
+                ],
+                "children": {
+                    "nodesList": [
+                        "side_walk1"
+                    ]
+                }
+            },
+            "side_walk3": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": -10.2,
+                            "y": 0,
+                            "z": 0
+                        }
+                    }
+                ],
+                "children": {
+                    "nodesList": [
+                        "side_walk2"
+                    ]   
+                }
+            },
+            "side_walk4": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": -10.2,
+                            "y": 0,
+                            "z": 0
+                        }
+                    }
+                ],
+                "children": {
+                    "nodesList": [
+                        "side_walk3"
+                    ]
+                }
+            },
+            "side_walk5": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": -10.2,
+                            "y": 0,
+                            "z": 0
+                        }
+                    }
+                ],
+                "children": {
+                    "nodesList": [
+                        "side_walk4"
+                    ]
+                
+                }
+            },
+            "side_walk6": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": -10.2,
+                            "y": 0,
+                            "z": 0
+                        }
+                    }
+                ],
+                "children": {
+                    "nodesList": [
+                        "side_walk5"
+                    ]
+                }
+            },
+            "side_walk7": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": -10.2,
+                            "y": 0,
+                            "z": 0
+                        }
+                    }
+                ],
+                "children": {
+                    "nodesList": [
+                        "side_walk6"
+                    ]
+                }
+            },
+            "side_walk8": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": -10.2,
+                            "y": 0,
+                            "z": 0
+                        }
+                    }
+                ],
+                "children": {
+                    "nodesList": [
+                        "side_walk7"
+                    ]
+                }
+            },
+            "side_walk9": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": -10.2,
+                            "y": 0,
+                            "z": 0
+                        }
+                    }
+                ],
+                "children": {
+                    "nodesList": [
+                        "side_walk8"
+                    ]
+                }
+            },
+            "side_walk10": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": -10.2,
+                            "y": 0,
+                            "z": 0
+                        }
+                    }
+                ],
+                "children": {
+                    "nodesList": [
+                        "side_walk9"
+                    ]
+                }
+            },
+            "side_walk11": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": -10.2,
+                            "y": 0,
+                            "z": 0
+                        }
+                    }
+                ],
+                "children": {
+                    "nodesList": [
+                        "side_walk10"
+                    ]
+                }
+            },
+            "side_walk12": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": -10.2,
+                            "y": 0,
+                            "z": 0
+                        }
+                    }
+                ],
+                "children": {
+                    "nodesList": [
+                        "side_walk11"
+                    ]
+                }
+            },
+            "side_walk13": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": -10.2,
+                            "y": 0,
+                            "z": 0
+                        }
+                    }
+                ],
+                "children": {
+                    "nodesList": [
+                        "side_walk12"
+                    ]
+                }
+            },
+            "side_walk14": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": -8,
+                            "y": 0,
+                            "z": 0
+                        }
+                    }
+                ],
+                "children": {
+                    "nodesList": [
+                        "side_walk13"
+                    ]
+                }
+            },
+            "side_walk15": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": -8,
+                            "y": 0,
+                            "z": 0
+                        }
+                    }
+                ],
+                "children": {
+                    "nodesList": [
+                        "side_walk14"
+                    ]
+                }
+            },
+            "stones": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 2,
+                            "y": 2,
+                            "z": 2
+                        }
+                    }
+                ],
+                "materialref": {
+                    "materialId": "stoneApp"
+                },
+                "children": {
+                    "nodesList": [
+                        "stone",
+                        "stone1",
+                        "stone2"
+                    ]
+                }
+            },
+            "stone": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": -1.8,
+                            "y": 0,
+                            "z": 0
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0.0,
+                            "z": 0.0
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 2,
+                            "y": 1.2,
+                            "z": 1
+                        }
+                    }
+                ],
+                "materialref": {
+                    "materialId": "stoneApp"
+                },
+                "children": {
+                    "nodesList": [
+                        "unitCube_stone"
+                    ]
+                }
+            },
+            "stone1": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0,
+                            "z": 0
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 0,
+                            "y": 10,
+                            "z": 0.0
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 1.5,
+                            "y": 1,
+                            "z": 1
+                        }
+                    }
+                ],
+                "materialref": {
+                    "materialId": "stoneApp"
+                },
+                "children": {
+                    "nodesList": [
+                        "unitCube_stone"
+                    ]
+                }
+            },
+            "stone2": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": 1.5,
+                            "y": 0,
+                            "z": -0.2
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0,
+                            "z": 0.0
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 1.8,
+                            "y": 1.2,
+                            "z": 1.2
+                        }
+                    }
+                ],
+                "children": {
+                    "nodesList": [
+                        "unitCube_stone"
+                    ]
+                }
+            },
+            "bricks_wall": {
+                "type": "node",
+                "children": {
+                    "nodesList": [
+                        "bricks_wall_left",
+                        "bricks_wall_right"
+                    ]
+                }
+            },
+            "bricks_wall_left": {
+                "type": "node",
+                "children": {
+                    "nodesList": [
+                        "bricks_wall_left1",
+                        "bricks_wall_left2"
+                    ]
+                }
+            },
+            "bricks_wall_left1": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0,
+                            "z": 52
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 1,
+                            "y": 1,
+                            "z": 1
+                        }
+                    }
+                ],
+                "children": {
+                    "nodesList": [
+                        "bricks"
+                    ]
+                }
+            },
+            "bricks_wall_left2": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0,
+                            "z": 61
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 1,
+                            "y": 1,
+                            "z": 1
+                        }
+                    }
+                ],
+                "children": {
+                    "nodesList": [
+                        "bricks"
+                    ]
+                }
+            },
+            "bricks_wall_right": {
+                "type": "node",
+                "children": {
+                    "nodesList": [
+                        "bricks_wall_right1",
+                        "bricks_wall_right2"
+                    ]
+                }
+            },
+            "bricks_wall_right1": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0,
+                            "z": -50
+                        }
+                    }
+                ],
+                "children": {
+                    "nodesList": [
+                        "bricks"
+                    ]
+                }
+            },
+            "bricks_wall_right2": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0,
+                            "z": -59
+                        }
+                    }
+                ],
+                "children": {
+                    "nodesList": [
+                        "bricks"
+                    ]
+                }
+            },
+            "bricks": {
+                "type": "node",
+                "children": {
+                    "nodesList": [
+                        "bricks_wall1",
+                        "bricks_wall2"
+                    ]
+                }
+            },
+
+            "bricks_wall1": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0,
+                            "z": -1
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0.0,
+                            "z": 0.0
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 1,
+                            "y": 1,
+                            "z": 1
+                        }
+                    }
+                ],
+                "children": {
+                    "nodesList": [
+                        "brick_wall",
+                        "brick_wall1",
+                        "brick_wall2"
+                    ]
+                }
+            },
+            "bricks_wall2": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": 56,
+                            "y": 0,
+                            "z": 0
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0.0,
+                            "z": 0.0
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 1,
+                            "y": 1,
+                            "z": 1
+                        }
+                    }
+                ],
+                "children": {
+                    "nodesList": [
+                        "bricks_wall1"
+                    ]
+                }
+            },
+            "brick_wall": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": -40.2,
+                            "y": 10,
+                            "z": 0
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0.0,
+                            "z": 0.0
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 2,
+                            "y": 2,
+                            "z": 2
+                        }
+                    }
+                ],
+                "children": {
+                    "nodesList": [
+                        "stone",
+                        "stone1"
+                    ]
+                }
+            },
+            "brick_wall1": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": 40.2,
+                            "y": 19,
+                            "z": 0
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0.0,
+                            "z": 0.0
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 1,
+                            "y": 1,
+                            "z": 1
+                        }
+                    }
+                ],
+                "children": {
+                    "nodesList": [
+                        "brick_wall"
+                    ]
+                }
+            },
+            "brick_wall2": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": 20.2,
+                            "y": 40,
+                            "z": 0
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0.0,
+                            "z": 0.0
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 1,
+                            "y": 1,
+                            "z": 1
+                        }
+                    }
+                ],
+                "children": {
+                    "nodesList": [
+                        "brick_wall"
+                    ]
                 }
             }
         }
