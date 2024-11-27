@@ -4860,7 +4860,7 @@
                     ]
                 }
             },
-            "train1": {
+            "train": {
                 "type": "node",
                 "transforms": [
                     {
@@ -4899,7 +4899,7 @@
                     ]
                 }
             },
-            "train": {
+            "train1": {
                 "type": "node",
                 "transforms": [
                     {
@@ -7065,7 +7065,7 @@
                     "nodesList": [
                         "rectangle1_train2",
                         "rectangle2_train2",
-                        "rectangle3_train2",
+                        "rectangle3_carriage2",
                         "rectangle4_train2",
                         "rectangle5_train2",
                         "rectangle6_train2"
@@ -7596,6 +7596,43 @@
                     }
                 }
             },
+            "rectangle3_carriage2": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": 0,
+                            "y": -0.5,
+                            "z": 0
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 90,
+                            "y": 0,
+                            "z": 0
+                        }
+                    }
+                ],
+                "materialref": {
+                    "materialId": "toptrainApp"
+                },
+                "children": {
+                    "rectanglePrim": {
+                        "type": "rectangle",
+                        "xy1": {
+                            "x": -0.5,
+                            "y": -0.5
+                        },
+                        "xy2": {
+                            "x": 0.5,
+                            "y": 0.5
+                        }
+                    }
+                }
+            },
             "rectangle1_train2": {
                 "type": "node",
                 "transforms": [
@@ -7789,43 +7826,6 @@
                         "amount": {
                             "x": 0,
                             "y": 90,
-                            "z": 0
-                        }
-                    }
-                ],
-                "materialref": {
-                    "materialId": "toptrainApp"
-                },
-                "children": {
-                    "rectanglePrim": {
-                        "type": "rectangle",
-                        "xy1": {
-                            "x": -0.5,
-                            "y": -0.5
-                        },
-                        "xy2": {
-                            "x": 0.5,
-                            "y": 0.5
-                        }
-                    }
-                }
-            },
-            "rectangle3_carriage2": {
-                "type": "node",
-                "transforms": [
-                    {
-                        "type": "translate",
-                        "amount": {
-                            "x": 0,
-                            "y": -0.5,
-                            "z": 0
-                        }
-                    },
-                    {
-                        "type": "rotate",
-                        "amount": {
-                            "x": 90,
-                            "y": 0,
                             "z": 0
                         }
                     }
