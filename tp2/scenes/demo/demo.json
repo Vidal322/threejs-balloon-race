@@ -973,12 +973,145 @@
                 ],
                 "children": {
                     "nodesList": [
+                        "semaphore_support",
+                        "semaphore_nurbs",
+                        "traffic_light"
+                    ]
+                }
+            },
+            "traffic_light": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            
+                            "x": 0,
+                            "y": 20,
+                            "z": 0
+                        }
+                    }
+                ],
+                "children": {
+                    "nodesList": [
+                        "semaphore_cube",
                         "semaphore_cylinder",
-                        "semaphore_nurbs"
+                        "semaphore_cylinder2"
+                    ]
+                }
+            },
+            "semaphore_cube": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0,
+                            "z": 0
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0.0,
+                            "z": 0.0
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 2,
+                            "y": 7,
+                            "z": 3
+                        }
+                    }
+                ],
+                "materialref": {
+                    "materialId": "blackApp"
+                },
+                "children": {
+                    "nodesList": [
+                        "unitCube_black"
                     ]
                 }
             },
             "semaphore_cylinder": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": 0,
+                            "y": 3.5,
+                            "z": 0
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0,
+                            "z": 90
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 0.5,
+                            "y": 2,
+                            "z": 1.5
+                        }
+                    }
+                ],
+                "materialref": {
+                    "materialId": "blackApp"
+                },
+                "children": {
+                    "nodesList": [
+                        "half_cylinder"
+                    ]
+                }
+            },
+            "semaphore_cylinder2": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0,
+                            "z": 0
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0,
+                            "z": 0
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 1,
+                            "y": -1,
+                            "z": 1
+                        }
+                    }
+                ],
+                "materialref": {
+                    "materialId": "blackApp"
+                },
+                "children": {
+                    "nodesList": [
+                        "semaphore_cylinder"
+                    ]
+                }
+            },
+            "semaphore_support": {
                 "type": "node",
                 "transforms": [
                     {
@@ -1021,8 +1154,8 @@
                     {
                         "type": "translate",
                         "amount": {
-                            "x": 0,
-                            "y": 10,
+                            "x": 1,
+                            "y": 21,
                             "z": 0
                         }
                     },
@@ -1037,9 +1170,9 @@
                     {
                         "type": "scale",
                         "amount": {
-                            "x": 2,
+                            "x": 1.5,
                             "y": 4,
-                            "z": 4
+                            "z": 1
                         }
                     }
                 ],
