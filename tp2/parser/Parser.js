@@ -85,7 +85,6 @@ class Parser {
         this.app.scene.add(skybox);
     }
     
-
     processGlobals(globals) {
         if (!globals) return;
 
@@ -128,26 +127,48 @@ class Parser {
                 );
             });
         };
-    
-        // Function to create a video texture
+
+
         const loadVideoTexture = (filepath) => {
             return new Promise((resolve, reject) => {
                 const video = document.createElement('video');
                 video.src = filepath;
                 video.crossOrigin = 'anonymous';
+                video.muted = true; 
+                video.playsInline = true; 
+                video.loop = true;
                 video.load();
-                video.play();
+        
+                video.play().catch((error) => {
+                    console.warn('Autoplay blocked. Waiting for user interaction.');
+                    document.addEventListener('click', () => {
+                        video.play().catch((error) => {
+                            console.error('Video play failed after user interaction:', error);
+                        });
+                    });
+                });
+        
                 video.oncanplaythrough = () => {
-                    const texture = new THREE.VideoTexture(video);
-                    texture.minFilter = THREE.NearestFilter; 
-                    texture.magFilter = THREE.NearestFilter;
-                    texture.format = THREE.RGBFormat;
-                    texture.generateMipmaps = false; // Disable mipmaps for video textures
-                    resolve(texture);
+                    if (video.readyState >= 3) { // "HAVE_FUTURE_DATA"
+                        const texture = new THREE.VideoTexture(video);
+                        texture.minFilter = THREE.NearestFilter;
+                        texture.magFilter = THREE.NearestFilter;
+                        texture.format = THREE.RGBAFormat;
+                        texture.generateMipmaps = false; 
+                        resolve(texture);
+                    } else {
+                        reject(new Error("Video not ready for texture creation."));
+                    }
                 };
-                video.onerror = (error) => reject(new Error(`Failed to load video: ${filepath}`));
+        
+                video.onerror = (error) => {
+                    console.error(`Failed to load video: ${filepath}`, error);
+                    reject(new Error(`Failed to load video: ${filepath}`));
+                };
             });
         };
+        
+        
     
         // Function to load mipmaps manually up to level N
         const loadMipmaps = async (textureData) => {
