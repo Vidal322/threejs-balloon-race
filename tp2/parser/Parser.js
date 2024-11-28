@@ -8,6 +8,9 @@ class Parser {
         this.textures = [];
         this.loadedNodes = [];
         this.nurbsBuilder = new MyNurbsBuilder(this.app);
+
+        console.log("Parser initialized:", this);
+        console.log("NURBS Builder instance:", this.nurbsBuilder);
     }
 
     async parseScene(sceneData) {
@@ -726,44 +729,60 @@ class Parser {
         return mesh;
     }
        
-
     createNURBS(nodeData, inheritedParams) {
-
+        console.log("Entered createNURBS with nodeData:", nodeData);
+        console.log("Inherited Parameters:", inheritedParams);
+    
         const degree_u = nodeData.degree_u;
         const degree_v = nodeData.degree_v;
         const parts_u = nodeData.parts_u;
         const parts_v = nodeData.parts_v;
-        const controlpoints = nodeData.controlpoints;
-
-        if (!degree_u || !degree_v || !parts_u || !parts_v || !controlpoints || controlpoints.length === 0) {
-            console.warn(`NURBS primitive is missing required parameters or control points.`);
+        const controlPoints = nodeData.controlpoints;
+    
+        console.log("Extracted Parameters:");
+        console.log(`Degrees: U=${degree_u}, V=${degree_v}`);
+        console.log(`Parts: U=${parts_u}, V=${parts_v}`);
+        console.log("Control Points:", controlPoints);
+    
+        // Validação inicial
+        if (!degree_u || !degree_v || !parts_u || !parts_v || !controlPoints || controlPoints.length === 0) {
+            console.warn("NURBS primitive is missing required parameters or control points.");
+            console.log("Received Node Data:", nodeData);
             return null;
         }
     
-        const controlPointRows = [];
-        const numRows = degree_v + 1;
-        const numCols = degree_u + 1;
+        console.log("Validation passed. Preparing to call MyNurbsBuilder.build...");
     
-        if (controlpoints.length !== numRows * numCols) {
-            console.warn(`Incorrect number of control points for the given degrees. Expected ${numRows * numCols}.`);
+        // Chamada para o builder
+        try {
+            const geometry = this.nurbsBuilder.build(
+                controlPoints,
+                degree_u,
+                degree_v,
+                parts_u,
+                parts_v,
+                inheritedParams.material
+            );
+    
+            console.log("NURBS Geometry created by MyNurbsBuilder:", geometry);
+    
+            // Criar o Mesh
+            const material = inheritedParams.material || new THREE.MeshBasicMaterial({ color: 0xffffff });
+            const nurbsMesh = new THREE.Mesh(geometry, material);
+    
+            console.log("NURBS Mesh successfully created:", nurbsMesh);
+    
+            return nurbsMesh;
+    
+        } catch (error) {
+            console.error("Error while building NURBS geometry:", error);
             return null;
         }
-    
-        for (let i = 0; i < numRows; i++) {
-            controlPointRows.push(controlpoints.slice(i * numCols, (i + 1) * numCols));
-        }
-    
-    
-        const geometry = this.nurbsBuilder.build(controlPointRows, degree_u, degree_v, parts_u, parts_v, inheritedParams.material);
-    
-        const nurbsMesh = new THREE.Mesh(geometry, material);
-        nurbsMesh.castShadow = inheritedParams.castShadow;
-        nurbsMesh.receiveShadow = inheritedParams.receiveShadow;
-
-        this.applyTransforms(nurbsMesh, nodeData.transforms);
-    
-        return nurbsMesh;
     }
+    
+    
+    
+    
 
     createPolygon({ radius, stacks, slices, color_c, color_p }) {
         const geometry = new THREE.BufferGeometry();

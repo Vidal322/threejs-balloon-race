@@ -31,89 +31,48 @@ class MyNurbsBuilder  {
 
     }
 
-
     build(controlPoints, degree1, degree2, samples1, samples2, material) {
-
-
-        const knots1 = []
-
-        const knots2 = []
-
-
-        // build knots1 = [ 0, 0, 0, 1, 1, 1 ];
-
-        for (var i = 0; i <= degree1; i++) {
-
-            knots1.push(0)
-
+        console.log("Building NURBS geometry...");
+        console.log("Control Points Received:", controlPoints);
+        console.log(`Degrees: U=${degree1}, V=${degree2}`);
+        console.log(`Samples: U=${samples1}, V=${samples2}`);
+    
+        try {
+            // Construir os nós (knots)
+            const knots1 = [...Array(degree1 + 1).fill(0), ...Array(degree1 + 1).fill(1)];
+            const knots2 = [...Array(degree2 + 1).fill(0), ...Array(degree2 + 1).fill(1)];
+            console.log("Knots1:", knots1);
+            console.log("Knots2:", knots2);
+    
+            // Verificar e construir os pontos de controle
+            const stackedPoints = controlPoints.map((row, rowIndex) => {
+                console.log(`Processing row ${rowIndex}:`, row);
+                return row.map(([x, y, z, w = 1], colIndex) => {
+                    console.log(`Point [${rowIndex}][${colIndex}]:`, { x, y, z, w });
+                    return new THREE.Vector4(x, y, z, w);
+                });
+            });
+    
+            console.log("Stacked Points Processed:", stackedPoints);
+    
+            // Criar a superfície NURBS
+            const nurbsSurface = new NURBSSurface(degree1, degree2, knots1, knots2, stackedPoints);
+            console.log("NURBS Surface Created:", nurbsSurface);
+    
+            // Criar a geometria usando a superfície
+            const geometry = new THREE.ParametricGeometry((u, v, target) => {
+                nurbsSurface.getPoint(u, v, target);
+            }, samples1, samples2);
+            console.log("Generated Geometry:", geometry);
+    
+            return geometry;
+    
+        } catch (error) {
+            console.error("Error in NURBS Builder:", error);
+            return null;
         }
-
-        for (var i = 0; i <= degree1; i++) {
-
-            knots1.push(1)
-
-        }
-
-
-        // build knots2 = [ 0, 0, 0, 0, 1, 1, 1, 1 ];
-
-        for (var i = 0; i <= degree2; i++) {
-
-            knots2.push(0)
-
-        }
-
-        for (var i = 0; i <= degree2; i++) {
-
-            knots2.push(1)
-
-        }
-
-
-        let stackedPoints = []
-
-        for (var i = 0; i < controlPoints.length; i++) {
-
-            let row = controlPoints[i]
-
-            let newRow = []
-
-            for (var j = 0; j < row.length; j++) {
-
-                let item = row[j]
-
-                newRow.push(new THREE.Vector4(item[0],
-
-                item[1], item[2], item[3]));
-
-            }
-
-            stackedPoints[i] = newRow;
-
-        }
-
-
-        const nurbsSurface = new NURBSSurface( degree1, degree2,
-
-                                     knots1, knots2, stackedPoints );
-
-        const geometry = new ParametricGeometry( getSurfacePoint,
-
-                                                 samples1, samples2 );
-
-        return geometry;
-
-
-       
-
-        function getSurfacePoint( u, v, target ) {
-
-            return nurbsSurface.getPoint( u, v, target );
-
-        }
-
     }
-
+    
 }
 
 

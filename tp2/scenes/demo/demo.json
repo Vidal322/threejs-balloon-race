@@ -47,6 +47,9 @@
                 "filepath": "scenes/textures/coin.mp4",
                 "isVideo": true
             },
+            "semaphoreTex": {
+                "filepath": "scenes/textures/semaphore.png"
+            },
             "wallTex": {
                 "filepath": "scenes/textures/wall.jpg"
             },
@@ -146,6 +149,29 @@
                 "texlength_s": 1,
                 "texlength_t": 1
             },
+            "semaphoreApp": {
+                "color": {
+                    "r": 0.8,
+                    "g": 0.8,
+                    "b": 0.8
+                },
+                "emissive": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0
+                },
+                "specular": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0
+                },
+                "shininess": 10,
+                "transparent": false,
+                "opacity": 1.0,
+                "textureref": "semaphoreTex",
+                "texlength_s": 1,
+                "texlength_t": 1
+            },
             "blackApp": {
                 "color": {
                     "r": 0.8,
@@ -167,7 +193,8 @@
                 "opacity": 1.0,
                 "textureref": "blackTex",
                 "texlength_s": 1,
-                "texlength_t": 1
+                "texlength_t": 1,
+                "twosided": true
             },
             "lightApp": {
                 "color": {
@@ -623,7 +650,8 @@
                         "train1",
                         "train2",
                         "lamps",
-                        "coin"
+                        "coins",
+                        "semaphore"
                     ],
                     "pointLight": {
                         "type": "pointlight",
@@ -698,6 +726,45 @@
                 }
             },
 
+            "coins": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": -14,
+                            "y": 0,
+                            "z": 14
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0,
+                            "z": 0
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 1,
+                            "y": 1,
+                            "z": 1
+                        }
+                    }
+                ],
+                "children": {
+                    "nodesList": [
+                        "coin",
+                        "coin2",
+                        "coin3",
+                        "coin1_obstacle",
+                        "coin2_obstacle",
+                        "coin3_obstacle"
+                    ]
+                }
+            },
             "coin": {
                 "type": "node",
                 "transforms": [
@@ -705,7 +772,7 @@
                         "type": "translate",
                         "amount": {
                             "x": 0,
-                            "y": 5,
+                            "y": 4.2,
                             "z": 0
                         }
                     },
@@ -720,9 +787,9 @@
                     {
                         "type": "scale",
                         "amount": {
-                            "x": 2.5,
-                            "y": 1.2,
-                            "z": 2.5
+                            "x": 2.2,
+                            "y": 1,
+                            "z": 2.2
                         }
                     }
                 ],
@@ -735,6 +802,283 @@
                     ]
                 }
             },
+            "coin1": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": 10,
+                            "y": 0,
+                            "z": 0
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0,
+                            "z": 0
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 1,
+                            "y": 1,
+                            "z": 1
+                        }
+                    }
+                ],
+                "children": {
+                    "nodesList": [
+                        "coin"
+                    ]
+                }
+            },
+            "coin2": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": -10,
+                            "y": 0,
+                            "z": 0
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0,
+                            "z": 0
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 1,
+                            "y": 1,
+                            "z": 1
+                        }
+                    }
+                ],
+                "children": {
+                    "nodesList": [
+                        "coin"
+                    ]
+                }
+            },
+            "coin3": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": -46,
+                            "y": 0,
+                            "z": 0
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0,
+                            "z": 0
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 1,
+                            "y": 1,
+                            "z": 1
+                        }
+                    }
+                ],
+                "children": {
+                    "nodesList": [
+                        "coin"
+                    ]
+                }
+            },
+            "coin1_obstacle": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": -20,
+                            "y": 5,
+                            "z": 0
+                        }
+                    }
+                ],
+                "children": {
+                    "nodesList": [
+                        "coin"
+                    ]
+                }
+            },
+            "coin2_obstacle": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": -28,
+                            "y": 8,
+                            "z": 0
+                        }
+                    }
+                ],
+                "children": {
+                    "nodesList": [
+                        "coin"
+                    ]
+                }
+            },
+            "coin3_obstacle": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": -36,
+                            "y": 5,
+                            "z": 0
+                        }
+                    }
+                ],
+                "children": {
+                    "nodesList": [
+                        "coin"
+                    ]
+                }
+            },
+            "semaphore": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            
+                            "x": 0,
+                            "y": 0,
+                            "z": 0
+                        }
+                    }
+                ],
+                "children": {
+                    "nodesList": [
+                        "semaphore_cylinder",
+                        "semaphore_nurbs"
+                    ]
+                }
+            },
+            "semaphore_cylinder": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": 0,
+                            "y": 10,
+                            "z": 0
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0,
+                            "z": 0
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 0.6,
+                            "y": 20,
+                            "z": 0.6
+                        }
+                    }
+                ],
+                "materialref": {
+                    "materialId": "semaphoreApp"
+                },
+                "children": {
+                    "nodesList": [
+                        "cylinder"
+                    ]
+                }
+            },
+            "semaphore_nurbs": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": 0,
+                            "y": 10,
+                            "z": 0
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 0,
+                            "y": 90,
+                            "z": 0
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 2,
+                            "y": 4,
+                            "z": 4
+                        }
+                    }
+                ],
+                "materialref": {
+                    "materialId": "blackApp"
+                },
+                "children": {
+                    "nodesList": [
+                        "nurbs_half_cylinder"
+                    ]
+                }
+            },
+            "nurbs_half_cylinder": {
+                "type": "nurbs",
+                "degree_u": 1,
+                "degree_v": 4,
+                "parts_u": 20,
+                "parts_v": 10,
+                "controlpoints": [
+                        [
+                            [1.0, 0.0, 0.0, 1],
+                            [0.707, 0.707, 0.0, 1],
+                            [0.0, 1.0, 0.0, 1],
+                            [-0.707, 0.707, 0.0, 1],
+                            [-1.0, 0.0, 0.0, 1]
+                        ],
+                        [
+                            [1.0, 0.0, 1.0, 1],
+                            [0.707, 0.707, 1.0, 1],
+                            [0.0, 1.0, 1.0, 1],
+                            [-0.707, 0.707, 1.0, 1],
+                            [-1.0, 0.0, 1.0, 1]
+                        ]
+                    ],
+                "position": [0, 0, 0],
+                "scale": 1
+            },
+
+
 
             "lamps": {
                 "type": "node",
@@ -1557,7 +1901,7 @@
                     {
                         "type": "translate",
                         "amount": {
-                            "x": -40,
+                            "x": -42,
                             "y": 0.0,
                             "z": 14.5
                         }
