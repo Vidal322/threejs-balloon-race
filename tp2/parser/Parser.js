@@ -139,8 +139,8 @@ class Parser {
                 video.play();
                 video.oncanplaythrough = () => {
                     const texture = new THREE.VideoTexture(video);
-                    texture.minFilter = THREE.LinearFilter; 
-                    texture.magFilter = THREE.LinearFilter;
+                    texture.minFilter = THREE.NearestFilter; 
+                    texture.magFilter = THREE.NearestFilter;
                     texture.format = THREE.RGBFormat;
                     texture.generateMipmaps = false; // Disable mipmaps for video textures
                     resolve(texture);
@@ -171,6 +171,8 @@ class Parser {
     
                 if (textureData.isVideo) {
                     texture = await loadVideoTexture(textureData.filepath);
+                    loadedTextures[textureKey] = texture;
+                    continue;
                 } else {
                     texture = await loadTexture(textureData.filepath);
                 }

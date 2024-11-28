@@ -43,6 +43,10 @@
                 "mipmap3": "scenes/textures/subway_surfers_3.jpg",
                 "mipmap4": "scenes/textures/subway_surfers_4.jpg"
             },
+            "coinTex": {
+                "filepath": "scenes/textures/coin.mp4",
+                "isVideo": true
+            },
             "wallTex": {
                 "filepath": "scenes/textures/wall.jpg"
             },
@@ -93,13 +97,6 @@
             },
             "toptrainTex": {
                 "filepath": "scenes/textures/toptrain.jpg"
-            },
-            "skyTex": {
-                "filepath": "scenes/textures/sky_0.jpg",  
-                "isVideo": false,                             
-                "mipmap0": "scenes/textures/sky_0.jpg",      
-                "mipmap1": "scenes/textures/sky_1.jpg",      
-                "mipmap2": "scenes/textures/sky_2.jpg"        
             }
         },
         "materials": {
@@ -123,6 +120,29 @@
                 "transparent": false,
                 "opacity": 1.0,
                 "textureref": "subway_surfers",
+                "texlength_s": 1,
+                "texlength_t": 1
+            },
+            "coinApp": {
+                "color": {
+                    "r": 0.8,
+                    "g": 0.8,
+                    "b": 0.8
+                },
+                "emissive": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0
+                },
+                "specular": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0
+                },
+                "shininess": 10,
+                "transparent": false,
+                "opacity": 1.0,
+                "textureref": "coinTex",
                 "texlength_s": 1,
                 "texlength_t": 1
             },
@@ -707,7 +727,7 @@
                     }
                 ],
                 "materialref": {
-                    "materialId": "metalApp"
+                    "materialId": "coinApp"
                 },
                 "children": {
                     "nodesList": [
