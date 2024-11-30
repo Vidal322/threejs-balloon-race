@@ -21,6 +21,7 @@ class MyGuiInterface {
      */
     init() {
         this.addCameraControls(); // Initial setup of camera controls
+        this.addWireframeToggle(); // Add wireframe toggle controls
     }
 
     /**
@@ -44,6 +45,42 @@ class MyGuiInterface {
 
         this.cameraFolder.open(); // Ensure the folder is expanded
     }
+
+        /**
+     * Add a toggle for the wireframe mode
+     */
+        addWireframeToggle() {
+            this.datgui
+                .add({ wireframe: false }, 'wireframe')
+                .name('Wireframe')
+                .onChange((value) => {
+                    this.toggleWireframe(value);
+                });
+        }
+
+   /**
+     * Toggle the wireframe mode for all materials in the scene
+     * @param {boolean} value - The desired wireframe state
+     */
+   toggleWireframe(value) {
+    this.app.scene.traverse((object) => {
+        if (object.isMesh && object.material) {
+            if (Array.isArray(object.material)) {
+                // If the material is an array (e.g., multi-material), update all materials
+                object.material.forEach((mat) => {
+                    if (mat.isMaterial) {
+                        mat.wireframe = value;
+                    }
+                });
+            } else {
+                // Update a single material
+                object.material.wireframe = value;
+            }
+        }
+    });
+}
+
+
 
     /**
      * Refresh the camera controls dynamically
