@@ -652,87 +652,9 @@
             }
         },
         "graph": {
-        "rootid": "scene",
-        "scene": {
-            "type": "node",
-            "children": {
-                "lodNode": {
-                    "type": "lod",
-                    "lodNodes": [
-                        {
-                            "nodeId": "highDetailSphere",
-                            "mindist": 10
-                        },
-                        {
-                            "nodeId": "mediumDetailBox",
-                            "mindist": 50
-                        },
-                        {
-                            "nodeId": "lowDetailPlane",
-                            "mindist": 100
-                        }
-                    ]
-                }
+            "rootid": "scene",
+            "scene": {
+                "type": "node"
             }
-        },
-        "highDetailSphere": {
-            "type": "node",
-            "translations": [],
-            "materialref": {
-                "materialId": "metalApp"
-            },
-            "children": {
-                "spherePrim": {
-                    "type": "sphere",
-                    "radius": 1,
-                    "widthSegments": 32,
-                    "heightSegments": 32
-                }
-            }
-        },
-        "mediumDetailBox": {
-            "type": "node",
-            "transforms": [],
-            "materialref": {
-                "materialId": "tableApp"
-            },
-            "children": {
-                "boxPrim": {
-                    "type": "box",
-                    "xyz1": {
-                        "x": 1,
-                        "y": 1,
-                        "z": 1
-                    },
-                    "xyz2": {
-                        "x": -1,
-                        "y": -1,
-                        "z": -1
-                    }
-                }
-            }
-        },
-        "lowDetailPlane": {
-            "type": "node",
-            "translations": [],
-            "materialref": {
-                "materialId": "signaldownApp"
-            },
-            "children": {
-                "rectanglePrim": {
-                    "type": "rectangle",
-                    "xy1": {
-                        "x": -10,
-                        "y": -10
-                    },
-                    "xy2": {
-                        "x": 10,
-                        "y": 10
-                    }
-                }
-            }
-
-        }
-    }
-    }
+        
 }

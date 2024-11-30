@@ -589,6 +589,8 @@
             "rootid": "scene",
             "scene": {
                 "type": "node",
+                "castshadows": true,
+                "receiveshadows": true,
                 "children": {
                     "nodesList": [
                         "floor",
@@ -605,23 +607,21 @@
                         "lamps",
                         "coin"
                     ],
-                    "pointLight": {
-                        "type": "pointlight",
+                    "directionalLight": {
+                        "type": "directionallight",
                         "enabled": true,
-                        "color": {
-                            "r": 1,
-                            "g": 1,
-                            "b": 1
-                        },
-                        "intensity": 100.0,
-                        "distance": 1000,
-                        "decay": 1.0,
+                        "color": {"r": 1, "g": 1, "b": 1},  
+                        "intensity": 5,                         
+                        "distance": 500,                           
+                        "decay": 1,                              
+                        "position": {"x": 70, "y": 20, "z": -10},  
                         "castshadow": true,
-                        "position": {
-                            "x": 50.75,
-                            "y": 20.3,
-                            "z": 0.0
-                        }
+                        "shadowleft": -60.0,
+                        "shadowright": 60.0,
+                        "shadowtop": 40.0,
+                        "shadowbottom": -30.0,
+                        "shadowfar": 200.0,                      
+                        "shadowmapsize": 2048         
                     }
                 }
             },
@@ -1273,7 +1273,7 @@
                     "nodesList": [
                         "sphere"
                     ],
-                    "pointLight": {
+                    "pointLight1": {
                         "type": "pointlight",
                         "enabled": true,
                         "color": {
@@ -1284,13 +1284,14 @@
                         "intensity": 100.0,
                         "distance": 5,
                         "decay": 1.0,
-                        "castshadow": true,
+                        "castshadow": false,
                         "position": {
                             "x": 0,
                             "y": 0,
                             "z": 0.0
                         }
                     }
+                    
                 }
             },
             "spotLight_lamp": {
@@ -1304,7 +1305,7 @@
                 "intensity": 25.0,
                 "distance": 70,
                 "decay": 0.4,
-                "castshadow": true,
+                "castshadow": false,
                 "position": {
                     "x": 0,
                     "y": 50,
@@ -2862,6 +2863,7 @@
             },
             "train1": {
                 "type": "node",
+
                 "transforms": [
                     {
                         "type": "translate",
