@@ -237,7 +237,7 @@ class Parser {
         return loadedMaterials;
     } 
 
-    createMaterial(materialData) {  //TODO: specular shininess t_length s_length
+    createMaterial(materialData) {  //TODO:t_length s_length
         // Validate required properties
         if (!materialData.color) {
             console.warn("Material requires a 'color' property.");
@@ -288,8 +288,8 @@ class Parser {
         // Configure the material
         const materialProps = {
             color,
-            //specular,
-            //shininess,
+            specular,
+            shininess,
             flatShading,
             emissive,
             transparent,
@@ -298,17 +298,14 @@ class Parser {
             flatShading,
         };
     
-        let material = new THREE.MeshStandardMaterial(materialProps);
+        let material = new THREE.MeshPhongMaterial(materialProps);
     
         // Apply texture if specified
         if (textureref) {
-            // Assuming `textures` is a preloaded map of texture objects by ID
-            const texture = this.textures?.[textureref];
+            const texture = this.textures[textureref];
             if (texture) {
                 material.map = texture;
-                //material.map.wrapS = THREE.RepeatWrapping;
-                //material.map.wrapT = THREE.RepeatWrapping;
-                //material.map.repeat.set(texlength_s, texlength_t);
+                material.map.repeat.set(texlength_s, texlength_t);
             } else {
                 console.warn(`Texture '${textureref}' not found.`);
             }
