@@ -9,7 +9,8 @@
             "ambient": {
                 "r": 1.0,
                 "g": 1.0,
-                "b": 1.0
+                "b": 1.0,
+                "intensity": 0
             }
         },
         "fog": {
@@ -22,8 +23,8 @@
             "far": 100.0
         },
         "skybox": {
-            "size": { "x": 500, "y": 500, "z": 500 },
-            "center": { "x": 0, "y": 100, "z": 0 },
+            "size": { "x": 200, "y": 200, "z": 200},
+            "center": { "x": 0, "y": 50, "z": 0 },
             "emissive": { "r": 0, "g": 0, "b": 0 },
             "intensity": 1.0,
             "front": "scenes/textures/sky_0.jpg",
@@ -288,8 +289,8 @@
                 "transparent": false,
                 "opacity": 0.5,
                 "textureref": "lightTex",
-                "texlength_s": 1,
-                "texlength_t": 1
+                "texlength_s": 10,
+                "texlength_t": 10
             },
             "blueApp": {
                 "color": {
@@ -357,8 +358,8 @@
                 "transparent": false,
                 "opacity": 1.0,
                 "textureref": "tableTex",
-                "texlength_s": 1,
-                "texlength_t": 1
+                "texlength_s": 0.25,
+                "texlength_t": 0.5
             },
             "floorApp": {
                 "emissive": {
@@ -380,8 +381,8 @@
                 "transparent": false,
                 "opacity": 1.0,
                 "textureref": "floorTex",
-                "texlength_s": 15,
-                "texlength_t": 15,
+                "texlength_s": 1,
+                "texlength_t": 1,
                 "twosided": true
             },
             "walkApp": {
@@ -476,8 +477,8 @@
                 "transparent": false,
                 "opacity": 1.0,
                 "textureref": "barTex",
-                "texlength_s": 15,
-                "texlength_t": 15,
+                "texlength_s": 1,
+                "texlength_t": 1,
                 "twosided": true
             },
             "signaldownApp": {
@@ -500,8 +501,8 @@
                 "transparent": false,
                 "opacity": 1.0,
                 "textureref": "signaldownTex",
-                "texlength_s": 15,
-                "texlength_t": 15,
+                "texlength_s": 1,
+                "texlength_t": 1,
                 "twosided": true
             },
             "signalupApp": {
@@ -524,8 +525,8 @@
                 "transparent": false,
                 "opacity": 1.0,
                 "textureref": "signalupTex",
-                "texlength_s": 15,
-                "texlength_t": 15,
+                "texlength_s": 1,
+                "texlength_t": 1,
                 "twosided": true
             },
             "trainApp": {
@@ -548,8 +549,8 @@
                 "transparent": false,
                 "opacity": 1.0,
                 "textureref": "trainTex",
-                "texlength_s": 15,
-                "texlength_t": 15,
+                "texlength_s": 1,
+                "texlength_t": 1,
                 "twosided": true
             },
             "train2App": {
@@ -572,8 +573,8 @@
                 "transparent": false,
                 "opacity": 1.0,
                 "textureref": "train2Tex",
-                "texlength_s": 15,
-                "texlength_t": 15,
+                "texlength_s": 1,
+                "texlength_t": 1,
                 "twosided": true
             },
             "trainsideApp": {
@@ -596,8 +597,8 @@
                 "transparent": false,
                 "opacity": 1.0,
                 "textureref": "trainsideTex",
-                "texlength_s": 15,
-                "texlength_t": 15,
+                "texlength_s": 1,
+                "texlength_t": 1,
                 "twosided": true
             },
             "metalApp": {
@@ -620,8 +621,8 @@
                 "transparent": false,
                 "opacity": 1.0,
                 "textureref": "metalTex",
-                "texlength_s": 15,
-                "texlength_t": 15,
+                "texlength_s": 1,
+                "texlength_t": 1,
                 "twosided": true
             },
             "containerApp": {
@@ -644,8 +645,8 @@
                 "transparent": false,
                 "opacity": 1.0,
                 "textureref": "containerTex",
-                "texlength_s": 15,
-                "texlength_t": 15,
+                "texlength_s": 1,
+                "texlength_t": 1,
                 "twosided": true
             }
         },
@@ -725,7 +726,7 @@
                         "train2",
                         "lamps",
                         "coins",
-                        "semaphore"
+                        "semaphore-"
                     ],
                     "directionalLight": {
                         "type": "directionallight",

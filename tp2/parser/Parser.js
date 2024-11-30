@@ -305,6 +305,8 @@ class Parser {
             const texture = this.textures[textureref];
             if (texture) {
                 material.map = texture;
+                material.map.wrapS = THREE.RepeatWrapping;
+                material.map.wrapT = THREE.RepeatWrapping;
                 material.map.repeat.set(texlength_s, texlength_t);
             } else {
                 console.warn(`Texture '${textureref}' not found.`);
@@ -1014,8 +1016,8 @@ class Parser {
             spotLight.shadow.mapSize.height = shadowMapSize;
         }
         
-        const helper = new THREE.SpotLightHelper(spotLight);
-        // this.app.scene.add(helper);
+        //const helper = new THREE.SpotLightHelper(spotLight);
+        //this.app.scene.add(helper);
 
         const spotLightGroup = new THREE.Group();
 
@@ -1024,7 +1026,7 @@ class Parser {
 
         spotLight.visible = enabled;
     
-        return ;//spotLightGroup;
+        return spotLightGroup;
     }
     
     createDirectionalLight(nodeData) {
