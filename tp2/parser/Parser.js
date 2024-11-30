@@ -8,9 +8,6 @@ class Parser {
         this.textures = [];
         this.loadedNodes = [];
         this.nurbsBuilder = new MyNurbsBuilder(this.app);
-
-        console.log("Parser initialized:", this);
-        console.log("NURBS Builder instance:", this.nurbsBuilder);
     }
 
     async parseScene(sceneData) {
@@ -394,8 +391,6 @@ class Parser {
         }
     
         let node;
-        if (nodeKey == "scene")
-            console.log(nodeKey);
         switch (nodeData.type) {
             case "node":
 
@@ -728,8 +723,8 @@ class Parser {
     }
        
     createNURBS(nodeData, inheritedParams) {
-        console.log("Entered createNURBS with nodeData:", nodeData);
-        console.log("Inherited Parameters:", inheritedParams);
+        // console.log("Entered createNURBS with nodeData:", nodeData);
+        // console.log("Inherited Parameters:", inheritedParams);
     
         const degree_u = nodeData.degree_u;
         const degree_v = nodeData.degree_v;
@@ -737,10 +732,10 @@ class Parser {
         const parts_v = nodeData.parts_v;
         const controlPoints = nodeData.controlpoints;
     
-        console.log("Extracted Parameters:");
-        console.log(`Degrees: U=${degree_u}, V=${degree_v}`);
-        console.log(`Parts: U=${parts_u}, V=${parts_v}`);
-        console.log("Control Points:", controlPoints);
+        // console.log("Extracted Parameters:");
+        // console.log(`Degrees: U=${degree_u}, V=${degree_v}`);
+        // console.log(`Parts: U=${parts_u}, V=${parts_v}`);
+        // console.log("Control Points:", controlPoints);
     
         // Validação inicial
         if (!degree_u || !degree_v || !parts_u || !parts_v || !controlPoints || controlPoints.length === 0) {
@@ -749,7 +744,7 @@ class Parser {
             return null;
         }
     
-        console.log("Validation passed. Preparing to call MyNurbsBuilder.build...");
+        //console.log("Validation passed. Preparing to call MyNurbsBuilder.build...");
     
         // Chamada para o builder
         try {
@@ -762,13 +757,15 @@ class Parser {
                 inheritedParams.material
             );
     
-            console.log("NURBS Geometry created by MyNurbsBuilder:", geometry);
     
             // Criar o Mesh
             const material = inheritedParams.material || new THREE.MeshBasicMaterial({ color: 0xffffff });
             const nurbsMesh = new THREE.Mesh(geometry, material);
+            nurbsMesh.castShadow = inheritedParams.castShadow;
+            nurbsMesh.receiveShadow = inheritedParams.receiveShadow;
+            
     
-            console.log("NURBS Mesh successfully created:", nurbsMesh);
+            //console.log("NURBS Mesh successfully created:", nurbsMesh);
     
             return nurbsMesh;
     
