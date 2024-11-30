@@ -50,11 +50,11 @@ class Parser {
             receiveShadow: false,
         } 
         if (rootNodeKey) {
-            this.processNode(sceneData.graph[rootNodeKey], sceneData.graph, inheritedParams, rootNodeKey);
+            this.processNode(sceneData.graph[rootNodeKey], sceneData.graph, true, inheritedParams, rootNodeKey);
         } else {
             console.warn("No root node found in the scene graph.");
         }
- 
+
         return;
     }
 
@@ -129,9 +129,9 @@ class Parser {
                     }
                 );
             });
-        };
-
-
+        };  
+    
+        // Function to create a video texture
         const loadVideoTexture = (filepath) => {
             return new Promise((resolve, reject) => {
                 const video = document.createElement('video');
@@ -208,8 +208,7 @@ class Parser {
                     texture.mipmaps = mipmaps;
                     texture.generateMipmaps = false; // Handle manually
                     texture.minFilter = THREE.LinearMipMapLinearFilter;
-                    console.log("Mipmaps loaded for texture:", textureKey);
-                    console.log("Mipmaps:", texture.mipmaps);
+
                 } else { // no mipmap
                     texture.generateMipmaps = true;
                     texture.minFilter = THREE.LinearMipMapLinearFilter; 
@@ -395,7 +394,8 @@ class Parser {
         }
     
         let node;
-    
+        if (nodeKey == "scene")
+            console.log(nodeKey);
         switch (nodeData.type) {
             case "node":
 
@@ -406,23 +406,22 @@ class Parser {
                 const nodeMaterial = nodeData.materialref
                     ? this.materials[nodeData.materialref.materialId]
                     : inheritedParams.material;
-                const receiveShadow = nodeData.receiveShadow !== undefined
-                    ? nodeData.receiveShadow
+                const receiveShadow = nodeData.receiveshadows !== undefined
+                    ? nodeData.receiveshadows
                     : inheritedParams.receiveShadow;
-                const castShadow = nodeData.castShadow !== undefined
-                    ? nodeData.castShadow
+                const castShadow = nodeData.castshadows !== undefined
+                    ? nodeData.castshadows
                     : inheritedParams.castShadow;
-    
+
                 const params = {
                     material: nodeMaterial,
                     receiveShadow: receiveShadow,
                     castShadow: castShadow,
                 };
-    
                 for (const childKey in nodeData.children) {
                     
                     if (childKey == "nodesList" || childKey == "lodsList") { 
-                        for (const referencedNodeKey of nodeData.children.nodesList) { // iterate over nodesList
+                        for (const referencedNodeKey of nodeData.children[childKey]) { // iterate over nodesList
                             if (!graphData[referencedNodeKey]) { // node não existe
                                 console.warn(`Child node '${referencedNodeKey}' not found in graphData.`);
                                 continue;
@@ -542,7 +541,6 @@ class Parser {
         rectangle.receiveShadow = inheritedParams.receiveShadow;
         rectangle.castShadow = inheritedParams.castShadow;
         this.applyTransforms(rectangle, nodeData.transforms);
-
         return rectangle;
     }
 
@@ -778,6 +776,21 @@ class Parser {
             console.error("Error while building NURBS geometry:", error);
             return null;
         }
+    
+        for (let i = 0; i < numRows; i++) {
+            controlPointRows.push(controlpoints.slice(i * numCols, (i + 1) * numCols));
+        }
+    
+    
+        const geometry = this.nurbsBuilder.build(controlPointRows, degree_u, degree_v, parts_u, parts_v, inheritedParams.material);
+    
+        const nurbsMesh = new THREE.Mesh(geometry, inheritedParams.material);
+        nurbsMesh.castShadow = inheritedParams.castShadow;
+        nurbsMesh.receiveShadow = inheritedParams.receiveShadow;
+
+        this.applyTransforms(nurbsMesh, nodeData.transforms);
+    
+        return nurbsMesh;
     }
     
     
@@ -891,7 +904,7 @@ class Parser {
                 childNode.castShadow = inheritedParams.castShadow;
             }
             else {
-                childNode = this.processNode(graphData[nodeId], this.graphData, false, inheritedParams, nodeId);
+                childNode = this.processNode(graphData[nodeId], graphData, false, inheritedParams, nodeId);
             }
             
             if (childNode) {
@@ -1017,7 +1030,7 @@ class Parser {
 
         spotLight.visible = enabled;
     
-        return spotLightGroup;
+        return ;//spotLightGroup;
     }
     
     createDirectionalLight(nodeData) {
@@ -1064,6 +1077,10 @@ class Parser {
     
         directionalLight.visible = enabled;
     
+        // const helper = new THREE.DirectionalLightHelper(directionalLight);
+        // this.app.scene.add(helper);
+        
+
         return directionalLight;
     }
     
