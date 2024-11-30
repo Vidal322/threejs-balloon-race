@@ -197,8 +197,9 @@
                 "opacity": 1.0,
                 "textureref": "bumpTex",
                 "texlength_s": 1,
-                "texlength_t": 1
-            },
+                "texlength_t": 1,
+                "bumpref": "bumpTex"
+              },
             "yellowLightApp": {
                 "color": {
                     "r": 1,
@@ -220,7 +221,9 @@
                 "opacity": 1.0,
                 "textureref": "bumpTex",
                 "texlength_s": 1,
-                "texlength_t": 1
+                "texlength_t": 1,
+                "bumpref": "bumpTex"
+
             },
             "greenLightApp": {
                 "color": {
@@ -243,7 +246,9 @@
                 "opacity": 1.0,
                 "textureref": "bumpTex",
                 "texlength_s": 1,
-                "texlength_t": 1
+                "texlength_t": 1,
+                "bumpref": "bumpTex"
+
             },
             "blackApp": {
                 "color": {
@@ -713,20 +718,20 @@
                 "receiveshadows": true,
                 "children": {
                     "nodesList": [
-                        "floor",
-                        "walls",
-                        "lines",
-                        "walk",
-                        "obstacle1",
-                        "obstacle2",
-                        "obstacle3",
-                        "subway_surfers",
-                        "train",
-                        "train1",
-                        "train2",
-                        "lamps",
-                        "coins",
-                        "semaphore-"
+                        "floor-",
+                        "walls-",
+                        "lines-",
+                        "walk-",
+                        "obstacle1-",
+                        "obstacle2-",
+                        "obstacle3-",
+                        "subway_surfers-",
+                        "train-",
+                        "train1-",
+                        "train2-",
+                        "lamps-",
+                        "coins-",
+                        "semaphore"
                     ],
                     "directionalLight": {
                         "type": "directionallight",

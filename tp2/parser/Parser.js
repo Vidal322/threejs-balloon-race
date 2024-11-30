@@ -315,7 +315,8 @@ class Parser {
     
         // Apply bump map if specified
         if (bumpref) {
-            const bumpTexture = this.textures?.[bumpref];
+            console.log("bumpTexture")
+            const bumpTexture = this.textures[bumpref];
             if (bumpTexture) {
                 material.bumpMap = bumpTexture;
                 material.bumpScale = bumpscale;
@@ -326,7 +327,7 @@ class Parser {
     
         // Apply specular map if specified
         if (specularref) {
-            const specularTexture = this.textures?.[specularref];
+            const specularTexture = this.textures[specularref];
             if (specularTexture) {
                 material.specularMap = specularTexture;
             } else {
