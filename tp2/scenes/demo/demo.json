@@ -711,12 +711,12 @@
             },
             "perspetiva": {
                 "type": "perspective",
-                "angle": 60,
+                "angle": 80,
                 "near": 0.1,
                 "far": 300,
                 "location": {
-                    "x": 150,
-                    "y": 100,
+                    "x": 100,
+                    "y": 90,
                     "z": 0
                 },
                 "target": {
