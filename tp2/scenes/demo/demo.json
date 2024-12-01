@@ -657,19 +657,19 @@
         },
         "cameras": {
             "initial": "camObstacle",
-            "cam1": {
+            "camClock": {
                 "type": "perspective",
                 "angle": 60,
                 "near": 0.1,
                 "far": 1000,
                 "location": {
-                    "x": 15,
-                    "y": 15,
-                    "z": 15
+                    "x": -50,
+                    "y": 50,
+                    "z": 0
                 },
                 "target": {
-                    "x": 0,
-                    "y": 0,
+                    "x": -70,
+                    "y": 50,
                     "z": 0
                 }
             },
@@ -731,7 +731,8 @@
                         "train2",
                         "lamps",
                         "coins",
-                        "semaphore"
+                        "semaphore",
+                        "clock"
                     ],
                     "directionalLight": {
                         "type": "directionallight",
@@ -11233,6 +11234,189 @@
                     "nodesList": [
                         "brick_wall"
                     ]
+                }
+            },
+            "clock": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": -68,
+                            "y": 70,
+                            "z": 0
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 0,
+                            "y": 90,
+                            "z": 0
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 1,
+                            "y": 1,
+                            "z": 1
+                        }
+                    }
+                ],
+                "materialref": {
+                    "materialId": "metalApp"
+                },
+                "children": {
+                    "nodesList": [
+                        "clock_hands"
+                    ],
+                    "lodsList": [
+                        "clock_face"
+                    ]
+                }
+            },
+            "clock_hands": {
+                "type": "node",
+                "children": {
+                    "nodesList": [
+                        "clock_hand_hrs",
+                        "clock_hand_mins"
+                    ]
+                }
+            },
+            "clock_hand_hrs": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": 0,
+                            "y": 3,
+                            "z": 0
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0,
+                            "z": 0
+                        }
+                    }
+                ],
+                "children": {
+                    "nodesList": [],
+                    "boxPrim": {
+                        "type": "box",
+                        "xyz1": {
+                            "x": -0.3,
+                            "y": -0.1,
+                            "z": 0
+                        },
+                        "xyz2": {
+                            "x": 0.3,
+                            "y": 6,
+                            "z": 0.2
+                        }
+                    }
+                }
+            },
+            "clock_hand_mins": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": -2,
+                            "y": 3.3,
+                            "z": 0
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0,
+                            "z": 30
+                        }
+                    }
+                ],
+                "children": {
+                    "nodesList": [],
+                    "boxPrim": {
+                        "type": "box",
+                        "xyz1": {
+                            "x": -0.2,
+                            "y": -0.2,
+                            "z": 0
+                        },
+                        "xyz2": {
+                            "x": 0.2,
+                            "y": 8,
+                            "z": 0.2
+                        }
+                    }
+                }
+            },
+            "clock_face": {
+                "type": "lod",
+                "lodNodes": [
+                    {
+                        "nodeId": "clock_close",
+                        "mindist": 40
+                    },
+                    {
+                        "nodeId": "clock_medium",
+                        "mindist": 60
+                    },
+                    {
+                        "nodeId": "clock_far",
+                        "mindist": 80
+                    }
+                ]
+            },
+            "clock_close": {
+                "type": "node",
+                "children": {
+                    "nodesList": [],
+                    "40polygon": {
+                        "type": "polygon",
+                        "slices": 40,
+                        "stacks": 20,
+                        "radius": 10,
+                        "color_c": {"r":0, "g":1, "b":1},
+                        "color_p": {"r":1, "g":1, "b":1}
+
+                    }
+                }
+            },
+            "clock_medium": {
+                "type": "node",
+                "children": {
+                    "nodesList": [],
+                    "20polygon": {
+                        "type": "polygon",
+                        "slices": 20,
+                        "stacks": 10,
+                        "radius": 10,
+                        "color_c": {"r":1, "g":1, "b":1},
+                        "color_p": {"r":0, "g":1, "b":1}
+                    }
+                }
+            },
+            "clock_far": {
+                "type": "node",
+                "children": {
+                    "nodesList": [],
+                    "10polygon": {
+                        "type": "polygon",
+                        "slices": 10,
+                        "stacks": 5,
+                        "radius": 10,
+                        "color_c": {"r":1, "g":1, "b":0},
+                        "color_p": {"r":0, "g":1, "b":1}
+                    }
                 }
             }
         }
