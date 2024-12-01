@@ -10,7 +10,7 @@
                 "r": 1.0,
                 "g": 1.0,
                 "b": 1.0,
-                "intensity": 0
+                "intensity": 2
             }
         },
         "fog": {
@@ -23,8 +23,8 @@
             "far": 100.0
         },
         "skybox": {
-            "size": { "x": 200, "y": 200, "z": 200},
-            "center": { "x": 0, "y": 50, "z": 0 },
+            "size": { "x": 400, "y": 400, "z": 400},
+            "center": { "x": 0, "y": 100, "z": 0 },
             "emissive": { "r": 0, "g": 0, "b": 0 },
             "intensity": 1.0,
             "front": "scenes/textures/sky_0.jpg",
@@ -646,7 +646,7 @@
                     "g": 0,
                     "b": 0
                 },
-                "shininess": 0.0,
+                "shininess": 15.0,
                 "transparent": false,
                 "opacity": 1.0,
                 "textureref": "containerTex",
@@ -737,15 +737,16 @@
                         "type": "directionallight",
                         "enabled": true,
                         "color": {"r": 1, "g": 1, "b": 1},  
-                        "intensity": 5,                         
+                        "intensity": 2,                         
                         "distance": 500,                           
                         "decay": 1,                              
-                        "position": {"x": 70, "y": 20, "z": -10},  
+                        "position": {"x": 70, "y": 20, "z": 10},  
                         "castshadow": true,
                         "shadowleft": -60.0,
                         "shadowright": 60.0,
                         "shadowtop": 40.0,
                         "shadowbottom": -30.0,
+                        "shadowBias": -0.001,
                         "shadowfar": 200.0,                      
                         "shadowmapsize": 2048         
                     }
