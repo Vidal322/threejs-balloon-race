@@ -661,42 +661,42 @@
                 "type": "perspective",
                 "angle": 60,
                 "near": 0.1,
-                "far": 1000,
+                "far": 200,
                 "location": {
-                    "x": -50,
-                    "y": 50,
+                    "x": -40,
+                    "y": 70,
                     "z": 0
                 },
                 "target": {
                     "x": -70,
-                    "y": 50,
+                    "y": 70,
                     "z": 0
                 }
             },
-            "cam2": {
+            "topProfile": {
                 "type": "orthogonal",
                 "near": 0.1,
-                "far": 1000,
+                "far": 200,
                 "location": {
                     "x": 0,
-                    "y": 15,
-                    "z": 15
+                    "y": 100,
+                    "z": 0
                 },
                 "target": {
                     "x": 0,
-                    "y": 15,
+                    "y": 0,
                     "z": 0
                 },
-                "left": -5,
-                "right": 5,
-                "bottom": -5,
-                "top": 5
+                "left": -50,
+                "right": 50,
+                "bottom": -50,
+                "top": 50
             },
             "camObstacle": {
                 "type": "perspective",
                 "angle": 60,
                 "near": 0.1,
-                "far": 1000,
+                "far": 400,
                 "location": {
                     "x": 70,
                     "y": 10,
@@ -704,8 +704,25 @@
                 },
                 "target": {
                     "x": 0,
-                    "y": 40,
+                    "y": 5,
                     "z": 0
+                }
+
+            },
+            "semaphore": {
+                "type": "perspective",
+                "angle": 60,
+                "near": 0.1,
+                "far": 50,
+                "location": {
+                    "x": 10,
+                    "y": 20,
+                    "z": 7
+                },
+                "target": {
+                    "x": -10,
+                    "y": 20,
+                    "z": 7
                 }
 
             }
@@ -738,7 +755,7 @@
                         "type": "directionallight",
                         "enabled": true,
                         "color": {"r": 1, "g": 1, "b": 1},  
-                        "intensity": 5,                         
+                        "intensity": 3,                         
                         "distance": 500,                           
                         "decay": 1,                              
                         "position": {"x": 70, "y": 20, "z": -10},  

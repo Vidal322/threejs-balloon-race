@@ -359,14 +359,6 @@ class Parser {
                 );
                 camera.position.set(cameraData.location.x, cameraData.location.y, cameraData.location.z);
 
-                const target  = new THREE.Vector3(cameraData.target.x, cameraData.target.y, cameraData.target.z);
-                camera.lookAt(target);
-
-                console.log(cameraData.target.x, cameraData.target.y, cameraData.target.z);
-                camera.userData.target = new THREE.Vector3(cameraData.target.x, cameraData.target.y, cameraData.target.z);
-                
-                camera.updateProjectionMatrix();
-                camera.updateMatrixWorld();
 
             } else if (cameraData.type === "orthogonal") {
                 camera = new THREE.OrthographicCamera(
@@ -374,12 +366,19 @@ class Parser {
                     cameraData.near, cameraData.far
                 );
                 camera.position.set(cameraData.location.x, cameraData.location.y, cameraData.location.z);
-                camera.lookAt(new THREE.Vector3(cameraData.target.x, cameraData.target.y, cameraData.target.z));
 
             }
             else {
                 continue;
             }
+            const target  = new THREE.Vector3(cameraData.target.x, cameraData.target.y, cameraData.target.z);
+            camera.lookAt(target);
+
+            camera.userData.target = target;
+            
+            camera.updateProjectionMatrix();
+            camera.updateMatrixWorld();
+
 
             loadedCameras[cameraKey] = camera;
         }
