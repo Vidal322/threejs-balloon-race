@@ -315,7 +315,6 @@ class Parser {
     
         // Apply bump map if specified
         if (bumpref) {
-            console.log("bumpTexture")
             const bumpTexture = this.textures[bumpref];
             if (bumpTexture) {
                 material.bumpMap = bumpTexture;
@@ -360,8 +359,6 @@ class Parser {
                 );
                 camera.position.set(cameraData.location.x, cameraData.location.y, cameraData.location.z);
 
-                const target  = new THREE.Vector3(cameraData.target.x, cameraData.target.y, cameraData.target.z);
-                camera.lookAt(target);
 
             } else if (cameraData.type === "orthogonal") {
                 camera = new THREE.OrthographicCamera(
@@ -369,11 +366,19 @@ class Parser {
                     cameraData.near, cameraData.far
                 );
                 camera.position.set(cameraData.location.x, cameraData.location.y, cameraData.location.z);
-                camera.lookAt(new THREE.Vector3(cameraData.target.x, cameraData.target.y, cameraData.target.z));
+
             }
             else {
                 continue;
             }
+            const target  = new THREE.Vector3(cameraData.target.x, cameraData.target.y, cameraData.target.z);
+            camera.lookAt(target);
+
+            camera.userData.target = target;
+            
+            camera.updateProjectionMatrix();
+            camera.updateMatrixWorld();
+
 
             loadedCameras[cameraKey] = camera;
         }
@@ -389,7 +394,6 @@ class Parser {
             console.error("Invalid nodeData: Missing or undefined 'type'.", { nodeData, nodeKey });
             return null; 
         }
-    
         let node;
         switch (nodeData.type) {
             case "node":
@@ -416,7 +420,7 @@ class Parser {
                 for (const childKey in nodeData.children) {
                     
                     if (childKey == "nodesList" || childKey == "lodsList") { 
-                        for (const referencedNodeKey of nodeData.children[childKey]) { // iterate over nodesList
+                        for (let referencedNodeKey of nodeData.children[childKey]) { // iterate over nodesList
                             if (!graphData[referencedNodeKey]) { // node não existe
                                 console.warn(`Child node '${referencedNodeKey}' not found in graphData.`);
                                 continue;
@@ -723,28 +727,20 @@ class Parser {
     }
        
     createNURBS(nodeData, inheritedParams) {
-        // console.log("Entered createNURBS with nodeData:", nodeData);
-        // console.log("Inherited Parameters:", inheritedParams);
-    
+
         const degree_u = nodeData.degree_u;
         const degree_v = nodeData.degree_v;
         const parts_u = nodeData.parts_u;
         const parts_v = nodeData.parts_v;
         const controlPoints = nodeData.controlpoints;
     
-        // console.log("Extracted Parameters:");
-        // console.log(`Degrees: U=${degree_u}, V=${degree_v}`);
-        // console.log(`Parts: U=${parts_u}, V=${parts_v}`);
-        // console.log("Control Points:", controlPoints);
-    
+
         // Validação inicial
         if (!degree_u || !degree_v || !parts_u || !parts_v || !controlPoints || controlPoints.length === 0) {
             console.warn("NURBS primitive is missing required parameters or control points.");
-            console.log("Received Node Data:", nodeData);
             return null;
         }
     
-        //console.log("Validation passed. Preparing to call MyNurbsBuilder.build...");
     
         // Chamada para o builder
         try {
@@ -765,7 +761,6 @@ class Parser {
             nurbsMesh.receiveShadow = inheritedParams.receiveShadow;
             
     
-            //console.log("NURBS Mesh successfully created:", nurbsMesh);
     
             return nurbsMesh;
     
@@ -794,13 +789,22 @@ class Parser {
     
     
 
-    createPolygon({ radius, stacks, slices, color_c, color_p }) {
+    createPolygon(nodeData) {
         const geometry = new THREE.BufferGeometry();
         const positions = [];
         const colors = [];
         const indices = [];
-    
-        //TODO: we're assuming colors are from 0 to 1, but can they be 255?
+        
+        if (!nodeData.radius || !nodeData.stacks || !nodeData.slices || !nodeData.color_c || !nodeData.color_p) {
+            console.warn("Polygon node is missing required properties.");
+            return null;
+        }
+        const radius = nodeData.radius;
+        const stacks = nodeData.stacks;
+        const slices = nodeData.slices;
+        const color_c = nodeData.color_c;
+        const color_p = nodeData.color_p;
+
 
         const centerColor = new THREE.Color(
             color_c.r,
@@ -874,14 +878,12 @@ class Parser {
             console.error("Invalid nodeData provided for LOD creation.", nodeData);
             return null;
         }
-    
         // Create the LOD object
         const lod = new THREE.LOD();
     
         // Loop through each LOD node
         nodeData.lodNodes.forEach((lodNode) => {
             const { nodeId, mindist } = lodNode;
-    
             if (!nodeId || typeof mindist !== "number") {
                 console.warn("LOD node is missing required properties:", lodNode);
                 return;

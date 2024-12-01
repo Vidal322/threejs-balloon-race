@@ -20,7 +20,7 @@
             this.activeCamera = null
             this.activeCameraName = null
             this.lastCameraName = null
-            this.cameras = []
+            this.cameras = {}
             this.frustumSize = 20
 
             // other attributes
@@ -123,30 +123,39 @@
          * it updates the active camera and the controls
          */
         updateCameraIfRequired() {
-
             // camera changed?
             if (this.lastCameraName !== this.activeCameraName) {
                 this.lastCameraName = this.activeCameraName;
-                this.activeCamera = this.cameras[this.activeCameraName]
-                document.getElementById("camera").innerHTML = this.activeCameraName
-            
-                // call on resize to update the camera aspect ratio
-                // among other things
-                this.onResize()
-
-                // are the controls yet?
+                this.activeCamera = this.cameras[this.activeCameraName];
+                document.getElementById("camera").innerHTML = this.activeCameraName;
+        
+                // call on resize to update the camera aspect ratio, among other things
+                this.onResize();
+        
+                // are the controls set yet?
                 if (this.controls === null) {
                     // Orbit controls allow the camera to orbit around a target.
-                    this.controls = new OrbitControls( this.activeCamera, this.renderer.domElement );
+                    this.controls = new OrbitControls(this.activeCamera, this.renderer.domElement);
                     this.controls.enableZoom = true;
+        
+                    // Check if userData.target is set
+                    if (this.activeCamera.userData && this.activeCamera.userData.target) {
+                        // Set the target of the orbit controls to the userData.target
+                        this.controls.target.copy(this.activeCamera.userData.target);
+                    }
+        
                     this.controls.update();
-                }
-                else {
-                    this.controls.object = this.activeCamera
+                } else {
+                    this.controls.object = this.activeCamera;
+        
+                    // If userData.target is set, update the controls target
+                    if (this.activeCamera.userData && this.activeCamera.userData.target) {
+                        this.controls.target.copy(this.activeCamera.userData.target);
+                    }
                 }
             }
         }
-
+        
         /**
          * the window resize handler
          */
