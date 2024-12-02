@@ -29,7 +29,6 @@ Our scene was inspired by the Subway Surfers game.
 These screenshots showcase the vibrant and dynamic world of Subway Surfers, known for its fast-paced gameplay and immersive environments:
 
 ![Screenshot](screenshots/screenshot_7.jpg)
-![Screenshot](screenshots/screenshot_8.jpg)
 
 -----------------------------------------------------------
 
