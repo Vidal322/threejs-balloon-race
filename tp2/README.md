@@ -26,7 +26,7 @@ Our scene was inspired by the Subway Surfers game.
 
 -----------------------------------------------------------
 
-These screenshots showcase the dynamic world of Subway Surfers, known for its fast-paced gameplay and immersive environments:
+The screenshots below showcase the dynamic world of Subway Surfers, known for its fast-paced gameplay and immersive environments:
 
 ![Screenshot](screenshots/screenshot_7.jpg)
 
