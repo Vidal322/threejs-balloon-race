@@ -24,6 +24,10 @@ Our scene was inspired by the Subway Surfers game.
 ![Screenshot](screenshots/screenshot_5.jpg)
 ![Screenshot](screenshots/screenshot_6.jpg)
 
+-----------------------------------------------------------
+
+These screenshots showcase the vibrant and dynamic world of Subway Surfers, known for its fast-paced gameplay and immersive environments:
+
 ## sgi-tp2-base
 
 The starting point of the second assignment of SGI.
