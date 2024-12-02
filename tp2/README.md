@@ -21,7 +21,6 @@ Our scene was inspired by the Subway Surfers game.
 ![Screenshot](screenshots/screenshot_1.jpg)
 ![Screenshot](screenshots/screenshot_2.jpg)
 ![Screenshot](screenshots/screenshot_3.jpg)
-![Screenshot](screenshots/screenshot_4.jpg)
 ![Screenshot](screenshots/screenshot_5.jpg)
 ![Screenshot](screenshots/screenshot_6.jpg)
 
