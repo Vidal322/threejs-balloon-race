@@ -1,4 +1,3 @@
-    import * as THREE from 'three';
     import { MyAxis } from './MyAxis.js';
     import { MyFileReader } from './parser/MyFileReader.js';
     import { Parser } from './parser/Parser.js';

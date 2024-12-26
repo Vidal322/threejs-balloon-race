@@ -137,7 +137,27 @@
         "graph": {
             "rootid": "scene",
             "scene": {
-                "type": "node"
+                "type": "node",
+                "materialref": {
+                    "materialId": "blueApp"
+                },
+                "children": {
+                    "track": {
+                        "type": "track",
+                        "controlPoints": [
+                            { "x": 0, "y": 0, "z": 0 },
+                            { "x": 5, "y": 0, "z":  10},
+                            { "x": 10, "y": 0, "z": 0 }
+                        ],
+                        "segments": 200,
+                        "width": 0.5,
+                        "closed": false,
+
+                        "showMesh": true,
+                        "showWireframe": true,
+                        "showLine": true
+                    }
+                }
             }
         }
     }
