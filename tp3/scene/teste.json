@@ -1,0 +1,144 @@
+{
+    "yasf": {
+        "globals": {
+            "background": {
+                "r": 0.0,
+                "g": 0.0,
+                "b": 0.0
+            },
+            "ambient": {
+                "r": 1.0,
+                "g": 1.0,
+                "b": 1.0
+            }
+        },
+        "fog": {
+            "color": {
+                "r": 1.0,
+                "g": 1.0,
+                "b": 1.0
+            },
+            "near": 1.0,
+            "far": 100.0
+        },
+        "skybox": {
+            "size": { "x": 1000, "y": 1000, "z": 1000 },
+            "center": { "x": 0, "y": 0, "z": 0 },
+            "emissive": { "r": 0, "g": 0, "b": 0 },
+            "intensity": 1.0,
+            "front": "scene/textures/sky_0.jpg",
+            "back": "scene/textures/sky_0.jpg",
+            "up": "scene/textures/sky_0.jpg",
+            "down": "scene/textures/sky_0.jpg",
+            "left":"scene/textures/sky_0.jpg",
+            "right":"scene/textures/sky_0.jpg"
+        },
+        "textures": {
+            "blueTex": {
+                "filepath": "scene/textures/blue.jpg"
+            },
+            "blackTex": {
+                "filepath": "scene/textures/black.jpg"
+            },
+            "lightTex": {
+                "filepath": "scene/textures/light.jpg"
+            }    
+        },
+        "materials": {
+            "blackApp": {
+                "color": {
+                    "r": 0.8,
+                    "g": 0.8,
+                    "b": 0.8
+                },
+                "emissive": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0
+                },
+                "specular": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0
+                },
+                "shininess": 15,
+                "transparent": false,
+                "opacity": 1.0,
+                "textureref": "blackTex",
+                "texlength_s": 1,
+                "texlength_t": 1
+            },
+            "lightApp": {
+                "color": {
+                    "r": 0.8,
+                    "g": 0.8,
+                    "b": 0.8
+                },
+                "emissive": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0
+                },
+                "specular": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0
+                },
+                "shininess": 30,
+                "transparent": false,
+                "opacity": 0.5,
+                "textureref": "lightTex",
+                "texlength_s": 1,
+                "texlength_t": 1
+            },
+            "blueApp": {
+                "color": {
+                    "r": 0.8,
+                    "g": 0.8,
+                    "b": 0.8
+                },
+                "emissive": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0
+                },
+                "specular": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0
+                },
+                "shininess": 15,
+                "transparent": false,
+                "opacity": 1.0,
+                "textureref": "blueTex",
+                "texlength_s": 1,
+                "texlength_t": 1
+            }
+        },
+        "cameras": {
+            "initial": "cam1",
+            "cam1": {
+                "type": "perspective",
+                "angle": 60,
+                "near": 0.1,
+                "far": 1000,
+                "location": {
+                    "x": 15,
+                    "y": 15,
+                    "z": 15
+                },
+                "target": {
+                    "x": 0,
+                    "y": 0,
+                    "z": 0
+                }
+            }
+        },
+        "graph": {
+            "rootid": "scene",
+            "scene": {
+                "type": "node"
+            }
+        }
+    }
+}

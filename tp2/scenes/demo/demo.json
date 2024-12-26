@@ -656,7 +656,7 @@
             }
         },
         "cameras": {
-            "initial": "camObstacle",
+            "initial": "perspetiva",
             "camClock": {
                 "type": "perspective",
                 "angle": 60,
@@ -724,7 +724,22 @@
                     "y": 20,
                     "z": 7
                 }
-
+            },
+            "perspetiva": {
+                "type": "perspective",
+                "angle": 60,
+                "near": 0.1,
+                "far": 300,
+                "location": {
+                    "x": 150,
+                    "y": 80,
+                    "z": -20
+                },
+                "target": {
+                    "x": 0,
+                    "y": 0,
+                    "z": 0
+                }
             }
         },
         "graph": {
