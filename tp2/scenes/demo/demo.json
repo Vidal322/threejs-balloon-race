@@ -10,7 +10,7 @@
                 "r": 1.0,
                 "g": 1.0,
                 "b": 1.0,
-                "intensity": 0
+                "intensity": 1
             }
         },
         "fog": {
@@ -24,7 +24,7 @@
         },
         "skybox": {
             "size": { "x": 200, "y": 200, "z": 200},
-            "center": { "x": 0, "y": 50, "z": 0 },
+            "center": { "x": 0, "y": 100, "z": 0 },
             "emissive": { "r": 0, "g": 0, "b": 0 },
             "intensity": 1.0,
             "front": "scenes/textures/sky_0.jpg",
@@ -646,7 +646,7 @@
                     "g": 0,
                     "b": 0
                 },
-                "shininess": 0.0,
+                "shininess": 15.0,
                 "transparent": false,
                 "opacity": 1.0,
                 "textureref": "containerTex",
@@ -709,6 +709,22 @@
                 }
 
             },
+            "perspetiva": {
+                "type": "perspective",
+                "angle": 60,
+                "near": 0.1,
+                "far": 300,
+                "location": {
+                    "x": 150,
+                    "y": 80,
+                    "z": 0
+                },
+                "target": {
+                    "x": 0,
+                    "y": 0,
+                    "z": 0
+                }
+            },
             "semaphore": {
                 "type": "perspective",
                 "angle": 60,
@@ -770,15 +786,16 @@
                         "type": "directionallight",
                         "enabled": true,
                         "color": {"r": 1, "g": 1, "b": 1},  
-                        "intensity": 3,                         
+                        "intensity": 2,                         
                         "distance": 500,                           
                         "decay": 1,                              
-                        "position": {"x": 70, "y": 20, "z": -10},  
+                        "position": {"x": 70, "y": 20, "z": 10},  
                         "castshadow": true,
                         "shadowleft": -60.0,
                         "shadowright": 60.0,
                         "shadowtop": 40.0,
                         "shadowbottom": -30.0,
+                        "shadowBias": -0.001,
                         "shadowfar": 200.0,                      
                         "shadowmapsize": 2048         
                     }
@@ -9157,7 +9174,7 @@
                         "type": "translate",
                         "amount": {
                             "x": 0,
-                            "y": 37,
+                            "y": 47,
                             "z": 55.5
                         }
                     },
@@ -9173,7 +9190,7 @@
                         "type": "scale",
                         "amount": {
                             "x": 138,
-                            "y": 74,
+                            "y": 94,
                             "z": 9
                         }
                     }
@@ -9194,7 +9211,7 @@
                         "type": "translate",
                         "amount": {
                             "x": 0,
-                            "y": 37,
+                            "y": 47,
                             "z": -55.5
                         }
                     },
@@ -9210,7 +9227,7 @@
                         "type": "scale",
                         "amount": {
                             "x": 138,
-                            "y": 74,
+                            "y": 94,
                             "z": 9
                         }
                     }
@@ -9299,7 +9316,7 @@
                         "type": "translate",
                         "amount": {
                             "x": -4.5,
-                            "y": 66.8,
+                            "y": 77,
                             "z": 0
                         }
                     },
@@ -9315,7 +9332,7 @@
                         "type": "scale",
                         "amount": {
                             "x": 9,
-                            "y": 15,
+                            "y": 34,
                             "z": 120
                         }
                     }
@@ -10972,6 +10989,16 @@
             },
             "bricks_wall": {
                 "type": "node",
+                    "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0,
+                            "z": -0.4
+                        }
+                    }
+                ],
                 "children": {
                     "nodesList": [
                         "bricks_wall_left",
@@ -10984,7 +11011,11 @@
                 "children": {
                     "nodesList": [
                         "bricks_wall_left1",
-                        "bricks_wall_left2"
+                        "bricks_wall_left2",
+                        "bricks_wall_left3",
+                        "bricks_wall_left4",
+                        "bricks_wall_left5",
+                        "bricks_wall_left6"
                     ]
                 }
             },
@@ -11040,12 +11071,120 @@
                     ]
                 }
             },
+            "bricks_wall_left3": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": 0,
+                            "y": 55,
+                            "z": 51.5
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 1,
+                            "y": 1,
+                            "z": 1
+                        }
+                    }
+                ],
+                "children": {
+                    "nodesList": [
+                        "bricks_2"
+                    ]
+                }
+            },
+            "bricks_wall_left4": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": 0,
+                            "y": 55,
+                            "z": 60
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 1,
+                            "y": 1,
+                            "z": 1
+                        }
+                    }
+                ],
+                "children": {
+                    "nodesList": [
+                        "bricks_2"
+                    ]
+                }
+            },
+            "bricks_wall_left5": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": 55,
+                            "y": 55,
+                            "z": 51.5
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 1,
+                            "y": 1,
+                            "z": 1
+                        }
+                    }
+                ],
+                "children": {
+                    "nodesList": [
+                        "bricks_2"
+                    ]
+                }
+            },
+            "bricks_wall_left6": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": 55,
+                            "y": 55,
+                            "z": 60
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 1,
+                            "y": 1,
+                            "z": 1
+                        }
+                    }
+                ],
+                "children": {
+                    "nodesList": [
+                        "bricks_2"
+                    ]
+                }
+            },
             "bricks_wall_right": {
                 "type": "node",
                 "children": {
                     "nodesList": [
                         "bricks_wall_right1",
-                        "bricks_wall_right2"
+                        "bricks_wall_right2",
+                        "bricks_wall_right3",
+                        "bricks_wall_right4",
+                        "bricks_wall_right5",
+                        "bricks_wall_right6"
                     ]
                 }
             },
@@ -11075,7 +11214,7 @@
                         "amount": {
                             "x": 0,
                             "y": 0,
-                            "z": -59
+                            "z": -58
                         }
                     }
                 ],
@@ -11085,12 +11224,126 @@
                     ]
                 }
             },
+            "bricks_wall_right3": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": 0,
+                            "y": 55,
+                            "z": -50
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 1,
+                            "y": 1,
+                            "z": 1
+                        }
+                    }
+                ],
+                "children": {
+                    "nodesList": [
+                        "bricks_2"
+                    ]
+                }
+            },
+            "bricks_wall_right4": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": 0,
+                            "y": 55,
+                            "z": -59
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 1,
+                            "y": 1,
+                            "z": 1
+                        }
+                    }
+                ],
+                "children": {
+                    "nodesList": [
+                        "bricks_2"
+                    ]
+                }
+            },
+            "bricks_wall_right5": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": 55,
+                            "y": 55,
+                            "z": -51
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 1,
+                            "y": 1,
+                            "z": 1
+                        }
+                    }
+                ],
+                "children": {
+                    "nodesList": [
+                        "bricks_2"
+                    ]
+                }
+            },
+            "bricks_wall_right6": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": 55,
+                            "y": 55,
+                            "z": -59
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 1,
+                            "y": 1,
+                            "z": 1
+                        }
+                    }
+                ],
+                "children": {
+                    "nodesList": [
+                        "bricks_2"
+                    ]
+                }
+            },
             "bricks": {
                 "type": "node",
                 "children": {
                     "nodesList": [
                         "bricks_wall1",
                         "bricks_wall2"
+                    ]
+                }
+            },
+
+            "bricks_2": {
+                "type": "node",
+                "children": {
+                    "nodesList": [
+                        "brick_wall",
+                        "brick_wall1"
                     ]
                 }
             },
@@ -11275,7 +11528,7 @@
                         "type": "translate",
                         "amount": {
                             "x": -68,
-                            "y": 70,
+                            "y": 76,
                             "z": 0
                         }
                     },
@@ -11416,9 +11669,9 @@
                         "type": "polygon",
                         "slices": 40,
                         "stacks": 20,
-                        "radius": 10,
-                        "color_c": {"r":0, "g":1, "b":1},
-                        "color_p": {"r":1, "g":1, "b":1}
+                        "radius": 9,
+                        "color_c": {"r":1, "g":1, "b":1},
+                        "color_p": {"r":0.5, "g":1, "b":1}
 
                     }
                 }
@@ -11431,9 +11684,9 @@
                         "type": "polygon",
                         "slices": 20,
                         "stacks": 10,
-                        "radius": 10,
-                        "color_c": {"r":1, "g":1, "b":1},
-                        "color_p": {"r":0, "g":1, "b":1}
+                        "radius": 9,
+                        "color_c": {"r":0.5, "g":1, "b":1},
+                        "color_p": {"r":1, "g":1, "b":1}
                     }
                 }
             },
@@ -11445,9 +11698,9 @@
                         "type": "polygon",
                         "slices": 10,
                         "stacks": 5,
-                        "radius": 10,
-                        "color_c": {"r":1, "g":1, "b":0},
-                        "color_p": {"r":0, "g":1, "b":1}
+                        "radius": 9,
+                        "color_c": {"r":1, "g":1, "b":1},
+                        "color_p": {"r":1, "g":1, "b":1}
                     }
                 }
             }
