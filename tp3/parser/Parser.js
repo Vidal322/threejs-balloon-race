@@ -1,15 +1,14 @@
 import * as THREE from 'three';
 import { MyNurbsBuilder } from './MyNurbsBuilder.js';
-import { MyTrackBuilder } from './MyTrackBuilder.js';
 
 class Parser {
-    constructor(app) {
+    constructor(app, reader) {
         this.app = app;
         this.materials = [];
         this.textures = [];
         this.loadedNodes = [];
         this.nurbsBuilder = new MyNurbsBuilder(this.app);
-        this.trackBuilder = new MyTrackBuilder(this.app);
+        this.reader = reader;
     }
 
     async parseScene(sceneData) {
@@ -495,14 +494,8 @@ class Parser {
             case "lod":
                 return this.createLod(nodeData, inheritedParams, graphData);
 
-            case "track":
-                return this.createTrack(nodeData, inheritedParams);
-            
-            case "balloon":
-                return this.createBalloon(nodeData, inheritedParams);
-    
             default:
-                console.warn(`Unknown node type: ${nodeData.type}`);
+                this.reader.interpretNode(nodeData);
                 return null;
         }
     }
@@ -909,37 +902,6 @@ class Parser {
     
         return lod;
     }
-
-    createTrack(nodeData, inheritedParams) {
-        if (!nodeData || !nodeData.controlPoints) {
-          console.error("Invalid nodeData: Missing 'controlPoints'.", { nodeData });
-          return null;
-        }
-    
-        // Extract control points from the nodeData
-        const controlPoints = nodeData.controlPoints.map(
-          (point) => new THREE.Vector3(point.x, point.y, point.z)
-        );
-    
-        // Get track material
-        const trackMaterial = nodeData.materialref
-          ? this.app.materials[nodeData.materialref.materialId]
-          : inheritedParams.material;
-    
-        // Set additional options for the track
-        const options = {
-          segments: nodeData.segments || 100,
-          width: nodeData.width || 1,
-          closedCurve: nodeData.closed || false,
-          showMesh: nodeData.showMesh !== undefined ? nodeData.showMesh : true,
-          showWireframe:
-            nodeData.showWireframe !== undefined ? nodeData.showWireframe : true,
-          showLine: nodeData.showLine !== undefined ? nodeData.showLine : true,
-        };
-    
-        // Build and return the track using MyTrackBuilder
-        return this.trackBuilder.build(controlPoints, trackMaterial, options);
-      }
 
     
     createPointLight(nodeData) {

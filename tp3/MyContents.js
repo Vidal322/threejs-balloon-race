@@ -1,15 +1,24 @@
     import { MyAxis } from './MyAxis.js';
     import { MyFileReader } from './parser/MyFileReader.js';
     import { Parser } from './parser/Parser.js';
+    import { GameLogic } from './GameLogic.js';
+    import { MyReader } from './MyReader.js';
+
 
     class MyContents {
         constructor(app) {
             this.app = app;
             this.axis = null;
-            this.parser = new Parser(app);
 
-            this.reader = new MyFileReader(this.onSceneLoaded.bind(this));
-            this.reader.open("scene/teste.json");
+            this.gameLogic = new GameLogic(this.app.scene); 
+            this.reader = new MyReader(this.gameLogic);     // instatiate game related objects
+
+            this.parser = new Parser(this.app, this.reader);
+
+
+            this.fileReader = new MyFileReader(this.onSceneLoaded.bind(this));
+            this.fileReader.open("scene/teste.json");
+            this.lastUpdateTime = null;
         }
 
         init() {
@@ -33,7 +42,17 @@
             // }   
         }
 
-        update() {}
+        update() {
+
+            const currentTime = performance.now();
+            const delta = this.lastUpdateTime
+                ? (currentTime - this.lastUpdateTime) / 1000
+                : 0;
+            this.lastUpdateTime = currentTime;
+    
+            // Update game logic
+            this.gameLogic.update(delta);
+        }
     }
 
     export { MyContents };

@@ -1,0 +1,149 @@
+import * as THREE from 'three';
+import { MyTrack } from './MyTrack.js';
+import { MyRoute } from './MyRoute.js';
+import { MyObstacle } from './MyObstacle.js';
+import { MyPowerUp } from './MyPowerUp.js';
+import { MyBalloon } from './MyBalloon.js';
+
+class MyReader {
+  /**
+   * Constructs the reader
+   * @param {object} gameLogic - The game logic instance where objects will be added
+   */
+  constructor(gameLogic) {
+    this.gameLogic = gameLogic; // Reference to the game logic system
+  }
+
+  /**
+   * Interprets node data and adds objects to the game logic
+   * @param {object} nodeData - Data describing the object
+   */
+  interpretNode(nodeData) {
+    if (!nodeData || !nodeData.type) {
+      console.error('Invalid nodeData: Missing type.');
+      return;
+    }
+
+    switch (nodeData.type) {
+      case 'track':
+        this.setTrack(nodeData);
+        break;
+
+      case 'route':
+        this.setRoute(nodeData);
+        break;
+
+      case 'obstacle':
+        this.addObstacle(nodeData);
+        break;
+
+      case 'power-up':
+        this.addPowerUp(nodeData);
+        break;
+
+      case 'balloon':
+        this.addBalloon(nodeData);
+        break;
+
+      default:
+        console.warn(`Unknown type: ${nodeData.type}`);
+    }
+  }
+
+  /**
+   * Sets the track in the game logic
+   * @param {object} nodeData - Data for the track
+   */
+  setTrack(nodeData) {
+    const controlPoints = nodeData.controlPoints.map(
+      (p) => new THREE.Vector3(p.x, p.y, p.z)
+    );
+
+    const track = new MyTrack(controlPoints, {
+      segments: nodeData.segments || 100,
+      width: nodeData.width || 1,
+      closed: nodeData.closed || false,
+    });
+
+    // Add the track to the game logic
+    this.gameLogic.setTrack(track);
+  }
+
+  /**
+   * Adds a route to the game logic
+   * @param {object} nodeData - Data for the route
+   */
+  addRoute(nodeData) {
+    const keyPoints = nodeData.keyPoints.map(
+      (p) => new THREE.Vector3(p.x, p.y, p.z)
+    );
+
+    const route = new MyRoute(keyPoints, nodeData.closed || false);
+
+    // Add the route to the game logic
+    this.gameLogic.addRoute(route);
+  }
+
+  /**
+   * Adds an obstacle to the game logic
+   * @param {object} nodeData - Data for the obstacle
+   */
+  addObstacle(nodeData) {
+    const obstacle = new MyObstacle({
+      position: new THREE.Vector3(
+        nodeData.position.x,
+        nodeData.position.y,
+        nodeData.position.z
+      ),
+      size: nodeData.size || 1,
+      type: nodeData.obstacleType || 'sphere',
+      color: nodeData.color || 0xff0000,
+    });
+
+    // Add the obstacle to the game logic
+    this.gameLogic.addObstacle(obstacle);
+  }
+
+  /**
+   * Adds a power-up to the game logic
+   * @param {object} nodeData - Data for the power-up
+   */
+  addPowerUp(nodeData) {
+    const powerUp = new MyPowerUp({
+      position: new THREE.Vector3(
+        nodeData.position.x,
+        nodeData.position.y,
+        nodeData.position.z
+      ),
+      size: nodeData.size || 1,
+      type: nodeData.powerUpType || 'sphere',
+      color: nodeData.color || 0x00ff00,
+      glow: nodeData.glow || false,
+    });
+
+    // Add the power-up to the game logic
+    this.gameLogic.addPowerUp(powerUp);
+  }
+
+  /**
+   * Adds a balloon to the game logic
+   * @param {object} nodeData - Data for the balloon
+   */
+  addBalloon(nodeData) {
+    const balloon = new MyBalloon({
+      position: new THREE.Vector3(
+        nodeData.position.x,
+        nodeData.position.y,
+        nodeData.position.z
+      ),
+      size: nodeData.size || 1,
+      color: nodeData.color || 0xff0000,
+      isPlayer: nodeData.isPlayer || false,
+    });
+
+    // Add the balloon to the game logic
+    this.gameLogic.addBalloon(balloon);
+  }
+}
+
+export { MyReader };

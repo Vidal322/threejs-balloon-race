@@ -142,22 +142,36 @@
                     "materialId": "blueApp"
                 },
                 "children": {
-                    "track": {
+                    "nodesList": [
+                        "track",
+                        "balloon"
+                    ]
+                }
+            },
+            "track": {
                         "type": "track",
                         "controlPoints": [
                             { "x": 0, "y": 0, "z": 0 },
-                            { "x": 5, "y": 0, "z":  10},
-                            { "x": 10, "y": 0, "z": 0 }
+                            { "x": 5, "y": 0, "z":  5},
+                            { "x": 10, "y": 0, "z": 0 },
+                            { "x": 5, "y": 0, "z": -5 }
                         ],
                         "segments": 200,
                         "width": 0.5,
-                        "closed": false,
+                        "closed": true,
 
-                        "showMesh": true,
-                        "showWireframe": true,
+                        "showWireframe": false,
                         "showLine": true
-                    }
-                }
+                    },
+            "balloon": {
+                "type": "balloon",
+                "position": {
+                    "x": 0,
+                    "y": 3,
+                    "z": 0
+                },
+                "size": 1,
+                "isPlayer": true   
             }
         }
     }

@@ -94,10 +94,8 @@ class MyBalloon {
     if (this.isPlayer) {
       // Player-controlled movement
       const velocity = 5 * delta; // Movement speed
-      if (this.input.forward) this.object.position.z -= velocity;
-      if (this.input.backward) this.object.position.z += velocity;
-      if (this.input.left) this.object.position.x -= velocity;
-      if (this.input.right) this.object.position.x += velocity;
+      if (this.input.up) this.object.position.y -= velocity;
+      if (this.input.down) this.object.position.y += velocity;
     } else if (path) {
       // Autonomous movement along a path
       const position = path.getPointAt(t);
