@@ -497,6 +497,9 @@ class Parser {
 
             case "track":
                 return this.createTrack(nodeData, inheritedParams);
+            
+            case "balloon":
+                return this.createBalloon(nodeData, inheritedParams);
     
             default:
                 console.warn(`Unknown node type: ${nodeData.type}`);
@@ -1104,8 +1107,20 @@ class Parser {
 
         return directionalLight;
     }
-    
-    
+    createBalloon(nodeData, inheritedParams) {
+        const balloon = new MyBalloon({
+            position: new THREE.Vector3(
+            nodeData.position.x,
+            nodeData.position.y,
+            nodeData.position.z
+            ),
+            size: nodeData.size || 1,
+            color: nodeData.color || 0xff0000,
+            isPlayer: nodeData.isPlayer || false,
+        });
+        balloon.addToScene(this.app.scene);
+        return balloon;
+        }
 
 }
 
