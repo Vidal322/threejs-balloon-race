@@ -46,6 +46,9 @@
             "brownTex": {
                 "filepath": "scene/textures/brown.jpg"
             },
+            "beachTex": {
+                "filepath": "scene/textures/beach.jpg"
+            },
             "grassTex": {
                 "filepath": "scene/textures/grass.jpg"
             }
@@ -120,6 +123,30 @@
                 "texlength_s": 1,
                 "texlength_t": 1
             },
+            "beachApp": {
+                "color": {
+                    "r": 0.8,
+                    "g": 0.8,
+                    "b": 0.8
+                },
+                "emissive": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0
+                },
+                "specular": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0
+                },
+                "shininess": 15,
+                "transparent": false,
+                "opacity": 1.0,
+                "textureref": "beachTex",
+                "texlength_s": 1,
+                "texlength_t": 1,
+                "twosided": true
+            },
             "brownApp": {
                 "color": {
                     "r": 0.8,
@@ -192,20 +219,191 @@
                 "type": "node",
                 "children": {
                     "nodesList": [
+                        "track",
+                        "balloon",
+                        "ocean",
                         "terrain"
                     ]
                 }
             },
+            "track": {
+                "type": "track",
+                "controlPoints": [
+                    { "x": 0, "y": 0, "z": 0 },
+                    { "x": 5, "y": 0, "z": 10 },
+                    { "x": 10, "y": 0, "z": 10 },
+                    { "x": 10, "y": 0, "z": -10 },
+                    { "x": 5, "y": 0, "z": -10 },
+                    { "x": 5, "y": 0, "z": -5 },
+                    { "x": 1, "y": 0, "z": -5 }
+                ],
+                "segments": 200,
+                "width": 0.5,
+                "closed": true,
+                "showWireframe": false,
+                "showLine": true
+            },
+            "balloon": {
+                "type": "balloon",
+                "position": {
+                    "x": 0,
+                    "y": 3,
+                    "z": 0
+                },
+                "size": 1,
+                "isPlayer": true   
+            },
+            "ocean": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": 0,
+                            "y": -280,
+                            "z": 0
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0.0,
+                            "z": 0.0
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 1000,
+                            "y": 500,
+                            "z": 1000
+                        }
+                    }
+                ],
+                "materialref": {
+                    "materialId": "blueApp"
+                },
+                "children": {
+                    "nodesList": [
+                        "unitCube"
+                    ]
+                }
+            },
+            "beach": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": -40,
+                            "y": -33,
+                            "z": -122
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0.0,
+                            "z": 0.0
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 40,
+                            "y": 20,
+                            "z": -60
+                        }
+                    }
+                ],
+                "materialref": {
+                    "materialId": "beachApp"
+                },
+                "children": {
+                    "nodesList": [
+                        "nurbs_beach"
+                    ]
+                }
+            },
+            "nurbs_beach": {
+                "type": "nurbs",
+                "degree_u": 3,
+                "degree_v": 4,
+                "parts_u": 20,
+                "parts_v": 10,
+                "controlpoints": [
+                    [
+                        [1.0, 0.0, 0.0, 0.1],       
+                        [0.707, 0.707, 0.0, 0.1],
+                        [0.0, 1.0, 0, 0.1],      
+                        [-0.707, 0.707, 0, 0.1],  
+                        [-1.0, 1, 0, 0.1]      
+                    ],
+                    [
+                        [1.0, 0.0, 1.0, 0.1],       
+                        [0.707, 0.707, 1.0, 0.1],
+                        [0.0, 1.0, 1, 0.1],
+                        [-0.707, 0.707, 1, 0.1],
+                        [-1.0, 1, 1, 0.1]
+                    ],
+                    [
+                        [0.5, 0.0, 1.5, 0.1],       
+                        [0.353, 0.353, 1.5, 0.1],
+                        [0.0, 0.5, 1.5, 0.1],
+                        [-0.353, 0.353, 1.5, 0.1],
+                        [-0.5, 0.0, 1.5, 0.1]
+                    ],
+                    [
+                        [0.0, 0.0, 2.0, 0.1],       
+                        [0.0, 0.0, 2.0, 0.1],
+                        [0.0, 0.0, 2.0, 0.1],
+                        [0.0, 0.0, 2.0, 0.1],
+                        [0.0, 0.0, 2.0, 0.1]
+                    ]
+                ],
+                "position": [0, 0, 0],
+                "scale": 1
+            },
+
             "terrain": {
                 "type": "node",
                 "children": {
                     "nodesList": [
-                        "terrain1"
+                        "terrain1",
+                        "beach"
                     ]
                 }
             },
             "terrain1": {
                 "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": -50,
+                            "y": -10,
+                            "z": 0
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0.0,
+                            "z": 0.0
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 1,
+                            "y": 1,
+                            "z": 1
+                        }
+                    }
+                ],
                 "children": {
                     "nodesList": [
                         "terrain_1",
@@ -215,7 +413,8 @@
                         "terrain_3",
                         "grass_3",
                         "terrain_4",
-                        "terrain_5"
+                        "terrain_5",
+                        "terrain_6"
                     ]
                 }
             },
@@ -241,7 +440,7 @@
                     {
                         "type": "scale",
                         "amount": {
-                            "x": 120,
+                            "x": 150,
                             "y": 50,
                             "z": 150
                         }
@@ -278,7 +477,7 @@
                     {
                         "type": "scale",
                         "amount": {
-                            "x": 120,
+                            "x": 150,
                             "y": 2,
                             "z": 150
                         }
@@ -315,7 +514,7 @@
                     {
                         "type": "scale",
                         "amount": {
-                            "x": 106,
+                            "x": 136,
                             "y": 50,
                             "z": 16
                         }
@@ -352,7 +551,7 @@
                     {
                         "type": "scale",
                         "amount": {
-                            "x": 106,
+                            "x": 136,
                             "y": 2,
                             "z": 16
                         }
@@ -392,9 +591,9 @@
                     {
                         "type": "translate",
                         "amount": {
-                            "x": -6,
+                            "x": -7.5,
                             "y": 0,
-                            "z": -16
+                            "z": 60
                         }
                     },
                     {
@@ -410,7 +609,7 @@
                         "amount": {
                             "x": 0.9,
                             "y": 1,
-                            "z": 1
+                            "z": 2
                         }
                     }
                 ],
@@ -435,6 +634,80 @@
                 "children": {
                     "nodesList": [
                         "terrain_4"
+                    ]
+                }
+            },
+            "terrain_6": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": -43,
+                            "y": -25,
+                            "z": -150
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0.0,
+                            "z": 0.0
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 65,
+                            "y": 50,
+                            "z": 150
+                        }
+                    }
+                ],
+                "materialref": {
+                    "materialId": "brownApp"
+                },
+                "children": {
+                    "nodesList": [
+                        "unitCube"
+                    ]
+                }
+            },
+            "grass_3": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": -43,
+                            "y": 1,
+                            "z": -150
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0,
+                            "z": 0.0
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 65,
+                            "y": 2,
+                            "z": 150
+                        }
+                    }
+                ],
+                "materialref": {
+                    "materialId": "grassApp"
+                },
+                "children": {
+                    "nodesList": [
+                        "unitCube"
                     ]
                 }
             },
@@ -644,24 +917,6 @@
                             "x": 0.5,
                             "y": 0.5
                         }
-                    }
-                }
-            },
-            "track": {
-                        "type": "track",
-                        "controlPoints": [
-                            { "x": 0, "y": 0, "z": 0 },
-                            { "x": 5, "y": 0, "z":  5},
-                            { "x": 10, "y": 0, "z": 0 },
-                            { "x": 5, "y": 0, "z": -5 }
-                        ],
-                        "segments": 200,
-                        "width": 0.5,
-                        "closed": true,
-
-                        "showMesh": true,
-                        "showWireframe": true,
-                        "showLine": true
                     }
                 }
             }
