@@ -54,6 +54,9 @@
             },
             "woodTex": {
                 "filepath": "scene/textures/wood.jpg"
+            },
+            "stageTex": {
+                "filepath": "scene/textures/stage.jpg"
             }
         },
         "materials": {
@@ -218,6 +221,29 @@
                 "textureref": "woodTex",
                 "texlength_s": 1,
                 "texlength_t": 1
+            },
+            "stageApp": {
+                "color": {
+                    "r": 0.8,
+                    "g": 0.8,
+                    "b": 0.8
+                },
+                "emissive": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0
+                },
+                "specular": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0
+                },
+                "shininess": 15,
+                "transparent": false,
+                "opacity": 1.0,
+                "textureref": "stageTex",
+                "texlength_s": 1,
+                "texlength_t": 1
             }
         },
         "cameras": {
@@ -286,7 +312,9 @@
                 "children": {
                     "nodesList": [
                         "parking_lot1",
-                        "parking_lot2"
+                        "parking_lot2",
+                        "stage",
+                        "stage_wood"
                     ]
                 }
             },
@@ -296,8 +324,8 @@
                     {
                         "type": "translate",
                         "amount": {
-                            "x": -40,
-                            "y": 0,
+                            "x": -55,
+                            "y": 2,
                             "z": -15
                         }
                     },
@@ -313,7 +341,7 @@
                         "type": "scale",
                         "amount": {
                             "x": 1,
-                            "y": 1,
+                            "y": 1.5,
                             "z": 1
                         }
                     }
@@ -389,7 +417,7 @@
                     }
                 ],
                 "materialref": {
-                    "materialId": "terrainApp"
+                    "materialId": "woodApp"
                 },
                 "children": {
                     "nodesList": [
@@ -426,7 +454,7 @@
                     }
                 ],
                 "materialref": {
-                    "materialId": "terrainApp"
+                    "materialId": "woodApp"
                 },
                 "children": {
                     "nodesList": [
@@ -463,11 +491,85 @@
                     }
                 ],
                 "materialref": {
-                    "materialId": "terrainApp"
+                    "materialId": "woodApp"
                 },
                 "children": {
                     "nodesList": [
                         "cylinder"
+                    ]
+                }
+            },
+            "stage": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": -55,
+                            "y": -6,
+                            "z": 0
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0,
+                            "z": 0.0
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 40,
+                            "y": 12,
+                            "z": 70
+                        }
+                    }
+                ],
+                "materialref": {
+                    "materialId": "woodApp"
+                },
+                "children": {
+                    "nodesList": [
+                        "unitCube"
+                    ]
+                }
+            },
+            "stage_wood": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": -55,
+                            "y": 0.5,
+                            "z": 0
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0,
+                            "z": 0.0
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 40,
+                            "y": 1,
+                            "z": 70
+                        }
+                    }
+                ],
+                "materialref": {
+                    "materialId": "woodApp"
+                },
+                "children": {
+                    "nodesList": [
+                        "unitCube"
                     ]
                 }
             },
