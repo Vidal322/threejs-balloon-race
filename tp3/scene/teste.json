@@ -43,14 +43,17 @@
             "lightTex": {
                 "filepath": "scene/textures/light.jpg"
             },
-            "brownTex": {
-                "filepath": "scene/textures/brown.jpg"
+            "terrainTex": {
+                "filepath": "scene/textures/terrain.jpg"
             },
             "beachTex": {
                 "filepath": "scene/textures/beach.jpg"
             },
             "grassTex": {
                 "filepath": "scene/textures/grass.jpg"
+            },
+            "woodTex": {
+                "filepath": "scene/textures/wood.jpg"
             }
         },
         "materials": {
@@ -147,7 +150,7 @@
                 "texlength_t": 1,
                 "twosided": true
             },
-            "brownApp": {
+            "terrainApp": {
                 "color": {
                     "r": 0.8,
                     "g": 0.8,
@@ -166,9 +169,9 @@
                 "shininess": 15,
                 "transparent": false,
                 "opacity": 1.0,
-                "textureref": "brownTex",
-                "texlength_s": 1,
-                "texlength_t": 1
+                "textureref": "terrainTex",
+                "texlength_s": 2,
+                "texlength_t": 2
             },
             "grassApp": {
                 "color": {
@@ -190,6 +193,29 @@
                 "transparent": false,
                 "opacity": 1.0,
                 "textureref": "grassTex",
+                "texlength_s": 10,
+                "texlength_t": 10
+            },
+            "woodApp": {
+                "color": {
+                    "r": 0.8,
+                    "g": 0.8,
+                    "b": 0.8
+                },
+                "emissive": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0
+                },
+                "specular": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0
+                },
+                "shininess": 15,
+                "transparent": false,
+                "opacity": 1.0,
+                "textureref": "woodTex",
                 "texlength_s": 1,
                 "texlength_t": 1
             }
@@ -221,6 +247,7 @@
                     "nodesList": [
                         "track",
                         "balloon",
+                        "parking_lots",
                         "ocean",
                         "terrain",
                         "track_objects"
@@ -253,6 +280,196 @@
                 },
                 "size": 1,
                 "isPlayer": true   
+            },
+            "parking_lots": {
+                "type": "node",
+                "children": {
+                    "nodesList": [
+                        "parking_lot1",
+                        "parking_lot2"
+                    ]
+                }
+            },
+            "parking_lot1": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": -40,
+                            "y": 0,
+                            "z": -15
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0.0,
+                            "z": 0.0
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 1,
+                            "y": 1,
+                            "z": 1
+                        }
+                    }
+                ],
+                "children": {
+                    "nodesList": [
+                        "parking_lot_1",
+                        "parking_lot_2",
+                        "parking_lot_3"
+                    ]
+                }
+            },
+            "parking_lot2": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0,
+                            "z": 0
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0.0,
+                            "z": 0.0
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 1,
+                            "y": 1,
+                            "z": -1
+                        }
+                    }
+                ],
+                "children": {
+                    "nodesList": [
+                        "parking_lot1"
+                    ]
+                }
+            },
+            "parking_lot_1": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0,
+                            "z": 0
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0.0,
+                            "z": 0.0
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 10,
+                            "y": 1,
+                            "z": 10
+                        }
+                    }
+                ],
+                "materialref": {
+                    "materialId": "terrainApp"
+                },
+                "children": {
+                    "nodesList": [
+                        "cylinder"
+                    ]
+                }
+            },
+            "parking_lot_2": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": 0,
+                            "y": 1,
+                            "z": 0
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0.0,
+                            "z": 0.0
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 9,
+                            "y": 1,
+                            "z": 9
+                        }
+                    }
+                ],
+                "materialref": {
+                    "materialId": "terrainApp"
+                },
+                "children": {
+                    "nodesList": [
+                        "cylinder"
+                    ]
+                }
+            },
+            "parking_lot_3": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": 0,
+                            "y": 2,
+                            "z": 0
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0.0,
+                            "z": 0.0
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 8,
+                            "y": 1,
+                            "z": 8
+                        }
+                    }
+                ],
+                "materialref": {
+                    "materialId": "terrainApp"
+                },
+                "children": {
+                    "nodesList": [
+                        "cylinder"
+                    ]
+                }
             },
             "ocean": {
                 "type": "node",
@@ -868,7 +1085,7 @@
                     }
                 ],
                 "materialref": {
-                    "materialId": "brownApp"
+                    "materialId": "woodApp"
                 },
                 "children": {
                     "nodesList": [
@@ -923,7 +1140,7 @@
                     }
                 ],
                 "materialref": {
-                    "materialId": "brownApp"
+                    "materialId": "woodApp"
                 },
                 "children": {
                     "nodesList": [
@@ -1045,7 +1262,7 @@
                     }
                 ],
                 "materialref": {
-                    "materialId": "brownApp"
+                    "materialId": "terrainApp"
                 },
                 "children": {
                     "nodesList": [
@@ -1119,7 +1336,7 @@
                     }
                 ],
                 "materialref": {
-                    "materialId": "brownApp"
+                    "materialId": "terrainApp"
                 },
                 "children": {
                     "nodesList": [
@@ -1264,7 +1481,7 @@
                     }
                 ],
                 "materialref": {
-                    "materialId": "brownApp"
+                    "materialId": "terrainApp"
                 },
                 "children": {
                     "nodesList": [
@@ -1338,7 +1555,7 @@
                     }
                 ],
                 "materialref": {
-                    "materialId": "brownApp"
+                    "materialId": "terrainApp"
                 },
                 "children": {
                     "nodesList": [
