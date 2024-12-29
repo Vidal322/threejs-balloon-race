@@ -1010,7 +1010,9 @@
                         "grass_3",
                         "terrain_4",
                         "terrain_5",
-                        "terrain_6"
+                        "terrain_6",
+                        "terrain_7",
+                        "grass_4"
                     ]
                 }
             },
@@ -1295,6 +1297,80 @@
                             "x": 65,
                             "y": 2,
                             "z": 150
+                        }
+                    }
+                ],
+                "materialref": {
+                    "materialId": "grassApp"
+                },
+                "children": {
+                    "nodesList": [
+                        "unitCube"
+                    ]
+                }
+            },
+            "terrain_7": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": 80,
+                            "y": -25,
+                            "z": 7
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0.0,
+                            "z": 0.0
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 25,
+                            "y": 50,
+                            "z": 110
+                        }
+                    }
+                ],
+                "materialref": {
+                    "materialId": "brownApp"
+                },
+                "children": {
+                    "nodesList": [
+                        "unitCube"
+                    ]
+                }
+            },
+            "grass_4": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": 80,
+                            "y": 1,
+                            "z": 7
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0,
+                            "z": 0.0
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 25,
+                            "y": 2,
+                            "z": 110
                         }
                     }
                 ],
