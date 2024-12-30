@@ -55,8 +55,8 @@
             "woodTex": {
                 "filepath": "scene/textures/wood.jpg"
             },
-            "stageTex": {
-                "filepath": "scene/textures/stage.jpg"
+            "rockTex": {
+                "filepath": "scene/textures/rock.jpg"
             }
         },
         "materials": {
@@ -174,7 +174,8 @@
                 "opacity": 1.0,
                 "textureref": "terrainTex",
                 "texlength_s": 2,
-                "texlength_t": 2
+                "texlength_t": 2,
+                "twosided": true
             },
             "grassApp": {
                 "color": {
@@ -222,7 +223,7 @@
                 "texlength_s": 1,
                 "texlength_t": 1
             },
-            "stageApp": {
+            "rockApp": {
                 "color": {
                     "r": 0.8,
                     "g": 0.8,
@@ -241,9 +242,10 @@
                 "shininess": 15,
                 "transparent": false,
                 "opacity": 1.0,
-                "textureref": "stageTex",
+                "textureref": "rockTex",
                 "texlength_s": 1,
-                "texlength_t": 1
+                "texlength_t": 1,
+                "twosided": true
             }
         },
         "cameras": {
@@ -324,7 +326,7 @@
                     {
                         "type": "translate",
                         "amount": {
-                            "x": -55,
+                            "x": -50,
                             "y": 2,
                             "z": -15
                         }
@@ -505,8 +507,8 @@
                     {
                         "type": "translate",
                         "amount": {
-                            "x": -55,
-                            "y": -6,
+                            "x": -50,
+                            "y": -4,
                             "z": 0
                         }
                     },
@@ -521,9 +523,9 @@
                     {
                         "type": "scale",
                         "amount": {
-                            "x": 40,
-                            "y": 12,
-                            "z": 70
+                            "x": 30,
+                            "y": 8,
+                            "z": 60
                         }
                     }
                 ],
@@ -542,7 +544,7 @@
                     {
                         "type": "translate",
                         "amount": {
-                            "x": -55,
+                            "x": -50,
                             "y": 0.5,
                             "z": 0
                         }
@@ -558,9 +560,9 @@
                     {
                         "type": "scale",
                         "amount": {
-                            "x": 40,
+                            "x": 30,
                             "y": 1,
-                            "z": 70
+                            "z": 60
                         }
                     }
                 ],
@@ -1287,9 +1289,614 @@
                 "children": {
                     "nodesList": [
                         "terrain1",
-                        "beach"
+                        "beach",
+                        "montain",
+                        "another_montain"
                     ]
                 }
+            },
+            "montain": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": -120,
+                            "y": -10,
+                            "z": -40
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0,
+                            "z": 0
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 1.3,
+                            "y": 1.3,
+                            "z": 1.8
+                        }
+                    }
+                ],
+                "children": {
+                    "nodesList": [
+                        "montain1",
+                        "montain2",
+                        "montain3",
+                        "montain4"
+                    ]
+                }
+            },
+            "another_montain": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": -50,
+                            "y": 0,
+                            "z": -80
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0,
+                            "z": 0
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 0.6,
+                            "y": 0.6,
+                            "z": 0.6
+                        }
+                    }
+                ],
+                "children": {
+                    "nodesList": [
+                        "montain"
+                    ]
+                }
+            },
+            "montain1": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0,
+                            "z": 10
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0,
+                            "z": 0
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 1,
+                            "y": 1,
+                            "z": 1
+                        }
+                    }
+                ],
+                "children": {
+                    "nodesList": [
+                        "montain_1",
+                        "montain_2",
+                        "montain_3",
+                        "montain_4",
+                        "montain_5",
+                        "montain_6",
+                        "montain_7",
+                        "montain_8"
+                    ]
+                }
+            },
+            "montain2": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": -50,
+                            "y": 0,
+                            "z": 70
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0,
+                            "z": 0
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": -1,
+                            "y": 1,
+                            "z": -1
+                        }
+                    }
+                ],
+                "children": {
+                    "nodesList": [
+                        "montain1"
+                    ]
+                }
+            },
+            "montain3": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": -10,
+                            "y": 0,
+                            "z": 10
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0,
+                            "z": 0
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 0.7,
+                            "y": 1.5,
+                            "z": 0.7
+                        }
+                    }
+                ],
+                "children": {
+                    "nodesList": [
+                        "montain1",
+                        "montain2"
+                    ]
+                }
+            },
+            "montain4": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": -52,
+                            "y": 0,
+                            "z": 30
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0,
+                            "z": 0
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 1.1,
+                            "y": 1.3,
+                            "z": 1.1
+                        }
+                    }
+                ],
+                "children": {
+                    "nodesList": [
+                        "montain_9",
+                        "montain_10"
+                    ]
+                }
+            },
+            "montain_1": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0,
+                            "z": 0
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 90,
+                            "y": 0,
+                            "z": 270
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 10,
+                            "y": 15,
+                            "z": -20
+                        }
+                    }
+                ],
+                "materialref": {
+                    "materialId": "rockApp"
+                },
+                "children": {
+                    "nodesList": [
+                        "nurbs_montain"
+                    ]
+                }
+            },
+            "montain_2": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": -6,
+                            "y": 7,
+                            "z": 0
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 90,
+                            "y": 0,
+                            "z": 270
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 10,
+                            "y": 15,
+                            "z": -20
+                        }
+                    }
+                ],
+                "materialref": {
+                    "materialId": "rockApp"
+                },
+                "children": {
+                    "nodesList": [
+                        "nurbs_montain"
+                    ]
+                }
+            },
+            "montain_3": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0,
+                            "z": 10
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0,
+                            "z": 0
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 1,
+                            "y": 1,
+                            "z": 1
+                        }
+                    }
+                ],
+                "children": {
+                    "nodesList": [
+                        "montain_1",
+                        "montain_2"
+                    ]
+                }
+            },
+            "montain_4": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0,
+                            "z": 20
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0,
+                            "z": 0
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 1,
+                            "y": 1,
+                            "z": 1
+                        }
+                    }
+                ],
+                "children": {
+                    "nodesList": [
+                        "montain_2",
+                        "montain_3"
+                    ]
+                }
+            },
+            "montain_5": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": 10,
+                            "y": 0,
+                            "z": 15
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 0,
+                            "y": -25,
+                            "z": 0
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 1,
+                            "y": 1,
+                            "z": 1
+                        }
+                    }
+                ],
+                "children": {
+                    "nodesList": [
+                        "montain_4"
+                    ]
+                }
+            },
+            "montain_6": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x":10,
+                            "y": 0,
+                            "z": 35
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 0,
+                            "y": -45,
+                            "z": 0
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 1,
+                            "y": 1,
+                            "z": 1
+                        }
+                    }
+                ],
+                "children": {
+                    "nodesList": [
+                        "montain_4"
+                    ]
+                }
+            },
+            "montain_7": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x":0,
+                            "y": 0,
+                            "z": 50
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 0,
+                            "y": -70,
+                            "z": 0
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 1,
+                            "y": 1,
+                            "z": 1
+                        }
+                    }
+                ],
+                "children": {
+                    "nodesList": [
+                        "montain_4"
+                    ]
+                }
+            },
+            "montain_8": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": 14,
+                            "y": 0,
+                            "z": 45
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0,
+                            "z": 0
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 1,
+                            "y": 1,
+                            "z": -1
+                        }
+                    }
+                ],
+                "children": {
+                    "nodesList": [
+                        "montain_7"
+                    ]
+                }
+            },
+            "montain_9": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x":7,
+                            "y": 0,
+                            "z": -10
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 0,
+                            "y": 90,
+                            "z": 0
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 1.7,
+                            "y": 1.7,
+                            "z": 1.7
+                        }
+                    }
+                ],
+                "children": {
+                    "nodesList": [
+                        "montain_3"
+                    ]
+                }
+            },
+            "montain_10": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0,
+                            "z": 0
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0,
+                            "z": 0
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 1,
+                            "y": 1,
+                            "z": -1
+                        }
+                    }
+                ],
+                "children": {
+                    "nodesList": [
+                        "montain_9"
+                    ]
+                }
+            },
+            "nurbs_montain": {
+                "type": "nurbs",
+                "degree_u": 3,
+                "degree_v": 4,
+                "parts_u": 20,
+                "parts_v": 10,
+                "controlpoints": [
+                    [
+                        [1.0, 0.0, 0.0, 0.1],       
+                        [0.707, 0.707, 0.0, 0.1],
+                        [0.0, 1.0, 0, 0.1],      
+                        [-0.707, 0.707, 0, 0.1],  
+                        [-1.0, 0, 0, 0.1]      
+                    ],
+                    [
+                        [1.0, 0.0, 1.0, 0.1],       
+                        [0.707, 0.707, 1.0, 0.1],
+                        [0.0, 1.0, 1, 0.1],
+                        [-0.707, 0.707, 1, 0.1],
+                        [-1.0, 0, 1, 0.1]
+                    ],
+                    [
+                        [0.5, 0.0, 1.5, 0.1],       
+                        [0.353, 0.353, 1.5, 0.1],
+                        [0.0, 0.5, 1.5, 0.1],
+                        [-0.353, 0.353, 1.5, 0.1],
+                        [-0.5, 0.0, 1.5, 0.1]
+                    ],
+                    [
+                        [0.0, 0.0, 1.5, 0.1],       
+                        [0.0, 0.0, 1.5, 0.1],
+                        [0.0, 0.0, 1.5, 0.1],
+                        [0.0, 0.0, 1.5, 0.1],
+                        [0.0, 0.0, 1.5, 0.1]
+                    ]
+                ],
+                "position": [0, 0, 0],
+                "scale": 1
             },
             "terrain1": {
                 "type": "node",
@@ -1331,7 +1938,11 @@
                         "terrain_5",
                         "terrain_6",
                         "terrain_7",
-                        "grass_4"
+                        "grass_4",
+                        "terrain_8",
+                        "grass_5",
+                        "terrain_9",
+                        "grass_6"
                     ]
                 }
             },
@@ -1341,7 +1952,7 @@
                     {
                         "type": "translate",
                         "amount": {
-                            "x": 0,
+                            "x": -75,
                             "y": -25,
                             "z": 0
                         }
@@ -1357,7 +1968,7 @@
                     {
                         "type": "scale",
                         "amount": {
-                            "x": 150,
+                            "x": 300,
                             "y": 50,
                             "z": 150
                         }
@@ -1378,7 +1989,7 @@
                     {
                         "type": "translate",
                         "amount": {
-                            "x": 0,
+                            "x": -75,
                             "y": 1,
                             "z": 0
                         }
@@ -1394,7 +2005,7 @@
                     {
                         "type": "scale",
                         "amount": {
-                            "x": 150,
+                            "x": 300,
                             "y": 2,
                             "z": 150
                         }
@@ -1415,7 +2026,7 @@
                     {
                         "type": "translate",
                         "amount": {
-                            "x": -7,
+                            "x": -65,
                             "y": -25,
                             "z": 83
                         }
@@ -1431,7 +2042,7 @@
                     {
                         "type": "scale",
                         "amount": {
-                            "x": 136,
+                            "x": 256,
                             "y": 50,
                             "z": 16
                         }
@@ -1452,7 +2063,7 @@
                     {
                         "type": "translate",
                         "amount": {
-                            "x": -7,
+                            "x": -65,
                             "y": 1,
                             "z": 83
                         }
@@ -1468,7 +2079,7 @@
                     {
                         "type": "scale",
                         "amount": {
-                            "x": 136,
+                            "x": 256,
                             "y": 2,
                             "z": 16
                         }
@@ -1560,7 +2171,7 @@
                     {
                         "type": "translate",
                         "amount": {
-                            "x": -43,
+                            "x": -83,
                             "y": -25,
                             "z": -150
                         }
@@ -1576,7 +2187,7 @@
                     {
                         "type": "scale",
                         "amount": {
-                            "x": 65,
+                            "x": 145,
                             "y": 50,
                             "z": 150
                         }
@@ -1597,7 +2208,7 @@
                     {
                         "type": "translate",
                         "amount": {
-                            "x": -43,
+                            "x": -83,
                             "y": 1,
                             "z": -150
                         }
@@ -1613,7 +2224,7 @@
                     {
                         "type": "scale",
                         "amount": {
-                            "x": 65,
+                            "x": 145,
                             "y": 2,
                             "z": 150
                         }
@@ -1690,6 +2301,154 @@
                             "x": 25,
                             "y": 2,
                             "z": 110
+                        }
+                    }
+                ],
+                "materialref": {
+                    "materialId": "grassApp"
+                },
+                "children": {
+                    "nodesList": [
+                        "unitCube"
+                    ]
+                }
+            },
+            "terrain_8": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": -66,
+                            "y": -25,
+                            "z": 137
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0.0,
+                            "z": 0.0
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 180,
+                            "y": 50,
+                            "z": 30
+                        }
+                    }
+                ],
+                "materialref": {
+                    "materialId": "terrainApp"
+                },
+                "children": {
+                    "nodesList": [
+                        "unitCube"
+                    ]
+                }
+            },
+            "grass_5": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": -66,
+                            "y": 1,
+                            "z": 137
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0,
+                            "z": 0.0
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 180,
+                            "y": 2,
+                            "z": 30
+                        }
+                    }
+                ],
+                "materialref": {
+                    "materialId": "grassApp"
+                },
+                "children": {
+                    "nodesList": [
+                        "unitCube"
+                    ]
+                }
+            },
+            "terrain_9": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": -66,
+                            "y": -25,
+                            "z": 165
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0.0,
+                            "z": 0.0
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 145,
+                            "y": 50,
+                            "z": 25
+                        }
+                    }
+                ],
+                "materialref": {
+                    "materialId": "terrainApp"
+                },
+                "children": {
+                    "nodesList": [
+                        "unitCube"
+                    ]
+                }
+            },
+            "grass_6": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": -66,
+                            "y": 1,
+                            "z": 164
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0,
+                            "z": 0.0
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 145,
+                            "y": 2,
+                            "z": 25
                         }
                     }
                 ],
