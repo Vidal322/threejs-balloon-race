@@ -24,9 +24,10 @@ class MyBalloon {
     this.size = size; // Radius of the balloon
     this.position = position; // Initial position of the balloon
     this.isPlayer = isPlayer; // Whether the balloon is player-controlled
+    this.inputManager = null;
+
 
     this.object = this.createBalloon(size, texturePath);
-
     this.object.position.copy(position);
 
 
@@ -35,6 +36,12 @@ class MyBalloon {
       this.setupInput();
     }
   }
+
+
+  setInputManager(inputManager) {
+    this.inputManager = inputManager;
+  }
+
 
   /**
    * Creates the 3D balloon model
@@ -230,9 +237,12 @@ class MyBalloon {
   }
 
 
-  changeVelocity() {
-    if (this.input.down) this.velocity.y -= GAME_CONSTANTS.BALLOON_ACCELERATION;
-    if (this.input.up) this.velocity.y += GAME_CONSTANTS.BALLOON_ACCELERATION;
+  changeVelocity() {  
+    
+    const input = this.inputManager.getInput();
+
+    if (input.down) this.velocity.y -= GAME_CONSTANTS.BALLOON_ACCELERATION;
+    if (input.up) this.velocity.y += GAME_CONSTANTS.BALLOON_ACCELERATION;
   }
 
   /**

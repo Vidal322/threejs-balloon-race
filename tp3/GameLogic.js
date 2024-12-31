@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import  { InputManager } from './InputManager.js';
 
 class GameLogic {
     /**
@@ -7,6 +8,7 @@ class GameLogic {
      */
     constructor(scene) {
         this.scene = scene;
+        this.inputManager = new InputManager();
 
         // Containers for game objects
         this.track = null;
@@ -63,7 +65,11 @@ class GameLogic {
      * @param {MyBalloon} balloon - The balloon to add
      */
     addBalloon(balloon) {
-        this.balloons.push(balloon);
+      if(balloon.isPlayer) {
+        balloon.setInputManager(this.inputManager);
+      }
+      this.balloons.push(balloon);
+
         balloon.addToScene(this.scene);
     }
 
