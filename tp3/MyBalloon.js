@@ -20,10 +20,14 @@ class MyBalloon {
     this.size = size; // Radius of the balloon
     this.position = position; // Initial position of the balloon
     this.isPlayer = isPlayer; // Whether the balloon is player-controlled
-
+    this.velocity = new THREE.Vector3(0,0,0); // Velocity of the balloon
+    this.acceleration = 0.01; // Acceleration of the balloon
     this.object = this.createBalloon(size, color);
 
     this.object.position.copy(position);
+
+
+    this.yLimit = 50
 
     if (isPlayer) {
       this.input = { up: false, down: false};
@@ -84,6 +88,31 @@ class MyBalloon {
     }
   }
 
+  changePosition() {
+
+    this.object.position.x += this.velocity.x;
+    this.object.position.y += this.velocity.y;
+    this.object.position.z += this.velocity.z;
+
+
+    // Y limits
+    if (this.object.position.y < 0) {
+      this.object.position.y = 0;
+      this.velocity.y = 0;
+    }
+    if (this.object.position.y > this.yLimit) {
+      this.object.position.y = this.yLimit;
+      this.velocity.y = 0; 
+        }
+
+  }
+
+
+  changeVelocity() {
+    if (this.input.down) this.velocity.y -= this.acceleration;
+    if (this.input.up) this.velocity.y += this.acceleration;
+  }
+
   /**
    * Updates the balloon's position and behavior
    * @param {number} delta - Time since the last frame (in seconds)
@@ -93,9 +122,11 @@ class MyBalloon {
   update(delta, path = null, t = 0) {
     if (this.isPlayer) {
       // Player-controlled movement
-      const velocity = 5 * delta; // Movement speed
-      if (this.input.up) this.object.position.y -= velocity;
-      if (this.input.down) this.object.position.y += velocity;
+
+      this.changeVelocity();
+
+      this.changePosition();
+
     } else if (path) {
       // Autonomous movement along a path
       const position = path.getPointAt(t);

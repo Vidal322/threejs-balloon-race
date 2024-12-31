@@ -37,7 +37,7 @@ class MyReader {
         this.addObstacle(nodeData);
         break;
 
-      case 'power-up':
+      case 'powerup':
         this.addPowerUp(nodeData);
         break;
 

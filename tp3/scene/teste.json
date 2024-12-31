@@ -144,7 +144,8 @@
                 "children": {
                     "nodesList": [
                         "track",
-                        "balloon"
+                        "balloon",
+                        "powerup"
                     ]
                 }
             },
@@ -172,6 +173,15 @@
                 },
                 "size": 1,
                 "isPlayer": true   
+            },
+            "powerup": {
+                "type": "powerup",
+                "position": {
+                    "x": 10,
+                    "y": 3,
+                    "z": 10
+                },
+                "size": 1
             }
         }
     }
