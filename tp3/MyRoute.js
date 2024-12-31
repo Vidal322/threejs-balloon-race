@@ -18,7 +18,7 @@ class MyRoute {
     this.curve = new THREE.CatmullRomCurve3(keyPoints, closed);
 
     // Generate a visual representation for debugging (optional)
-    this.line = this.createRouteLine();
+    this.object = this.createRouteLine();
   }
 
   /**
@@ -31,14 +31,6 @@ class MyRoute {
     const material = new THREE.LineBasicMaterial({ color: 0x00ffff });
 
     return new THREE.Line(geometry, material);
-  }
-
-  /**
-   * Adds the route line to a THREE.Scene (for debugging purposes)
-   * @param {THREE.Scene} scene - The scene to add the route line to
-   */
-  addToScene(scene) {
-    scene.add(this.line);
   }
 
   /**

@@ -1,3 +1,7 @@
+// TODO: Create event driven collisions
+// to remove powerups from the scene and logic when they are collected by the player
+// in the GameLogic class and not in the MyPowerUp class
+
 import * as THREE from 'three';
 import  { InputManager } from './InputManager.js';
 import { GameObject } from './GameObject.js';
@@ -31,7 +35,7 @@ class GameLogic {
     setTrack(track) {
 
         this.track = track;
-        track.addToScene(this.scene);
+        this.scene.add(track.object);
     }
 
     /**
@@ -41,7 +45,7 @@ class GameLogic {
     setRoute(route) {
 
         this.route = route;
-        route.addToScene(this.scene);
+        this.scene.add(route.object);
     }
 
      /**

@@ -32,7 +32,7 @@ class MyTrack {
     this.curve = new THREE.CatmullRomCurve3(this.controlPoints, this.closed);
 
     // Generate the track geometry and mesh
-    this.mesh = this.createTrack();
+    this.object = this.createTrack();
   }
 
   /**
@@ -67,13 +67,6 @@ class MyTrack {
     return this.curve;
   }
 
-  /**
-   * Adds the track to a THREE.Scene
-   * @param {THREE.Scene} scene - The scene to add the track to
-   */
-  addToScene(scene) {
-    scene.add(this.mesh);
-  }
 }
 
 export { MyTrack };

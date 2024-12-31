@@ -276,14 +276,6 @@ class MyBalloon extends GameObject {
   }
 
   /**
-   * Adds the balloon to a THREE.Scene
-   * @param {THREE.Scene} scene - The scene to add the balloon to
-   */
-  addToScene(scene) {
-    scene.add(this.object);
-  }
-
-  /**
    * Checks if the balloon is near a specific position
    * @param {THREE.Vector3} position - The position to check
    * @param {number} [threshold=1] - Proximity threshold
