@@ -15,13 +15,14 @@ class MyBalloon {
       size = 1,
       color = 0xff0000,
       isPlayer = false,
+      texturePath = 'scene/textures/balloon.jpg'
     } = config;
 
     this.size = size; // Radius of the balloon
     this.position = position; // Initial position of the balloon
     this.isPlayer = isPlayer; // Whether the balloon is player-controlled
 
-    this.object = this.createBalloon(size, color);
+    this.object = this.createBalloon(size, texturePath);
 
     this.object.position.copy(position);
 
@@ -37,24 +38,145 @@ class MyBalloon {
    * @param {THREE.Color | number | string} color - The color of the balloon
    * @returns {THREE.Group} - A group containing the balloon and its string
    */
-  createBalloon(size, color) {
+  
+  createBalloon(size, balloonTexturePath) {
     const group = new THREE.Group();
-
-    // Balloon body
-    const balloonGeometry = new THREE.SphereGeometry(size, 16, 16);
-    const balloonMaterial = new THREE.MeshStandardMaterial({ color });
+  
+    // Load texture for the balloon body
+    const textureLoader = new THREE.TextureLoader();
+    const balloonTexture = textureLoader.load(balloonTexturePath);
+  
+    // Configure texture wrapping for better mapping
+    balloonTexture.wrapS = THREE.RepeatWrapping;
+    balloonTexture.wrapT = THREE.RepeatWrapping;
+    balloonTexture.repeat.set(1, 2);
+  
+    const balloonMaterial = new THREE.MeshStandardMaterial({
+      map: balloonTexture, 
+      roughness: 0.4,
+      metalness: 0,
+      side: THREE.DoubleSide, // Ensures both sides of the balloon are visible
+    });
+  
+    // Balloon body: Teardrop shape with an open bottom
+    const balloonCurve = new THREE.CatmullRomCurve3([
+      new THREE.Vector3(size * 0.20, 0, 0),         // Opening at the bottom
+      new THREE.Vector3(size * 0.4, size * 0.2, 0), // Bulging out
+      new THREE.Vector3(size * 0.7, size * 0.6, 0), // Widest part of the balloon
+      new THREE.Vector3(size * 0.5, size * 1, 0),   // Tapering to the top
+      new THREE.Vector3(0, size * 1.2, 0)           // Top point
+    ]);
+  
+    const points = balloonCurve.getPoints(50).map(p => new THREE.Vector2(p.x, p.y));
+    const balloonGeometry = new THREE.LatheGeometry(points, 32);
     const balloonMesh = new THREE.Mesh(balloonGeometry, balloonMaterial);
+    balloonMesh.scale.x = 6.0;
+    balloonMesh.scale.y = 8.8;
+    balloonMesh.scale.z = 6.0;
     group.add(balloonMesh);
+  
+    // Load basket texture
+    const basketTexture = textureLoader.load('scene/textures/basket.jpg');
 
-    // Balloon string
-    const stringGeometry = new THREE.CylinderGeometry(0.05 * size, 0.05 * size, size * 3, 8);
-    const stringMaterial = new THREE.MeshStandardMaterial({ color: 0x000000 });
-    const stringMesh = new THREE.Mesh(stringGeometry, stringMaterial);
+    // Balloon string 
+    const stringLength = size * 2; 
+    const stringThickness = 0.025 * size;
+    const stringOffset = 0.8;
+    const stringRotation = Math.PI / 26;
 
-    // Position the string below the balloon
-    stringMesh.position.y = -size * 2;
-    group.add(stringMesh);
+    const stringMaterial = new THREE.MeshStandardMaterial({
+      map: basketTexture, 
+      roughness: 0.6,
+      metalness: 0,
+      side: THREE.DoubleSide,
+    });
 
+    function createString(position, rotation) {
+      const stringGeometry = new THREE.CylinderGeometry(stringThickness, stringThickness, stringLength, 8);
+      const stringMesh = new THREE.Mesh(stringGeometry, stringMaterial);
+
+      stringMesh.position.set(position.x, position.y, position.z);
+      stringMesh.rotation.set(rotation.x, rotation.y, rotation.z);
+
+      return stringMesh;
+    }
+
+    // Define positions and rotations for each string
+    const stringPositions = [
+      { x: -0.65, y: -stringOffset, z: 0.55 }, // String 1
+      { x: 0.65, y: -stringOffset, z: 0.55 },  // String 2
+      { x: -0.65, y: -stringOffset, z: -0.55 }, // String 3
+      { x: 0.65, y: -stringOffset, z: -0.55 },  // String 4
+    ];
+
+    const stringRotations = [
+      { x: Math.PI / 30, y: 0, z: stringRotation },  // String 1
+      { x: Math.PI / 30, y: 0, z: -stringRotation }, // String 2
+      { x: -Math.PI / 30, y: 0, z: stringRotation },  // String 3
+      { x: -Math.PI / 30, y: 0, z: -stringRotation },  // String 4
+    ];
+
+    // Add all strings to the group
+    stringPositions.forEach((position, index) => {
+      const stringMesh = createString(position, stringRotations[index]);
+      group.add(stringMesh);
+    });
+
+    // Basket components
+    const basketGroup = new THREE.Group();
+    const basketSize = size * 1; 
+    const wallThickness = size * 0.1; 
+
+    // Bottom face of the basket 
+    const bottomGeometry = new THREE.BoxGeometry(
+      basketSize - 2 * wallThickness,
+      wallThickness,
+      basketSize - 2 * wallThickness
+    );
+    const basketMaterial = new THREE.MeshStandardMaterial({ map: basketTexture });
+    const bottomMesh = new THREE.Mesh(bottomGeometry, basketMaterial);
+    bottomMesh.position.y = -size * 1.9; // Position the bottom below the string
+    basketGroup.add(bottomMesh);
+
+    // Side walls
+    const sideGeometry = new THREE.BoxGeometry(
+      basketSize,
+      basketSize,
+      wallThickness
+    );
+
+    // Front wall
+    const frontMesh = new THREE.Mesh(sideGeometry, basketMaterial);
+    frontMesh.position.set(0, -size * 1.5, basketSize / 2 - wallThickness / 2);
+    basketGroup.add(frontMesh);
+  
+    // Back wall
+    const backMesh = new THREE.Mesh(sideGeometry, basketMaterial);
+    backMesh.position.set(0, -size * 1.5, -basketSize / 2 + wallThickness / 2);
+    basketGroup.add(backMesh);
+  
+    // Left wall
+    const leftGeometry = new THREE.BoxGeometry(
+      wallThickness,
+      basketSize,
+      basketSize
+    );
+    const leftMesh = new THREE.Mesh(leftGeometry, basketMaterial);
+    leftMesh.position.set(-basketSize / 2 + wallThickness / 2, -size * 1.5, 0);
+    basketGroup.add(leftMesh);
+  
+    // Right wall
+    const rightMesh = new THREE.Mesh(leftGeometry, basketMaterial);
+    rightMesh.position.set(basketSize / 2 - wallThickness / 2, -size * 1.5, 0);
+    basketGroup.add(rightMesh);
+
+    basketGroup.scale.x = 1.3;
+    basketGroup.scale.y = 1.3;
+    basketGroup.scale.z = 1.3;
+  
+    // Add the basket group to the main group
+    group.add(basketGroup);
+  
     return group;
   }
 

@@ -44,7 +44,7 @@ class MyTrack {
     const geometry = new THREE.TubeGeometry(
       this.curve,
       this.segments,
-      1.5,
+      2,
       20, // Number of radial segments (smoothness)
       this.closed
     );
