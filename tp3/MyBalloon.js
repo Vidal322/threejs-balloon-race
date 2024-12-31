@@ -1,4 +1,6 @@
 import * as THREE from 'three';
+import { GAME_CONSTANTS } from './Constants.js';
+
 
 class MyBalloon {
   /**
@@ -18,6 +20,7 @@ class MyBalloon {
       texturePath = 'scene/textures/balloon.jpg'
     } = config;
 
+    this.velocity = new THREE.Vector3(0, 0, 0);
     this.size = size; // Radius of the balloon
     this.position = position; // Initial position of the balloon
     this.isPlayer = isPlayer; // Whether the balloon is player-controlled
@@ -26,8 +29,6 @@ class MyBalloon {
 
     this.object.position.copy(position);
 
-
-    this.yLimit = 50
 
     if (isPlayer) {
       this.input = { up: false, down: false};
@@ -217,12 +218,12 @@ class MyBalloon {
 
 
     // Y limits
-    if (this.object.position.y < 0) {
-      this.object.position.y = 0;
+    if (this.object.position.y < (0 + 4.6 * this.size)) {
+      this.object.position.y = (0 + 4.6 * this.size);
       this.velocity.y = 0;
     }
-    if (this.object.position.y > this.yLimit) {
-      this.object.position.y = this.yLimit;
+    if (this.object.position.y > GAME_CONSTANTS.BALLOON_Y_LIMIT) {
+      this.object.position.y = GAME_CONSTANTS.BALLOON_Y_LIMIT;
       this.velocity.y = 0; 
         }
 
@@ -230,8 +231,8 @@ class MyBalloon {
 
 
   changeVelocity() {
-    if (this.input.down) this.velocity.y -= this.acceleration;
-    if (this.input.up) this.velocity.y += this.acceleration;
+    if (this.input.down) this.velocity.y -= GAME_CONSTANTS.BALLOON_ACCELERATION;
+    if (this.input.up) this.velocity.y += GAME_CONSTANTS.BALLOON_ACCELERATION;
   }
 
   /**

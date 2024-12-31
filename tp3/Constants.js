@@ -1,0 +1,5 @@
+export const GAME_CONSTANTS = {
+    BALLOON_Y_LIMIT: 50,
+    BALLOON_ACCELERATION: 0.01,
+  };
+  
