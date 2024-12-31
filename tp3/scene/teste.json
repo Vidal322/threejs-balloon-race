@@ -29,7 +29,7 @@
             "front": "scene/textures/sky_0.jpg",
             "back": "scene/textures/sky_0.jpg",
             "up": "scene/textures/sky_0.jpg",
-            "down": "scene/textures/sky_0.jpg",
+            "down": "scene/textures/blue.jpg",
             "left":"scene/textures/sky_0.jpg",
             "right":"scene/textures/sky_0.jpg"
         },
@@ -42,7 +42,22 @@
             },
             "lightTex": {
                 "filepath": "scene/textures/light.jpg"
-            }    
+            },
+            "terrainTex": {
+                "filepath": "scene/textures/terrain.jpg"
+            },
+            "beachTex": {
+                "filepath": "scene/textures/beach.jpg"
+            },
+            "grassTex": {
+                "filepath": "scene/textures/grass.jpg"
+            },
+            "woodTex": {
+                "filepath": "scene/textures/wood.jpg"
+            },
+            "rockTex": {
+                "filepath": "scene/textures/rock.jpg"
+            }
         },
         "materials": {
             "blackApp": {
@@ -113,6 +128,124 @@
                 "textureref": "blueTex",
                 "texlength_s": 1,
                 "texlength_t": 1
+            },
+            "beachApp": {
+                "color": {
+                    "r": 0.8,
+                    "g": 0.8,
+                    "b": 0.8
+                },
+                "emissive": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0
+                },
+                "specular": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0
+                },
+                "shininess": 15,
+                "transparent": false,
+                "opacity": 1.0,
+                "textureref": "beachTex",
+                "texlength_s": 1,
+                "texlength_t": 1,
+                "twosided": true
+            },
+            "terrainApp": {
+                "color": {
+                    "r": 0.8,
+                    "g": 0.8,
+                    "b": 0.8
+                },
+                "emissive": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0
+                },
+                "specular": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0
+                },
+                "shininess": 15,
+                "transparent": false,
+                "opacity": 1.0,
+                "textureref": "terrainTex",
+                "texlength_s": 2,
+                "texlength_t": 2,
+                "twosided": true
+            },
+            "grassApp": {
+                "color": {
+                    "r": 0.8,
+                    "g": 0.8,
+                    "b": 0.8
+                },
+                "emissive": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0
+                },
+                "specular": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0
+                },
+                "shininess": 15,
+                "transparent": false,
+                "opacity": 1.0,
+                "textureref": "grassTex",
+                "texlength_s": 10,
+                "texlength_t": 10
+            },
+            "woodApp": {
+                "color": {
+                    "r": 0.8,
+                    "g": 0.8,
+                    "b": 0.8
+                },
+                "emissive": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0
+                },
+                "specular": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0
+                },
+                "shininess": 15,
+                "transparent": false,
+                "opacity": 1.0,
+                "textureref": "woodTex",
+                "texlength_s": 1,
+                "texlength_t": 1
+            },
+            "rockApp": {
+                "color": {
+                    "r": 0.8,
+                    "g": 0.8,
+                    "b": 0.8
+                },
+                "emissive": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0
+                },
+                "specular": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0
+                },
+                "shininess": 15,
+                "transparent": false,
+                "opacity": 1.0,
+                "textureref": "rockTex",
+                "texlength_s": 1,
+                "texlength_t": 1,
+                "twosided": true
             }
         },
         "cameras": {
@@ -138,32 +271,35 @@
             "rootid": "scene",
             "scene": {
                 "type": "node",
-                "materialref": {
-                    "materialId": "blueApp"
-                },
                 "children": {
                     "nodesList": [
                         "track",
                         "balloon",
-                        "powerup"
+                        "parking_lots",
+                        "ocean",
+                        "terrain",
+                        "track_objects",
+                        "outdoor_display"
                     ]
                 }
             },
             "track": {
-                        "type": "track",
-                        "controlPoints": [
-                            { "x": 0, "y": 0, "z": 0 },
-                            { "x": 5, "y": 0, "z":  5},
-                            { "x": 10, "y": 0, "z": 0 },
-                            { "x": 5, "y": 0, "z": -5 }
-                        ],
-                        "segments": 200,
-                        "width": 0.5,
-                        "closed": true,
-
-                        "showWireframe": false,
-                        "showLine": true
-                    },
+                "type": "track",
+                "controlPoints": [
+                    { "x": 0, "y": 0, "z": 0 },
+                    { "x": 5, "y": 0, "z": 10 },
+                    { "x": 10, "y": 0, "z": 10 },
+                    { "x": 10, "y": 0, "z": -10 },
+                    { "x": 5, "y": 0, "z": -10 },
+                    { "x": 5, "y": 0, "z": -5 },
+                    { "x": 1, "y": 0, "z": -5 }
+                ],
+                "segments": 200,
+                "width": 0.5,
+                "closed": true,
+                "showWireframe": false,
+                "showLine": true
+            },
             "balloon": {
                 "type": "balloon",
                 "position": {
@@ -174,14 +310,2659 @@
                 "size": 1,
                 "isPlayer": true   
             },
-            "powerup": {
-                "type": "powerup",
-                "position": {
-                    "x": 10,
-                    "y": 3,
-                    "z": 10
+            "outdoor_display": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": -90,
+                            "y": -6.5,
+                            "z": 130
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 0,
+                            "y": 30,
+                            "z": 0.0
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 1,
+                            "y": 1,
+                            "z": 1
+                        }
+                    }
+                ],
+                "children": {
+                    "nodesList": [
+                        "outdoor_display_base",
+                        "outdoor_display_support1",
+                        "outdoor_display_support2",
+                        "outdoor_display_support3",
+                        "outdoor_display_support4",
+                        "outdoor_display_support5",
+                        "outdoor_display_screen"
+                    ]
+                }
+            },
+            "outdoor_display_base": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0,
+                            "z": 0
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0,
+                            "z": 0.0
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 20,
+                            "y": 3,
+                            "z": 60
+                        }
+                    }
+                ],
+                "materialref": {
+                    "materialId": "woodApp"
                 },
-                "size": 1
+                "children": {
+                    "nodesList": [
+                        "unitCube"
+                    ]
+                }
+            },
+            "outdoor_display_support1": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": 0,
+                            "y": 20,
+                            "z": 20
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0,
+                            "z": 0.0
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 10,
+                            "y": 40,
+                            "z": 3
+                        }
+                    }
+                ],
+                "materialref": {
+                    "materialId": "woodApp"
+                },
+                "children": {
+                    "nodesList": [
+                        "unitCube"
+                    ]
+                }
+            },
+            "outdoor_display_support2": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0,
+                            "z": 0
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0,
+                            "z": 0.0
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 1,
+                            "y": 1,
+                            "z": -1
+                        }
+                    }
+                ],
+                "children": {
+                    "nodesList": [
+                        "outdoor_display_support1"
+                    ]
+                }
+            },
+            "outdoor_display_support3": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": 0,
+                            "y": 40,
+                            "z": 0
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0,
+                            "z": 0.0
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 12,
+                            "y": 3,
+                            "z": 50
+                        }
+                    }
+                ],
+                "materialref": {
+                    "materialId": "woodApp"
+                },
+                "children": {
+                    "nodesList": [
+                        "unitCube"
+                    ]
+                }
+            },
+            "outdoor_display_support4": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": -2,
+                            "y": 17,
+                            "z": 0
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0,
+                            "z": 0.0
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 2,
+                            "y": 3,
+                            "z": 40
+                        }
+                    }
+                ],
+                "materialref": {
+                    "materialId": "woodApp"
+                },
+                "children": {
+                    "nodesList": [
+                        "unitCube"
+                    ]
+                }
+            },
+            "outdoor_display_support5": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": 0,
+                            "y": 15,
+                            "z": 0
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0,
+                            "z": 0.0
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 1,
+                            "y": 1,
+                            "z": 1
+                        }
+                    }
+                ],
+                "children": {
+                    "nodesList": [
+                        "outdoor_display_support4"
+                    ]
+                }
+            },
+            "outdoor_display_screen": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": 1,
+                            "y": 24,
+                            "z": 0
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0,
+                            "z": 0.0
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 4,
+                            "y": 25,
+                            "z": 33
+                        }
+                    }
+                ],
+                "materialref": {
+                    "materialId": "blackApp"
+                },
+                "children": {
+                    "nodesList": [
+                        "unitCube"
+                    ]
+                }
+            },
+            "parking_lots": {
+                "type": "node",
+                "children": {
+                    "nodesList": [
+                        "parking_lot1",
+                        "parking_lot2",
+                        "stage",
+                        "stage_wood"
+                    ]
+                }
+            },
+            "parking_lot1": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": -50,
+                            "y": 2,
+                            "z": -15
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0.0,
+                            "z": 0.0
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 1,
+                            "y": 1.5,
+                            "z": 1
+                        }
+                    }
+                ],
+                "children": {
+                    "nodesList": [
+                        "parking_lot_1",
+                        "parking_lot_2",
+                        "parking_lot_3"
+                    ]
+                }
+            },
+            "parking_lot2": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0,
+                            "z": 0
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0.0,
+                            "z": 0.0
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 1,
+                            "y": 1,
+                            "z": -1
+                        }
+                    }
+                ],
+                "children": {
+                    "nodesList": [
+                        "parking_lot1"
+                    ]
+                }
+            },
+            "parking_lot_1": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0,
+                            "z": 0
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0.0,
+                            "z": 0.0
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 10,
+                            "y": 1,
+                            "z": 10
+                        }
+                    }
+                ],
+                "materialref": {
+                    "materialId": "woodApp"
+                },
+                "children": {
+                    "nodesList": [
+                        "cylinder"
+                    ]
+                }
+            },
+            "parking_lot_2": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": 0,
+                            "y": 1,
+                            "z": 0
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0.0,
+                            "z": 0.0
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 9,
+                            "y": 1,
+                            "z": 9
+                        }
+                    }
+                ],
+                "materialref": {
+                    "materialId": "woodApp"
+                },
+                "children": {
+                    "nodesList": [
+                        "cylinder"
+                    ]
+                }
+            },
+            "parking_lot_3": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": 0,
+                            "y": 2,
+                            "z": 0
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0.0,
+                            "z": 0.0
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 8,
+                            "y": 1,
+                            "z": 8
+                        }
+                    }
+                ],
+                "materialref": {
+                    "materialId": "woodApp"
+                },
+                "children": {
+                    "nodesList": [
+                        "cylinder"
+                    ]
+                }
+            },
+            "stage": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": -50,
+                            "y": -4,
+                            "z": 0
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0,
+                            "z": 0.0
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 30,
+                            "y": 8,
+                            "z": 60
+                        }
+                    }
+                ],
+                "materialref": {
+                    "materialId": "woodApp"
+                },
+                "children": {
+                    "nodesList": [
+                        "unitCube"
+                    ]
+                }
+            },
+            "stage_wood": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": -50,
+                            "y": 0.5,
+                            "z": 0
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0,
+                            "z": 0.0
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 30,
+                            "y": 1,
+                            "z": 60
+                        }
+                    }
+                ],
+                "materialref": {
+                    "materialId": "woodApp"
+                },
+                "children": {
+                    "nodesList": [
+                        "unitCube"
+                    ]
+                }
+            },
+            "ocean": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": 0,
+                            "y": -280,
+                            "z": 0
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0.0,
+                            "z": 0.0
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 1000,
+                            "y": 500,
+                            "z": 1000
+                        }
+                    }
+                ],
+                "materialref": {
+                    "materialId": "blueApp"
+                },
+                "children": {
+                    "nodesList": [
+                        "unitCube"
+                    ]
+                }
+            },
+            "beach": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": -40,
+                            "y": -33,
+                            "z": -122
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0.0,
+                            "z": 0.0
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 40,
+                            "y": 20,
+                            "z": -60
+                        }
+                    }
+                ],
+                "materialref": {
+                    "materialId": "beachApp"
+                },
+                "children": {
+                    "nodesList": [
+                        "nurbs_beach"
+                    ]
+                }
+            },
+            "nurbs_beach": {
+                "type": "nurbs",
+                "degree_u": 3,
+                "degree_v": 4,
+                "parts_u": 20,
+                "parts_v": 10,
+                "controlpoints": [
+                    [
+                        [1.0, 0.0, 0.0, 0.1],       
+                        [0.707, 0.707, 0.0, 0.1],
+                        [0.0, 1.0, 0, 0.1],      
+                        [-0.707, 0.707, 0, 0.1],  
+                        [-1.0, 1, 0, 0.1]      
+                    ],
+                    [
+                        [1.0, 0.0, 1.0, 0.1],       
+                        [0.707, 0.707, 1.0, 0.1],
+                        [0.0, 1.0, 1, 0.1],
+                        [-0.707, 0.707, 1, 0.1],
+                        [-1.0, 1, 1, 0.1]
+                    ],
+                    [
+                        [0.5, 0.0, 1.5, 0.1],       
+                        [0.353, 0.353, 1.5, 0.1],
+                        [0.0, 0.5, 1.5, 0.1],
+                        [-0.353, 0.353, 1.5, 0.1],
+                        [-0.5, 0.0, 1.5, 0.1]
+                    ],
+                    [
+                        [0.0, 0.0, 2.0, 0.1],       
+                        [0.0, 0.0, 2.0, 0.1],
+                        [0.0, 0.0, 2.0, 0.1],
+                        [0.0, 0.0, 2.0, 0.1],
+                        [0.0, 0.0, 2.0, 0.1]
+                    ]
+                ],
+                "position": [0, 0, 0],
+                "scale": 1
+            },
+            "track_objects": {
+                "type": "node",
+                "children": {
+                    "nodesList": [
+                        "track_objects1",
+                        "track_objects2",
+                        "track_objects3",
+                        "track_long_objects1",
+                        "track_long_objects2",
+                        "track_long_objects3",
+                        "track_long_objects4",
+                        "track_long_objects5"
+                    ]
+                }
+            },
+            "track_long_objects1": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": 60,
+                            "y": 0,
+                            "z": 85
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 0,
+                            "y": 70,
+                            "z": 0.0
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 1,
+                            "y": 1,
+                            "z": 1
+                        }
+                    }
+                ],
+                "children": {
+                    "nodesList": [
+                        "lamps",
+                        "track_long_support"
+                    ]
+                }
+            },
+            "track_long_objects2": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": 28,
+                            "y": 0,
+                            "z": 120
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 0,
+                            "y": 100,
+                            "z": 0.0
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 1,
+                            "y": 1,
+                            "z": 1
+                        }
+                    }
+                ],
+                "children": {
+                    "nodesList": [
+                        "track_long_objects1"
+                    ]
+                }
+            },
+            "track_long_objects3": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": -2,
+                            "y": 0,
+                            "z": -40
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 0,
+                            "y": 10,
+                            "z": 0.0
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 1,
+                            "y": 1,
+                            "z": 1
+                        }
+                    }
+                ],
+                "children": {
+                    "nodesList": [
+                        "track_long_objects2"
+                    ]
+                }
+            },
+            "track_long_objects4": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": 7,
+                            "y": 0,
+                            "z": -10
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 0,
+                            "y": 25,
+                            "z": 0.0
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 1,
+                            "y": 1,
+                            "z": 1
+                        }
+                    }
+                ],
+                "children": {
+                    "nodesList": [
+                        "track_long_objects3"
+                    ]
+                }
+            },
+            "track_long_objects5": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": -62,
+                            "y": 0,
+                            "z": -10
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 0,
+                            "y": -10,
+                            "z": 0.0
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 1,
+                            "y": 1,
+                            "z": 1
+                        }
+                    }
+                ],
+                "children": {
+                    "nodesList": [
+                        "track_long_objects4"
+                    ]
+                }
+            },
+            "track_objects1": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": 5,
+                            "y": 0,
+                            "z": 20
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 0,
+                            "y": 25,
+                            "z": 0.0
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 1,
+                            "y": 1,
+                            "z": 1
+                        }
+                    }
+                ],
+                "children": {
+                    "nodesList": [
+                        "lamps",
+                        "track_support"
+                    ]
+                }
+            },
+            "track_objects2": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": 16.5,
+                            "y": 0,
+                            "z": 40
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 0,
+                            "y": 10,
+                            "z": 0.0
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 1,
+                            "y": 1,
+                            "z": 1
+                        }
+                    }
+                ],
+                "children": {
+                    "nodesList": [
+                        "track_objects1"
+                    ]
+                }
+            },
+            "track_objects3": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": 8,
+                            "y": 0,
+                            "z": -40
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 0,
+                            "y": -35,
+                            "z": 0.0
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 1,
+                            "y": 1,
+                            "z": 1
+                        }
+                    }
+                ],
+                "children": {
+                    "nodesList": [
+                        "track_objects1"
+                    ]
+                }
+            },
+            "lamps": {
+                "type": "node",
+                "children": {
+                    "nodesList": [
+                        "lamp",
+                        "lamp2"
+                    ]
+                }
+            },
+            "lamp": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": -13,
+                            "y": -2,
+                            "z": 0
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0.0,
+                            "z": 0.0
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 1.2,
+                            "y": 1.2,
+                            "z": 1.2
+                        }
+                    }
+                ],
+                "children": {
+                    "nodesList": [
+                        "lamp_light",
+                        "lamp_cylinder"
+                    ]
+                }
+            },
+            "lamp2": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0,
+                            "z": 0
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0.0,
+                            "z": 0.0
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": -1,
+                            "y": 1,
+                            "z": 1
+                        }
+                    }
+                ],
+                "children": {
+                    "nodesList": [
+                        "lamp"
+                    ]
+                }
+            },
+            "lamp_light": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": 0,
+                            "y": 4,
+                            "z": 0
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0.0,
+                            "z": 0.0
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 1.2,
+                            "y": 1.2,
+                            "z": 1.2
+                        }
+                    }
+                ],
+                "materialref": {
+                    "materialId": "lightApp"
+                },
+                "children": {
+                    "nodesList": [
+                        "sphere"
+                    ]
+                }
+            },
+
+            "sphere": {
+                "type": "sphere",
+                "radius": 1,
+                "slices": 32,
+                "stacks": 16,
+                "thetastart": 0,
+                "thetalength": 6.28318,
+                "phistart": 0,
+                "philength": 3.14159
+            },
+
+            "lamp_cylinder": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": 0,
+                            "y": 2.8,
+                            "z": 0
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0.0,
+                            "z": 0.0
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 0.5,
+                            "y": 0.7,
+                            "z": 0.5
+                        }
+                    }
+                ],
+                "materialref": {
+                    "materialId": "blackApp"
+                },
+                "children": {
+                    "nodesList": [
+                        "cylinder"
+                    ]
+                }
+            },
+
+            "track_support": {
+                "type": "node",
+                "children": {
+                    "nodesList": [
+                        "track_support1",
+                        "track_support2"
+                    ]
+                }
+            },
+            "track_long_support": {
+                "type": "node",
+                "children": {
+                    "nodesList": [
+                        "track_long_support1",
+                        "track_long_support2"
+                    ]
+                }
+            },
+            "track_long_support1": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": -12,
+                            "y": -18,
+                            "z": 0
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0.0,
+                            "z": 0.0
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 1,
+                            "y": 36,
+                            "z": 1
+                        }
+                    }
+                ],
+                "materialref": {
+                    "materialId": "woodApp"
+                },
+                "children": {
+                    "nodesList": [
+                        "cylinder"
+                    ]
+                }
+            },
+            "track_long_support2": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": -1,
+                            "y": 1,
+                            "z": 1
+                        }
+                    }
+                ],
+                "children": {
+                    "nodesList": [
+                        "track_long_support1"
+                    ]
+                }
+            },
+            "track_support1": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": -12,
+                            "y": -5,
+                            "z": 0
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0.0,
+                            "z": 0.0
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 1,
+                            "y": 10,
+                            "z": 1
+                        }
+                    }
+                ],
+                "materialref": {
+                    "materialId": "woodApp"
+                },
+                "children": {
+                    "nodesList": [
+                        "cylinder"
+                    ]
+                }
+            },
+            "track_support2": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": -1,
+                            "y": 1,
+                            "z": 1
+                        }
+                    }
+                ],
+                "children": {
+                    "nodesList": [
+                        "track_support1"
+                    ]
+                }
+            },
+
+            "cylinder":     
+            {
+                "type": "cylinder",
+                "base": 1,
+                "top": 1,
+                "height": 1.0,
+                "slices": 32,
+                "stacks": 1,
+                "capsclose": true,
+                "thetaste": 0,
+                "thetalength": 6.28
+            },
+
+            "terrain": {
+                "type": "node",
+                "children": {
+                    "nodesList": [
+                        "terrain1",
+                        "beach",
+                        "montain",
+                        "another_montain"
+                    ]
+                }
+            },
+            "montain": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": -120,
+                            "y": -10,
+                            "z": -40
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0,
+                            "z": 0
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 1.3,
+                            "y": 1.3,
+                            "z": 1.8
+                        }
+                    }
+                ],
+                "children": {
+                    "nodesList": [
+                        "montain1",
+                        "montain2",
+                        "montain3",
+                        "montain4"
+                    ]
+                }
+            },
+            "another_montain": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": -50,
+                            "y": -5,
+                            "z": -80
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0,
+                            "z": 0
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 0.6,
+                            "y": 0.6,
+                            "z": 0.6
+                        }
+                    }
+                ],
+                "children": {
+                    "nodesList": [
+                        "montain"
+                    ]
+                }
+            },
+            "montain1": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0,
+                            "z": 10
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0,
+                            "z": 0
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 1,
+                            "y": 1,
+                            "z": 1
+                        }
+                    }
+                ],
+                "children": {
+                    "nodesList": [
+                        "montain_1",
+                        "montain_2",
+                        "montain_3",
+                        "montain_4",
+                        "montain_5",
+                        "montain_6",
+                        "montain_7",
+                        "montain_8"
+                    ]
+                }
+            },
+            "montain2": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": -50,
+                            "y": 0,
+                            "z": 70
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0,
+                            "z": 0
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": -1,
+                            "y": 1,
+                            "z": -1
+                        }
+                    }
+                ],
+                "children": {
+                    "nodesList": [
+                        "montain1"
+                    ]
+                }
+            },
+            "montain3": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": -10,
+                            "y": 0,
+                            "z": 10
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0,
+                            "z": 0
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 0.7,
+                            "y": 1.5,
+                            "z": 0.7
+                        }
+                    }
+                ],
+                "children": {
+                    "nodesList": [
+                        "montain1",
+                        "montain2"
+                    ]
+                }
+            },
+            "montain4": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": -52,
+                            "y": 0,
+                            "z": 30
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0,
+                            "z": 0
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 1.1,
+                            "y": 1.3,
+                            "z": 1.1
+                        }
+                    }
+                ],
+                "children": {
+                    "nodesList": [
+                        "montain_9",
+                        "montain_10"
+                    ]
+                }
+            },
+            "montain_1": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0,
+                            "z": 0
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 90,
+                            "y": 0,
+                            "z": 270
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 10,
+                            "y": 15,
+                            "z": -20
+                        }
+                    }
+                ],
+                "materialref": {
+                    "materialId": "rockApp"
+                },
+                "children": {
+                    "nodesList": [
+                        "nurbs_montain"
+                    ]
+                }
+            },
+            "montain_2": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": -6,
+                            "y": 7,
+                            "z": 0
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 90,
+                            "y": 0,
+                            "z": 270
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 10,
+                            "y": 15,
+                            "z": -20
+                        }
+                    }
+                ],
+                "materialref": {
+                    "materialId": "rockApp"
+                },
+                "children": {
+                    "nodesList": [
+                        "nurbs_montain"
+                    ]
+                }
+            },
+            "montain_3": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0,
+                            "z": 10
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0,
+                            "z": 0
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 1,
+                            "y": 1,
+                            "z": 1
+                        }
+                    }
+                ],
+                "children": {
+                    "nodesList": [
+                        "montain_1",
+                        "montain_2"
+                    ]
+                }
+            },
+            "montain_4": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0,
+                            "z": 20
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0,
+                            "z": 0
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 1,
+                            "y": 1,
+                            "z": 1
+                        }
+                    }
+                ],
+                "children": {
+                    "nodesList": [
+                        "montain_2",
+                        "montain_3"
+                    ]
+                }
+            },
+            "montain_5": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": 10,
+                            "y": 0,
+                            "z": 15
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 0,
+                            "y": -25,
+                            "z": 0
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 1,
+                            "y": 1,
+                            "z": 1
+                        }
+                    }
+                ],
+                "children": {
+                    "nodesList": [
+                        "montain_4"
+                    ]
+                }
+            },
+            "montain_6": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x":10,
+                            "y": 0,
+                            "z": 35
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 0,
+                            "y": -45,
+                            "z": 0
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 1,
+                            "y": 1,
+                            "z": 1
+                        }
+                    }
+                ],
+                "children": {
+                    "nodesList": [
+                        "montain_4"
+                    ]
+                }
+            },
+            "montain_7": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x":0,
+                            "y": 0,
+                            "z": 50
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 0,
+                            "y": -70,
+                            "z": 0
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 1,
+                            "y": 1,
+                            "z": 1
+                        }
+                    }
+                ],
+                "children": {
+                    "nodesList": [
+                        "montain_4"
+                    ]
+                }
+            },
+            "montain_8": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": 14,
+                            "y": 0,
+                            "z": 45
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0,
+                            "z": 0
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 1,
+                            "y": 1,
+                            "z": -1
+                        }
+                    }
+                ],
+                "children": {
+                    "nodesList": [
+                        "montain_7"
+                    ]
+                }
+            },
+            "montain_9": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x":7,
+                            "y": 0,
+                            "z": -10
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 0,
+                            "y": 90,
+                            "z": 0
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 1.7,
+                            "y": 1.7,
+                            "z": 1.7
+                        }
+                    }
+                ],
+                "children": {
+                    "nodesList": [
+                        "montain_3"
+                    ]
+                }
+            },
+            "montain_10": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0,
+                            "z": 0
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0,
+                            "z": 0
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 1,
+                            "y": 1,
+                            "z": -1
+                        }
+                    }
+                ],
+                "children": {
+                    "nodesList": [
+                        "montain_9"
+                    ]
+                }
+            },
+            "nurbs_montain": {
+                "type": "nurbs",
+                "degree_u": 3,
+                "degree_v": 4,
+                "parts_u": 20,
+                "parts_v": 10,
+                "controlpoints": [
+                    [
+                        [1.0, 0.0, 0.0, 0.1],       
+                        [0.707, 0.707, 0.0, 0.1],
+                        [0.0, 1.0, 0, 0.1],      
+                        [-0.707, 0.707, 0, 0.1],  
+                        [-1.0, 0, 0, 0.1]      
+                    ],
+                    [
+                        [1.0, 0.0, 1.0, 0.1],       
+                        [0.707, 0.707, 1.0, 0.1],
+                        [0.0, 1.0, 1, 0.1],
+                        [-0.707, 0.707, 1, 0.1],
+                        [-1.0, 0, 1, 0.1]
+                    ],
+                    [
+                        [0.5, 0.0, 1.5, 0.1],       
+                        [0.353, 0.353, 1.5, 0.1],
+                        [0.0, 0.5, 1.5, 0.1],
+                        [-0.353, 0.353, 1.5, 0.1],
+                        [-0.5, 0.0, 1.5, 0.1]
+                    ],
+                    [
+                        [0.0, 0.0, 1.5, 0.1],       
+                        [0.0, 0.0, 1.5, 0.1],
+                        [0.0, 0.0, 1.5, 0.1],
+                        [0.0, 0.0, 1.5, 0.1],
+                        [0.0, 0.0, 1.5, 0.1]
+                    ]
+                ],
+                "position": [0, 0, 0],
+                "scale": 1
+            },
+            "terrain1": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": -50,
+                            "y": -10,
+                            "z": 0
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0.0,
+                            "z": 0.0
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 1,
+                            "y": 1,
+                            "z": 1
+                        }
+                    }
+                ],
+                "children": {
+                    "nodesList": [
+                        "terrain_1",
+                        "grass_1",
+                        "terrain_2",
+                        "grass_2",
+                        "terrain_3",
+                        "grass_3",
+                        "terrain_4",
+                        "terrain_5",
+                        "terrain_6",
+                        "terrain_7",
+                        "grass_4",
+                        "terrain_8",
+                        "grass_5",
+                        "terrain_9",
+                        "grass_6"
+                    ]
+                }
+            },
+            "terrain_1": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": -75,
+                            "y": -25,
+                            "z": 0
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0.0,
+                            "z": 0.0
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 300,
+                            "y": 50,
+                            "z": 150
+                        }
+                    }
+                ],
+                "materialref": {
+                    "materialId": "terrainApp"
+                },
+                "children": {
+                    "nodesList": [
+                        "unitCube"
+                    ]
+                }
+            },
+            "grass_1": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": -75,
+                            "y": 1,
+                            "z": 0
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0,
+                            "z": 0.0
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 300,
+                            "y": 2,
+                            "z": 150
+                        }
+                    }
+                ],
+                "materialref": {
+                    "materialId": "grassApp"
+                },
+                "children": {
+                    "nodesList": [
+                        "unitCube"
+                    ]
+                }
+            },
+            "terrain_2": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": -65,
+                            "y": -25,
+                            "z": 83
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0.0,
+                            "z": 0.0
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 256,
+                            "y": 50,
+                            "z": 16
+                        }
+                    }
+                ],
+                "materialref": {
+                    "materialId": "terrainApp"
+                },
+                "children": {
+                    "nodesList": [
+                        "unitCube"
+                    ]
+                }
+            },
+            "grass_2": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": -65,
+                            "y": 1,
+                            "z": 83
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0,
+                            "z": 0.0
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 256,
+                            "y": 2,
+                            "z": 16
+                        }
+                    }
+                ],
+                "materialref": {
+                    "materialId": "grassApp"
+                },
+                "children": {
+                    "nodesList": [
+                        "unitCube"
+                    ]
+                }
+            },
+            "terrain_3": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 1,
+                            "y": 1,
+                            "z": -1
+                        }
+                    }
+                ],
+                "children": {
+                    "nodesList": [
+                        "terrain_2",
+                        "grass_2"
+                    ]
+                }
+            },
+            "terrain_4": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": -7.5,
+                            "y": 0,
+                            "z": 60
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0,
+                            "z": 0.0
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 0.9,
+                            "y": 1,
+                            "z": 2
+                        }
+                    }
+                ],
+                "children": {
+                    "nodesList": [
+                        "terrain_3"
+                    ]
+                }
+            },
+            "terrain_5": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 1,
+                            "y": 1,
+                            "z": -1
+                        }
+                    }
+                ],
+                "children": {
+                    "nodesList": [
+                        "terrain_4"
+                    ]
+                }
+            },
+            "terrain_6": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": -83,
+                            "y": -25,
+                            "z": -150
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0.0,
+                            "z": 0.0
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 145,
+                            "y": 50,
+                            "z": 150
+                        }
+                    }
+                ],
+                "materialref": {
+                    "materialId": "terrainApp"
+                },
+                "children": {
+                    "nodesList": [
+                        "unitCube"
+                    ]
+                }
+            },
+            "grass_3": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": -83,
+                            "y": 1,
+                            "z": -150
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0,
+                            "z": 0.0
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 145,
+                            "y": 2,
+                            "z": 150
+                        }
+                    }
+                ],
+                "materialref": {
+                    "materialId": "grassApp"
+                },
+                "children": {
+                    "nodesList": [
+                        "unitCube"
+                    ]
+                }
+            },
+            "terrain_7": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": 80,
+                            "y": -25,
+                            "z": 7
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0.0,
+                            "z": 0.0
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 25,
+                            "y": 50,
+                            "z": 110
+                        }
+                    }
+                ],
+                "materialref": {
+                    "materialId": "terrainApp"
+                },
+                "children": {
+                    "nodesList": [
+                        "unitCube"
+                    ]
+                }
+            },
+            "grass_4": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": 80,
+                            "y": 1,
+                            "z": 7
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0,
+                            "z": 0.0
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 25,
+                            "y": 2,
+                            "z": 110
+                        }
+                    }
+                ],
+                "materialref": {
+                    "materialId": "grassApp"
+                },
+                "children": {
+                    "nodesList": [
+                        "unitCube"
+                    ]
+                }
+            },
+            "terrain_8": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": -66,
+                            "y": -25,
+                            "z": 137
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0.0,
+                            "z": 0.0
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 180,
+                            "y": 50,
+                            "z": 30
+                        }
+                    }
+                ],
+                "materialref": {
+                    "materialId": "terrainApp"
+                },
+                "children": {
+                    "nodesList": [
+                        "unitCube"
+                    ]
+                }
+            },
+            "grass_5": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": -66,
+                            "y": 1,
+                            "z": 137
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0,
+                            "z": 0.0
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 180,
+                            "y": 2,
+                            "z": 30
+                        }
+                    }
+                ],
+                "materialref": {
+                    "materialId": "grassApp"
+                },
+                "children": {
+                    "nodesList": [
+                        "unitCube"
+                    ]
+                }
+            },
+            "terrain_9": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": -66,
+                            "y": -25,
+                            "z": 165
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0.0,
+                            "z": 0.0
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 145,
+                            "y": 50,
+                            "z": 25
+                        }
+                    }
+                ],
+                "materialref": {
+                    "materialId": "terrainApp"
+                },
+                "children": {
+                    "nodesList": [
+                        "unitCube"
+                    ]
+                }
+            },
+            "grass_6": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": -66,
+                            "y": 1,
+                            "z": 164
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0,
+                            "z": 0.0
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 145,
+                            "y": 2,
+                            "z": 25
+                        }
+                    }
+                ],
+                "materialref": {
+                    "materialId": "grassApp"
+                },
+                "children": {
+                    "nodesList": [
+                        "unitCube"
+                    ]
+                }
+            },
+            "unitCube": {
+                "type": "node",
+                "children": {
+                    "nodesList": [
+                        "rectangle1",
+                        "rectangle2",
+                        "rectangle3",
+                        "rectangle4",
+                        "rectangle5",
+                        "rectangle6"
+                    ]
+                }
+            },
+            "rectangle1": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0,
+                            "z": -0.5
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 0,
+                            "y": 180,
+                            "z": 0
+                        }
+                    }
+                ],
+                "children": {
+                    "rectanglePrim": {
+                        "type": "rectangle",
+                        "xy1": {
+                            "x": -0.5,
+                            "y": -0.5
+                        },
+                        "xy2": {
+                            "x": 0.5,
+                            "y": 0.5
+                        }
+                    }
+                }
+            },
+            "rectangle2": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0,
+                            "z": 0.5
+                        }
+                    }
+                ],
+                "children": {
+                    "rectanglePrim": {
+                        "type": "rectangle",
+                        "xy1": {
+                            "x": -0.5,
+                            "y": -0.5
+                        },
+                        "xy2": {
+                            "x": 0.5,
+                            "y": 0.5
+                        }
+                    }
+                }
+            },
+            "rectangle3": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": 0,
+                            "y": -0.5,
+                            "z": 0
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 90,
+                            "y": 0,
+                            "z": 0
+                        }
+                    }
+                ],
+                "children": {
+                    "rectanglePrim": {
+                        "type": "rectangle",
+                        "xy1": {
+                            "x": -0.5,
+                            "y": -0.5
+                        },
+                        "xy2": {
+                            "x": 0.5,
+                            "y": 0.5
+                        }
+                    }
+                }
+            },
+            "rectangle4": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0.5,
+                            "z": 0
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": -90,
+                            "y": 0,
+                            "z": 0
+                        }
+                    }
+                ],
+                "children": {
+                    "rectanglePrim": {
+                        "type": "rectangle",
+                        "xy1": {
+                            "x": -0.5,
+                            "y": -0.5
+                        },
+                        "xy2": {
+                            "x": 0.5,
+                            "y": 0.5
+                        }
+                    }
+                }
+            },
+            "rectangle5": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": -0.5,
+                            "y": 0,
+                            "z": 0
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 0,
+                            "y": -90,
+                            "z": 0
+                        }
+                    }
+                ],
+                "children": {
+                    "rectanglePrim": {
+                        "type": "rectangle",
+                        "xy1": {
+                            "x": -0.5,
+                            "y": -0.5
+                        },
+                        "xy2": {
+                            "x": 0.5,
+                            "y": 0.5
+                        }
+                    }
+                }
+            },
+            "rectangle6": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": 0.5,
+                            "y": 0,
+                            "z": 0
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 0,
+                            "y": 90,
+                            "z": 0
+                        }
+                    }
+                ],
+                "children": {
+                    "rectanglePrim": {
+                        "type": "rectangle",
+                        "xy1": {
+                            "x": -0.5,
+                            "y": -0.5
+                        },
+                        "xy2": {
+                            "x": 0.5,
+                            "y": 0.5
+                        }
+                    }
+                }
             }
         }
     }

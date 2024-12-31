@@ -17,12 +17,16 @@ class MyTrack {
     this.closed = options.closed || false;
 
     // Default material if none is provided
-    this.material =
-      options.material ||
-      new THREE.MeshStandardMaterial({
-        color: 0x0080ff,
+    if (options.material) {
+      this.material = options.material;
+    } else {
+      const textureLoader = new THREE.TextureLoader();
+      this.texture = textureLoader.load("scene/textures/wood_track.jpg"); // Load a texture
+      this.material = new THREE.MeshStandardMaterial({
+        map: this.texture,
         side: THREE.DoubleSide,
       });
+    }
 
     // Create the CatmullRomCurve3
     this.curve = new THREE.CatmullRomCurve3(this.controlPoints, this.closed);
@@ -40,7 +44,7 @@ class MyTrack {
     const geometry = new THREE.TubeGeometry(
       this.curve,
       this.segments,
-      this.width,
+      2,
       20, // Number of radial segments (smoothness)
       this.closed
     );
@@ -49,7 +53,8 @@ class MyTrack {
     const mesh = new THREE.Mesh(geometry, this.material);
 
     // Flatten the track slightly (optional)
-    mesh.scale.set(1, 0.2, 1);
+    mesh.position.set(0, 0, 0);
+    mesh.scale.set(9, 1, 8);
 
     return mesh;
   }
