@@ -101,7 +101,7 @@ class MyReader {
     });
 
     // Add the obstacle to the game logic
-    this.gameLogic.addObstacle(obstacle);
+    this.gameLogic.addGameObject(obstacle);
   }
 
   /**
@@ -122,7 +122,7 @@ class MyReader {
     });
 
     // Add the power-up to the game logic
-    this.gameLogic.addPowerUp(powerUp);
+    this.gameLogic.addGameObject(powerUp);
   }
 
   /**
@@ -142,7 +142,7 @@ class MyReader {
     });
 
     // Add the balloon to the game logic
-    this.gameLogic.addBalloon(balloon);
+    this.gameLogic.addGameObject(balloon);
   }
 }
 

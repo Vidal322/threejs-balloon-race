@@ -1,8 +1,8 @@
 import * as THREE from 'three';
 import { GAME_CONSTANTS } from './Constants.js';
+import { GameObject } from './GameObject.js';
 
-
-class MyBalloon {
+class MyBalloon extends GameObject {
   /**
    * Constructs a balloon
    * @param {object} config - Configuration for the balloon
@@ -12,6 +12,7 @@ class MyBalloon {
    * @param {boolean} [config.isPlayer=false] - Whether the balloon is player-controlled
    */
   constructor(config = {}) {
+    super();
     const {
       position = new THREE.Vector3(0, 0, 0),
       size = 1,

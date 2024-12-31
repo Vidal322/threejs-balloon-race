@@ -1,6 +1,7 @@
 import * as THREE from 'three';
+import { GameObject } from './GameObject.js';
 
-class MyObstacle {
+class MyObstacle extends GameObject{
   /**
    * Constructs an obstacle
    * @param {object} config - Configuration for the obstacle
@@ -10,6 +11,7 @@ class MyObstacle {
    * @param {string} [config.type='sphere'] - Type of obstacle: 'sphere', 'box', etc.
    */
   constructor(config = {}) {
+    super();
     const {
       position = new THREE.Vector3(0, 0, 0),
       color = 0xff0000,
@@ -67,13 +69,6 @@ class MyObstacle {
     return new THREE.Mesh(geometry, material);
   }
 
-  /**
-   * Adds the obstacle to a scene
-   * @param {THREE.Scene} scene - The scene to add the obstacle to
-   */
-  addToScene(scene) {
-    scene.add(this.object);
-  }
 
   /**
    * Updates the obstacle (e.g., for animations)

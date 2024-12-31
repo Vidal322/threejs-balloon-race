@@ -1,6 +1,7 @@
 import * as THREE from 'three';
+import { GameObject } from './GameObject.js';
 
-class MyPowerUp {
+class MyPowerUp extends GameObject{
   /**
    * Constructs a power-up
    * @param {object} config - Configuration for the power-up
@@ -11,6 +12,7 @@ class MyPowerUp {
    * @param {boolean} [config.glow=false] - Whether the power-up should glow
    */
   constructor(config = {}) {
+    super();
     const {
       position = new THREE.Vector3(0, 0, 0),
       size = 1,
@@ -84,14 +86,6 @@ class MyPowerUp {
     const glowGeometry = new THREE.SphereGeometry(this.size * 1.5, 16, 16);
     const glow = new THREE.Mesh(glowGeometry, glowMaterial);
     this.object.add(glow);
-  }
-
-  /**
-   * Adds the power-up to a THREE.Scene
-   * @param {THREE.Scene} scene - The scene to add the power-up to
-   */
-  addToScene(scene) {
-    scene.add(this.object);
   }
 
   /**
