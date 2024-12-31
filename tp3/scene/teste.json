@@ -278,7 +278,8 @@
                         "parking_lots",
                         "ocean",
                         "terrain",
-                        "track_objects"
+                        "track_objects",
+                        "outdoor_display"
                     ]
                 }
             },
@@ -308,6 +309,299 @@
                 },
                 "size": 1,
                 "isPlayer": true   
+            },
+            "outdoor_display": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": -90,
+                            "y": -6.5,
+                            "z": 130
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 0,
+                            "y": 30,
+                            "z": 0.0
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 1,
+                            "y": 1,
+                            "z": 1
+                        }
+                    }
+                ],
+                "children": {
+                    "nodesList": [
+                        "outdoor_display_base",
+                        "outdoor_display_support1",
+                        "outdoor_display_support2",
+                        "outdoor_display_support3",
+                        "outdoor_display_support4",
+                        "outdoor_display_support5",
+                        "outdoor_display_screen"
+                    ]
+                }
+            },
+            "outdoor_display_base": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0,
+                            "z": 0
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0,
+                            "z": 0.0
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 20,
+                            "y": 3,
+                            "z": 60
+                        }
+                    }
+                ],
+                "materialref": {
+                    "materialId": "woodApp"
+                },
+                "children": {
+                    "nodesList": [
+                        "unitCube"
+                    ]
+                }
+            },
+            "outdoor_display_support1": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": 0,
+                            "y": 20,
+                            "z": 20
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0,
+                            "z": 0.0
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 10,
+                            "y": 40,
+                            "z": 3
+                        }
+                    }
+                ],
+                "materialref": {
+                    "materialId": "woodApp"
+                },
+                "children": {
+                    "nodesList": [
+                        "unitCube"
+                    ]
+                }
+            },
+            "outdoor_display_support2": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0,
+                            "z": 0
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0,
+                            "z": 0.0
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 1,
+                            "y": 1,
+                            "z": -1
+                        }
+                    }
+                ],
+                "children": {
+                    "nodesList": [
+                        "outdoor_display_support1"
+                    ]
+                }
+            },
+            "outdoor_display_support3": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": 0,
+                            "y": 40,
+                            "z": 0
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0,
+                            "z": 0.0
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 12,
+                            "y": 3,
+                            "z": 50
+                        }
+                    }
+                ],
+                "materialref": {
+                    "materialId": "woodApp"
+                },
+                "children": {
+                    "nodesList": [
+                        "unitCube"
+                    ]
+                }
+            },
+            "outdoor_display_support4": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": -2,
+                            "y": 17,
+                            "z": 0
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0,
+                            "z": 0.0
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 2,
+                            "y": 3,
+                            "z": 40
+                        }
+                    }
+                ],
+                "materialref": {
+                    "materialId": "woodApp"
+                },
+                "children": {
+                    "nodesList": [
+                        "unitCube"
+                    ]
+                }
+            },
+            "outdoor_display_support5": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": 0,
+                            "y": 15,
+                            "z": 0
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0,
+                            "z": 0.0
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 1,
+                            "y": 1,
+                            "z": 1
+                        }
+                    }
+                ],
+                "children": {
+                    "nodesList": [
+                        "outdoor_display_support4"
+                    ]
+                }
+            },
+            "outdoor_display_screen": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": 1,
+                            "y": 24,
+                            "z": 0
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0,
+                            "z": 0.0
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 4,
+                            "y": 25,
+                            "z": 33
+                        }
+                    }
+                ],
+                "materialref": {
+                    "materialId": "blackApp"
+                },
+                "children": {
+                    "nodesList": [
+                        "unitCube"
+                    ]
+                }
             },
             "parking_lots": {
                 "type": "node",
