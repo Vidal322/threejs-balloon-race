@@ -130,7 +130,7 @@ class GameLogic {
       const yOffset = Math.min(10,Math.random() * (GAME_CONSTANTS.BALLOON_Y_LIMIT)); // Random height between 10 and BALLOON_Y_LIMIT
       powerUpPosition.y = yOffset;
       // Create a new power-up at the computed position
-      const powerUp = new MyPowerUp({
+      const powerUp = new MyPowerUp({ //TODO: Have subclasses of powerups
           position: powerUpPosition,
           size: 3, // Adjust size as needed
           type: 'sphere', // Adjust type as needed
@@ -142,6 +142,15 @@ class GameLogic {
       this.addGameObject(powerUp);
 
       console.log('Spawned power-up at:', powerUpPosition);
+
+      // Set a timeout to remove the power-up after a certain duration
+      const powerUpLifetime = GAME_CONSTANTS.POWERUP_LIFETIME * 1000; 
+      setTimeout(() => {
+          if (!powerUp.collected) {
+              this.eventEmitter.emit('remove', { object: powerUp });
+              console.log('Power-up expired:', powerUp);
+          }
+      }, powerUpLifetime);
     }
     
     /**
