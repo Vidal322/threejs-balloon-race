@@ -209,12 +209,7 @@ class MyBalloon extends GameObject {
     spotlight.angle = Math.PI / 24; // Small angle for focused light
     spotlight.penumbra = 0.2; // Soft edges
     spotlight.decay = 0; // Light intensity falls off with distance
-    spotlight.distance = GAME_CONSTANTS.BALLOON_Y_LIMIT + this.size; // Limit the reach of the light
-
-    spotlight.shadow.mapSize.width = 1024; // Adjust shadow resolution (higher = better quality)
-    spotlight.shadow.mapSize.height = 1024;
-    spotlight.shadow.camera.near = 1; // Adjust near clipping plane
-    spotlight.shadow.camera.far = 500; // Adjust far clipping plane
+    spotlight.distance = GAME_CONSTANTS.BALLOON_Y_LIMIT + this.size;
 
     spotlight.target.position.set(0, -size * 2.5, 0); // Aim below the basket
     group.add(spotlight); // Add the spotlight to the group
@@ -281,7 +276,6 @@ class MyBalloon extends GameObject {
 
       this.calculateLayer();
 
-
       this.changeVelocity(delta);
 
       this.changePosition();
@@ -307,7 +301,7 @@ class MyBalloon extends GameObject {
    * @param {number} [threshold=1] - Proximity threshold
    * @returns {boolean} - True if the balloon is near the position
    */
-  isNear(position, threshold = 1) {
+  isNear(position, threshold = 6) {
     const distance = this.object.position.distanceTo(position);
     return distance <= this.size + threshold;
   }

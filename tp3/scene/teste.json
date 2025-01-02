@@ -275,7 +275,6 @@
                     "nodesList": [
                         "track",
                         "balloon",
-                        "powerup",
                         "parking_lots",
                         "ocean",
                         "terrain",
@@ -310,15 +309,6 @@
                 },
                 "size": 1,
                 "isPlayer": true   
-            },
-            "powerup": {
-                "type": "powerup",
-                "position": {
-                    "x": 0,
-                    "y": 20,
-                    "z": 0
-                },
-                "size": 3
             },
             "outdoor_display": {
                 "type": "node",

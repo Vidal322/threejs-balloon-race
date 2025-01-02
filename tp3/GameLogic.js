@@ -37,7 +37,7 @@ class GameLogic {
         this.gameObjects = [];
 
         // Game state
-        this.state = 'playing'; // Possible states: 'init', 'playing', 'paused', 'win', 'lose'
+        this.state = 'start'; // Possible states: 'init', 'playing', 'paused', 'win', 'lose'
         this.score = 0;
 
         this.eventEmitter.on('remove', ({ object }) => {
@@ -112,7 +112,46 @@ class GameLogic {
       console.log('Game object removed:', gameObject);
     }
 
-  
+
+    /**
+    * Spawns a power-up at a random position on the track.
+    */
+    spawnPowerUp() {
+      if (!this.track || !this.track.curve) {
+          console.error('Track or curve is not defined. Cannot spawn power-up.');
+          return;
+      }
+
+      // Get a random parameter `t` along the track curve (0 to 1)
+      const t = Math.random();
+
+      // Get the position on the curve for the given `t`
+      const powerUpPosition = this.track.curve.getPointAt(t);
+      const yOffset = Math.min(10,Math.random() * (GAME_CONSTANTS.BALLOON_Y_LIMIT)); // Random height between 10 and BALLOON_Y_LIMIT
+      powerUpPosition.y = yOffset;
+      // Create a new power-up at the computed position
+      const powerUp = new MyPowerUp({
+          position: powerUpPosition,
+          size: 3, // Adjust size as needed
+          type: 'sphere', // Adjust type as needed
+          color: 0x00ff00, // Green power-up
+          glow: true, // Add glow effect
+      });
+
+      // Add the power-up to the game
+      this.addGameObject(powerUp);
+
+      console.log('Spawned power-up at:', powerUpPosition);
+    }
+    
+    /**
+     * Sets up a timer to spawn power-ups periodically.
+     */
+    setupPowerUpSpawner() {
+      setInterval(() => {
+          this.spawnPowerUp();
+      }, GAME_CONSTANTS.POWERUP_RATE * 1000);
+    }
 
     /**
      * Checks for collisions between game objects.
@@ -162,30 +201,39 @@ class GameLogic {
      * @param {number} delta - Time elapsed since the last frame (in seconds)
      */
     update(delta) {
-        if (this.state !== 'playing') return;
-
-         // Update all game objects
-        for (const gameObject of this.gameObjects) {
-          gameObject.update(delta);
+        if (this.state == 'start') {
+          this.start();
         }
+        if (this.state == 'playing') {
 
-        this.windVisualization.update(delta);
-        // Handle interactions
-        this.checkCollisions();
+          // Update all game objects
+          for (const gameObject of this.gameObjects) {
+            gameObject.update(delta);
+          }
 
-        const playerBalloon = this.gameObjects.find((obj) => obj.isPlayer);
-        const maxDistance = GAME_CONSTANTS.TRACK_WIDTH * 1.5;
-        this.correctPlayerPosition(playerBalloon, this.track, maxDistance);    
+          this.windVisualization.update(delta);
+          // Handle interactions
+          this.checkCollisions();
+
+          const playerBalloon = this.gameObjects.find((obj) => obj.isPlayer);
+          const maxDistance = GAME_CONSTANTS.TRACK_WIDTH * 1.5;
+          this.correctPlayerPosition(playerBalloon, this.track, maxDistance);
+        }
       }
 
 
-    /**
-     * Starts the game
-     */
-    start() {
+      /**
+       * Starts the game
+       */
+      start() {
         this.state = 'playing';
+
+        // Start spawning power-ups periodically
+        this.setupPowerUpSpawner();
+
         console.log('Game started!');
-    }
+
+      }
 
     /**
      * Pauses the game
