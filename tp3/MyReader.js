@@ -63,6 +63,8 @@ class MyReader {
       segments: nodeData.segments || 100,
       width: nodeData.width || 1,
       closed: nodeData.closed || false,
+      showLine: nodeData.showLine || false,
+
     });
 
     // Add the track to the game logic

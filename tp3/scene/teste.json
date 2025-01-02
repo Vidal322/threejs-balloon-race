@@ -296,7 +296,7 @@
                     { "x": 1, "y": 0, "z": -5 }
                 ],
                 "segments": 200,
-                "width": 0.5,
+                "width": 15,
                 "closed": true,
                 "showWireframe": false,
                 "showLine": true

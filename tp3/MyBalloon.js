@@ -168,7 +168,7 @@ class MyBalloon extends GameObject {
     const basketMaterial = new THREE.MeshStandardMaterial({ map: basketTexture });
     const bottomMesh = new THREE.Mesh(bottomGeometry, basketMaterial);
     bottomMesh.position.y = -size * 1.9; // Position the bottom below the string
-    basketGroup.add(bottomMesh);
+    bottomMesh.castShadow = true;
 
     // Side walls
     const sideGeometry = new THREE.BoxGeometry(
@@ -202,11 +202,30 @@ class MyBalloon extends GameObject {
     rightMesh.position.set(basketSize / 2 - wallThickness / 2, -size * 1.5, 0);
     basketGroup.add(rightMesh);
 
+  // Spotlight with a small angle aiming downward
+    const spotlight = new THREE.SpotLight(0xffffff, 5);
+    spotlight.castShadow = true;
+    spotlight.position.set(0, -size * 1.5, 0); // Position above the basket
+    spotlight.angle = Math.PI / 24; // Small angle for focused light
+    spotlight.penumbra = 0.2; // Soft edges
+    spotlight.decay = 0; // Light intensity falls off with distance
+    spotlight.distance = GAME_CONSTANTS.BALLOON_Y_LIMIT + this.size; // Limit the reach of the light
+
+    spotlight.shadow.mapSize.width = 1024; // Adjust shadow resolution (higher = better quality)
+    spotlight.shadow.mapSize.height = 1024;
+    spotlight.shadow.camera.near = 1; // Adjust near clipping plane
+    spotlight.shadow.camera.far = 500; // Adjust far clipping plane
+
+    spotlight.target.position.set(0, -size * 2.5, 0); // Aim below the basket
+    group.add(spotlight); // Add the spotlight to the group
+    group.add(spotlight.target); // Add the spotlight target to the group
+
+
     basketGroup.scale.x = 1.3;
     basketGroup.scale.y = 1.3;
     basketGroup.scale.z = 1.3;
-  
-    // Add the basket group to the main group
+    
+        // Add the basket group to the main group
     group.add(basketGroup);
   
     return group;

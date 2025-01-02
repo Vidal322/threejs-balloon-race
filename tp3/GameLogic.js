@@ -132,6 +132,32 @@ class GameLogic {
     }
 
     /**
+     * Corrects the player's position if they drift too far from the track center.
+     * @param {MyBalloon} playerBalloon - The player's balloon.
+     * @param {MyTrack} track - The track object.
+     * @param {number} maxDistance - The maximum allowed perpendicular distance from the track center.
+     */
+    correctPlayerPosition(playerBalloon, track, maxDistance) {
+      if (!track || !playerBalloon) return;
+  
+      const balloonPosition = playerBalloon.object.position;
+  
+      const horizontalBalloonPosition = balloonPosition.clone();
+      horizontalBalloonPosition.y = 0; // Ignore vertical differences
+  
+      const closestPoint = track.getClosestPoint(horizontalBalloonPosition, this.scene);
+  
+      const horizontalDistance = horizontalBalloonPosition.distanceTo(closestPoint);
+  
+      // If the balloon is too far, move it back toward the track center
+      if (horizontalDistance > maxDistance) {
+        console.log(horizontalDistance);
+        playerBalloon.object.position.set(closestPoint.x, 0, closestPoint.z);
+      }
+  }
+
+
+    /**
      * Updates the game logic
      * @param {number} delta - Time elapsed since the last frame (in seconds)
      */
@@ -146,7 +172,11 @@ class GameLogic {
         this.windVisualization.update(delta);
         // Handle interactions
         this.checkCollisions();
-    }
+
+        const playerBalloon = this.gameObjects.find((obj) => obj.isPlayer);
+        const maxDistance = GAME_CONSTANTS.TRACK_WIDTH * 1.5;
+        this.correctPlayerPosition(playerBalloon, this.track, maxDistance);    
+      }
 
 
     /**

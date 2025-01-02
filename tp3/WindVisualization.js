@@ -27,7 +27,7 @@ class WindVisualization {
   }
 
   init() {
-    for (let i = 0; i < this.windSystem.layers.length; i++) {
+    for (let i = 1; i < this.windSystem.layers.length; i++) {
       const wind = this.windSystem.getWindForLayer(i);
       const particleSystem = this.createParticleSystem(wind, i);
       this.particleSystems.push(particleSystem);
