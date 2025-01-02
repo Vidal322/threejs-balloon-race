@@ -127,7 +127,7 @@ class GameLogic {
 
       // Get the position on the curve for the given `t`
       const powerUpPosition = this.track.curve.getPointAt(t);
-      const yOffset = Math.min(10,Math.random() * (GAME_CONSTANTS.BALLOON_Y_LIMIT)); // Random height between 10 and BALLOON_Y_LIMIT
+      const yOffset = Math.max(10,(Math.random() * (GAME_CONSTANTS.BALLOON_Y_LIMIT))); // Random height between 10 and BALLOON_Y_LIMIT
       powerUpPosition.y = yOffset;
       // Create a new power-up at the computed position
       const powerUp = new MyPowerUp({ //TODO: Have subclasses of powerups
