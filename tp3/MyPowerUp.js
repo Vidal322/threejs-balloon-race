@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { GameObject } from './GameObject.js';
+import { MyBalloon } from './MyBalloon.js';
 
 class MyPowerUp extends GameObject{
   /**
@@ -109,16 +110,24 @@ class MyPowerUp extends GameObject{
   }
 
   /**
-   * Marks the power-up as collected and removes it from the scene
-   * @param {THREE.Scene} scene - The scene from which to remove the power-up
+   * Marks the power-up as collected and emits an event to remove it from the scene
    */
-  collect(scene) {
+  collect() {
     if (this.collected) return; // Prevent double collection
     this.collected = true;
+    console.log('Power-up collected!');
 
     // Remove from the scene
-    scene.remove(this.object);
-    console.log('Power-up collected!');
+    this.eventEmitter.emit('remove', {object: this});
+  }
+
+  onCollision(otherObject) {
+    if (this.collected) return;
+
+    if (otherObject instanceof MyBalloon) {
+      console.log('PowerUp collected by Balloon!');
+      this.collect();
+    }
   }
 }
 

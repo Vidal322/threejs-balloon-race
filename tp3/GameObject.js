@@ -1,4 +1,10 @@
 class GameObject {
+
+    constructor() {
+      this.object = null;
+      this.eventEmitter = null;
+    }
+    
     /**
      * Updates the game object.
      * @param {number} delta - Time since the last frame (in seconds).
@@ -15,6 +21,10 @@ class GameObject {
      */
     isNear(position, threshold = 1) {
       throw new Error('isNear() must be implemented by subclass');
+    }
+
+    setEventEmitter(eventEmitter) {
+      this.eventEmitter = eventEmitter;
     }
   }
   

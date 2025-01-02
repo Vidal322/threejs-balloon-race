@@ -1,13 +1,10 @@
-// TODO: Create event driven collisions
-// to remove powerups from the scene and logic when they are collected by the player
-// in the GameLogic class and not in the MyPowerUp class
-
 import * as THREE from 'three';
 import  { InputManager } from './InputManager.js';
 import { GameObject } from './GameObject.js';
 import { MyBalloon } from './MyBalloon.js';
 import { MyPowerUp } from './MyPowerUp.js';
 import {MyObstacle} from './MyObstacle.js';
+import { EventEmitter } from './EventEmitter.js';
 
 class GameLogic {
     /**
@@ -17,6 +14,7 @@ class GameLogic {
     constructor(scene) {
         this.scene = scene;
         this.inputManager = new InputManager();
+        this.eventEmitter = new EventEmitter();
 
         // Containers for game objects
         this.track = null;
@@ -26,6 +24,10 @@ class GameLogic {
         // Game state
         this.state = 'playing'; // Possible states: 'init', 'playing', 'paused', 'win', 'lose'
         this.score = 0;
+
+        this.eventEmitter.on('remove', ({ object }) => {
+          this.removeGameObject(object);
+        });
     }
 
     /**
@@ -52,22 +54,49 @@ class GameLogic {
    * Adds a game object to the game and scene
    * @param {GameObject} gameObject - The game object to add
    */
-  addGameObject(gameObject) {
-    if (gameObject instanceof GameObject) {
+     addGameObject(gameObject) {
+      if (!(gameObject instanceof GameObject)) {
+        console.error('Adding non GameObject to game:', gameObject);
+        return;
+      }
+      gameObject.setEventEmitter(this.eventEmitter);
       this.gameObjects.push(gameObject);
-
+  
       if (gameObject.object) {
+
         this.scene.add(gameObject.object);
       }
-
-      // Set input manager for player-controlled objects
+  
+      if (gameObject.onCollision) {
+        this.eventEmitter.on('collision', (data) => {
+          if (data.target === gameObject) {
+            gameObject.onCollision(data.source);
+          }
+        });
+      }
+  
       if (gameObject.isPlayer) {
         gameObject.setInputManager(this.inputManager);
       }
-    } else {
-      console.warn('Object does not implement GameObject interface:', gameObject);
     }
-  }
+
+
+    /**
+     * Removes a game object from the game and scene.
+     * @param {GameObject} gameObject - The game object to remove.
+     */
+    removeGameObject(gameObject) {
+      if (!(gameObject instanceof GameObject))  {
+        console.error("Trying to remove non gameObject");
+      }
+      if (gameObject.object) {
+        this.scene.remove(gameObject.object);
+      }
+      this.gameObjects = this.gameObjects.filter((obj) => obj !== gameObject);
+      console.log('Game object removed:', gameObject);
+    }
+
+  
     /**
      * Updates the game logic
      * @param {number} delta - Time elapsed since the last frame (in seconds)
@@ -83,18 +112,18 @@ class GameLogic {
         this.checkCollisions();
     }
 
+    /**
+     * Checks for collisions between game objects.
+     */
     checkCollisions() {
-      const balloons = this.gameObjects.filter((obj) => obj instanceof MyBalloon);
-      const powerUps = this.gameObjects.filter((obj) => obj instanceof MyPowerUp);
-  
-      for (const balloon of balloons) {
-        for (const powerUp of powerUps) {
-          if (balloon.isNear(powerUp.object.position)) {
-            powerUp.collect(); // Perform collection logic
-            this.scene.remove(powerUp.object); // Remove from scene
-            this.gameObjects = this.gameObjects.filter((obj) => obj !== powerUp); // Remove from logic
-            this.score += 10;
-            console.log('Score:', this.score);
+      for (let i = 0; i < this.gameObjects.length; i++) {
+        for (let j = i + 1; j < this.gameObjects.length; j++) {
+          const objA = this.gameObjects[i];
+          const objB = this.gameObjects[j];
+
+          if (objA.isNear(objB.object.position)) {
+            objA.onCollision(objB);
+            objB.onCollision(objA);
           }
         }
       }

@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { GAME_CONSTANTS } from './Constants.js';
 import { GameObject } from './GameObject.js';
+import { MyPowerUp } from './MyPowerUp.js';
 
 class MyBalloon extends GameObject {
   /**
@@ -34,7 +35,6 @@ class MyBalloon extends GameObject {
 
     if (isPlayer) {
       this.input = { up: false, down: false};
-      this.setupInput();
     }
   }
 
@@ -192,31 +192,8 @@ class MyBalloon extends GameObject {
     return group;
   }
 
-  /**
-   * Sets up input listeners for a player-controlled balloon
-   */
-  setupInput() {
-    window.addEventListener('keydown', (e) => this.onKeyChange(e, true));
-    window.addEventListener('keyup', (e) => this.onKeyChange(e, false));
-  }
 
-  /**
-   * Handles keyboard input
-   * @param {KeyboardEvent} event - The keyboard event
-   * @param {boolean} isKeyDown - Whether the key is being pressed or released
-   */
-  onKeyChange(event, isKeyDown) {
-    switch (event.code) {
-      case 'ArrowUp':
-      case 'KeyW':
-        this.input.up = isKeyDown;
-        break;
-      case 'ArrowDown':
-      case 'KeyS':
-        this.input.down = isKeyDown;
-        break;
-    }
-  }
+
 
   changePosition() {
 
@@ -285,6 +262,22 @@ class MyBalloon extends GameObject {
     const distance = this.object.position.distanceTo(position);
     return distance <= this.size + threshold;
   }
+
+
+  /**
+   * Handles collision with other objects
+   * @param {GameObject} otherObject - The object the balloon collided with
+   */
+  onCollision(otherObject) {
+    if (otherObject instanceof MyPowerUp) {
+      console.log('Balloon collided with PowerUp!');
+    } else if (otherObject instanceof MyObstacle) {
+      console.log('Balloon collided with an Obstacle!');
+    }
+  }
+
 }
+
+
 
 export { MyBalloon };
