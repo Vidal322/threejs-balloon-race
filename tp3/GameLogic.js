@@ -5,6 +5,10 @@ import { MyBalloon } from './MyBalloon.js';
 import { MyPowerUp } from './MyPowerUp.js';
 import {MyObstacle} from './MyObstacle.js';
 import { EventEmitter } from './EventEmitter.js';
+import { WindSystem } from './WindSystem.js';
+import { WindVisualization } from './WindVisualization.js';
+import { GAME_CONSTANTS } from './Constants.js';
+
 
 class GameLogic {
     /**
@@ -15,6 +19,10 @@ class GameLogic {
         this.scene = scene;
         this.inputManager = new InputManager();
         this.eventEmitter = new EventEmitter();
+
+        this.windSystem = new WindSystem(GAME_CONSTANTS.WIND_SPEED); // Initialize with a default speed
+        this.windVisualization = new WindVisualization(this.windSystem, scene);
+
 
         // Containers for game objects
         this.track = null;
@@ -77,6 +85,7 @@ class GameLogic {
   
       if (gameObject.isPlayer) {
         gameObject.setInputManager(this.inputManager);
+        gameObject.windSystem = this.windSystem;
       }
     }
 
@@ -108,6 +117,8 @@ class GameLogic {
         for (const gameObject of this.gameObjects) {
           gameObject.update(delta);
         }
+
+        this.windVisualization.update();
         // Handle interactions
         this.checkCollisions();
     }

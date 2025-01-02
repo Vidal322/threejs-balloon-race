@@ -19,7 +19,7 @@ class MyBalloon extends GameObject {
       size = 1,
       color = 0xff0000,
       isPlayer = false,
-      texturePath = 'scene/textures/balloon.jpg'
+      texturePath = 'scene/textures/balloon.jpg',
     } = config;
 
     this.velocity = new THREE.Vector3(0, 0, 0);
@@ -27,6 +27,9 @@ class MyBalloon extends GameObject {
     this.position = position; // Initial position of the balloon
     this.isPlayer = isPlayer; // Whether the balloon is player-controlled
     this.inputManager = null;
+
+    this.windSystem = null
+    this.currentLayer = 0;
 
 
     this.object = this.createBalloon(size, texturePath);
@@ -42,6 +45,23 @@ class MyBalloon extends GameObject {
   setInputManager(inputManager) {
     this.inputManager = inputManager;
   }
+
+  setWindSystem(windSystem) {
+    this.windSystem = windSystem;
+  }
+
+  /**
+   * Calculates the current layer of the balloon based on its height.
+   */
+    calculateLayer() {
+      const layerHeight = GAME_CONSTANTS.LAYER_HEIGHT; // Define the height of each layer
+      this.currentLayer = Math.min(
+        Math.floor(this.object.position.y / layerHeight),
+        4
+      );
+    }
+
+
 
 
   /**
@@ -200,7 +220,7 @@ class MyBalloon extends GameObject {
     this.object.position.x += this.velocity.x;
     this.object.position.y += this.velocity.y;
     this.object.position.z += this.velocity.z;
-
+    
 
     // Y limits
     if (this.object.position.y < (0 + 4.6 * this.size)) {
@@ -215,12 +235,19 @@ class MyBalloon extends GameObject {
   }
 
 
-  changeVelocity() {  
+  changeVelocity(delta) {  
     
     const input = this.inputManager.getInput();
 
     if (input.down) this.velocity.y -= GAME_CONSTANTS.BALLOON_ACCELERATION;
     if (input.up) this.velocity.y += GAME_CONSTANTS.BALLOON_ACCELERATION;
+
+    const wind = this.windSystem.getWindForLayer(this.currentLayer);
+
+    // Apply wind to the balloon's velocity
+    this.velocity.x = 0;
+    this.velocity.z = 0;
+    this.velocity.add(wind.clone().multiplyScalar(delta));
   }
 
   /**
@@ -233,7 +260,10 @@ class MyBalloon extends GameObject {
     if (this.isPlayer) {
       // Player-controlled movement
 
-      this.changeVelocity();
+      this.calculateLayer();
+
+
+      this.changeVelocity(delta);
 
       this.changePosition();
 

@@ -1,5 +1,7 @@
 export const GAME_CONSTANTS = {
+    LAYER_HEIGHT: 10,
     BALLOON_Y_LIMIT: 50,
     BALLOON_ACCELERATION: 0.01,
+    WIND_SPEED: 5,
   };
   
