@@ -21,8 +21,15 @@ class GameLogic {
         this.eventEmitter = new EventEmitter();
 
         this.windSystem = new WindSystem(GAME_CONSTANTS.WIND_SPEED); // Initialize with a default speed
-        this.windVisualization = new WindVisualization(this.windSystem, scene);
-
+        this.windVisualization = new WindVisualization({
+          scene: this.scene,
+          windSystem: this.windSystem,
+          width: 200,
+          depth: 200,
+          particleCount: 200, // More particles for better effect
+          layerHeight: GAME_CONSTANTS.LAYER_HEIGHT,
+          center: new THREE.Vector3(50, 0, 0),
+        });
 
         // Containers for game objects
         this.track = null;
@@ -106,22 +113,6 @@ class GameLogic {
     }
 
   
-    /**
-     * Updates the game logic
-     * @param {number} delta - Time elapsed since the last frame (in seconds)
-     */
-    update(delta) {
-        if (this.state !== 'playing') return;
-
-         // Update all game objects
-        for (const gameObject of this.gameObjects) {
-          gameObject.update(delta);
-        }
-
-        this.windVisualization.update();
-        // Handle interactions
-        this.checkCollisions();
-    }
 
     /**
      * Checks for collisions between game objects.
@@ -139,6 +130,24 @@ class GameLogic {
         }
       }
     }
+
+    /**
+     * Updates the game logic
+     * @param {number} delta - Time elapsed since the last frame (in seconds)
+     */
+    update(delta) {
+        if (this.state !== 'playing') return;
+
+         // Update all game objects
+        for (const gameObject of this.gameObjects) {
+          gameObject.update(delta);
+        }
+
+        this.windVisualization.update(delta);
+        // Handle interactions
+        this.checkCollisions();
+    }
+
 
     /**
      * Starts the game
