@@ -40,6 +40,10 @@
             "blackTex": {
                 "filepath": "scene/textures/black.jpg"
             },
+            "waterfallTex": {
+                "filepath": "scene/textures/waterfall.mp4",
+                "isVideo": true
+            },
             "lightTex": {
                 "filepath": "scene/textures/light.jpg"
             },
@@ -80,6 +84,30 @@
                 "transparent": false,
                 "opacity": 1.0,
                 "textureref": "blackTex",
+                "texlength_s": 1,
+                "texlength_t": 1,
+                "bumpref": "blackTex"
+            },
+            "waterfallApp": {
+                "color": {
+                    "r": 0.8,
+                    "g": 0.8,
+                    "b": 0.8
+                },
+                "emissive": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0
+                },
+                "specular": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0
+                },
+                "shininess": 30,
+                "transparent": false,
+                "opacity": 0.5,
+                "textureref": "waterfallTex",
                 "texlength_s": 1,
                 "texlength_t": 1
             },
@@ -127,7 +155,8 @@
                 "opacity": 1.0,
                 "textureref": "blueTex",
                 "texlength_s": 1,
-                "texlength_t": 1
+                "texlength_t": 1,
+                "twosided": true
             },
             "beachApp": {
                 "color": {
@@ -349,6 +378,92 @@
                         "outdoor_display_screen"
                     ]
                 }
+            },
+            "waterfall": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": 2,
+                            "y": -19,
+                            "z": 107
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0,
+                            "z": 0.0
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 5,
+                            "y":22,
+                            "z": 15
+                        }
+                    }
+                ],
+                "materialref": {
+                    "materialId": "waterfallApp"
+                },
+                "children": {
+                    "nodesList": [
+                        "unitCube"
+                    ]
+                }
+            },
+            "river": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": 4,
+                            "y": -10,
+                            "z": 107
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0,
+                            "z": 0.0
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": -25,
+                            "y": 5,
+                            "z": 7.5
+                        }
+                    }
+                ],
+                "materialref": {
+                    "materialId": "blueApp"
+                },
+                "children": {
+                    "nodesList": [
+                        "half_cylinder"
+                    ]
+                }
+            },
+            "half_cylinder":
+            {
+                "type": "cylinder",
+                "base": 1,
+                "top": 1,
+                "height": 1.0,
+                "slices": 32,
+                "stacks": 1,
+                "capsclose": true,
+                "thetaste": 0,
+                "thetalength": 3.14
             },
             "outdoor_display_base": {
                 "type": "node",
@@ -1585,7 +1700,9 @@
                         "terrain1",
                         "beach",
                         "montain",
-                        "another_montain"
+                        "another_montain",
+                        "waterfall",
+                        "river"
                     ]
                 }
             },
