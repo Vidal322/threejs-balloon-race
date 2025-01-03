@@ -32,6 +32,7 @@ class MyBalloon extends GameObject {
     this.windSystem = null
     this.currentLayer = 0;
 
+    this.powerupsCollected = 0;
 
     this.object = this.createBalloon(size, texturePath);
     this.object.position.copy(position);
@@ -307,19 +308,68 @@ class MyBalloon extends GameObject {
     return distance <= this.size + threshold;
   }
 
-
+  
   /**
    * Handles collision with other objects
    * @param {GameObject} otherObject - The object the balloon collided with
    */
   onCollision(otherObject) {
+    if (!this.isPlayer) return;
+  
     if (otherObject instanceof MyPowerUp) {
-      console.log('Balloon collided with PowerUp!');
+      this.powerupsCollected++;
+      console.log('Balloon collided with PowerUp! Power-ups collected:', this.powerupsCollected);
     } else if (otherObject instanceof MyObstacle) {
+      if (this.isImmune) {
+        console.log('Balloon is immune! Ignoring obstacle collision.');
+        return;
+      }
+  
       console.log('Balloon collided with an Obstacle!');
+  
+      if (this.powerupsCollected > 0) {
+        console.log("Still has power-ups. Using one to avoid reset.");
+        this.powerupsCollected--;
+      } else {
+        this.eventEmitter.emit('reset-player', { balloon: this });
+      }
+  
+      this.activateImmunity();
     }
   }
+  
 
+  /**
+   * Activates 5 seconds of immunity after a collision.
+   */
+  activateImmunity() {
+    if (this.isImmune) return;
+
+    console.log('Balloon is now immune to obstacle collisions for 5 seconds.');
+    this.isImmune = true;
+
+    const flashInterval = 200; 
+    let flashOn = true; 
+    const originalMaterial = this.object.children[0].material; 
+    const flashMaterial = new THREE.MeshStandardMaterial({ color: 0xffff00, emissive: 0xffff00 }); 
+
+    const flashing = setInterval(() => {
+      if (flashOn) {
+        this.object.children[0].material = flashMaterial; 
+      } else {
+        this.object.children[0].material = originalMaterial;
+      }
+      flashOn = !flashOn;
+    }, flashInterval);
+
+    setTimeout(() => {
+      clearInterval(flashing);
+      this.isImmune = false;
+      console.log('Balloon immunity expired.');
+
+      this.object.children[0].material = originalMaterial;
+    }, GAME_CONSTANTS.IMMUNITY_TIME * 1000);
+  }
 }
 
 
