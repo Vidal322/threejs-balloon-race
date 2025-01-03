@@ -309,6 +309,18 @@ class GameLogic {
     }
 
 
+
+    updateGameInfo(playerBalloon) {
+      const gameInfoDiv = document.getElementById('game-info');
+      if (gameInfoDiv) {
+          const currentLayer = playerBalloon.currentLayer + 1; // Adjust for 1-based indexing
+          const powerupsCollected = playerBalloon.powerupsCollected;
+          gameInfoDiv.innerHTML = `
+              <p>Current Layer: ${currentLayer}</p>
+              <p>Shields: ${powerupsCollected}</p>
+          `;
+      }
+    }
     /**
      * Updates the game logic
      * @param {number} delta - Time elapsed since the last frame (in seconds)
@@ -332,8 +344,14 @@ class GameLogic {
           this.checkCollisions();
 
           const playerBalloon = this.gameObjects.find((obj) => obj.isPlayer);
-          const maxDistance = GAME_CONSTANTS.TRACK_WIDTH * 1.5;
-          this.correctPlayerPosition(playerBalloon, this.track, maxDistance);
+
+          if (playerBalloon) {
+              // Update game info display
+              this.updateGameInfo(playerBalloon);
+              const maxDistance = GAME_CONSTANTS.TRACK_WIDTH * 1.5;
+              this.correctPlayerPosition(playerBalloon, this.track, maxDistance);
+          }
+
       }
   }
 
