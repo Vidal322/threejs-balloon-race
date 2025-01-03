@@ -7,5 +7,6 @@ export const GAME_CONSTANTS = {
     POWERUP_RATE: 5,
     POWERUP_LIFETIME: 15,
     NR_OBSTACLES: 5,
+    IMMUNITY_TIME: 5,
   };
   

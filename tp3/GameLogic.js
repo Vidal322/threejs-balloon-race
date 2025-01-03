@@ -43,6 +43,10 @@ class GameLogic {
         this.eventEmitter.on('remove', ({ object }) => {
           this.removeGameObject(object);
         });
+
+        this.eventEmitter.on('reset-player', ({ balloon }) => {
+          this.resetPlayerPosition(balloon, this.track, this.scene)
+        });
     }
 
     /**
@@ -50,7 +54,6 @@ class GameLogic {
      * @param {MyTrack} track - The track
      */
     setTrack(track) {
-      console.log('Setting track:', track);
         this.track = track;
         this.scene.add(track.object);
     }
@@ -109,7 +112,6 @@ class GameLogic {
         this.scene.remove(gameObject.object);
       }
       this.gameObjects = this.gameObjects.filter((obj) => obj !== gameObject);
-      console.log('Game object removed:', gameObject);
     }
 
 
@@ -141,14 +143,12 @@ class GameLogic {
       // Add the power-up to the game
       this.addGameObject(powerUp);
 
-      console.log('Spawned power-up at:', powerUpPosition);
 
       // Set a timeout to remove the power-up after a certain duration
       const powerUpLifetime = GAME_CONSTANTS.POWERUP_LIFETIME * 1000; 
       setTimeout(() => {
           if (!powerUp.collected) {
               this.eventEmitter.emit('remove', { object: powerUp });
-              console.log('Power-up expired:', powerUp);
           }
       }, powerUpLifetime);
     }
@@ -201,7 +201,6 @@ class GameLogic {
       // Add the obstacle to the game
       this.addGameObject(obstacle);
 
-      console.log('Spawned obstacle at:', obstaclePosition);
 
     }
 
@@ -253,10 +252,21 @@ class GameLogic {
   
       // If the balloon is too far, move it back toward the track center
       if (horizontalDistance > maxDistance) {
-        console.log(horizontalDistance);
         playerBalloon.object.position.set(closestPoint.x, 0, closestPoint.z);
       }
   }
+
+  /**
+   * Resets the player's position on the track, to the closest point on the track.
+   * @param {MyBalloon} playerBalloon - The player's balloon.
+   * @param {MyTrack} track - The track object.
+   * @param {THREE.Scene} scene - The scene.
+   */
+  resetPlayerPosition(playerBalloon, track, scene) {
+    if (!track || !playerBalloon) return;
+    const closestPoint = track.getClosestPoint(playerBalloon.object.position, scene);
+    playerBalloon.object.position.set(closestPoint.x, 0, closestPoint.z);
+    }
 
 
     /**
