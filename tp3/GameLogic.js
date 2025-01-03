@@ -1,14 +1,14 @@
 import * as THREE from 'three';
-import  { InputManager } from './InputManager.js';
+import { InputManager } from './InputManager.js';
 import { GameObject } from './GameObject.js';
 import { MyBalloon } from './MyBalloon.js';
 import { MyPowerUp } from './MyPowerUp.js';
-import {MyObstacle} from './MyObstacle.js';
+import { MyObstacle } from './MyObstacle.js';
 import { EventEmitter } from './EventEmitter.js';
 import { WindSystem } from './WindSystem.js';
 import { WindVisualization } from './WindVisualization.js';
 import { GAME_CONSTANTS } from './Constants.js';
-
+import { GameMenu } from './GameMenu.js';
 
 class GameLogic {
     /**
@@ -20,15 +20,26 @@ class GameLogic {
         this.inputManager = new InputManager();
         this.eventEmitter = new EventEmitter();
 
-        this.windSystem = new WindSystem(GAME_CONSTANTS.WIND_SPEED); // Initialize with a default speed
+        // Initialize the menu
+        this.menu = new GameMenu();
+        this.menu.setupListeners(
+            () => this.startGame(),
+            () => this.showInstructions(),
+            () => this.quitGame()
+        );
+
+        // Show the menu initially
+        this.menu.show();
+
+        this.windSystem = new WindSystem(GAME_CONSTANTS.WIND_SPEED);
         this.windVisualization = new WindVisualization({
-          scene: this.scene,
-          windSystem: this.windSystem,
-          width: 200,
-          depth: 200,
-          particleCount: 200, // More particles for better effect
-          layerHeight: GAME_CONSTANTS.LAYER_HEIGHT,
-          center: new THREE.Vector3(50, 0, 0),
+            scene: this.scene,
+            windSystem: this.windSystem,
+            width: 200,
+            depth: 200,
+            particleCount: 200,
+            layerHeight: GAME_CONSTANTS.LAYER_HEIGHT,
+            center: new THREE.Vector3(50, 0, 0),
         });
 
         // Containers for game objects
@@ -37,12 +48,38 @@ class GameLogic {
         this.gameObjects = [];
 
         // Game state
-        this.state = 'start'; // Possible states: 'init', 'playing', 'paused', 'win', 'lose'
+        this.state = 'menu'; // Default state is menu
         this.score = 0;
 
         this.eventEmitter.on('remove', ({ object }) => {
-          this.removeGameObject(object);
+            this.removeGameObject(object);
         });
+    }
+
+    /**
+     * Callback to start the game.
+     */
+    startGame() {
+        this.menu.hide(); // Hide the menu
+        this.state = 'start'; // Change state to start
+        console.log('Game started!');
+    }
+
+    /**
+     * Callback to show instructions.
+     */
+    showInstructions() {
+        alert('Use arrow keys to move and collect power-ups!');
+    }
+
+    /**
+     * Callback to quit the game.
+     */
+    quitGame() {
+        alert('Thank you for playing!');
+        this.menu.hide();
+        this.state = 'quit'; // Add a quit state if needed
+        console.log('Game quit.');
     }
 
     /**
@@ -264,25 +301,28 @@ class GameLogic {
      * @param {number} delta - Time elapsed since the last frame (in seconds)
      */
     update(delta) {
-        if (this.state == 'start') {
-          this.start();
-        }
-        if (this.state == 'playing') {
+      if (this.state === 'menu') {
+          // Pause updates when in menu
+          return;
+      }
 
-          // Update all game objects
+      if (this.state === 'start') {
+          this.start();
+      }
+
+      if (this.state === 'playing') {
           for (const gameObject of this.gameObjects) {
-            gameObject.update(delta);
+              gameObject.update(delta);
           }
 
           this.windVisualization.update(delta);
-          // Handle interactions
           this.checkCollisions();
 
           const playerBalloon = this.gameObjects.find((obj) => obj.isPlayer);
           const maxDistance = GAME_CONSTANTS.TRACK_WIDTH * 1.5;
           this.correctPlayerPosition(playerBalloon, this.track, maxDistance);
-        }
       }
+  }
 
 
       /**
