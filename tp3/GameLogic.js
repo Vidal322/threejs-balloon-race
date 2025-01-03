@@ -51,6 +51,12 @@ class GameLogic {
         this.state = 'menu'; // Default state is menu
         this.score = 0;
 
+        this.passed25 = false; // Track if 25% of the lap is completed
+        this.passed50 = false; // Track if 50% of the lap is completed
+        this.passed75 = false; // Track if 75% of the lap is completed
+
+        this.lapCount = 0; // Track the number of laps completed
+
         this.eventEmitter.on('remove', ({ object }) => {
             this.removeGameObject(object);
         });
@@ -309,18 +315,114 @@ class GameLogic {
     }
 
 
-
-    updateGameInfo(playerBalloon) {
-      const gameInfoDiv = document.getElementById('game-info');
-      if (gameInfoDiv) {
-          const currentLayer = playerBalloon.currentLayer + 1; // Adjust for 1-based indexing
-          const powerupsCollected = playerBalloon.powerupsCollected;
-          gameInfoDiv.innerHTML = `
-              <p>Current Layer: ${currentLayer}</p>
-              <p>Shields: ${powerupsCollected}</p>
-          `;
-      }
+  /**
+   *  Updates the game info display with the player's current layer and amount of power-ups collected.
+   * @param {*} playerBalloon 
+   */
+  updateGameInfo(playerBalloon) {
+    const gameInfoDiv = document.getElementById('game-info');
+    if (gameInfoDiv) {
+        const currentLayer = playerBalloon.currentLayer + 1; // Adjust for 1-based indexing
+        const powerupsCollected = playerBalloon.powerupsCollected;
+        gameInfoDiv.innerHTML = `
+            <p>Current Layer: ${currentLayer}</p>
+            <p>Shields: ${powerupsCollected}</p>
+        `;
     }
+  }
+
+
+    /**
+     * Calculates the percentage of the track the balloon is currently at.
+     * @param {MyBalloon} playerBalloon - The player's balloon.
+     * @returns {number} - The percentage of the track (0 to 100).
+     */
+    calculateTrackProgress(playerBalloon) {
+      if (!this.track || !this.track.curve || !playerBalloon) {
+          console.error('Track or player balloon is not defined.');
+          return 0;
+      }
+  
+      const balloonPosition = playerBalloon.object.position;
+  
+      // Get points along the track curve
+      const points = this.track.curve.getSpacedPoints(100); // Break the curve into 100 segments
+  
+      // Find the closest segment on the curve to the balloon
+      let closestSegmentIndex = 0;
+      let closestDistance = Infinity;
+      for (let i = 0; i < points.length; i++) {
+          const distance = balloonPosition.distanceTo(points[i]);
+          if (distance < closestDistance) {
+              closestDistance = distance;
+              closestSegmentIndex = i;
+          }
+      }
+  
+      // Accumulate distances up to the closest segment
+      let accumulatedDistance = 0;
+      for (let i = 1; i <= closestSegmentIndex; i++) {
+          accumulatedDistance += points[i - 1].distanceTo(points[i]);
+      }
+  
+      // Calculate total track length 
+      let totalTrackLength = 0;
+      for (let i = 1; i < points.length; i++) {
+          totalTrackLength += points[i - 1].distanceTo(points[i]);
+      }
+
+      // Convert accumulated distance to percentage
+      const trackPercentage = accumulatedDistance / totalTrackLength;
+      console.log('Track progress:', trackPercentage.toFixed(2) + '%');
+      return trackPercentage;
+  }
+
+
+  /**
+   * Checks if the player has completed a lap.
+   * @param {MyBalloon} playerBalloon - The player's balloon.
+   */
+  checkLapCompletion(playerBalloon) {
+      if (!this.track || !playerBalloon) {
+          console.error('Track or player balloon is not defined.');
+          return;
+      }
+
+      const trackProgress = this.calculateTrackProgress(playerBalloon);
+
+      // Check thresholds sequentially for lap validation
+      if (this.checkThresholdPassed(trackProgress, 0.25)) {
+          this.passed25 = true; // Passed 25% of the track
+          console.log('Passed 25%');
+        }
+      if (this.passed25 && this.checkThresholdPassed(trackProgress, 0.50)) {
+          this.passed50 = true; // Passed 50% of the track
+          console.log('Passed 50%');
+      }
+      if (this.passed50 && this.checkThresholdPassed(trackProgress, 0.75)) {
+          this.passed75 = true; // Passed 75% of the track
+          console.log('Passed 75%');
+      }
+
+      // Lap completed if all thresholds were passed in sequence
+      if (this.passed25 && this.passed50 && this.passed75 && trackProgress < 0.25) {
+          this.lapCount++; // Increment lap count
+          this.passed25 = this.passed50 = this.passed75 = false; // Reset thresholds for the next lap
+          console.log(`Lap completed! Total laps: ${this.lapCount}`);
+      }
+  }
+
+  /**
+   * Checks if the player has passed a specific track progress threshold.
+   * @param {number} trackProgress - The player's current track progress (0 to 1).
+   * @param {number} threshold - The track progress threshold (e.g., 0.25 for 25%).
+   * @param {number} tolerance - The allowable margin for passing the threshold (default 0.05).
+   * @returns {boolean} - True if the threshold was passed.
+   */
+  checkThresholdPassed(trackProgress, threshold, tolerance = 0.05) {
+      return Math.abs(trackProgress - threshold) <= tolerance;
+}
+
     /**
      * Updates the game logic
      * @param {number} delta - Time elapsed since the last frame (in seconds)
@@ -347,6 +449,8 @@ class GameLogic {
 
           if (playerBalloon) {
               // Update game info display
+              // Track lap progress
+              this.checkLapCompletion(playerBalloon);
               this.updateGameInfo(playerBalloon);
               const maxDistance = GAME_CONSTANTS.TRACK_WIDTH * 1.5;
               this.correctPlayerPosition(playerBalloon, this.track, maxDistance);
