@@ -4,12 +4,11 @@ class WindVisualization {
   constructor({
     scene,
     windSystem,
-    particleCount = 500,
+    particleCount = 5,
     width = 100,
     height = 10,
     depth = 100,
     layerHeight = 10,
-    particleColor = 0xffffff,
     center = new THREE.Vector3(0, 0, 0), // Default to center at (0, 0, 0)
   }) {
     this.scene = scene;
@@ -19,7 +18,6 @@ class WindVisualization {
     this.height = height;
     this.depth = depth;
     this.layerHeight = layerHeight;
-    this.particleColor = particleColor;
     this.center = center;
 
     this.particleSystems = [];
@@ -38,7 +36,19 @@ class WindVisualization {
   createParticleSystem(windDirection, layerIndex) {
     const positions = [];
     const velocities = [];
+    const colors = [];
     const layerY = layerIndex * this.layerHeight;
+
+    // Define the possible colors
+    const possibleColors = [
+      new THREE.Color(0xffff00), // Yellow
+      new THREE.Color(0xff0000), // Red
+      new THREE.Color(0x00ff00), // Green
+      new THREE.Color(0x0000ff), // Blue
+      new THREE.Color(0xffa500), // Orange
+      new THREE.Color(0xff69b4), // Pink
+      new THREE.Color(0x800080), // Purple
+    ];
 
     for (let i = 0; i < this.particleCount; i++) {
       const x = Math.random() * this.width - this.width / 2 + this.center.x;
@@ -47,6 +57,10 @@ class WindVisualization {
 
       positions.push(x, y, z);
       velocities.push(windDirection.clone());
+
+      // Pick a random color for each particle
+      const randomColor = possibleColors[Math.floor(Math.random() * possibleColors.length)];
+      colors.push(randomColor.r, randomColor.g, randomColor.b);
     }
 
     const geometry = new THREE.BufferGeometry();
@@ -54,15 +68,19 @@ class WindVisualization {
       'position',
       new THREE.Float32BufferAttribute(positions, 3)
     );
+    geometry.setAttribute(
+      'color',
+      new THREE.Float32BufferAttribute(colors, 3)
+    );
 
     // Store velocities and layerIndex in the geometry's user data
     geometry.userData = { velocities, layerIndex };
 
     const material = new THREE.PointsMaterial({
-      color: this.particleColor,
+      vertexColors: true, // Use per-vertex colors
       size: 0.5,
       transparent: true,
-      opacity: 0.8,
+      opacity: 0.5,
     });
 
     return new THREE.Points(geometry, material);
