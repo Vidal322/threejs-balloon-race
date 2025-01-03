@@ -9,6 +9,8 @@
         constructor(app) {
             this.app = app;
             this.axis = null;
+            this.sceneParsed = false;
+
 
             this.gameLogic = new GameLogic(this.app.scene); 
             this.reader = new MyReader(this.gameLogic);     // instatiate game related objects
@@ -30,20 +32,20 @@
 
         async onSceneLoaded(data) {
             console.log("Scene loaded");
-            //console.log(data)
+            
             await this.onAfterSceneLoadedAndBeforeRender(data);
         }
 
         async onAfterSceneLoadedAndBeforeRender(data) {
             await this.parser.parseScene(data);
-            // if (this.app.gui) {
-            //     console.log(this.app.cameras);
-            //     this.app.gui.refreshCameraControls();
-            // }   
+            console.log("Scene parsed");
+            this.sceneParsed = true;  
         }
 
         update() {
-
+            if (!this.sceneParsed) {
+                return;
+            }
             const currentTime = performance.now();
             const delta = this.lastUpdateTime
                 ? (currentTime - this.lastUpdateTime) / 1000

@@ -48,7 +48,7 @@ class Parser {
             receiveShadow: false,
         } 
         if (rootNodeKey) {
-            this.processNode(sceneData.graph[rootNodeKey], sceneData.graph, true, inheritedParams, rootNodeKey);
+            await this.processNode(sceneData.graph[rootNodeKey], sceneData.graph, true, inheritedParams, rootNodeKey);
         } else {
             console.warn("No root node found in the scene graph.");
         }
@@ -489,7 +489,7 @@ class Parser {
                 return this.createNURBS(nodeData, inheritedParams);
                 
             case "polygon":
-                return this.createPolygon(nodeData);
+                return this.createPolygon(nodeData).then();
             
             case "lod":
                 return this.createLod(nodeData, inheritedParams, graphData);

@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { GameObject } from './GameObject.js';
 import { MyBalloon } from './MyBalloon.js';
+import { MyObstacle } from './MyObstacle.js';
 
 class MyPowerUp extends GameObject{
   /**

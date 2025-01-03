@@ -1,5 +1,7 @@
 import * as THREE from 'three';
 import { GameObject } from './GameObject.js';
+import { MyBalloon } from './MyBalloon.js';
+import { MyPowerUp } from './MyPowerUp.js';
 
 class MyObstacle extends GameObject{
   /**
@@ -88,6 +90,18 @@ class MyObstacle extends GameObject{
   isNear(position, threshold = 1) {
     const distance = this.object.position.distanceTo(position);
     return distance <= this.size + threshold;
+  }
+
+  /**
+   * Handles a collision with another game object
+   * @param {GameObject} gameObject - The other game object
+   */
+  onCollision(gameObject) {
+    if (gameObject instanceof MyBalloon) {
+      console.log('Obstacle hit by a Balloon!');
+    } else if (gameObject instanceof MyPowerUp) {
+      console.log('Power-up hit an obstacle!');
+    }
   }
 }
 

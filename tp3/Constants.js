@@ -5,6 +5,7 @@ export const GAME_CONSTANTS = {
     WIND_SPEED: 5,
     TRACK_WIDTH: 10,
     POWERUP_RATE: 5,
-    POWERUP_LIFETIME: 15
+    POWERUP_LIFETIME: 15,
+    NR_OBSTACLES: 5,
   };
   

@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { GAME_CONSTANTS } from './Constants.js';
 import { GameObject } from './GameObject.js';
 import { MyPowerUp } from './MyPowerUp.js';
+import { MyObstacle } from './MyObstacle.js';
 
 class MyBalloon extends GameObject {
   /**

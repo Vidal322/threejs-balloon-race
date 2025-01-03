@@ -50,7 +50,7 @@ class GameLogic {
      * @param {MyTrack} track - The track
      */
     setTrack(track) {
-
+      console.log('Setting track:', track);
         this.track = track;
         this.scene.add(track.object);
     }
@@ -122,20 +122,20 @@ class GameLogic {
           return;
       }
 
-      // Get a random parameter `t` along the track curve (0 to 1)
       const t = Math.random();
 
       // Get the position on the curve for the given `t`
       const powerUpPosition = this.track.curve.getPointAt(t);
-      const yOffset = Math.max(10,(Math.random() * (GAME_CONSTANTS.BALLOON_Y_LIMIT))); // Random height between 10 and BALLOON_Y_LIMIT
+      const yOffset = Math.max(10,(Math.random() * (GAME_CONSTANTS.BALLOON_Y_LIMIT)));
       powerUpPosition.y = yOffset;
       // Create a new power-up at the computed position
+
       const powerUp = new MyPowerUp({ //TODO: Have subclasses of powerups
           position: powerUpPosition,
-          size: 3, // Adjust size as needed
-          type: 'sphere', // Adjust type as needed
-          color: 0x00ff00, // Green power-up
-          glow: true, // Add glow effect
+          size: 3, 
+          type: 'sphere',
+          color: 0x00ff00,
+          glow: true,
       });
 
       // Add the power-up to the game
@@ -161,6 +161,60 @@ class GameLogic {
           this.spawnPowerUp();
       }, GAME_CONSTANTS.POWERUP_RATE * 1000);
     }
+
+
+    /**
+     * Spawns an obstacle at a random position on the track with some sideways and vertical randomness.
+     */
+    spawnObstacle() {
+      if (!this.track || !this.track.curve) {
+        console.error('Track or curve is not defined. Cannot spawn obstacle.');
+        return;
+      }
+      // Get a random parameter `t` along the track curve (0 to 1)
+      const t = Math.min(Math.max(0.1, Math.random()), 0.9);
+
+      // Get the position on the curve for the given `t`
+      const trackPosition = this.track.curve.getPointAt(t);
+
+      const tangent = this.track.curve.getTangentAt(t).normalize();
+
+      // Calculate the perpendicular vector
+      const perpendicular = new THREE.Vector3(-tangent.z, 0, tangent.x).normalize();
+
+      // Add randomness to the position
+      const yOffset = Math.max(10, Math.random() * (GAME_CONSTANTS.BALLOON_Y_LIMIT)); 
+      const sidewaysOffset = (Math.random() - 0.5) * GAME_CONSTANTS.TRACK_WIDTH;
+      
+      const obstaclePosition = trackPosition.clone();
+      obstaclePosition.y = yOffset;
+      obstaclePosition.add(perpendicular.multiplyScalar(sidewaysOffset)); // Offset sideways
+
+      // Create a new obstacle at the computed position
+      const obstacle = new MyObstacle({
+          position: obstaclePosition,
+          size: 4,
+          type: 'box',
+          color: 0xff0000, 
+      });
+
+      // Add the obstacle to the game
+      this.addGameObject(obstacle);
+
+      console.log('Spawned obstacle at:', obstaclePosition);
+
+    }
+
+    /**
+    * Spawns obstacles
+    */
+    spawnObstacles() {
+      const n = GAME_CONSTANTS.NR_OBSTACLES;
+      for (let i = 0; i < n; i++) {
+        this.spawnObstacle();
+      }
+    }
+
 
     /**
      * Checks for collisions between game objects.
@@ -235,10 +289,15 @@ class GameLogic {
        * Starts the game
        */
       start() {
-        this.state = 'playing';
-
         // Start spawning power-ups periodically
+
+        if (!this.track) {
+          return;
+        }
         this.setupPowerUpSpawner();
+        this.spawnObstacles();
+
+        this.state = 'playing';
 
         console.log('Game started!');
 
