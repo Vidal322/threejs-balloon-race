@@ -210,38 +210,40 @@ class GameLogic {
       }
       // Get a random parameter `t` along the track curve (0 to 1)
       const t = Math.min(Math.max(0.1, Math.random()), 0.9);
-
+    
       // Get the position on the curve for the given `t`
       const trackPosition = this.track.curve.getPointAt(t);
-
+    
       const tangent = this.track.curve.getTangentAt(t).normalize();
-
+    
       // Calculate the perpendicular vector
       const perpendicular = new THREE.Vector3(-tangent.z, 0, tangent.x).normalize();
-
+    
       // Add randomness to the position
       const yOffset = Math.max(10, Math.random() * (GAME_CONSTANTS.BALLOON_Y_LIMIT)); 
       const sidewaysOffset = (Math.random() - 0.5) * GAME_CONSTANTS.TRACK_WIDTH;
-      
+    
       const obstaclePosition = trackPosition.clone();
       obstaclePosition.y = yOffset;
       obstaclePosition.add(perpendicular.multiplyScalar(sidewaysOffset)); // Offset sideways
-
+    
+      // Randomize the type of the obstacle
+      const obstacleType = Math.random() < 0.5 ? 'rock' : 'cloud';
+    
       // Create a new obstacle at the computed position
       const obstacle = new MyObstacle({
-          position: obstaclePosition,
-          size: 4,
-          type: 'box',
-          color: 0xff0000, 
+        position: obstaclePosition,
+        size: 4,
+        type: obstacleType, // Use the randomized type
+        color: obstacleType === 'rock' ? 0x808080 : 0xffffff, 
       });
-
+    
       // Add the obstacle to the game
       this.addGameObject(obstacle);
-
-      console.log('Spawned obstacle at:', obstaclePosition);
-
+    
+      console.log('Spawned obstacle at:', obstaclePosition, 'Type:', obstacleType);
     }
-
+    
     /**
     * Spawns obstacles
     */
