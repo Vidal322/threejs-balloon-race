@@ -9,6 +9,9 @@ import { WindSystem } from './WindSystem.js';
 import { WindVisualization } from './WindVisualization.js';
 import { GAME_CONSTANTS } from './Constants.js';
 import { GameMenu } from './GameMenu.js';
+import { MyOutdoorDisplay } from './MyOutdoorDisplay.js';
+import { TextDisplay } from './TextDisplay.js';
+import { SpritesheetFont } from './SpritesheetFont.js';
 import { GameOptions } from './GameOptions.js';
 import { BasReliefDisplay } from './BasReliefDisplay.js';
 
@@ -54,6 +57,10 @@ class GameLogic {
             center: new THREE.Vector3(50, 0, 0),
         });
 
+        this.textDisplay = new TextDisplay(this.createFont()); // Create a text renderer
+        this.outdoorDisplay = new MyOutdoorDisplay(this.textDisplay);
+        this.addOutdoorDisplay();
+    
         // Containers for game objects
         this.track = null;
         this.route = null;
@@ -83,6 +90,7 @@ class GameLogic {
         this.eventEmitter.on('reset-player', ({ balloon }) => {
             this.resetPlayerPosition(balloon, this.track, this.scene);
         });
+
     }
 
     /**
@@ -117,6 +125,22 @@ class GameLogic {
         this.menu.hide();
         this.state = 'quit'; // Add a quit state if needed
         console.log('Game quit.');
+    }
+
+    /**
+     * Creates a font object for the spritesheet text renderer.
+     */
+    createFont() {
+      const textureLoader = new THREE.TextureLoader();
+      const spritesheetTexture = textureLoader.load('scene/textures/ss.jpg');
+      spritesheetTexture.magFilter = THREE.NearestFilter;
+      spritesheetTexture.minFilter = THREE.NearestFilter;
+
+      return new SpritesheetFont(spritesheetTexture, 16, 16, 16, 6);
+    }
+
+    addOutdoorDisplay() {
+        this.scene.add(this.outdoorDisplay.object);
     }
 
     /**
@@ -212,6 +236,42 @@ class GameLogic {
         this.scene.remove(gameObject.object);
       }
       this.gameObjects = this.gameObjects.filter((obj) => obj !== gameObject);
+    }
+
+      /**
+     * Composes and updates the text to be displayed on the outdoor display.
+     * This will include elapsed time, lap count, air layer, vouchers, and game status.
+     */
+      updateOutdoorDisplay(playerBalloon) {
+        // Calculate elapsed time
+        const currentTime = performance.now();
+        const elapsedTime = currentTime - this.startTime; // Elapsed time in milliseconds
+        const minutes = Math.floor(elapsedTime / 60000); // Convert to minutes
+        const seconds = Math.floor((elapsedTime % 60000) / 1000); // Convert to seconds
+        const formattedTime = `${minutes}:${seconds < 10 ? '0' : ''}${seconds}`;
+
+        // Number of laps completed
+        const lapCount = this.lapCount;
+
+        // Air layer (current layer of the balloon)
+        const airLayer = playerBalloon ? playerBalloon.currentLayer + 1 : 0; // Adding 1 for 1-based indexing
+
+        // Available vouchers (from power-ups or obstacles)
+        const availableVouchers = playerBalloon ? playerBalloon.powerupsCollected : 0;
+
+        // Game status (running or paused)
+        const gameStatus = this.state === 'playing' ? 'running' : this.state.charAt(0).toUpperCase() + this.state.slice(1); // Capitalize state
+
+        // Compose the text to be displayed
+        const displayText = 
+        `elapsed time: ${formattedTime}\n` +
+        `laps completed: ${lapCount}\n` +
+        `air layer: ${airLayer}\n` +
+        `available vouchers: ${availableVouchers}\n` +
+        `game status: ${gameStatus}`;
+
+        // Send the composed text to the outdoor display
+        this.outdoorDisplay.updateText(displayText);
     }
 
 
@@ -430,7 +490,6 @@ class GameLogic {
 
       // Convert accumulated distance to percentage
       const trackPercentage = accumulatedDistance / totalTrackLength;
-      console.log('Track progress:', trackPercentage.toFixed(2) + '%');
       return trackPercentage;
   }
 
@@ -476,7 +535,7 @@ class GameLogic {
    * @param {number} tolerance - The allowable margin for passing the threshold (default 0.05).
    * @returns {boolean} - True if the threshold was passed.
    */
-  checkThresholdPassed(trackProgress, threshold, tolerance = 0.05) {
+  checkThresholdPassed(trackProgress, threshold, tolerance = 0.03) {
       return Math.abs(trackProgress - threshold) <= tolerance;
 }
 
@@ -516,7 +575,10 @@ class GameLogic {
               const maxDistance = GAME_CONSTANTS.TRACK_WIDTH * 1.5;
               this.correctPlayerPosition(playerBalloon, this.track, maxDistance);
           }
-
+          // Update outdoor display text
+          const lapCount = this.lapCount;
+          const shields = playerBalloon.powerupsCollected;
+          this.updateOutdoorDisplay(playerBalloon);
       }
   }
 
@@ -530,6 +592,8 @@ class GameLogic {
         if (!this.track) {
           return;
         }
+
+        this.startTime = performance.now();
         this.setupPowerUpSpawner();
         this.spawnObstacles();
 

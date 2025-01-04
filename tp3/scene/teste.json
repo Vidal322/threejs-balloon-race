@@ -341,46 +341,6 @@
                 "texture": "scene/textures/red_balloon.jpg",
                 "isPlayer": true   
             },
-            "outdoor_display": {
-                "type": "node",
-                "transforms": [
-                    {
-                        "type": "translate",
-                        "amount": {
-                            "x": -90,
-                            "y": -6.5,
-                            "z": 130
-                        }
-                    },
-                    {
-                        "type": "rotate",
-                        "amount": {
-                            "x": 0,
-                            "y": 30,
-                            "z": 0.0
-                        }
-                    },
-                    {
-                        "type": "scale",
-                        "amount": {
-                            "x": 1,
-                            "y": 1,
-                            "z": 1
-                        }
-                    }
-                ],
-                "children": {
-                    "nodesList": [
-                        "outdoor_display_base",
-                        "outdoor_display_support1",
-                        "outdoor_display_support2",
-                        "outdoor_display_support3",
-                        "outdoor_display_support4",
-                        "outdoor_display_support5",
-                        "outdoor_display_screen"
-                    ]
-                }
-            },
             "outdoor_display2": {
                 "type": "node",
                 "transforms": [
@@ -500,6 +460,46 @@
                 "capsclose": true,
                 "thetaste": 0,
                 "thetalength": 3.14
+            },
+            "outdoor_display": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": -50,
+                            "y": -6.5,
+                            "z": 130
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 0,
+                            "y": 30,
+                            "z": 0.0
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 1,
+                            "y": 1,
+                            "z": 1
+                        }
+                    }
+                ],
+                "children": {
+                    "nodesList": [
+                        "outdoor_display_base",
+                        "outdoor_display_support1",
+                        "outdoor_display_support2",
+                        "outdoor_display_support3",
+                        "outdoor_display_support4",
+                        "outdoor_display_support5",
+                        "outdoor_display_screen"
+                    ]
+                }
             },
             "outdoor_display_base": {
                 "type": "node",
