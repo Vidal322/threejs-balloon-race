@@ -307,8 +307,7 @@
                         "parking_lots",
                         "ocean",
                         "terrain",
-                        "track_objects",
-                        "outdoor_display"
+                        "track_objects"
                     ]
                 }
             },
@@ -338,46 +337,6 @@
                 },
                 "size": 1,
                 "isPlayer": true   
-            },
-            "outdoor_display": {
-                "type": "node",
-                "transforms": [
-                    {
-                        "type": "translate",
-                        "amount": {
-                            "x": -90,
-                            "y": -6.5,
-                            "z": 130
-                        }
-                    },
-                    {
-                        "type": "rotate",
-                        "amount": {
-                            "x": 0,
-                            "y": 30,
-                            "z": 0.0
-                        }
-                    },
-                    {
-                        "type": "scale",
-                        "amount": {
-                            "x": 1,
-                            "y": 1,
-                            "z": 1
-                        }
-                    }
-                ],
-                "children": {
-                    "nodesList": [
-                        "outdoor_display_base",
-                        "outdoor_display_support1",
-                        "outdoor_display_support2",
-                        "outdoor_display_support3",
-                        "outdoor_display_support4",
-                        "outdoor_display_support5",
-                        "outdoor_display_screen"
-                    ]
-                }
             },
             "waterfall": {
                 "type": "node",
@@ -464,6 +423,46 @@
                 "capsclose": true,
                 "thetaste": 0,
                 "thetalength": 3.14
+            },
+            "outdoor_display": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": -50,
+                            "y": -6.5,
+                            "z": 130
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 0,
+                            "y": 30,
+                            "z": 0.0
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 1,
+                            "y": 1,
+                            "z": 1
+                        }
+                    }
+                ],
+                "children": {
+                    "nodesList": [
+                        "outdoor_display_base",
+                        "outdoor_display_support1",
+                        "outdoor_display_support2",
+                        "outdoor_display_support3",
+                        "outdoor_display_support4",
+                        "outdoor_display_support5",
+                        "outdoor_display_screen"
+                    ]
+                }
             },
             "outdoor_display_base": {
                 "type": "node",
