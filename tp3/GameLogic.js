@@ -61,7 +61,7 @@ class GameLogic {
         this.balloons = [];
 
         // Game state
-        this.state = 'menu'; // Default state is menu
+        this.state = 'initial'; // Default state is menu
         this.score = 0;
 
         this.passed25 = false; // Track if 25% of the lap is completed
@@ -485,8 +485,8 @@ class GameLogic {
      * @param {number} delta - Time elapsed since the last frame (in seconds)
      */
     update(delta) {
-      if (this.state === 'menu') {
-          this.setGameState('menu');
+      if (this.state === 'initial') {
+          this.setGameState('initial');
           // Pause updates when in menu
           return;
       }

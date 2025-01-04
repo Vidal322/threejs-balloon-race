@@ -38,7 +38,7 @@ class MyBalloon extends GameObject {
     this.object = this.createBalloonLOD(size, this.texture);
     this.object.position.copy(position);
 
-    this.currentGameState = null;
+    this.currentGameState = 'initial';
 
 
     if (isPlayer) {
@@ -51,7 +51,7 @@ class MyBalloon extends GameObject {
     if (gameState === 'playing') {
         this.object.position.set(0, 0, 0);
         this.object.scale.set(1, 1, 1);
-    } else {
+    } else if (gameState === 'initial') {
         this.object.position.copy(this.defaultPosition);
         this.object.scale.set(2.8, 2.8, 2.8); // Enlarge for visibility if needed
     }
