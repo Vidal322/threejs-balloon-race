@@ -1,15 +1,18 @@
 class GameOptions {
     /**
-     * Creates the game options menu interface.
+     * Creates the game options menu.
+     * @param {Object} options - Initial options.
+     * @param {string} options.playerTexture - Initial texture for the player's balloon.
+     * @param {string} options.opponentTexture - Initial texture for the opponent's balloon.
      */
-    constructor() {
-        // Add font dynamically
+    constructor({ playerTexture = '', opponentTexture = '' } = {}) {
+        // Dynamically add a font
         const fontLink = document.createElement('link');
         fontLink.href = 'https://fonts.googleapis.com/css2?family=Raleway:wght@400;600&display=swap';
         fontLink.rel = 'stylesheet';
         document.head.appendChild(fontLink);
 
-        // Create options container
+        // Create the main container for game options
         this.optionsContainer = document.createElement('div');
         this.optionsContainer.id = 'game-options-menu';
         this.optionsContainer.style.cssText = `
@@ -26,7 +29,7 @@ class GameOptions {
             z-index: 10;
         `;
 
-        // Create main options box
+        // Create the main options box
         const optionsBox = document.createElement('div');
         optionsBox.style.cssText = `
             display: flex;
@@ -46,7 +49,7 @@ class GameOptions {
         `;
         this.optionsContainer.appendChild(optionsBox);
 
-        // Create smaller options box
+        // Create a smaller options box
         const miniOptionsBox = document.createElement('div');
         miniOptionsBox.style.cssText = `
             display: flex;
@@ -106,8 +109,9 @@ class GameOptions {
         });
 
         optionsBox.appendChild(backButton);
+        
 
-        // Add title
+        // Add a title to the menu
         const title = document.createElement('h1');
         title.innerText = 'GAME OPTIONS';
         title.style.cssText = `
@@ -132,6 +136,7 @@ class GameOptions {
         `;
         miniOptionsBox.appendChild(subtitle);
 
+        // Add a section for player's name input
         const nameBoldText = document.createElement('p');
         nameBoldText.innerHTML = '<b>NAME</b>';
         nameBoldText.style.cssText = `
@@ -141,11 +146,9 @@ class GameOptions {
             margin-bottom: 10px;
             align-self: flex-start;
             margin-left: 20px;
-
         `;
         miniOptionsBox.appendChild(nameBoldText);
 
-        // Create a container for name input row
         const nameRow = document.createElement('div');
         nameRow.style.cssText = `
             display: flex;
@@ -154,10 +157,9 @@ class GameOptions {
             justify-content: flex-start;
             width: 100%;
             margin-bottom: 20px;
-            flex-wrap: wrap; 
+            flex-wrap: wrap;
         `;
 
-        // Add "Enter your name:" label
         const nameLabel = document.createElement('label');
         nameLabel.innerText = 'Enter your name:';
         nameLabel.style.cssText = `
@@ -166,17 +168,16 @@ class GameOptions {
             color: white;
             margin-right: 20px;
             margin-left: 20px;
-            white-space: nowrap; /* Prevent wrapping */
+            white-space: nowrap;
         `;
         nameRow.appendChild(nameLabel);
 
-        // Add input field
         const nameInput = document.createElement('input');
         nameInput.type = 'text';
         nameInput.placeholder = 'Your Name';
         nameInput.style.cssText = `
-            padding: 5px; /* Menor padding para reduzir a altura */
-            font-size: 14px; /* Reduz o tamanho da fonte */
+            padding: 5px;
+            font-size: 14px;
             color: white;
             padding-left: 10px;
             margin-left: 20px;
@@ -185,15 +186,13 @@ class GameOptions {
             border: 2px solid white;
             background-color: rgba(255, 255, 255, 0);
             text-align: left;
-            flex-grow: 1; /* Ocupa todo o espaço disponível */
-            box-sizing: border-box; /* Inclui padding e borda no cálculo de largura */
+            flex-grow: 1;
+            box-sizing: border-box;
         `;
-        
         nameRow.appendChild(nameInput);
-
-        // Append the name row to miniOptionsBox
         miniOptionsBox.appendChild(nameRow);
 
+        // Create balloon options section
         const balloonBoldText = document.createElement('p');
         balloonBoldText.innerHTML = '<b>BALLOON</b>';
         balloonBoldText.style.cssText = `
@@ -205,91 +204,24 @@ class GameOptions {
             margin-left: 20px;
         `;
         miniOptionsBox.appendChild(balloonBoldText);
-        
-        // Create container for balloon options
-        const balloonOptionsContainer = document.createElement('div');
-        balloonOptionsContainer.style.cssText = `
+
+        // Balloon rows for player and opponent
+        this.balloonOptionsContainer = document.createElement('div');
+        this.balloonOptionsContainer.style.cssText = `
             display: flex;
             flex-direction: column;
-            gap: 15px; /* Space between rows */
+            gap: 15px;
             width: 100%;
             margin-left: 20px;
             margin-bottom: 20px;
         `;
-        
-        // Create first row for "Your balloon"
-        const yourBalloonRow = document.createElement('div');
-        yourBalloonRow.style.cssText = `
-            display: flex;
-            flex-direction: row;
-            justify-content: space-between;
-            align-items: center;
-            width: 100%;
-        `;
-        
-        // "Your Balloon" label
-        const yourBalloonLabel = document.createElement('p');
-        yourBalloonLabel.innerText = 'Your Balloon';
-        yourBalloonLabel.style.cssText = `
-            font-size: 14px;
-            margin-left: 10px;
-            font-weight: 400;
-            color: white;
-        `;
-        yourBalloonRow.appendChild(yourBalloonLabel);
-        
-        // Placeholder for "Your Balloon" texture
-        const yourBalloonTexture = document.createElement('div');
-        yourBalloonTexture.style.cssText = `
-            width: 100px;
-            height: 40px;
-            background-color: rgba(255, 255, 255, 0.2);
-            border: 2px solid white;
-            border-radius: 5px;
-            margin-right: 25px;
-        `;
-        yourBalloonRow.appendChild(yourBalloonTexture);
-        
-        balloonOptionsContainer.appendChild(yourBalloonRow);
-        
-        // Create second row for "Opponent's balloon"
-        const opponentBalloonRow = document.createElement('div');
-        opponentBalloonRow.style.cssText = `
-            display: flex;
-            flex-direction: row;
-            justify-content: space-between;
-            align-items: center;
-            width: 100%;
-        `;
-        
-        // "Opponent's Balloon" label
-        const opponentBalloonLabel = document.createElement('p');
-        opponentBalloonLabel.innerText = "Opponent's Balloon";
-        opponentBalloonLabel.style.cssText = `
-            margin-left: 10px;
-            font-size: 14px;
-            font-weight: 400;
-            color: white;
-        `;
-        opponentBalloonRow.appendChild(opponentBalloonLabel);
-        
-        // Placeholder for "Opponent's Balloon" texture
-        const opponentBalloonTexture = document.createElement('div');
-        opponentBalloonTexture.style.cssText = `
-            width: 100px;
-            height: 40px;
-            background-color: rgba(255, 255, 255, 0.2);
-            border: 2px solid white;
-            border-radius: 5px;
-            margin-right: 25px;
-        `;
-        opponentBalloonRow.appendChild(opponentBalloonTexture);
-        
-        balloonOptionsContainer.appendChild(opponentBalloonRow);
-        
-        // Add balloon options container to the miniOptionsBox
-        miniOptionsBox.appendChild(balloonOptionsContainer);
+        this.yourBalloonRow = this.createBalloonRow('Your Balloon', playerTexture);
+        this.opponentBalloonRow = this.createBalloonRow("Opponent's Balloon", opponentTexture);
+        this.balloonOptionsContainer.appendChild(this.yourBalloonRow);
+        this.balloonOptionsContainer.appendChild(this.opponentBalloonRow);
+        miniOptionsBox.appendChild(this.balloonOptionsContainer);
 
+        // Add buttons for starting the game
         // Add start game button
         const selectBallonsButton = document.createElement('button');
         selectBallonsButton.innerText = 'Select Balloons';
@@ -314,14 +246,14 @@ class GameOptions {
 
         selectBallonsButton.addEventListener('click', () => {
             this.hide(); // Hide the options menu
-        
+
             if (this.onSelectBalloons) {
                 this.onSelectBalloons(); // Trigger callback if defined
             }
         });
 
         miniOptionsBox.appendChild(selectBallonsButton);
-        
+
 
         // Add start game button
         const startButton = document.createElement('button');
@@ -372,9 +304,54 @@ class GameOptions {
 
         this.optionsContainer.appendChild(startButton);
 
-        // Append to body
         document.body.appendChild(this.optionsContainer);
     }
+
+    /**
+     * Creates a row for displaying balloon textures.
+     * @param {string} label - The label for the row.
+     * @param {string} texture - The initial texture URL.
+     * @returns {HTMLElement} The row element.
+     */
+    createBalloonRow(label, texture) {
+        const row = document.createElement('div');
+        row.style.cssText = `
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+        `;
+
+        const labelText = document.createElement('p');
+        labelText.innerText = label;
+        labelText.style.cssText = `
+            font-size: 14px;
+            font-weight: 400;
+            color: white;
+            margin-left: 10px;
+        `;
+        row.appendChild(labelText);
+
+        const textureDisplay = document.createElement('div');
+        textureDisplay.style.cssText = `
+            width: 100px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.2);
+            border: 2px solid white;
+            border-radius: 5px;
+            margin-right: 20px;
+        `;
+        if (texture) {
+            textureDisplay.style.backgroundImage = `url(${texture})`;
+            textureDisplay.style.backgroundSize = 'cover';
+            textureDisplay.style.backgroundPosition = 'center';
+        }
+        row.appendChild(textureDisplay);
+        row.textureDisplay = textureDisplay;
+        return row;
+    }
+
 
     /**
      * Shows the game options menu.

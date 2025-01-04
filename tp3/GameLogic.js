@@ -209,6 +209,17 @@ class GameLogic {
       }
   }
 
+  showGameOptionsWithTextures(playerTexture, opponentTexture) {
+    this.gameOptions = new GameOptions({
+        playerTexture,
+        opponentTexture,
+    });
+    console.log('Showing game options with textures:', playerTexture, opponentTexture);
+
+    this.gameOptions.show();
+  }
+
+
   setGameState(newState) {
       this.state = newState;
 

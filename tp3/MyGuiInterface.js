@@ -30,43 +30,68 @@ class MyGuiInterface {
             this.textureFolder.domElement.parentNode.removeChild(this.textureFolder.domElement);
             this.textureFolder = null;
         }
-
+    
         this.textureFolder = this.datgui.addFolder('Balloon Textures');
+    
         const textureOptions = {
             Default: 'scene/textures/balloon.jpg',
             Texture1: 'scene/textures/blue_balloon.jpg',
             Texture2: 'scene/textures/red_balloon.jpg',
         };
-
-        // GUI para selecionar texturas de balões
+    
+        // Object to store the currently selected textures
+        const selectedTextures = {
+            playerTexture: textureOptions.Default,
+            opponentTexture: textureOptions.Default,
+        };
+    
         this.textureFolder
             .add({ texture: 'Default' }, 'texture', Object.keys(textureOptions))
             .name('Player Balloon')
             .onChange((selected) => {
+                selectedTextures.playerTexture = textureOptions[selected];
                 if (this.contents && this.contents.reader) {
                     this.contents.reader.updateBalloon({
                         id: 'player_balloon',
-                        texture: textureOptions[selected],
+                        texture: selectedTextures.playerTexture,
                         isPlayer: true,
                     });
                 }
             });
-
+    
         this.textureFolder
             .add({ texture: 'Default' }, 'texture', Object.keys(textureOptions))
             .name('Opponent Balloon')
             .onChange((selected) => {
+                selectedTextures.opponentTexture = textureOptions[selected];
                 if (this.contents && this.contents.reader) {
                     this.contents.reader.updateBalloon({
                         id: 'opponent_balloon',
-                        texture: textureOptions[selected],
+                        texture: selectedTextures.opponentTexture,
                         isPlayer: false,
                     });
                 }
             });
-
+    
+        this.textureFolder
+            .add({ showMenu: () => this.showGameOptionsWithTextures(selectedTextures) }, 'showMenu')
+            .name('Show Game Menu');
+    
         this.textureFolder.open();
     }
+    
+
+    showGameOptionsWithTextures(textures) {
+        if (this.contents.gameLogic && this.contents.gameLogic.showGameOptionsWithTextures) {
+            this.contents.gameLogic.showGameOptionsWithTextures(
+                textures.playerTexture,
+                textures.opponentTexture
+            );
+        } else {
+            console.warn('App does not have a showGameOptionsWithTextures method defined.');
+        }
+    }
+    
 
     /**
      * Add or refresh camera controls
