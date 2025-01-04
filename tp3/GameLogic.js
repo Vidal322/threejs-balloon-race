@@ -38,6 +38,7 @@ class GameLogic {
             this.gameOptions.hide();
             this.menu.show();
         });
+
         this.gameOptions.setOnStartGame((playerName) => {
             this.playerName = playerName;
             this.startGame();
@@ -214,7 +215,10 @@ class GameLogic {
         playerTexture,
         opponentTexture,
     });
-    console.log('Showing game options with textures:', playerTexture, opponentTexture);
+    this.gameOptions.setOnStartGame((playerName) => {
+      this.playerName = playerName;
+      this.startGame();
+    });
 
     this.gameOptions.show();
   }
