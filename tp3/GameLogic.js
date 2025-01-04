@@ -9,6 +9,7 @@ import { WindSystem } from './WindSystem.js';
 import { WindVisualization } from './WindVisualization.js';
 import { GAME_CONSTANTS } from './Constants.js';
 import { GameMenu } from './GameMenu.js';
+import { GameOptions } from './GameOptions.js';
 
 class GameLogic {
     /**
@@ -23,10 +24,20 @@ class GameLogic {
         // Initialize the menu
         this.menu = new GameMenu();
         this.menu.setupListeners(
-            () => this.startGame(),
-            () => this.showInstructions(),
+            () => this.showGameOptions(),
             () => this.quitGame()
         );
+
+        // Initialize the name input menu
+        this.gameOptions = new GameOptions();
+        this.gameOptions.setOnBackToMenu(() => {
+            this.gameOptions.hide();
+            this.menu.show();
+        });
+        this.gameOptions.setOnStartGame((playerName) => {
+            this.playerName = playerName;
+            this.startGame();
+        });
 
         // Show the menu initially
         this.menu.show();
@@ -62,17 +73,24 @@ class GameLogic {
         });
 
         this.eventEmitter.on('reset-player', ({ balloon }) => {
-          this.resetPlayerPosition(balloon, this.track, this.scene)
+            this.resetPlayerPosition(balloon, this.track, this.scene);
         });
     }
+
+    /**
+     * Callback to show the name input screen before starting the game.
+     */
+    showGameOptions() {
+      this.menu.hide();
+      this.gameOptions.show();
+    } 
 
     /**
      * Callback to start the game.
      */
     startGame() {
-        this.menu.hide(); // Hide the menu
         this.state = 'start'; // Change state to start
-        console.log('Game started!');
+        console.log(`Game started by player: ${this.playerName}`);
     }
 
     /**
