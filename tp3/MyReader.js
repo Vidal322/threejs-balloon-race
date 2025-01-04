@@ -67,6 +67,10 @@ class MyReader {
       isPlayer: nodeData.isPlayer || false,
     });
 
+    if (!nodeData.isPlayer) {
+      balloon.curve = this.gameLogic.changeRoutePointsY(this.gameLogic.track.curve);
+    }
+
     // Adiciona o balão à lógica do jogo
     this.gameLogic.addGameObject(balloon);
 

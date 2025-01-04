@@ -26,7 +26,8 @@ class MyBalloon extends GameObject {
     this.size = size; // Radius of the balloon
     this.texture = texture; // Texture of the balloon
     this.position = position; // Initial position of the balloon
-    this.defaultPosition = new THREE.Vector3(-50, 13, 15);  // Default position outside the playing area
+    this.playerDefaultPosition = new THREE.Vector3(-50, 13, 15);  // Default position outside the playing area
+    this.oponentDefaultPosition = new THREE.Vector3(-50, 13, -15);  // Default position outside the playing area
     this.isPlayer = isPlayer; // Whether the balloon is player-controlled
     this.curve = null; // Curve for autonomous movement
     this.inputManager = null;
@@ -55,8 +56,13 @@ class MyBalloon extends GameObject {
         this.object.position.set(0, 0, 0);
         this.object.scale.set(1, 1, 1);
     } else if (gameState === 'initial') {
-        this.object.position.copy(this.defaultPosition);
         this.object.scale.set(2.8, 2.8, 2.8); // Enlarge for visibility if needed
+        if (this.isPlayer) {
+            this.object.position.copy(this.playerDefaultPosition);
+        }
+        else {
+            this.object.position.copy(this.oponentDefaultPosition);
+        }
     }
 
     // Atualiza a hierarquia do LOD manualmente

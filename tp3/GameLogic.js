@@ -611,20 +611,6 @@ class GameLogic {
       }
   }
 
-
-  createAutonomousBalloon() {
-        // Create an autonomous balloon
-        const autonomousBalloon = new MyBalloon({
-          position: new THREE.Vector3(0, 0, 0),
-          size: 1,
-          color: 0xff0000,
-          isPlayer: false,
-      });
-      autonomousBalloon.curve = this.changeRoutePointsY(this.track.curve);
-      this.addGameObject(autonomousBalloon);
-  }
-
-
       /**
        * Starts the game
        */
@@ -634,8 +620,6 @@ class GameLogic {
         if (!this.track) {
           return;
         }
-
-        this.createAutonomousBalloon();
 
         this.startTime = performance.now();
         this.setupPowerUpSpawner();

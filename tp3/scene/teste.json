@@ -304,6 +304,7 @@
                     "nodesList": [
                         "track",
                         "balloon",
+                        "autonomous_balloon",
                         "parking_lots",
                         "ocean",
                         "terrain",
@@ -333,13 +334,24 @@
             "balloon": {
                 "type": "balloon",  
                 "position": {
-                    "x": 0,
+                    "x": -5,
                     "y": 4.6,
                     "z": 0
                 },
                 "size": 1,
-                "texture": "scene/textures/red_balloon.jpg",
+                "texture": "scene/textures/balloon.jpg",
                 "isPlayer": true   
+            },
+            "autonomous_balloon": {
+                "type": "balloon",  
+                "position": {
+                    "x": 5,
+                    "y": 4.6,
+                    "z": 0
+                },
+                "size": 1,
+                "texture": "scene/textures/balloon.jpg",
+                "isPlayer": false  
             },
             "outdoor_display2": {
                 "type": "node",
