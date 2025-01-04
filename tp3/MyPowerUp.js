@@ -1,9 +1,8 @@
 import * as THREE from 'three';
 import { GameObject } from './GameObject.js';
 import { MyBalloon } from './MyBalloon.js';
-import { MyObstacle } from './MyObstacle.js';
 
-class MyPowerUp extends GameObject{
+class MyPowerUp extends GameObject {
   /**
    * Constructs a power-up
    * @param {object} config - Configuration for the power-up
@@ -23,13 +22,16 @@ class MyPowerUp extends GameObject{
       glow = false,
     } = config;
 
-    this.type = type; // Type of power-up
-    this.size = size; // Size of the power-up
-    this.position = position; // Position of the power-up
-    this.collected = false; // Tracks if the power-up has been collected
+    this.type = type;
+    this.size = size;
+    this.position = position;
+    this.collected = false;
+
+    // Clock for shader animation
+    this.clock = new THREE.Clock();
 
     // Create the 3D representation of the power-up
-    this.object = this.createPowerUp(type, size, color);
+    this.object = this.createPowerUpWithShader(type, size, color);
 
     // Set the position
     this.object.position.copy(position);
@@ -41,38 +43,64 @@ class MyPowerUp extends GameObject{
   }
 
   /**
-   * Creates the 3D object for the power-up based on its type
+   * Creates a 3D object with a pulsating shader effect for the power-up
    * @param {string} type - Type of power-up ('sphere', 'box', etc.)
    * @param {number} size - Size of the power-up
    * @param {THREE.Color | number | string} color - Color of the power-up
    * @returns {THREE.Object3D} - The 3D object representing the power-up
    */
-  createPowerUp(type, size, color) {
+  createPowerUpWithShader(type, size, color) {
     let geometry;
     switch (type) {
       case 'sphere':
         geometry = new THREE.SphereGeometry(size, 16, 16);
         break;
-
       case 'box':
         geometry = new THREE.BoxGeometry(size, size, size);
         break;
-
       case 'cylinder':
         geometry = new THREE.CylinderGeometry(size, size, size * 2, 16);
         break;
-
-      case 'pyramid':
-        geometry = new THREE.ConeGeometry(size, size * 2, 4);
-        break;
-
       default:
         console.warn(`Unknown power-up type: ${type}, defaulting to sphere.`);
         geometry = new THREE.SphereGeometry(size, 16, 16);
     }
 
-    const material = new THREE.MeshStandardMaterial({ color });
-    return new THREE.Mesh(geometry, material);
+    const material = new THREE.ShaderMaterial({
+      vertexShader: `
+        varying vec3 vNormal;
+        varying vec2 vUv;
+        uniform float uTime;
+        void main() {
+          // Pulsating effect
+          float pulse = sin(uTime) * 0.1 + 1.0;
+          vec3 newPosition = position * pulse;
+          vUv = uv;
+          vNormal = normal;
+          gl_Position = projectionMatrix * modelViewMatrix * vec4(newPosition, 1.0);
+        }
+      `,
+      fragmentShader: `
+        varying vec3 vNormal;
+        varying vec2 vUv;
+        uniform vec3 uColor;
+        void main() {
+          vec3 light = normalize(vec3(0.5, 1.0, 0.8)); // Light direction
+          float lighting = max(dot(normalize(vNormal), light), 0.0);
+          gl_FragColor = vec4(uColor * lighting, 1.0);
+        }
+      `,
+      uniforms: {
+        uTime: { value: 0.0 },
+        uColor: { value: new THREE.Color(color) },
+      },
+    });
+
+    const powerUpMesh = new THREE.Mesh(geometry, material);
+    powerUpMesh.castShadow = true;
+    powerUpMesh.receiveShadow = true;
+
+    return powerUpMesh;
   }
 
   /**
@@ -95,8 +123,15 @@ class MyPowerUp extends GameObject{
    * @param {number} delta - Time since the last frame (in seconds)
    */
   update(delta) {
+    const elapsedTime = this.clock.getElapsedTime();
+
+    // Update shader time uniform
+    if (this.object.material.uniforms && this.object.material.uniforms.uTime) {
+      this.object.material.uniforms.uTime.value = elapsedTime;
+    }
+
     // Example: Rotate the power-up for a dynamic effect
-    this.object.rotation.y += delta * Math.PI * 0.5; // Rotate around Y-axis
+    this.object.rotation.y += delta * Math.PI * 0.5;
   }
 
   /**
@@ -114,19 +149,17 @@ class MyPowerUp extends GameObject{
    * Marks the power-up as collected and emits an event to remove it from the scene
    */
   collect() {
-    if (this.collected) return; // Prevent double collection
+    if (this.collected) return;
     this.collected = true;
     console.log('Power-up collected!');
-
-    // Remove from the scene
-    this.eventEmitter.emit('remove', {object: this});
+    this.eventEmitter.emit('remove', { object: this });
   }
 
   onCollision(otherObject) {
     if (this.collected) return;
 
     if (otherObject instanceof MyBalloon) {
-      console.log('PowerUp collected by Balloon!');
+      console.log('Power-up collected by Balloon!');
       this.collect();
     }
   }

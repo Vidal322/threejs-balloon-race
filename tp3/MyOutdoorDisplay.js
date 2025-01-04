@@ -3,7 +3,7 @@ import { TextDisplay } from './TextDisplay.js';
 
 class MyOutdoorDisplay {
     constructor(textDisplay) {
-        const blackTexture = new THREE.TextureLoader().load('scene/textures/black.png');
+        const blackTexture = new THREE.TextureLoader().load('scene/textures/black.jpg');
         const blackApp = new THREE.MeshPhongMaterial({ map: blackTexture });
 
         const woodTexture = new THREE.TextureLoader().load('scene/textures/wood.jpg');

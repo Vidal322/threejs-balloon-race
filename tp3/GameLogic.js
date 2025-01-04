@@ -12,6 +12,8 @@ import { GameMenu } from './GameMenu.js';
 import { MyOutdoorDisplay } from './MyOutdoorDisplay.js';
 import { TextDisplay } from './TextDisplay.js';
 import { SpritesheetFont } from './SpritesheetFont.js';
+import { GameOptions } from './GameOptions.js';
+import { BasReliefDisplay } from './BasReliefDisplay.js';
 
 class GameLogic {
     /**
@@ -26,10 +28,20 @@ class GameLogic {
         // Initialize the menu
         this.menu = new GameMenu();
         this.menu.setupListeners(
-            () => this.startGame(),
-            () => this.showInstructions(),
+            () => this.showGameOptions(),
             () => this.quitGame()
         );
+
+        // Initialize the name input menu
+        this.gameOptions = new GameOptions();
+        this.gameOptions.setOnBackToMenu(() => {
+            this.gameOptions.hide();
+            this.menu.show();
+        });
+        this.gameOptions.setOnStartGame((playerName) => {
+            this.playerName = playerName;
+            this.startGame();
+        });
 
         // Show the menu initially
         this.menu.show();
@@ -53,6 +65,7 @@ class GameLogic {
         this.track = null;
         this.route = null;
         this.gameObjects = [];
+        this.balloons = [];
 
         // Game state
         this.state = 'menu'; // Default state is menu
@@ -64,24 +77,37 @@ class GameLogic {
 
         this.lapCount = 0; // Track the number of laps completed
 
-    
+        this.basReliefDisplay = new BasReliefDisplay(
+          this.scene,
+          './rgb_image.jpg', 
+          './lgray_image.jpg' 
+        );
+
         this.eventEmitter.on('remove', ({ object }) => {
             this.removeGameObject(object);
         });
 
         this.eventEmitter.on('reset-player', ({ balloon }) => {
-          this.resetPlayerPosition(balloon, this.track, this.scene)
+            this.resetPlayerPosition(balloon, this.track, this.scene);
         });
 
     }
 
     /**
+     * Callback to show the name input screen before starting the game.
+     */
+    showGameOptions() {
+      this.menu.hide();
+      this.gameOptions.show();
+    } 
+
+    /**
      * Callback to start the game.
      */
     startGame() {
-        this.menu.hide(); // Hide the menu
+        this.menu.hide();
         this.state = 'start'; // Change state to start
-        console.log('Game started!');
+        console.log(`Game started!`);
     }
 
     /**
@@ -145,6 +171,15 @@ class GameLogic {
         console.error('Adding non GameObject to game:', gameObject);
         return;
       }
+      if (gameObject instanceof MyBalloon) {
+        if (!Array.isArray(this.balloons)) {
+            console.error("Erro: this.balloons foi sobrescrito para algo que não é um array:", this.balloons);
+            this.balloons = []; // Corrige para um array vazio
+        }
+
+        this.balloons.push(gameObject); // Adiciona o balão à lista de balões
+        console.log("Balão adicionado:", gameObject, "Lista atual de balões:", this.balloons);
+      }
       gameObject.setEventEmitter(this.eventEmitter);
       this.gameObjects.push(gameObject);
   
@@ -166,6 +201,27 @@ class GameLogic {
         gameObject.windSystem = this.windSystem;
       }
     }
+
+    setGameState(newState) {
+      this.state = newState;
+
+      // Verifica se this.balloons é uma lista válida antes de iterar
+      if (!Array.isArray(this.balloons)) {
+          console.error('Erro: this.balloons não é uma lista válida. Redefinindo para array vazio.');
+          this.balloons = []; // Corrige para um array vazio
+          return;
+      }
+
+      // Atualiza todos os balões com base no novo estado do jogo
+      for (const balloon of this.balloons) {
+          if (balloon.setGameState) {
+              balloon.setGameState(newState);
+              console.log("Estado atualizado para o balão:", balloon, "Estado:", newState);
+          } else {
+              console.error('Erro: o balão não possui o método setGameState.', balloon);
+          }
+      }
+  }
 
 
     /**
@@ -238,7 +294,7 @@ class GameLogic {
 
       const powerUp = new MyPowerUp({ //TODO: Have subclasses of powerups
           position: powerUpPosition,
-          size: 3, 
+          size: 2.5, 
           type: 'sphere',
           color: 0x00ff00,
           glow: true,
@@ -300,7 +356,7 @@ class GameLogic {
       // Create a new obstacle at the computed position
       const obstacle = new MyObstacle({
         position: obstaclePosition,
-        size: 4,
+        size: 3.3,
         type: obstacleType, // Use the randomized type
         color: obstacleType === 'rock' ? 0x808080 : 0xffffff, 
       });
@@ -489,18 +545,22 @@ class GameLogic {
      */
     update(delta) {
       if (this.state === 'menu') {
+          this.setGameState('menu');
           // Pause updates when in menu
           return;
       }
 
       if (this.state === 'start') {
           this.start();
+          this.setGameState('playing');
       }
 
       if (this.state === 'playing') {
           for (const gameObject of this.gameObjects) {
               gameObject.update(delta);
           }
+
+          this.basReliefDisplay.update();
 
           this.windVisualization.update(delta);
           this.checkCollisions();

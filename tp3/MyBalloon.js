@@ -18,14 +18,15 @@ class MyBalloon extends GameObject {
     const {
       position = new THREE.Vector3(0, 0, 0),
       size = 1,
-      color = 0xff0000,
+      texture = 'scene/textures/balloon.jpg',
       isPlayer = false,
-      texturePath = 'scene/textures/balloon.jpg',
     } = config;
 
     this.velocity = new THREE.Vector3(0, 0, 0);
     this.size = size; // Radius of the balloon
+    this.texture = texture; // Texture of the balloon
     this.position = position; // Initial position of the balloon
+    this.defaultPosition = new THREE.Vector3(-50, 13, 15);  // Default position outside the playing area
     this.isPlayer = isPlayer; // Whether the balloon is player-controlled
     this.inputManager = null;
 
@@ -34,14 +35,32 @@ class MyBalloon extends GameObject {
 
     this.powerupsCollected = 0;
 
-    this.object = this.createBalloon(size, texturePath);
+    this.object = this.createBalloonLOD(size, this.texture);
     this.object.position.copy(position);
+
+    this.currentGameState = null;
 
 
     if (isPlayer) {
       this.input = { up: false, down: false};
     }
   }
+  setGameState(gameState) {
+    this.currentGameState = gameState;
+
+    if (gameState === 'playing') {
+        this.object.position.set(0, 0, 0);
+        this.object.scale.set(1, 1, 1);
+    } else {
+        this.object.position.copy(this.defaultPosition);
+        this.object.scale.set(2.8, 2.8, 2.8); // Enlarge for visibility if needed
+    }
+
+    // Atualiza a hierarquia do LOD manualmente
+    this.object.updateMatrixWorld(true);
+}
+
+
 
 
   setInputManager(inputManager) {
@@ -63,22 +82,255 @@ class MyBalloon extends GameObject {
       );
     }
 
-
-
-
-  /**
-   * Creates the 3D balloon model
-   * @param {number} size - The size (radius) of the balloon
-   * @param {THREE.Color | number | string} color - The color of the balloon
-   * @returns {THREE.Group} - A group containing the balloon and its string
-   */
+    createBalloonLOD(size, texture) {
+      const lod = new THREE.LOD();
   
-  createBalloon(size, balloonTexturePath) {
+      const highQualityBalloon = this.createHighQualityModel(size, texture);
+  
+      const lowQualityBalloon = this.createLowQualityModel(size, texture);
+
+      lod.addLevel(highQualityBalloon, 0);
+      lod.addLevel(lowQualityBalloon, 100); 
+
+      highQualityBalloon.visible = false;
+      lowQualityBalloon.visible = false; 
+  
+      return lod;
+  }
+  
+  createHighQualityModel(size, texture) {
+    const group = new THREE.Group();
+  
+    const textureLoader = new THREE.TextureLoader();
+    const balloonTexture = textureLoader.load(texture);
+  
+    // Configure texture wrapping for better mapping
+    balloonTexture.wrapS = THREE.RepeatWrapping;
+    balloonTexture.wrapT = THREE.RepeatWrapping;
+    balloonTexture.repeat.set(1, 2);
+  
+    const balloonMaterial = new THREE.MeshStandardMaterial({
+      map: balloonTexture, 
+      roughness: 0.4,
+      metalness: 0,
+      side: THREE.DoubleSide, // Ensures both sides of the balloon are visible
+    });
+  
+    // Balloon body: Teardrop shape with an open bottom
+    const balloonCurve = new THREE.CatmullRomCurve3([
+      new THREE.Vector3(size * 0.20, 0, 0),         // Opening at the bottom
+      new THREE.Vector3(size * 0.4, size * 0.2, 0), // Bulging out
+      new THREE.Vector3(size * 0.7, size * 0.6, 0), // Widest part of the balloon
+      new THREE.Vector3(size * 0.5, size * 1, 0),   // Tapering to the top
+      new THREE.Vector3(0, size * 1.2, 0)           // Top point
+    ]);
+  
+    const points = balloonCurve.getPoints(50).map(p => new THREE.Vector2(p.x, p.y));
+    const balloonGeometry = new THREE.LatheGeometry(points, 32);
+    const balloonMesh = new THREE.Mesh(balloonGeometry, balloonMaterial);
+    balloonMesh.scale.x = 6.0;
+    balloonMesh.scale.y = 8.8;
+    balloonMesh.scale.z = 6.0;
+    group.add(balloonMesh);
+  
+    // Load basket texture
+    const basketTexture = textureLoader.load('scene/textures/basket.jpg');
+
+    // Balloon string 
+    const stringLength = size * 2; 
+    const stringThickness = 0.025 * size;
+    const stringOffset = 0.8;
+    const stringRotation = Math.PI / 26;
+
+    const stringMaterial = new THREE.MeshStandardMaterial({
+      map: basketTexture, 
+      roughness: 0.6,
+      metalness: 0,
+      side: THREE.DoubleSide,
+    });
+
+    function createString(position, rotation) {
+      const stringGeometry = new THREE.CylinderGeometry(stringThickness, stringThickness, stringLength, 8);
+      const stringMesh = new THREE.Mesh(stringGeometry, stringMaterial);
+
+      stringMesh.position.set(position.x, position.y, position.z);
+      stringMesh.rotation.set(rotation.x, rotation.y, rotation.z);
+
+      return stringMesh;
+    }
+
+    // Define positions and rotations for each string
+    const stringPositions = [
+      { x: -0.65, y: -stringOffset, z: 0.55 }, // String 1
+      { x: 0.65, y: -stringOffset, z: 0.55 },  // String 2
+      { x: -0.65, y: -stringOffset, z: -0.55 }, // String 3
+      { x: 0.65, y: -stringOffset, z: -0.55 },  // String 4
+    ];
+
+    const stringRotations = [
+      { x: Math.PI / 30, y: 0, z: stringRotation },  // String 1
+      { x: Math.PI / 30, y: 0, z: -stringRotation }, // String 2
+      { x: -Math.PI / 30, y: 0, z: stringRotation },  // String 3
+      { x: -Math.PI / 30, y: 0, z: -stringRotation },  // String 4
+    ];
+
+    // Add all strings to the group
+    stringPositions.forEach((position, index) => {
+      const stringMesh = createString(position, stringRotations[index]);
+      group.add(stringMesh);
+    });
+
+    // Basket components
+    const basketGroup = new THREE.Group();
+    const basketSize = size * 1; 
+    const wallThickness = size * 0.1; 
+
+    // Bottom face of the basket 
+    const bottomGeometry = new THREE.BoxGeometry(
+      basketSize - 2 * wallThickness,
+      wallThickness,
+      basketSize - 2 * wallThickness
+    );
+    const basketMaterial = new THREE.MeshStandardMaterial({ map: basketTexture });
+    const bottomMesh = new THREE.Mesh(bottomGeometry, basketMaterial);
+    bottomMesh.position.y = -size * 1.9; // Position the bottom below the string
+    bottomMesh.castShadow = true;
+
+    // Side walls
+    const sideGeometry = new THREE.BoxGeometry(
+      basketSize,
+      basketSize,
+      wallThickness
+    );
+
+    // Front wall
+    const frontMesh = new THREE.Mesh(sideGeometry, basketMaterial);
+    frontMesh.position.set(0, -size * 1.5, basketSize / 2 - wallThickness / 2);
+    basketGroup.add(frontMesh);
+  
+    // Back wall
+    const backMesh = new THREE.Mesh(sideGeometry, basketMaterial);
+    backMesh.position.set(0, -size * 1.5, -basketSize / 2 + wallThickness / 2);
+    basketGroup.add(backMesh);
+  
+    // Left wall
+    const leftGeometry = new THREE.BoxGeometry(
+      wallThickness,
+      basketSize,
+      basketSize
+    );
+    const leftMesh = new THREE.Mesh(leftGeometry, basketMaterial);
+    leftMesh.position.set(-basketSize / 2 + wallThickness / 2, -size * 1.5, 0);
+    basketGroup.add(leftMesh);
+  
+    // Right wall
+    const rightMesh = new THREE.Mesh(leftGeometry, basketMaterial);
+    rightMesh.position.set(basketSize / 2 - wallThickness / 2, -size * 1.5, 0);
+    basketGroup.add(rightMesh);
+
+  // Spotlight with a small angle aiming downward
+    const spotlight = new THREE.SpotLight(0xffffff, 5);
+    spotlight.castShadow = true;
+    spotlight.position.set(0, -size * 1.5, 0); // Position above the basket
+    spotlight.angle = Math.PI / 24; // Small angle for focused light
+    spotlight.penumbra = 0.2; // Soft edges
+    spotlight.decay = 0; // Light intensity falls off with distance
+    spotlight.distance = GAME_CONSTANTS.BALLOON_Y_LIMIT + this.size;
+
+    spotlight.target.position.set(0, -size * 2.5, 0); // Aim below the basket
+    group.add(spotlight); // Add the spotlight to the group
+    group.add(spotlight.target); // Add the spotlight target to the group
+
+    const cylinderGeometry = new THREE.CylinderGeometry(0.07 * size, 0.07 * size, size * 1.7, 16);
+
+    // Load the metal texture
+    const metalTexture = textureLoader.load('scene/textures/metal.jpg');
+    
+    // Configure the metal material
+    const cylinderMaterial = new THREE.MeshStandardMaterial({
+        roughness: 0.4, // Roughness level
+        metalness: 1.0, // Fully metallic
+        map: metalTexture, // Base color texture
+        metalnessMap: metalTexture, // Apply the texture to control the metallic effect
+        roughnessMap: metalTexture, // Apply the texture to control the roughness
+    });
+    
+    // Create the cylinder mesh with the textured material
+    const cylinderMesh = new THREE.Mesh(cylinderGeometry, cylinderMaterial);
+    
+    // Position the cylinder in the middle of the basket
+    cylinderMesh.position.set(0, -1, 0);
+    basketGroup.add(cylinderMesh);
+
+    // Add a wide, flat cylinder on top of the existing cylinder for the flame support
+    const flameSupportGeometry = new THREE.CylinderGeometry(0.2 * size, 0.2 * size, 0.15 * size, 32);
+
+    // Reuse the metal material with the existing metal texture
+    const flameSupportMesh = new THREE.Mesh(flameSupportGeometry, cylinderMaterial);
+
+    // Position the flame support slightly above the main cylinder
+    flameSupportMesh.position.set(0, -0.1, 0);
+
+    // Add the flame support to the basket group
+    basketGroup.add(flameSupportMesh);
+
+    // Load the flame texture
+    const flameTexture = textureLoader.load('scene/textures/flame.jpg');
+
+    // Configure the flame material using the texture
+    const flameMaterial = new THREE.MeshStandardMaterial({
+        map: flameTexture,         // Use the flame texture for the base color
+        emissive: 0xffa500,        // Emit an amber color
+        emissiveMap: flameTexture, // Use the texture for the emissive effect
+        emissiveIntensity: 2.0,    // Make it glow more intensely
+        transparent: true,
+        opacity: 0.85,             // Slightly translucent for realism
+        side: THREE.DoubleSide,    // Ensure the flame is visible from both sides
+    });
+
+    // Create the flame geometry using a CatmullRomCurve3
+    const flameCurve = new THREE.CatmullRomCurve3([
+        new THREE.Vector3(0, 0, 0),             // Base of the flame
+        new THREE.Vector3(0.15 * size, 0.2 * size, 0), // Curve outward
+        new THREE.Vector3(0, 0.5 * size, 0),   // Narrow to the tip
+    ]);
+
+    // Convert the curve into a series of points for the geometry
+    const flamePoints = flameCurve.getPoints(50).map(p => new THREE.Vector2(p.x, p.y));
+
+    // Create the lathe geometry from the points
+    const flameGeometry = new THREE.LatheGeometry(flamePoints, 32);
+
+    // Create the flame mesh
+    const flameMesh = new THREE.Mesh(flameGeometry, flameMaterial);
+
+    // Position the flame slightly above the flame support
+    flameMesh.scale.set(4.5, 4.5, 4.5);
+    flameMesh.position.set(0, -0.2, 0);
+
+    // Add the flame to the basket group
+    basketGroup.add(flameMesh);
+
+
+    
+
+    basketGroup.scale.x = 1.3;
+    basketGroup.scale.y = 1.3;
+    basketGroup.scale.z = 1.3;
+    
+    // Add the basket group to the main group
+    group.add(basketGroup);
+  
+    return group;
+  }
+  
+  // Método para criar o modelo de baixa qualidade
+  createLowQualityModel(size, texture) {
     const group = new THREE.Group();
   
     // Load texture for the balloon body
     const textureLoader = new THREE.TextureLoader();
-    const balloonTexture = textureLoader.load(balloonTexturePath);
+    const balloonTexture = textureLoader.load(texture);
   
     // Configure texture wrapping for better mapping
     balloonTexture.wrapS = THREE.RepeatWrapping;
@@ -227,9 +479,6 @@ class MyBalloon extends GameObject {
   
     return group;
   }
-
-
-
 
   changePosition() {
 
