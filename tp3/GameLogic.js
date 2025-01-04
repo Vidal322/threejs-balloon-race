@@ -58,6 +58,7 @@ class GameLogic {
         this.track = null;
         this.route = null;
         this.gameObjects = [];
+        this.balloons = [];
 
         // Game state
         this.state = 'menu'; // Default state is menu
@@ -146,6 +147,15 @@ class GameLogic {
         console.error('Adding non GameObject to game:', gameObject);
         return;
       }
+      if (gameObject instanceof MyBalloon) {
+        if (!Array.isArray(this.balloons)) {
+            console.error("Erro: this.balloons foi sobrescrito para algo que não é um array:", this.balloons);
+            this.balloons = []; // Corrige para um array vazio
+        }
+
+        this.balloons.push(gameObject); // Adiciona o balão à lista de balões
+        console.log("Balão adicionado:", gameObject, "Lista atual de balões:", this.balloons);
+      }
       gameObject.setEventEmitter(this.eventEmitter);
       this.gameObjects.push(gameObject);
   
@@ -167,6 +177,27 @@ class GameLogic {
         gameObject.windSystem = this.windSystem;
       }
     }
+
+    setGameState(newState) {
+      this.state = newState;
+
+      // Verifica se this.balloons é uma lista válida antes de iterar
+      if (!Array.isArray(this.balloons)) {
+          console.error('Erro: this.balloons não é uma lista válida. Redefinindo para array vazio.');
+          this.balloons = []; // Corrige para um array vazio
+          return;
+      }
+
+      // Atualiza todos os balões com base no novo estado do jogo
+      for (const balloon of this.balloons) {
+          if (balloon.setGameState) {
+              balloon.setGameState(newState);
+              console.log("Estado atualizado para o balão:", balloon, "Estado:", newState);
+          } else {
+              console.error('Erro: o balão não possui o método setGameState.', balloon);
+          }
+      }
+  }
 
 
     /**
@@ -455,12 +486,14 @@ class GameLogic {
      */
     update(delta) {
       if (this.state === 'menu') {
+          this.setGameState('menu');
           // Pause updates when in menu
           return;
       }
 
       if (this.state === 'start') {
           this.start();
+          this.setGameState('playing');
       }
 
       if (this.state === 'playing') {
