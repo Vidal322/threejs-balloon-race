@@ -84,7 +84,7 @@ class MyObstacle extends GameObject {
         uniform sampler2D uTexture;
         void main() {
           // Light calculation
-          vec3 light = vec3(0.5, 0.5, 1.0);
+          vec3 light = vec3(1, 1, 1.0);
           light = normalize(light);
           float lighting = dot(normalize(vNormal), light);
 
