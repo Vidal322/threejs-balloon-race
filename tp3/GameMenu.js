@@ -1,3 +1,4 @@
+import { CreditsMenu } from './CreditsMenu.js';
 class GameMenu {
     /**
      * Creates the game menu interface and manages user interactions.
@@ -8,6 +9,11 @@ class GameMenu {
         fontLink.href = 'https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap';
         fontLink.rel = 'stylesheet';
         document.head.appendChild(fontLink);
+
+        this.creditsMenu = new CreditsMenu();
+        this.creditsMenu.setOnBackToMenu(() => {
+            this.show(); 
+        });
 
         // Create menu container
         this.menu = document.createElement('div');
@@ -43,13 +49,11 @@ class GameMenu {
 
         // Add buttons using the same background
         this.startButton = this.createButton('Play', buttonBackground);
-        this.selectBalloonsButton = this.createButton('Select Balloons', buttonBackground);
-        this.instructionsButton = this.createButton('Instructions', buttonBackground);
+        this.creditsButton = this.createButton('Credits', buttonBackground);
         this.quitButton = this.createButton('Quit', buttonBackground);
 
         this.menu.appendChild(this.startButton);
-        this.menu.appendChild(this.selectBalloonsButton);
-        this.menu.appendChild(this.instructionsButton);
+        this.menu.appendChild(this.creditsButton);
         this.menu.appendChild(this.quitButton);
 
         // Append to body (hidden by default)
@@ -81,7 +85,7 @@ class GameMenu {
             color: white;
             font-size: 16px;
             font-weight: 600;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.8);
             transition: transform 0.2s ease, opacity 0.3s ease;
         `;
         button.addEventListener('mouseover', () => {
@@ -116,14 +120,15 @@ class GameMenu {
     /**
      * Sets up event listeners for the menu buttons.
      * @param {Function} onStart - Callback for the Start button.
-     * @param {Function} onInstructions - Callback for the Instructions button.
+     * @param {Function} onCredits - Callback for the Credits button.
      * @param {Function} onQuit - Callback for the Quit button.
-     * @param {Function} onSelectBalloons - Callback for the Select Balloons button.
      */
-    setupListeners(onStart, onInstructions, onQuit, onSelectBalloons) {
+    setupListeners(onStart, onQuit) {
         this.startButton.addEventListener('click', onStart);
-        this.selectBalloonsButton.addEventListener('click', onSelectBalloons);
-        this.instructionsButton.addEventListener('click', onInstructions);
+        this.creditsButton.addEventListener('click', () => {
+            this.hide(); 
+            this.creditsMenu.show(); 
+        });
         this.quitButton.addEventListener('click', onQuit);
     }
 }
