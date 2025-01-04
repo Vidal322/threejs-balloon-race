@@ -27,6 +27,9 @@ class MyObstacle extends GameObject {
     this.position = position;
     this.texturePath = texturePath;
 
+    // Clock for animation
+    this.clock = new THREE.Clock();
+
     // Create the 3D object based on the provided type
     this.object = this.createObstacle(this.type, size, texturePath);
 
@@ -43,54 +46,64 @@ class MyObstacle extends GameObject {
    */
   createObstacle(type, size, texturePath) {
     if (type === 'rock') {
-      return this.createRock(size, texturePath);
+      return this.createRockWithShader(size, texturePath);
     } else if (type === 'cloud') {
       return this.createCloud(size);
     }
   }
 
   /**
-   * Creates a realistic rock with smooth curves
-   * @param {number} size - The size (scale) of the rock
-   * @param {string} texturePath - Path to the rock texture
-   * @returns {THREE.Mesh} - The rock mesh
+   * Creates a rock obstacle with a shader material.
+   * @param {number} size - Size of the rock.
+   * @param {string} texturePath - Path to the rock texture.
    */
-  createRock(size, texturePath) {
+  createRockWithShader(size, texturePath) {
     const textureLoader = new THREE.TextureLoader();
     const rockTexture = textureLoader.load(texturePath);
 
-    const material = new THREE.MeshStandardMaterial({
-      map: rockTexture,
-      roughness: 0.9,
-      metalness: 0.1,
-    });
-
     const geometry = new THREE.SphereGeometry(size, 24, 24);
     this.addSmoothIrregularities(geometry, size);
+
+    const material = new THREE.ShaderMaterial({
+      vertexShader: `
+        varying vec3 vNormal;
+        varying vec2 vUv;
+        uniform float uTime;
+        void main() {
+          // Pulsating effect
+          float pulse = sin(uTime) * 0.2 + 1.0;
+          vec3 newPosition = position * pulse;
+          vUv = uv;
+          vNormal = normal;
+          gl_Position = projectionMatrix * modelViewMatrix * vec4(newPosition, 1.0);
+        }
+      `,
+      fragmentShader: `
+        varying vec3 vNormal;
+        varying vec2 vUv;
+        uniform sampler2D uTexture;
+        void main() {
+          // Light calculation
+          vec3 light = vec3(0.5, 0.5, 1.0);
+          light = normalize(light);
+          float lighting = dot(normalize(vNormal), light);
+
+          // Combine texture and lighting
+          vec4 textureColor = texture2D(uTexture, vUv);
+          gl_FragColor = vec4(textureColor.rgb * lighting, textureColor.a);
+        }
+      `,
+      uniforms: {
+        uTime: { value: 0.0 },
+        uTexture: { value: rockTexture },
+      },
+    });
 
     const rockMesh = new THREE.Mesh(geometry, material);
     rockMesh.castShadow = true;
     rockMesh.receiveShadow = true;
 
     return rockMesh;
-  }
-
-  /**
-   * Adds smooth irregularities to the geometry to simulate a natural rock
-   * @param {THREE.BufferGeometry} geometry - The geometry to modify
-   * @param {number} size - The size of the rock
-   */
-  addSmoothIrregularities(geometry, size) {
-    const vertices = geometry.attributes.position.array;
-
-    for (let i = 0; i < vertices.length; i += 3) {
-      vertices[i] += Math.sin(vertices[i] * 0.5) * size * 0.15; // X-axis
-      vertices[i + 1] += Math.cos(vertices[i + 2] * 0.5) * size * 0.15; // Y-axis
-      vertices[i + 2] += Math.sin(vertices[i + 1] * 0.5) * size * 0.15; // Z-axis
-    }
-
-    geometry.attributes.position.needsUpdate = true;
-    geometry.computeVertexNormals();
   }
 
   /**
@@ -129,14 +142,38 @@ class MyObstacle extends GameObject {
   }
 
   /**
+   * Adds smooth irregularities to the geometry to simulate a natural rock
+   * @param {THREE.BufferGeometry} geometry - The geometry to modify
+   * @param {number} size - The size of the rock
+   */
+  addSmoothIrregularities(geometry, size) {
+    const vertices = geometry.attributes.position.array;
+
+    for (let i = 0; i < vertices.length; i += 3) {
+      vertices[i] += Math.sin(vertices[i] * 0.5) * size * 0.15; // X-axis
+      vertices[i + 1] += Math.cos(vertices[i + 2] * 0.5) * size * 0.15; // Y-axis
+      vertices[i + 2] += Math.sin(vertices[i + 1] * 0.5) * size * 0.15; // Z-axis
+    }
+
+    geometry.attributes.position.needsUpdate = true;
+    geometry.computeVertexNormals();
+  }
+
+  /**
    * Updates the obstacle (e.g., for animations)
    * @param {number} delta - Time since the last frame (in seconds)
    */
   update(delta) {
-    if (this.type === 'cloud') {
-      // Add slow movement for clouds
-      this.object.position.x += delta * 0.2;
+    const elapsedTime = this.clock.getElapsedTime();
+
+    if (this.type === 'rock' && this.object.material.uniforms) {
+      this.object.material.uniforms.uTime.value = elapsedTime;
     }
+
+    if (this.type === 'cloud') {
+      this.object.position.x += delta * 0.2; // Add slow movement for clouds
+    }
+
     this.object.rotation.y += delta * Math.PI * 0.01; // Slow rotation for all types
   }
 
