@@ -213,7 +213,7 @@ class GameLogic {
       for (const balloon of this.balloons) {
           if (balloon.setGameState) {
               balloon.setGameState(newState);
-              console.log('Updated balloon state:', balloon);
+              // console.log('Updated balloon state:', balloon);
           }
       }
   }
