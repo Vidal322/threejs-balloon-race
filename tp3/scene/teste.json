@@ -337,7 +337,7 @@
                     "z": 0
                 },
                 "size": 1,
-                "texture": "scene/textures/blue_balloon.jpg",
+                "texture": "scene/textures/red_balloon.jpg",
                 "isPlayer": true   
             },
             "outdoor_display": {

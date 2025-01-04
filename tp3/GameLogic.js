@@ -196,7 +196,7 @@ class GameLogic {
 
       const powerUp = new MyPowerUp({ //TODO: Have subclasses of powerups
           position: powerUpPosition,
-          size: 3, 
+          size: 2.5, 
           type: 'sphere',
           color: 0x00ff00,
           glow: true,
@@ -258,7 +258,7 @@ class GameLogic {
       // Create a new obstacle at the computed position
       const obstacle = new MyObstacle({
         position: obstaclePosition,
-        size: 4,
+        size: 3.3,
         type: obstacleType, // Use the randomized type
         color: obstacleType === 'rock' ? 0x808080 : 0xffffff, 
       });
