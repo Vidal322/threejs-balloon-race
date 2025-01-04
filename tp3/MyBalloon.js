@@ -60,9 +60,6 @@ class MyBalloon extends GameObject {
     this.object.updateMatrixWorld(true);
 }
 
-
-
-
   setInputManager(inputManager) {
     this.inputManager = inputManager;
   }

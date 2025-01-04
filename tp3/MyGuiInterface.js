@@ -20,8 +20,52 @@ class MyGuiInterface {
      * Initialize the GUI
      */
     init() {
-        this.addCameraControls(); // Initial setup of camera controls
-        this.addWireframeToggle(); // Add wireframe toggle controls
+        this.addCameraControls();
+        this.addWireframeToggle();
+        this.addBalloonTextureSelectors();
+    }
+
+    addBalloonTextureSelectors() {
+        if (this.textureFolder) {
+            this.textureFolder.domElement.parentNode.removeChild(this.textureFolder.domElement);
+            this.textureFolder = null;
+        }
+
+        this.textureFolder = this.datgui.addFolder('Balloon Textures');
+        const textureOptions = {
+            Default: 'scene/textures/balloon.jpg',
+            Texture1: 'scene/textures/blue_balloon.jpg',
+            Texture2: 'scene/textures/red_balloon.jpg',
+        };
+
+        // GUI para selecionar texturas de balões
+        this.textureFolder
+            .add({ texture: 'Default' }, 'texture', Object.keys(textureOptions))
+            .name('Player Balloon')
+            .onChange((selected) => {
+                if (this.contents && this.contents.reader) {
+                    this.contents.reader.updateBalloon({
+                        id: 'player_balloon',
+                        texture: textureOptions[selected],
+                        isPlayer: true,
+                    });
+                }
+            });
+
+        this.textureFolder
+            .add({ texture: 'Default' }, 'texture', Object.keys(textureOptions))
+            .name('Opponent Balloon')
+            .onChange((selected) => {
+                if (this.contents && this.contents.reader) {
+                    this.contents.reader.updateBalloon({
+                        id: 'opponent_balloon',
+                        texture: textureOptions[selected],
+                        isPlayer: false,
+                    });
+                }
+            });
+
+        this.textureFolder.open();
     }
 
     /**
@@ -58,7 +102,7 @@ class MyGuiInterface {
                 });
         }
 
-   /**
+    /**
      * Toggle the wireframe mode for all materials in the scene
      * @param {boolean} value - The desired wireframe state
      */

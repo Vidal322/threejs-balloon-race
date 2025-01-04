@@ -168,57 +168,52 @@ class GameLogic {
    */
      addGameObject(gameObject) {
       if (!(gameObject instanceof GameObject)) {
-        console.error('Adding non GameObject to game:', gameObject);
-        return;
-      }
-      if (gameObject instanceof MyBalloon) {
-        if (!Array.isArray(this.balloons)) {
-            console.error("Erro: this.balloons foi sobrescrito para algo que não é um array:", this.balloons);
-            this.balloons = []; // Corrige para um array vazio
-        }
-
-        this.balloons.push(gameObject); // Adiciona o balão à lista de balões
-        console.log("Balão adicionado:", gameObject, "Lista atual de balões:", this.balloons);
-      }
-      gameObject.setEventEmitter(this.eventEmitter);
-      this.gameObjects.push(gameObject);
-  
-      if (gameObject.object) {
-
-        this.scene.add(gameObject.object);
-      }
-  
-      if (gameObject.onCollision) {
-        this.eventEmitter.on('collision', (data) => {
-          if (data.target === gameObject) {
-            gameObject.onCollision(data.source);
-          }
-        });
-      }
-  
-      if (gameObject.isPlayer) {
-        gameObject.setInputManager(this.inputManager);
-        gameObject.windSystem = this.windSystem;
-      }
-    }
-
-    setGameState(newState) {
-      this.state = newState;
-
-      // Verifica se this.balloons é uma lista válida antes de iterar
-      if (!Array.isArray(this.balloons)) {
-          console.error('Erro: this.balloons não é uma lista válida. Redefinindo para array vazio.');
-          this.balloons = []; // Corrige para um array vazio
+          console.error('Invalid game object:', gameObject);
           return;
       }
 
-      // Atualiza todos os balões com base no novo estado do jogo
+      if (gameObject instanceof MyBalloon) {
+          this.balloons.push(gameObject);
+          console.log('Added balloon:', gameObject);
+      }
+
+      gameObject.setEventEmitter(this.eventEmitter);
+      this.gameObjects.push(gameObject);
+
+      if (gameObject.object) {
+          this.scene.add(gameObject.object);
+      }
+
+      if (gameObject.isPlayer) {
+          gameObject.setInputManager(this.inputManager);
+          gameObject.windSystem = this.windSystem;
+      }
+  }
+
+  removeGameObject(gameObject) {
+      if (!(gameObject instanceof GameObject)) {
+          console.error('Attempting to remove non-game object');
+          return;
+      }
+
+      if (gameObject.object) {
+          this.scene.remove(gameObject.object);
+      }
+
+      this.gameObjects = this.gameObjects.filter(obj => obj !== gameObject);
+
+      if (gameObject instanceof MyBalloon) {
+          this.balloons = this.balloons.filter(balloon => balloon !== gameObject);
+      }
+  }
+
+  setGameState(newState) {
+      this.state = newState;
+
       for (const balloon of this.balloons) {
           if (balloon.setGameState) {
               balloon.setGameState(newState);
-              console.log("Estado atualizado para o balão:", balloon, "Estado:", newState);
-          } else {
-              console.error('Erro: o balão não possui o método setGameState.', balloon);
+              console.log('Updated balloon state:', balloon);
           }
       }
   }
@@ -271,7 +266,7 @@ class GameLogic {
         `game status: ${gameStatus}`;
 
         // Send the composed text to the outdoor display
-        this.outdoorDisplay.updateText(displayText);
+        //this.outdoorDisplay.updateText(displayText);
     }
 
 

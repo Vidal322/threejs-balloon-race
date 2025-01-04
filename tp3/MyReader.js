@@ -12,6 +12,7 @@ class MyReader {
    */
   constructor(gameLogic) {
     this.gameLogic = gameLogic; // Reference to the game logic system
+    this.balloons = {};
   }
 
   /**
@@ -131,6 +132,36 @@ class MyReader {
    * Adds a balloon to the game logic
    * @param {object} nodeData - Data for the balloon
    */
+  updateBalloon(config) {
+
+    if (this.gameLogic.state === 'initial') {
+      const type = config.isPlayer ? 'player' : 'opponent';
+      const existingBalloon = this.balloons[type];
+
+      if (existingBalloon) {
+          // Remove o balão existente da cena e da lógica do jogo
+          this.gameLogic.removeGameObject(existingBalloon);
+          delete this.balloons[type];
+      }
+
+      // Adiciona o novo balão
+      const newBalloonData = {
+          position: existingBalloon
+              ? existingBalloon.object.position.clone() // Mantém a posição do balão existente
+              : config.position || new THREE.Vector3(0, 0, 0),
+          size: config.size || 1,
+          texture: config.texture || 'scene/textures/balloon.jpg',
+          isPlayer: config.isPlayer || false,
+      };
+
+      this.addBalloon(newBalloonData);
+
+      // Atualiza o mapa de balões
+      this.balloons[type] = this.gameLogic.objects[this.gameLogic.objects.length - 1];
+    }
+}
+
+
   addBalloon(nodeData) {
     const balloon = new MyBalloon({
       position: new THREE.Vector3(
@@ -147,5 +178,6 @@ class MyReader {
     this.gameLogic.addGameObject(balloon);
   }
 }
+
 
 export { MyReader };

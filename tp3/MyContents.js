@@ -42,6 +42,29 @@
             this.sceneParsed = true;  
         }
 
+        createReaderWithTextures(textures) {
+            if (!textures || !this.reader) {
+                console.error("Textures or reader not available");
+                return;
+            }
+    
+            // Atualizar ou criar balão do jogador
+            this.reader.updateBalloon({
+                type: 'player',
+                texture: textures.player,
+                isPlayer: true,
+            });
+    
+            // Atualizar ou criar balão do oponente
+            this.reader.updateBalloon({
+                type: 'opponent',
+                texture: textures.opponent,
+                isPlayer: false,
+            });
+    
+            console.log("Reader updated with selected textures:", textures);
+        }
+
         update() {
             if (!this.sceneParsed) {
                 return;
