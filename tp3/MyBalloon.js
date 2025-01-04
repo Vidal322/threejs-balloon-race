@@ -28,7 +28,10 @@ class MyBalloon extends GameObject {
     this.position = position; // Initial position of the balloon
     this.defaultPosition = new THREE.Vector3(-50, 13, 15);  // Default position outside the playing area
     this.isPlayer = isPlayer; // Whether the balloon is player-controlled
+    this.curve = null; // Curve for autonomous movement
     this.inputManager = null;
+    this.speed = 15; 
+    this.elapsedTime = 0;
 
     this.windSystem = null
     this.currentLayer = 0;
@@ -82,7 +85,7 @@ class MyBalloon extends GameObject {
       );
     }
 
-    createBalloonLOD(size, texture) {
+  createBalloonLOD(size, texture) {
       const lod = new THREE.LOD();
   
       const highQualityBalloon = this.createHighQualityModel(size, texture);
@@ -481,7 +484,6 @@ class MyBalloon extends GameObject {
   }
 
   changePosition() {
-
     this.object.position.x += this.velocity.x;
     this.object.position.y += this.velocity.y;
     this.object.position.z += this.velocity.z;
@@ -497,6 +499,27 @@ class MyBalloon extends GameObject {
       this.velocity.y = 0; 
         }
 
+  }
+
+  changeAutonomousPosition(delta) {
+          // Autonomous movement along the curve
+          this.elapsedTime += delta;
+          const curveLength = this.curve.getLength();
+          this.currentT = (this.elapsedTime * this.speed) / curveLength;
+    
+          // Keep T in range [0, 1]
+          this.currentT %= 1;
+    
+          // Get position and orientation along the curve
+          const position = this.curve.getPointAt(this.currentT);
+          const tangent = this.curve.getTangentAt(this.currentT);
+    
+          // Update position and rotation
+          this.object.position.copy(position);
+          const up = new THREE.Vector3(1, 0, 0);
+          const quaternion = new THREE.Quaternion().setFromUnitVectors(up, tangent);
+          this.object.rotation.setFromQuaternion(quaternion);
+          
   }
 
 
@@ -521,7 +544,7 @@ class MyBalloon extends GameObject {
    * @param {THREE.CatmullRomCurve3} [path] - Optional path for autonomous movement
    * @param {number} [t] - Parameter `t` in [0, 1] for autonomous movement along the path
    */
-  update(delta, path = null, t = 0) {
+  update(delta) {
     if (this.isPlayer) {
       // Player-controlled movement
 
@@ -531,18 +554,8 @@ class MyBalloon extends GameObject {
 
       this.changePosition();
 
-    } else if (path) {
-      // Autonomous movement along a path
-      const position = path.getPointAt(t);
-      const tangent = path.getTangentAt(t).normalize();
-
-      this.object.position.copy(position);
-
-      // Orient the balloon to follow the path
-      const up = new THREE.Vector3(0, 1, 0);
-      const axis = new THREE.Vector3().crossVectors(up, tangent).normalize();
-      const angle = Math.acos(up.dot(tangent));
-      this.object.quaternion.setFromAxisAngle(axis, angle);
+    }  else if (this.curve) { 
+      this.changeAutonomousPosition(delta);
     }
   }
 

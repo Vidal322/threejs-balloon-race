@@ -91,6 +91,8 @@ class GameLogic {
             this.resetPlayerPosition(balloon, this.track, this.scene);
         });
 
+
+
     }
 
     /**
@@ -216,7 +218,6 @@ class GameLogic {
       for (const balloon of this.balloons) {
           if (balloon.setGameState) {
               balloon.setGameState(newState);
-              console.log("Estado atualizado para o balão:", balloon, "Estado:", newState);
           } else {
               console.error('Erro: o balão não possui o método setGameState.', balloon);
           }
@@ -538,6 +539,23 @@ class GameLogic {
   checkThresholdPassed(trackProgress, threshold, tolerance = 0.03) {
       return Math.abs(trackProgress - threshold) <= tolerance;
 }
+  /**
+   * Returns a catmullcurve with the controls points' y values changed to a range from 10 to 50
+   * @param {} track 
+   */
+
+  changeRoutePointsY(curve) {
+    const newCurve = curve.clone();
+
+    const points = newCurve.points;
+
+    for (let i = 1; i < points.length; i++) {
+        points[i].y = Math.random() * 40 + 14.6;
+    }
+      points[0].y = 4.6;
+    return newCurve;
+
+  }
 
     /**
      * Updates the game logic
@@ -575,11 +593,22 @@ class GameLogic {
               const maxDistance = GAME_CONSTANTS.TRACK_WIDTH * 1.5;
               this.correctPlayerPosition(playerBalloon, this.track, maxDistance);
           }
-          // Update outdoor display text
-          const lapCount = this.lapCount;
-          const shields = playerBalloon.powerupsCollected;
+
           this.updateOutdoorDisplay(playerBalloon);
       }
+  }
+
+
+  createAutonomousBalloon() {
+        // Create an autonomous balloon
+        const autonomousBalloon = new MyBalloon({
+          position: new THREE.Vector3(0, 0, 0),
+          size: 1,
+          color: 0xff0000,
+          isPlayer: false,
+      });
+      autonomousBalloon.curve = this.changeRoutePointsY(this.track.curve);
+      this.addGameObject(autonomousBalloon);
   }
 
 
@@ -592,6 +621,8 @@ class GameLogic {
         if (!this.track) {
           return;
         }
+
+        this.createAutonomousBalloon();
 
         this.startTime = performance.now();
         this.setupPowerUpSpawner();
