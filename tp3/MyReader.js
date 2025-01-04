@@ -12,6 +12,7 @@ class MyReader {
    */
   constructor(gameLogic) {
     this.gameLogic = gameLogic; // Reference to the game logic system
+    this.balloons = {};
   }
 
   /**
@@ -30,7 +31,7 @@ class MyReader {
         break;
 
       case 'route':
-        this.setRoute(nodeData);
+        this.addRoute(nodeData);
         break;
 
       case 'obstacle':
@@ -51,9 +52,60 @@ class MyReader {
   }
 
   /**
-   * Sets the track in the game logic
-   * @param {object} nodeData - Data for the track
+   * Adiciona um balão à lógica do jogo e ao gerenciador de balões
+   * @param {object} nodeData - Dados do balão
    */
+  addBalloon(nodeData) {
+    const balloon = new MyBalloon({
+      position: new THREE.Vector3(
+        nodeData.position.x,
+        nodeData.position.y,
+        nodeData.position.z
+      ),
+      size: nodeData.size || 1,
+      texture: nodeData.texture || `./scene/textures/balloon.png`,
+      isPlayer: nodeData.isPlayer || false,
+    });
+
+    // Adiciona o balão à lógica do jogo
+    this.gameLogic.addGameObject(balloon);
+
+    // Atualiza a lista de balões com base no tipo
+    const type = nodeData.isPlayer ? 'player' : 'opponent';
+    this.balloons[type] = balloon;
+
+    console.log(`Added ${type} balloon.`);
+  }
+
+  /**
+   * Atualiza um balão, removendo o existente e adicionando um novo
+   * @param {object} config - Configuração do balão
+   */
+  updateBalloon(config) {
+    if (this.gameLogic.state === 'initial') {
+      const type = config.isPlayer ? 'player' : 'opponent';
+      const existingBalloon = this.balloons[type];
+
+      // Remove o balão existente, se houver
+      if (existingBalloon) {
+        this.gameLogic.removeGameObject(existingBalloon);
+        delete this.balloons[type];
+        console.log(`Removed existing ${type} balloon.`);
+
+        const newBalloonData = {
+        position: existingBalloon?.object?.position?.clone() || config.position || new THREE.Vector3(0, 0, 0),
+        size: config.size || 1,
+        texture: config.texture || 'scene/textures/balloon.jpg',
+        isPlayer: config.isPlayer || false,
+      };
+
+      this.addBalloon(newBalloonData);
+      }
+    }
+  }
+  /**    * Sets the track in the game logic
+  * @param {object} nodeData - Data for the track
+  */
   setTrack(nodeData) {
     const controlPoints = nodeData.controlPoints.map(
       (p) => new THREE.Vector3(p.x, p.y, p.z)
@@ -64,10 +116,8 @@ class MyReader {
       width: nodeData.width || 1,
       closed: nodeData.closed || false,
       showLine: nodeData.showLine || false,
-
     });
 
-    // Add the track to the game logic
     this.gameLogic.setTrack(track);
   }
 
@@ -125,26 +175,6 @@ class MyReader {
 
     // Add the power-up to the game logic
     this.gameLogic.addGameObject(powerUp);
-  }
-
-  /**
-   * Adds a balloon to the game logic
-   * @param {object} nodeData - Data for the balloon
-   */
-  addBalloon(nodeData) {
-    const balloon = new MyBalloon({
-      position: new THREE.Vector3(
-        nodeData.position.x,
-        nodeData.position.y,
-        nodeData.position.z
-      ),
-      size: nodeData.size || 1,
-      texture: nodeData.texture || `./scene/textures/balloon.png`,
-      isPlayer: nodeData.isPlayer || false,
-    });
-
-    // Add the balloon to the game logic
-    this.gameLogic.addGameObject(balloon);
   }
 }
 
