@@ -10,6 +10,7 @@ import { WindVisualization } from './WindVisualization.js';
 import { GAME_CONSTANTS } from './Constants.js';
 import { GameMenu } from './GameMenu.js';
 import { GameOptions } from './GameOptions.js';
+import { BasReliefDisplay } from './BasReliefDisplay.js';
 
 class GameLogic {
     /**
@@ -67,6 +68,12 @@ class GameLogic {
         this.passed75 = false; // Track if 75% of the lap is completed
 
         this.lapCount = 0; // Track the number of laps completed
+
+        this.basReliefDisplay = new BasReliefDisplay(
+          this.scene,
+          './rgb_image.jpg', 
+          './lgray_image.jpg' 
+        );
 
         this.eventEmitter.on('remove', ({ object }) => {
             this.removeGameObject(object);
@@ -460,6 +467,8 @@ class GameLogic {
           for (const gameObject of this.gameObjects) {
               gameObject.update(delta);
           }
+
+          this.basReliefDisplay.update();
 
           this.windVisualization.update(delta);
           this.checkCollisions();

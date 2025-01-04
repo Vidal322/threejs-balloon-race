@@ -308,7 +308,8 @@
                         "ocean",
                         "terrain",
                         "track_objects",
-                        "outdoor_display"
+                        "outdoor_display",
+                        "outdoor_display2"
                     ]
                 }
             },
@@ -377,6 +378,40 @@
                         "outdoor_display_support4",
                         "outdoor_display_support5",
                         "outdoor_display_screen"
+                    ]
+                }
+            },
+            "outdoor_display2": {
+                "type": "node",
+                "transforms": [
+                    {
+                        "type": "translate",
+                        "amount": {
+                            "x": -15,
+                            "y": 0,
+                            "z": -22
+                        }
+                    },
+                    {
+                        "type": "rotate",
+                        "amount": {
+                            "x": 0,
+                            "y": 0,
+                            "z": 0.0
+                        }
+                    },
+                    {
+                        "type": "scale",
+                        "amount": {
+                            "x": 1,
+                            "y": 1,
+                            "z": -1
+                        }
+                    }
+                ],
+                "children": {
+                    "nodesList": [
+                        "outdoor_display"
                     ]
                 }
             },
@@ -1750,7 +1785,7 @@
                     {
                         "type": "translate",
                         "amount": {
-                            "x": -50,
+                            "x": -58,
                             "y": -5,
                             "z": -80
                         }
