@@ -18,13 +18,13 @@ class MyBalloon extends GameObject {
     const {
       position = new THREE.Vector3(0, 0, 0),
       size = 1,
-      color = 0xff0000,
+      texture = 'scene/textures/balloon.jpg',
       isPlayer = false,
-      texturePath = 'scene/textures/balloon.jpg',
     } = config;
 
     this.velocity = new THREE.Vector3(0, 0, 0);
     this.size = size; // Radius of the balloon
+    this.texture = texture; // Texture of the balloon
     this.position = position; // Initial position of the balloon
     this.isPlayer = isPlayer; // Whether the balloon is player-controlled
     this.inputManager = null;
@@ -34,7 +34,7 @@ class MyBalloon extends GameObject {
 
     this.powerupsCollected = 0;
 
-    this.object = this.createBalloon(size, texturePath);
+    this.object = this.createBalloon(size, this.texture);
     this.object.position.copy(position);
 
 
@@ -73,12 +73,12 @@ class MyBalloon extends GameObject {
    * @returns {THREE.Group} - A group containing the balloon and its string
    */
   
-  createBalloon(size, balloonTexturePath) {
+  createBalloon(size, texture) {
     const group = new THREE.Group();
   
     // Load texture for the balloon body
     const textureLoader = new THREE.TextureLoader();
-    const balloonTexture = textureLoader.load(balloonTexturePath);
+    const balloonTexture = textureLoader.load(texture);
   
     // Configure texture wrapping for better mapping
     balloonTexture.wrapS = THREE.RepeatWrapping;

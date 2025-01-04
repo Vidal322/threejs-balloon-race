@@ -139,7 +139,7 @@ class MyReader {
         nodeData.position.z
       ),
       size: nodeData.size || 1,
-      color: nodeData.color || 0xff0000,
+      texture: nodeData.texture || `./scene/textures/balloon.png`,
       isPlayer: nodeData.isPlayer || false,
     });
 

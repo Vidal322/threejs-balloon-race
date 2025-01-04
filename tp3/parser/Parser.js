@@ -1077,7 +1077,7 @@ class Parser {
             nodeData.position.z
             ),
             size: nodeData.size || 1,
-            color: nodeData.color || 0xff0000,
+            texture: nodeData.texture || './scenes/textures/balloon.png',
             isPlayer: nodeData.isPlayer || false,
         });
         balloon.addToScene(this.app.scene);

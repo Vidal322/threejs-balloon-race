@@ -89,8 +89,9 @@ class GameLogic {
      * Callback to start the game.
      */
     startGame() {
+        this.menu.hide();
         this.state = 'start'; // Change state to start
-        console.log(`Game started by player: ${this.playerName}`);
+        console.log(`Game started!`);
     }
 
     /**
