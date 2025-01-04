@@ -178,6 +178,7 @@ class GameOptions {
             padding: 5px; /* Menor padding para reduzir a altura */
             font-size: 14px; /* Reduz o tamanho da fonte */
             color: white;
+            padding-left: 10px;
             margin-left: 20px;
             margin-right: 20px;
             border-radius: 5px;
