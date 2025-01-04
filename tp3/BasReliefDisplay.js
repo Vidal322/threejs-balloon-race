@@ -21,7 +21,7 @@ class BasReliefDisplay {
      */
     createBasRelief() {
         // Plane geometry with subdivisions
-        const planeGeometry = new THREE.PlaneGeometry(33, 25, 256, 256);
+        const planeGeometry = new THREE.PlaneGeometry(32.5, 24.5, 256, 256);
 
         // Load textures
         const loader = new THREE.TextureLoader();
