@@ -312,6 +312,14 @@ class GameOptions {
             selectBallonsButton.style.opacity = '1';
         });
 
+        selectBallonsButton.addEventListener('click', () => {
+            this.hide(); // Hide the options menu
+        
+            if (this.onSelectBalloons) {
+                this.onSelectBalloons(); // Trigger callback if defined
+            }
+        });
+
         miniOptionsBox.appendChild(selectBallonsButton);
         
 
