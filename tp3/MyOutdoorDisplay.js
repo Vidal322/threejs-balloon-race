@@ -78,9 +78,9 @@ class MyOutdoorDisplay {
         group.add(screen);
 
         const textDisplayObject = this.textDisplay.getObject();
-        textDisplayObject.position.set(3, 32, 16);
+        textDisplayObject.position.set(3, 32, 15);
         textDisplayObject.rotation.set(0, Math.PI / 2, 0);
-        textDisplayObject.scale.set(1.5,1.5,1.5);
+        textDisplayObject.scale.set(2,2,2);
         group.add(textDisplayObject);
 
 

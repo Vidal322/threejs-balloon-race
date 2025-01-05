@@ -328,7 +328,7 @@
                 "width": 15,
                 "closed": true,
                 "showWireframe": false,
-                "showLine": true
+                "showLine": false
             },
             "balloon": {
                 "type": "balloon",

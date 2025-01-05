@@ -53,7 +53,7 @@ class GameLogic {
             windSystem: this.windSystem,
             width: 200,
             depth: 200,
-            particleCount: 200,
+            particleCount: 100,
             layerHeight: GAME_CONSTANTS.LAYER_HEIGHT,
             center: new THREE.Vector3(50, 0, 0),
         });
@@ -278,11 +278,11 @@ class GameLogic {
 
         // Compose the text to be displayed
         const displayText = 
-        `elapsed time: ${formattedTime}\n` +
-        `laps completed: ${lapCount}\n` +
-        `air layer: ${airLayer}\n` +
-        `available vouchers: ${availableVouchers}\n` +
-        `game status: ${gameStatus}`;
+        `time:${formattedTime}\n` +
+        `laps:${lapCount}\n` +
+        `layer:${airLayer}\n` +
+        `shields:${availableVouchers}\n` +
+        `status:${gameStatus}`;
 
         // Send the composed text to the outdoor display
         //this.outdoorDisplay.updateText(displayText);
@@ -455,12 +455,27 @@ class GameLogic {
     if (gameInfoDiv) {
         const currentLayer = playerBalloon.currentLayer + 1; // Adjust for 1-based indexing
         const powerupsCollected = playerBalloon.powerupsCollected;
+
+        // Atualiza o conteúdo do `div`
         gameInfoDiv.innerHTML = `
             <p>Current Layer: ${currentLayer}</p>
             <p>Shields: ${powerupsCollected}</p>
         `;
+
+        // Aplica estilos diretamente
+        gameInfoDiv.style.backgroundColor = 'black';
+        gameInfoDiv.style.opacity = 0.25;
+        gameInfoDiv.style.color = 'white';
+        gameInfoDiv.style.padding = '10px 20px';
+        gameInfoDiv.style.borderRadius = '0px';
+        gameInfoDiv.style.fontSize = '14px';
+        gameInfoDiv.style.lineHeight = '1';
+        gameInfoDiv.style.fontFamily = 'Arial, sans-serif';
+        gameInfoDiv.style.top = '10px'; // Ajuste conforme necessário
+        gameInfoDiv.style.left = '10px'; // Ajuste conforme necessário
     }
-  }
+}
+
 
 
     /**
