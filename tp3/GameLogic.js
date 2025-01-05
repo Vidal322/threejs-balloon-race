@@ -67,6 +67,8 @@ class GameLogic {
         this.route = null;
         this.gameObjects = [];
         this.balloons = [];
+        this.playerTexture = null;
+        this.opponentTexture = null;
 
         // Game state
         this.state = 'initial'; // Default state is menu
@@ -76,7 +78,16 @@ class GameLogic {
         this.passed50 = false; // Track if 50% of the lap is completed
         this.passed75 = false; // Track if 75% of the lap is completed
 
+        this.opponentPassed25 = false; // Track if 25% of the lap is completed
+        this.opponentPassed50 = false; // Track if 50% of the lap is completed
+        this.opponentPassed75 = false; // Track if 75% of the lap is completed
+
         this.lapCount = 0; // Track the number of laps completed
+        this.opponentLapCount = 0; // Track the number of laps completed by the opponent
+
+        this.numberOfLaps = 2; // Number of laps to complete the game
+
+        this.elapsedTime = null; // Formated elapsed time
 
         this.basReliefDisplay = new BasReliefDisplay(
           this.scene,
@@ -215,6 +226,8 @@ class GameLogic {
         playerTexture,
         opponentTexture,
     });
+    this.playerTexture = playerTexture;
+    this.opponentTexture = opponentTexture;
     this.gameOptions.setOnStartGame((playerName) => {
       this.playerName = playerName;
       this.startGame();
@@ -263,6 +276,7 @@ class GameLogic {
         const minutes = Math.floor(elapsedTime / 60000); // Convert to minutes
         const seconds = Math.floor((elapsedTime % 60000) / 1000); // Convert to seconds
         const formattedTime = `${minutes}:${seconds < 10 ? '0' : ''}${seconds}`;
+        this.elapsedTime = formattedTime;
 
         // Number of laps completed
         const lapCount = this.lapCount;
@@ -445,6 +459,15 @@ class GameLogic {
     playerBalloon.object.position.set(closestPoint.x, 0, closestPoint.z);
     }
 
+    checkGameOver() {
+      if (this.lapCount >= this.numberOfLaps) {
+          this.finalResults('win');
+      } 
+      else if (this.opponentLapCount >= this.numberOfLaps) {
+          this.finalResults('lose');
+      }
+    }
+
 
   /**
    *  Updates the game info display with the player's current layer and amount of power-ups collected.
@@ -456,13 +479,11 @@ class GameLogic {
         const currentLayer = playerBalloon.currentLayer + 1; // Adjust for 1-based indexing
         const powerupsCollected = playerBalloon.powerupsCollected;
 
-        // Atualiza o conteúdo do `div`
         gameInfoDiv.innerHTML = `
             <p>Current Layer: ${currentLayer}</p>
             <p>Shields: ${powerupsCollected}</p>
         `;
 
-        // Aplica estilos diretamente
         gameInfoDiv.style.backgroundColor = 'black';
         gameInfoDiv.style.opacity = 0.25;
         gameInfoDiv.style.color = 'white';
@@ -471,8 +492,8 @@ class GameLogic {
         gameInfoDiv.style.fontSize = '14px';
         gameInfoDiv.style.lineHeight = '1';
         gameInfoDiv.style.fontFamily = 'Arial, sans-serif';
-        gameInfoDiv.style.top = '10px'; // Ajuste conforme necessário
-        gameInfoDiv.style.left = '10px'; // Ajuste conforme necessário
+        gameInfoDiv.style.top = '10px';
+        gameInfoDiv.style.left = '10px'; 
     }
 }
 
@@ -557,6 +578,41 @@ class GameLogic {
       }
   }
 
+    /**
+   * Checks if the opponent has completed a lap.
+   * @param {MyBalloon} opponentBalloon - The opponent's balloon.
+   */
+    checkOpponentLapCompletion(opponentBalloon) {
+      if (!this.track || !opponentBalloon) {
+          console.error('Track or opponent balloon is not defined.');
+          return;
+      }
+  
+      const trackProgress = this.calculateTrackProgress(opponentBalloon);
+  
+      // Check thresholds sequentially for lap validation
+      if (!this.opponentPassed25 && this.checkThresholdPassed(trackProgress, 0.25)) {
+          this.opponentPassed25 = true; // Passed 25% of the track
+          console.log('Opponent passed 25%');
+      }
+      if (this.opponentPassed25 && !this.opponentPassed50 && this.checkThresholdPassed(trackProgress, 0.50)) {
+          this.opponentPassed50 = true; // Passed 50% of the track
+          console.log('Opponent passed 50%');
+      }
+      if (this.opponentPassed50 && !this.opponentPassed75 && this.checkThresholdPassed(trackProgress, 0.75)) {
+          this.opponentPassed75 = true; // Passed 75% of the track
+          console.log('Opponent passed 75%');
+      }
+  
+      // Lap completed if all thresholds were passed in sequence
+      if (this.opponentPassed25 && this.opponentPassed50 && this.opponentPassed75 && trackProgress < 0.25) {
+          this.opponentLapCount++; // Increment lap count
+          this.opponentPassed25 = this.opponentPassed50 = this.opponentPassed75 = false; // Reset thresholds for the next lap
+          console.log(`Opponent completed a lap! Total laps: ${this.opponentLapCount}`);
+      }
+  }
+  
+
   /**
    * Checks if the player has passed a specific track progress threshold.
    * @param {number} trackProgress - The player's current track progress (0 to 1).
@@ -566,7 +622,7 @@ class GameLogic {
    */
   checkThresholdPassed(trackProgress, threshold, tolerance = 0.03) {
       return Math.abs(trackProgress - threshold) <= tolerance;
-}
+  }
   /**
    * Returns a catmullcurve with the controls points' y values changed to a range from 10 to 50
    * @param {} track 
@@ -623,7 +679,16 @@ class GameLogic {
               this.correctPlayerPosition(playerBalloon, this.track, maxDistance);
           }
 
+          const opponentBalloon = this.gameObjects.find((obj) => !obj.isPlayer);
+
+          if (opponentBalloon) {
+            // Track opponent's lap progress
+            this.checkOpponentLapCompletion(opponentBalloon);
+          }
+
           this.updateOutdoorDisplay(playerBalloon);
+
+          this.checkGameOver();
       }
   }
 
@@ -656,20 +721,40 @@ class GameLogic {
     }
 
     /**
-     * Ends the game with a win
+     * Ends the game
      */
-    win() {
-        this.state = 'win';
-        console.log('You win! Final score:', this.score);
-    }
-
-    /**
-     * Ends the game with a loss
-     */
-    lose() {
-        this.state = 'lose';
-        console.log('You lose!');
-    }
+    finalResults(result) {
+      this.state = 'finalResults';
+  
+      // Declare winnerTime, playerBalloon, and opponentBalloon
+      const winnerTime = this.elapsedTime; // Use this.elapsedTime to get the elapsed time
+      console.log('Winner time:', winnerTime);
+  
+      const playerBalloon = this.playerTexture; // Use the player texture for the player's balloon
+      console.log('Player balloon:', playerBalloon);
+  
+      const opponentBalloon = this.opponentTexture; // Use the opponent texture for the opponent's balloon
+      console.log('Opponent balloon:', opponentBalloon);
+  
+      let winner;
+      let loser;
+  
+      if (result === 'win') {
+          winner = this.playerName; // Player wins
+          loser = 'Opponent';
+          console.log('Winner:', winner);
+          console.log('Loser:', loser);
+          console.log('You win! Final score:', this.score);
+      }
+  
+      if (result === 'lose') {
+          winner = 'Opponent'; // Opponent wins
+          loser = this.playerName;
+          console.log('Winner:', winner);
+          console.log('Loser:', loser);
+          console.log('You lose.');
+      }
+  }  
 }
 
 export { GameLogic };
