@@ -331,7 +331,8 @@
                 "showLine": true
             },
             "balloon": {
-                "type": "balloon",  
+                "type": "balloon",
+                "startPosition": "positionA",
                 "position": {
                     "x": -5,
                     "y": 4.6,
@@ -343,6 +344,7 @@
             },
             "autonomous_balloon": {
                 "type": "balloon",  
+                "startPosition": "positionB",
                 "position": {
                     "x": 5,
                     "y": 4.6,

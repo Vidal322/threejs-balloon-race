@@ -1,83 +1,218 @@
-    import { MyAxis } from './MyAxis.js';
-    import { MyFileReader } from './parser/MyFileReader.js';
-    import { Parser } from './parser/Parser.js';
-    import { GameLogic } from './GameLogic.js';
-    import { MyReader } from './MyReader.js';
+import { MyAxis } from './MyAxis.js';
+import { MyFileReader } from './parser/MyFileReader.js';
+import { Parser } from './parser/Parser.js';
+import { GameLogic } from './GameLogic.js';
+import { MyReader } from './MyReader.js';
+import * as THREE from 'three';
 
+class MyContents {
+    constructor(app) {
+        this.app = app;
+        this.axis = null;
+        this.sceneParsed = false;
 
-    class MyContents {
-        constructor(app) {
-            this.app = app;
-            this.axis = null;
-            this.sceneParsed = false;
+        this.gameLogic = new GameLogic(this.app.scene); 
+        this.reader = new MyReader(this.gameLogic);     // Instantiate game-related objects
 
+        this.parser = new Parser(this.app, this.reader);
 
-            this.gameLogic = new GameLogic(this.app.scene); 
-            this.reader = new MyReader(this.gameLogic);     // instatiate game related objects
+        this.fileReader = new MyFileReader(this.onSceneLoaded.bind(this));
+        this.fileReader.open("scene/teste.json");
+        this.lastUpdateTime = null;
 
-            this.parser = new Parser(this.app, this.reader);
-
-
-            this.fileReader = new MyFileReader(this.onSceneLoaded.bind(this));
-            this.fileReader.open("scene/teste.json");
-            this.lastUpdateTime = null;
-        }
-
-        init() {
-            if (this.axis === null) {
-                this.axis = new MyAxis(this);
-                this.app.scene.add(this.axis);
-            }
-        }
-
-        async onSceneLoaded(data) {
-            console.log("Scene loaded");
-            
-            await this.onAfterSceneLoadedAndBeforeRender(data);
-        }
-
-        async onAfterSceneLoadedAndBeforeRender(data) {
-            await this.parser.parseScene(data);
-            console.log("Scene parsed");
-            this.sceneParsed = true;  
-        }
-
-        createReaderWithTextures(textures) {
-            if (!textures || !this.reader) {
-                console.error("Textures or reader not available");
-                return;
-            }
-    
-            // Atualizar ou criar balão do jogador
-            this.reader.updateBalloon({
-                type: 'player',
-                texture: textures.player,
-                isPlayer: true,
-            });
-    
-            // Atualizar ou criar balão do oponente
-            this.reader.updateBalloon({
-                type: 'opponent',
-                texture: textures.opponent,
-                isPlayer: false,
-            });
-    
-            console.log("Reader updated with selected textures:", textures);
-        }
-
-        update() {
-            if (!this.sceneParsed) {
-                return;
-            }
-            const currentTime = performance.now();
-            const delta = this.lastUpdateTime
-                ? (currentTime - this.lastUpdateTime) / 1000
-                : 0;
-            this.lastUpdateTime = currentTime;
-    
-            // Update game logic
-            this.gameLogic.update(delta);
-        }
+        this.pointer = new THREE.Vector2();
+        this.raycaster = new THREE.Raycaster();
+        this.buttons = {};
     }
 
-    export { MyContents };
+    init() {
+        if (this.axis === null) {
+            this.axis = new MyAxis(this);
+            this.app.scene.add(this.axis);
+        }
+
+        this.createButtons();
+        
+        
+        // Add pointer event listener
+        document.addEventListener("pointerdown", this.onPointerMove.bind(this));
+    }
+
+    async onSceneLoaded(data) {
+        console.log("Scene loaded");
+        await this.onAfterSceneLoadedAndBeforeRender(data);
+    }
+
+    async onAfterSceneLoadedAndBeforeRender(data) {
+        await this.parser.parseScene(data);
+        console.log("Scene parsed");
+        this.sceneParsed = true;  
+    }
+
+    createReaderWithTextures(textures) {
+        if (!textures || !this.reader) {
+            console.error("Textures or reader not available");
+            return;
+        }
+
+        this.reader.updateBalloon({
+            type: 'player',
+            texture: textures.player,
+            isPlayer: true,
+        });
+
+        this.reader.updateBalloon({
+            type: 'opponent',
+            texture: textures.opponent,
+            isPlayer: false,
+        });
+
+        console.log("Reader updated with selected textures:", textures);
+    }
+
+    
+    changeStartPositionA(startPosition) {
+
+        this.reader.updateBalloon({
+            type: 'player',
+            startPosition: "positionA",
+            isPlayer: true,
+        });
+
+        this.reader.updateBalloon({
+            type: 'opponent',
+            startPosition: "positionB",
+            isPlayer: false,
+        });
+
+        console.log("Reader updated with new start position:", startPosition);
+    }
+
+    changeStartPositionB(startPosition) {
+
+        this.reader.updateBalloon({
+            type: 'player',
+            startPosition: "positionB",
+            isPlayer: true,
+        });
+
+        this.reader.updateBalloon({
+            type: 'opponent',
+            startPosition: "positionA",
+            isPlayer: false,
+        });
+
+        console.log("Reader updated with new start position:", startPosition);
+    }
+
+    createButtons() {
+        this.buttons = {
+            "ChangeStartButtonB": this.createButton("ChangeStartButtonB", "#ddc4a7", { x: 5, y: 1.5, z: 0 }, () => {
+                this.changeStartPositionB('positionB');
+            }),
+            "ChangeStartButtonA": this.createButton("ChangeStartButtonA", "#ddc4a7", { x: -5, y: 1.5, z: 0 }, () => {
+                this.changeStartPositionA('positionA');
+            })
+        };
+
+        // Add buttons to the scene
+        Object.values(this.buttons).forEach(button => {
+            button.visible = false; // Initially hide buttons
+            this.app.scene.add(button);
+        });
+
+        console.log("Buttons added to the scene.");
+    }
+
+    createButton(name, color, position, onClickCallback) {
+        const buttonGeometry = new THREE.CylinderGeometry(1.5, 1.5, 1, 32);
+        const buttonMaterial = new THREE.MeshPhongMaterial({ color });
+    
+        const button = new THREE.Mesh(buttonGeometry, buttonMaterial);
+        if (!(button instanceof THREE.Object3D)) {
+            console.error("Invalid button instance:", name);
+            return null; // Return null if creation fails
+        }
+    
+        // Set button properties
+        button.name = name;
+        button.position.set(position.x, position.y, position.z);
+        button.userData = {
+            defaultColor: color, // Default color of the button
+            onClick: () => {
+                // Reset all buttons to their default color
+                Object.values(this.buttons).forEach(btn => {
+                    if (btn.material && btn.material.color) {
+                        btn.material.color.set(btn.userData.defaultColor);
+                    }
+                });
+    
+                // Set clicked button color
+                if (button.material && button.material.color) {
+                    button.material.color.set("#b19677");
+                }
+    
+                // Execute the onClick callback if provided
+                if (onClickCallback) {
+                    onClickCallback();
+                }
+            },
+        };
+    
+        return button; // Return the created button
+    }
+
+    updateButtonVisibility() {
+        // Check and update button visibility based on game logic state
+        if (this.gameLogic.state === "initial") {
+            Object.values(this.buttons).forEach(button => {
+                button.visible = true; // Show buttons when in "initial" state
+            });
+        } else {
+            // Once the state is no longer "initial", hide buttons and stop further checks
+            Object.values(this.buttons).forEach(button => {
+                button.visible = false; // Hide buttons
+            });
+            return true; // Signal to stop checking
+        }
+        return false; // Signal to continue checking
+    }
+
+    update() {
+        if (!this.sceneParsed) {
+            return; // Exit if the scene is not fully parsed
+        }
+        const currentTime = performance.now();
+        const delta = this.lastUpdateTime
+            ? (currentTime - this.lastUpdateTime) / 1000
+            : 0;
+        this.lastUpdateTime = currentTime;
+
+        // Update the game logic with the delta time
+        this.gameLogic.update(delta);
+
+        // Continuously update button visibility based on game logic state
+        this.updateButtonVisibility();
+    }
+
+    onPointerMove(event) {
+        // Calculate pointer position in normalized device coordinates
+        this.pointer.x = (event.clientX / window.innerWidth) * 2 - 1;
+        this.pointer.y = -(event.clientY / window.innerHeight) * 2 + 1;
+    
+        // Update the raycaster with the current pointer position and active camera
+        this.raycaster.setFromCamera(this.pointer, this.app.activeCamera);
+        const intersects = this.raycaster.intersectObjects(this.app.scene.children, true);
+    
+        if (intersects.length > 0) {
+            const obj = intersects[0].object; // Get the first intersected object
+            if (obj.userData && typeof obj.userData.onClick === 'function') {
+                obj.userData.onClick(); // Trigger the click action
+            } else {
+                console.warn("Intersected object has no valid onClick handler:", obj);
+            }
+        }
+    }
+}
+
+export { MyContents };

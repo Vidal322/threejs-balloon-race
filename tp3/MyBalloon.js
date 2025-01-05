@@ -16,6 +16,7 @@ class MyBalloon extends GameObject {
   constructor(config = {}) {
     super();
     const {
+      startPosition = 'positionA',
       position = new THREE.Vector3(0, 0, 0),
       size = 1,
       texture = 'scene/textures/balloon.jpg',
@@ -25,6 +26,7 @@ class MyBalloon extends GameObject {
     this.velocity = new THREE.Vector3(0, 0, 0);
     this.size = size; // Radius of the balloon
     this.texture = texture; // Texture of the balloon
+    this.startPosition = startPosition;
     this.position = position; // Initial position of the balloon
     this.playerDefaultPosition = new THREE.Vector3(-50, 13, 15);  // Default position outside the playing area
     this.oponentDefaultPosition = new THREE.Vector3(-50, 13, -15);  // Default position outside the playing area
@@ -53,8 +55,13 @@ class MyBalloon extends GameObject {
     this.currentGameState = gameState;
 
     if (gameState === 'playing') {
-        this.object.position.set(0, 0, 0);
-        this.object.scale.set(1, 1, 1);
+      console.log(this.isPlayer, this.startPosition);
+      if (this.startPosition === "positionA") {
+        this.object.position.set(-5, 3, 0);
+      } else {
+        this.object.position.set(5, 3, 0);
+      }
+      this.object.scale.set(1, 1, 1);
     } else if (gameState === 'initial') {
         this.object.scale.set(2.8, 2.8, 2.8); // Enlarge for visibility if needed
         if (this.isPlayer) {

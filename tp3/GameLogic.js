@@ -285,7 +285,7 @@ class GameLogic {
         `game status: ${gameStatus}`;
 
         // Send the composed text to the outdoor display
-        this.outdoorDisplay.updateText(displayText);
+        //this.outdoorDisplay.updateText(displayText);
     }
 
 
@@ -590,6 +590,7 @@ class GameLogic {
           for (const gameObject of this.gameObjects) {
               gameObject.update(delta);
           }
+          
 
           this.basReliefDisplay.update();
 

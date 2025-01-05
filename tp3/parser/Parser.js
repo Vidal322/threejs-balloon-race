@@ -1088,6 +1088,7 @@ class Parser {
     }
     createBalloon(nodeData, inheritedParams) {
         const balloon = new MyBalloon({
+            startPosition: nodeData.startPosition || "positionA",
             position: new THREE.Vector3(
             nodeData.position.x,
             nodeData.position.y,
