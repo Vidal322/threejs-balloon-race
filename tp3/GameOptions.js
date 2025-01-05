@@ -293,6 +293,12 @@ class GameOptions {
                 return;
             }
 
+            if (!playerTexture || !opponentTexture) {
+                alert('Select both balloon textures to continue.');
+                return;
+            }
+
+
             this.playerName = playerName; // Save the player's name
             console.log('Player Name:', this.playerName);
 
