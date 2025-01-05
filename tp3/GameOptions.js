@@ -338,7 +338,7 @@ class GameOptions {
             background-color: rgba(255, 255, 255, 0.2);
             border: 2px solid white;
             border-radius: 5px;
-            margin-right: 20px;
+            margin-right: 30px;
         `;
         if (texture) {
             textureDisplay.style.backgroundImage = `url(${texture})`;

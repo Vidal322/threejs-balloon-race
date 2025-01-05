@@ -297,20 +297,20 @@ class FinalResults {
         const row = document.createElement('div');
         row.style.cssText = `
             display: flex;
+            flex-direction: row;
             justify-content: space-between;
             align-items: center;
             width: 100%;
-            padding: 10px 0;
         `;
 
-        const rowLabel = document.createElement('p');
-        rowLabel.innerText = label;
-        rowLabel.style.cssText = `
-            font-size: 16px;
-            font-weight: 600;
+        const labelText = document.createElement('p');
+        labelText.innerText = label;
+        labelText.style.cssText = `
+            font-size: 14px;
+            font-weight: 400;
             color: white;
         `;
-        row.appendChild(rowLabel);
+        row.appendChild(labelText);
 
         const textureDisplay = document.createElement('div');
         textureDisplay.style.cssText = `
@@ -326,9 +326,10 @@ class FinalResults {
             textureDisplay.style.backgroundPosition = 'center';
         }
         row.appendChild(textureDisplay);
-
+        row.textureDisplay = textureDisplay;
         return row;
     }
+
 
     /**
      * Shows the final results screen.

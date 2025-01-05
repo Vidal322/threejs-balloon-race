@@ -168,13 +168,13 @@ class MyObstacle extends GameObject {
 
     if (this.type === 'rock' && this.object.material.uniforms) {
       this.object.material.uniforms.uTime.value = elapsedTime;
+      this.object.rotation.y += -delta * Math.PI * 0.2;
     }
 
     if (this.type === 'cloud') {
       this.object.position.x += delta * 0.2; // Add slow movement for clouds
+      this.object.rotation.y += delta * Math.PI * 0.05;
     }
-
-    this.object.rotation.y += delta * Math.PI * 0.01; // Slow rotation for all types
   }
 
   /**
