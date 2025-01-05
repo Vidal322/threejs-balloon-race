@@ -309,7 +309,6 @@
                         "ocean",
                         "terrain",
                         "track_objects",
-                        "outdoor_display",
                         "outdoor_display2"
                     ]
                 }
@@ -479,7 +478,7 @@
                     {
                         "type": "translate",
                         "amount": {
-                            "x": -50,
+                            "x": -90,
                             "y": -6.5,
                             "z": 130
                         }

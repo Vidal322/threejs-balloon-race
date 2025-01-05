@@ -16,7 +16,7 @@ class MyOutdoorDisplay {
 
         this.object = this.createObject();
         this.object.position.set(-90, -6.5, 130);
-        this.object.rotation.set(0, Math.PI / 12, 0);
+        this.object.rotation.set(0, Math.PI / 6, 0);
 
     }
 
