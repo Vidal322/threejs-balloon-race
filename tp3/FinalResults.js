@@ -67,6 +67,51 @@ class FinalResults {
         `;
         resultsBox.appendChild(miniResultsBox);
 
+
+        // Add Back button (Arrow to hide menu)
+        const backButton = document.createElement('button');
+        backButton.style.cssText = `
+            position: absolute;
+            top: 35px;
+            left: 45px;
+            width: 30px;
+            height: 20px;
+            cursor: pointer;
+            background-color: transparent;
+            border: 2px solid white;
+            color: white;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        `;
+
+        const arrow = document.createElement('div');
+        arrow.innerHTML = '&#8592;'; // Unicode for left arrow
+        arrow.style.cssText = `
+            font-size: 16px;
+            font-weight: 1200;
+            text-align: center;
+            color: white;
+            user-select: none;
+        `;
+        backButton.appendChild(arrow);
+
+        backButton.addEventListener('mouseover', () => {
+            backButton.style.opacity = '0.5';
+        });
+
+        backButton.addEventListener('mouseout', () => {
+            backButton.style.opacity = '1';
+        });
+
+        backButton.addEventListener('click', () => {
+            this.hide();
+        });
+
+        miniResultsBox.appendChild(backButton);
+
         // Add title
         const title = document.createElement('h1');
         title.innerText = 'FINAL RESULTS';
@@ -121,9 +166,9 @@ class FinalResults {
         balloonSection.appendChild(opponentBalloonRow);
 
         // Add back to menu button
-        const backButton = document.createElement('button');
-        backButton.innerText = 'Back to Menu';
-        backButton.style.cssText = `
+        const restartButton = document.createElement('button');
+        restartButton.innerText = 'Restart';
+        restartButton.style.cssText = `
             width: 200px;
             height: 70px;
             margin: 25px;
@@ -139,25 +184,17 @@ class FinalResults {
             font-size: 16px;
             font-weight: 600;
             box-shadow: 0 4px 10px rgba(0, 0, 0, 0.8);
-            transition: transform 0.2s ease, opacity 0.3s ease;
+            transition: transform 0.2s ease;
         `;
 
-        backButton.addEventListener('mouseover', () => {
-            backButton.style.opacity = '0.5';
-        });
-
-        backButton.addEventListener('mouseout', () => {
-            backButton.style.opacity = '1';
-        });
-
-        backButton.addEventListener('click', () => {
+        restartButton.addEventListener('click', () => {
             this.hide();
-            if (this.onBackToMenu) {
-                this.onBackToMenu();
+            if (this.onRestartCallback) {
+                this.onRestartCallback(); // Chama a função de callback passada
             }
         });
 
-        this.resultsContainer.appendChild(backButton);
+        this.resultsContainer.appendChild(restartButton);
 
         document.body.appendChild(this.resultsContainer);
     }
@@ -259,12 +296,8 @@ class FinalResults {
         this.resultsContainer.style.display = 'none';
     }
 
-    /**
-     * Sets the callback for returning to the main menu.
-     * @param {Function} callback - The callback function.
-     */
-    setOnBackToMenu(callback) {
-        this.onBackToMenu = callback;
+    setupListeners(onRestartCallback) {
+        this.onRestartCallback = onRestartCallback;
     }
 }
 

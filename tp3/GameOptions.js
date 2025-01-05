@@ -277,14 +277,6 @@ class GameOptions {
             transition: transform 0.2s ease, opacity 0.3s ease;
         `;
 
-        startButton.addEventListener('mouseover', () => {
-            startButton.style.backgroundColor = '#0088cc';
-        });
-
-        startButton.addEventListener('mouseout', () => {
-            startButton.style.backgroundColor = '#00aaff';
-        });
-
         startButton.addEventListener('click', () => {
             const playerName = nameInput.value.trim();
 

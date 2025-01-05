@@ -125,6 +125,11 @@ class GameLogic {
         console.log(`Game started!`);
     }
 
+    restartGame() {
+      this.state = 'restart'; // Change state to restart
+      console.log(`Game restarted!`);
+    }
+
     /**
      * Callback to show instructions.
      */
@@ -658,6 +663,11 @@ class GameLogic {
           this.setGameState('playing');
       }
 
+      if (this.state === 'restart') {
+        this.restart();
+        this.setGameState('playing');
+      }
+
       if (this.state === 'playing') {
           for (const gameObject of this.gameObjects) {
               gameObject.update(delta);
@@ -692,6 +702,45 @@ class GameLogic {
           this.checkGameOver();
       }
   }
+
+  restart() {
+    console.log('Restarting game...');
+    
+    this.score = 0;
+    this.lapCount = 0;
+    this.opponentLapCount = 0;
+
+    this.passed25 = false;
+    this.passed50 = false;
+    this.passed75 = false;
+
+    this.opponentPassed25 = false;
+    this.opponentPassed50 = false;
+    this.opponentPassed75 = false;
+
+    this.elapsedTime = null;
+    this.startTime = performance.now(); // Restart the timer
+
+    // Remove all non-balloon game objects
+    this.gameObjects = this.gameObjects.filter(gameObject => {
+        if (gameObject instanceof MyBalloon) {
+            return true; // Keep balloons in the game
+        } else {
+            this.removeGameObject(gameObject); // Remove other objects
+            return false;
+        }
+    });
+
+    // Reinitialize track, obstacles, and power-ups
+    if (this.track) {
+        this.spawnObstacles();
+    }
+    this.setupPowerUpSpawner();
+
+    console.log('Game restarted!');
+}
+
+  
 
       /**
        * Starts the game
@@ -767,8 +816,14 @@ class GameLogic {
         playerBalloon: playerBalloon,
         opponentBalloon: opponentBalloon,
     });
+
+    // Passa a função de callback para reiniciar o jogo
+    finalResults.setupListeners(() => {
+        this.restartGame(); // Reinicia o jogo
+    });
+
     finalResults.show();
-  } 
+  }
 }
 
 export { GameLogic };
