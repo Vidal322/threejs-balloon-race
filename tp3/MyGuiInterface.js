@@ -23,6 +23,7 @@ class MyGuiInterface {
         this.addCameraControls();
         this.addWireframeToggle();
         this.addBalloonTextureSelectors();
+        this.addLightControls();
     }
 
     addBalloonTextureSelectors() {
@@ -163,6 +164,33 @@ class MyGuiInterface {
     refreshCameraControls() {
         this.addCameraControls(); // Recreate the folder with updated data
     }
+
+    addLightControls() {
+        const lightFolder = this.datgui.addFolder('Lights');
+    
+        const pointLightState = { enabled: true }; 
+        lightFolder
+            .add(pointLightState, 'enabled')
+            .name('Enable')
+            .onChange((value) => {
+                this.togglePointLights(value);
+            });
+    
+        lightFolder.open(); 
+    }
+
+    togglePointLights(isEnabled) {
+        if (this.contents && this.contents.parser) {
+            if (isEnabled) {
+                this.contents.parser.enableAllPointLights();
+            } else {
+                this.contents.parser.disableAllPointLights();
+            }
+        } else {
+            console.warn('Parser is not available in contents.');
+        }
+    }    
+    
 }
 
 export { MyGuiInterface };

@@ -9,7 +9,22 @@ class Parser {
         this.loadedNodes = [];
         this.nurbsBuilder = new MyNurbsBuilder(this.app);
         this.reader = reader;
+        this.pointLights = [];
     }
+
+    disableAllPointLights() {
+        this.pointLights.forEach(light => {
+            light.visible = false;
+        });
+        console.log('All PointLights are now disabled.');
+    }
+    
+    enableAllPointLights() {
+        this.pointLights.forEach(light => {
+            light.visible = true;
+        });
+        console.log('All PointLights are now enabled.');
+    }    
 
     async parseScene(sceneData) {
         if (!sceneData) {
@@ -940,6 +955,8 @@ class Parser {
         }
 
         pointLight.enabled = enabled;
+
+        this.pointLights.push(pointLight);
         
         // create an helper and add it directly to the scene
         const helper = new THREE.PointLightHelper(pointLight);
