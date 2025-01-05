@@ -34,9 +34,15 @@ class MyGuiInterface {
         this.textureFolder = this.datgui.addFolder('Balloon Textures');
     
         const textureOptions = {
-            Default: 'scene/textures/balloon.jpg',
-            Texture1: 'scene/textures/blue_balloon.jpg',
-            Texture2: 'scene/textures/red_balloon.jpg',
+            Yellow: 'scene/textures/balloon.jpg',
+            Red: 'scene/textures/red_balloon.jpg',
+            Green: 'scene/textures/green_balloon.jpg',
+            Blue: 'scene/textures/blue_balloon.jpg',
+            Flame: 'scene/textures/flame_balloon.jpg',
+            Cartoon: 'scene/textures/cartoon_balloon.jpg',
+            Grafitti: 'scene/textures/grafitti_balloon.jpg',
+            Abstract1: 'scene/textures/abstract_balloon.jpg',
+            Abstract2: 'scene/textures/abstract2_balloon.jpg',
         };
     
         // Object to store the currently selected textures
@@ -46,7 +52,7 @@ class MyGuiInterface {
         };
     
         this.textureFolder
-            .add({ texture: 'Default' }, 'texture', Object.keys(textureOptions))
+            .add({ texture: 'Yellow' }, 'texture', Object.keys(textureOptions))
             .name('Player Balloon')
             .onChange((selected) => {
                 selectedTextures.playerTexture = textureOptions[selected];
@@ -60,7 +66,7 @@ class MyGuiInterface {
             });
     
         this.textureFolder
-            .add({ texture: 'Default' }, 'texture', Object.keys(textureOptions))
+            .add({ texture: 'Yellow' }, 'texture', Object.keys(textureOptions))
             .name('Opponent Balloon')
             .onChange((selected) => {
                 selectedTextures.opponentTexture = textureOptions[selected];
@@ -75,7 +81,7 @@ class MyGuiInterface {
     
         this.textureFolder
             .add({ showMenu: () => this.showGameOptionsWithTextures(selectedTextures) }, 'showMenu')
-            .name('Show Game Menu');
+            .name('Select Textures');
     
         this.textureFolder.open();
     }
