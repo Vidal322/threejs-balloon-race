@@ -165,16 +165,27 @@ class FinalResults {
         balloonSection.appendChild(yourBalloonRow);
         balloonSection.appendChild(opponentBalloonRow);
 
-        // Add back to menu button
-        const restartButton = document.createElement('button');
-        restartButton.innerText = 'Restart';
-        restartButton.style.cssText = `
-            width: 200px;
+        // Contêiner dos botões
+        const buttonContainer = document.createElement('div');
+        buttonContainer.style.cssText = `
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 40%;
+            max-width: 450px;
+            margin-top: 20px;
+        `;
+
+        // Botão "Back to Menu"
+        const backToMenuButton = document.createElement('button');
+        backToMenuButton.innerText = 'Back to Menu';
+        backToMenuButton.style.cssText = `
+            flex: 1;
+            margin-right: 10px;
             height: 70px;
-            margin: 25px;
             cursor: pointer;
             background-image: url('scene/textures/bottom.jpg');
-            background-size: cover; /* Ensure the image covers the button */
+            background-size: cover;
             background-position: center;
             border: none;
             border-radius: 8px;
@@ -187,14 +198,51 @@ class FinalResults {
             transition: transform 0.2s ease;
         `;
 
-        restartButton.addEventListener('click', () => {
+        // Evento de clique para "Back to Menu"
+        backToMenuButton.addEventListener('click', () => {
             this.hide();
-            if (this.onRestartCallback) {
-                this.onRestartCallback(); // Chama a função de callback passada
+            if (this.onBackToMenuCallback) {
+                this.onBackToMenuCallback();
             }
         });
 
-        this.resultsContainer.appendChild(restartButton);
+        // Botão "Restart"
+        const restartButton = document.createElement('button');
+        restartButton.innerText = 'Restart';
+        restartButton.style.cssText = `
+            flex: 1;
+            margin-left: 10px;
+            height: 70px;
+            cursor: pointer;
+            background-image: url('scene/textures/bottom.jpg');
+            background-size: cover;
+            background-position: center;
+            border: none;
+            border-radius: 8px;
+            text-transform: uppercase;
+            font-family: 'Poppins', sans-serif;
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.8);
+            transition: transform 0.2s ease;
+        `;
+
+        // Evento de clique para "Restart"
+        restartButton.addEventListener('click', () => {
+            this.hide();
+            if (this.onRestartCallback) {
+                this.onRestartCallback();
+            }
+        });
+
+        // Adicionar botões ao contêiner
+        buttonContainer.appendChild(backToMenuButton);
+        buttonContainer.appendChild(restartButton);
+
+        // Adicionar o contêiner ao resultados
+        this.resultsContainer.appendChild(buttonContainer);
+
 
         document.body.appendChild(this.resultsContainer);
     }
@@ -299,6 +347,11 @@ class FinalResults {
     setupListeners(onRestartCallback) {
         this.onRestartCallback = onRestartCallback;
     }
+    
+    setupBackToMenuListener(onBackToMenuCallback) {
+        this.onBackToMenuCallback = onBackToMenuCallback;
+    }
+    
 }
 
 export { FinalResults };

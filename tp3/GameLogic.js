@@ -703,46 +703,128 @@ class GameLogic {
       }
   }
 
-  restart() {
-    console.log('Restarting game...');
-    
-    this.score = 0;
-    this.lapCount = 0;
-    this.opponentLapCount = 0;
+        restart() {
+          console.log('Restarting game...');
+          
+          this.score = 0;
+          this.lapCount = 0;
+          this.opponentLapCount = 0;
 
-    this.passed25 = false;
-    this.passed50 = false;
-    this.passed75 = false;
+          this.passed25 = false;
+          this.passed50 = false;
+          this.passed75 = false;
 
-    this.opponentPassed25 = false;
-    this.opponentPassed50 = false;
-    this.opponentPassed75 = false;
+          this.opponentPassed25 = false;
+          this.opponentPassed50 = false;
+          this.opponentPassed75 = false;
 
-    this.elapsedTime = null;
-    this.startTime = performance.now(); // Restart the timer
+          this.elapsedTime = null;
+          this.startTime = performance.now(); // Restart the timer
 
-    // Remove all non-balloon game objects
-    this.gameObjects = this.gameObjects.filter(gameObject => {
-        if (gameObject instanceof MyBalloon) {
-            return true; // Keep balloons in the game
-        } else {
-            this.removeGameObject(gameObject); // Remove other objects
-            return false;
+          // Remove all non-balloon game objects
+          this.gameObjects = this.gameObjects.filter(gameObject => {
+              if (gameObject instanceof MyBalloon) {
+                  return true; // Keep balloons in the game
+              } else {
+                  this.removeGameObject(gameObject); // Remove other objects
+                  return false;
+              }
+          });
+
+          // Reinitialize track, obstacles, and power-ups
+          if (this.track) {
+              this.spawnObstacles();
+          }
+          this.setupPowerUpSpawner();
+
+          console.log('Game restarted!');
+      }
+
+      resetGame() {
+        console.log('Resetting game...');
+
+        // Reset game state
+        this.state = 'initial';
+        this.score = 0;
+        this.lapCount = 0;
+        this.opponentLapCount = 0;
+
+        this.passed25 = false;
+        this.passed50 = false;
+        this.passed75 = false;
+
+        this.opponentPassed25 = false;
+        this.opponentPassed50 = false;
+        this.opponentPassed75 = false;
+
+        this.elapsedTime = null;
+
+        // Remove all game objects
+        for (const gameObject of this.gameObjects) {
+            this.removeGameObject(gameObject);
         }
-    });
 
-    // Reinitialize track, obstacles, and power-ups
-    if (this.track) {
-        this.spawnObstacles();
-    }
-    this.setupPowerUpSpawner();
+        this.playerTexture = null;
+        this.opponentTexture = null;
 
-    console.log('Game restarted!');
-}
+        const playerBalloon = this.resetPlayer();
+        this.addGameObject(playerBalloon);
 
-  
+        const opponentBalloon = this.resetOpponent();
+        this.addGameObject(opponentBalloon);
+
+        // Initialize the menu
+        this.menu = new GameMenu();
+        this.menu.setupListeners(
+            () => this.showGameOptions(),
+            () => this.quitGame()
+        );
+
+        // Initialize the name input menu
+        this.gameOptions = new GameOptions();
+        this.gameOptions.setOnBackToMenu(() => {
+            this.gameOptions.hide();
+            this.menu.show();
+        });
+
+        this.gameOptions.setOnStartGame((playerName) => {
+            this.playerName = playerName;
+            this.startGame();
+        });
+
+        // Show the menu initially
+        this.menu.show();
+
+        console.log('Game reset and back to menu.');
+      }
+
+          /**
+       * Resets the player's balloon (isPlayer = true).
+       * @returns {MyBalloon} - A new balloon instance for the player.
+       */
+      resetPlayer() {
+        return new MyBalloon({
+            startPosition: 'positionA',
+            isPlayer: true,
+        });
+      }
 
       /**
+      * Resets the opponent's balloon (isPlayer = false).
+      * @returns {MyBalloon} - A new balloon instance for the opponent.
+      */
+      resetOpponent() {
+        return new MyBalloon({
+            startPosition: 'positionB',
+            isPlayer: false,
+        });
+      }
+
+
+
+        
+
+            /**
        * Starts the game
        */
       start() {
@@ -820,6 +902,10 @@ class GameLogic {
     // Passa a função de callback para reiniciar o jogo
     finalResults.setupListeners(() => {
         this.restartGame(); // Reinicia o jogo
+    });
+
+    finalResults.setupBackToMenuListener(() => {
+      this.resetGame(); // Volta ao menu inicial
     });
 
     finalResults.show();
