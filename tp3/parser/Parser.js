@@ -943,7 +943,7 @@ class Parser {
         
         // create an helper and add it directly to the scene
         const helper = new THREE.PointLightHelper(pointLight);
-        this.app.scene.add(helper);
+        // this.app.scene.add(helper);
         
 
         return pointLight;

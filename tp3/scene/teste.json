@@ -810,7 +810,25 @@
                         "parking_lot_1",
                         "parking_lot_2",
                         "parking_lot_3"
-                    ]
+                    ],
+                    "pointLight1": {
+                        "type": "pointlight",
+                        "enabled": true,
+                        "color": {
+                            "r": 1,
+                            "g": 1,
+                            "b": 1
+                        },
+                        "intensity": 50.0,
+                        "distance": 40,
+                        "decay": 1.0,
+                        "castshadow": false,
+                        "position": {
+                            "x": 35,
+                            "y": 17,
+                            "z": 0.0
+                        }
+                    }
                 }
             },
             "parking_lot2": {
@@ -1235,7 +1253,7 @@
                     {
                         "type": "translate",
                         "amount": {
-                            "x": -2,
+                            "x": -3,
                             "y": 0,
                             "z": -40
                         }
@@ -1449,7 +1467,7 @@
                     {
                         "type": "translate",
                         "amount": {
-                            "x": -13,
+                            "x": -11.5,
                             "y": -2,
                             "z": 0
                         }
@@ -1475,7 +1493,25 @@
                     "nodesList": [
                         "lamp_light",
                         "lamp_cylinder"
-                    ]
+                    ],
+                    "pointLight1": {
+                        "type": "pointlight",
+                        "enabled": true,
+                        "color": {
+                            "r": 1,
+                            "g": 1,
+                            "b": 1
+                        },
+                        "intensity": 100.0,
+                        "distance": 8,
+                        "decay": 1.0,
+                        "castshadow": false,
+                        "position": {
+                            "x": 0,
+                            "y": 8,
+                            "z": 0.0
+                        }
+                    }
                 }
             },
             "lamp2": {

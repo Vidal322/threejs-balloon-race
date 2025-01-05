@@ -117,8 +117,6 @@ class MyBalloon extends GameObject {
   
     const balloonMaterial = new THREE.MeshStandardMaterial({
       map: balloonTexture, 
-      roughness: 0.4,
-      metalness: 0,
       side: THREE.DoubleSide, // Ensures both sides of the balloon are visible
     });
   
