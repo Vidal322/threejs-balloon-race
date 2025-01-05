@@ -22,83 +22,39 @@ class MyGuiInterface {
     init() {
         this.addCameraControls();
         this.addWireframeToggle();
-        this.addBalloonTextureSelectors();
+        this.addBalloonTextureSelectorButton();
         this.addLightControls();
     }
 
-    addBalloonTextureSelectors() {
+    /**
+         * Add a single button to select textures
+         */
+    addBalloonTextureSelectorButton() {
         if (this.textureFolder) {
             this.textureFolder.domElement.parentNode.removeChild(this.textureFolder.domElement);
             this.textureFolder = null;
         }
-    
+
         this.textureFolder = this.datgui.addFolder('Balloon Textures');
-    
-        const textureOptions = {
-            Yellow: 'scene/textures/balloon.jpg',
-            Red: 'scene/textures/red_balloon.jpg',
-            Green: 'scene/textures/green_balloon.jpg',
-            Blue: 'scene/textures/blue_balloon.jpg',
-            Flame: 'scene/textures/flame_balloon.jpg',
-            Cartoon: 'scene/textures/cartoon_balloon.jpg',
-            Grafitti: 'scene/textures/grafitti_balloon.jpg',
-            Abstract1: 'scene/textures/abstract_balloon.jpg',
-            Abstract2: 'scene/textures/abstract2_balloon.jpg',
-        };
-    
-        // Object to store the currently selected textures
-        const selectedTextures = {
-            playerTexture: textureOptions.Default,
-            opponentTexture: textureOptions.Default,
-        };
-    
+
+        // Add a button that calls the selectTextures method from MyContents
         this.textureFolder
-            .add({ texture: 'Yellow' }, 'texture', Object.keys(textureOptions))
-            .name('Player Balloon')
-            .onChange((selected) => {
-                selectedTextures.playerTexture = textureOptions[selected];
-                if (this.contents && this.contents.reader) {
-                    this.contents.reader.updateBalloon({
-                        id: 'player_balloon',
-                        texture: selectedTextures.playerTexture,
-                        isPlayer: true,
-                    });
-                }
-            });
-    
-        this.textureFolder
-            .add({ texture: 'Yellow' }, 'texture', Object.keys(textureOptions))
-            .name('Opponent Balloon')
-            .onChange((selected) => {
-                selectedTextures.opponentTexture = textureOptions[selected];
-                if (this.contents && this.contents.reader) {
-                    this.contents.reader.updateBalloon({
-                        id: 'opponent_balloon',
-                        texture: selectedTextures.opponentTexture,
-                        isPlayer: false,
-                    });
-                }
-            });
-    
-        this.textureFolder
-            .add({ showMenu: () => this.showGameOptionsWithTextures(selectedTextures) }, 'showMenu')
-            .name('Select Textures');
-    
+            .add({ selectTextures: () => this.callSelectTextures() }, 'selectTextures')
+            .name('Select Balloons');
+
         this.textureFolder.open();
     }
-    
 
-    showGameOptionsWithTextures(textures) {
-        if (this.contents.gameLogic && this.contents.gameLogic.showGameOptionsWithTextures) {
-            this.contents.gameLogic.showGameOptionsWithTextures(
-                textures.playerTexture,
-                textures.opponentTexture
-            );
+    /**
+     * Call the selectTextures method from MyContents
+     */
+    callSelectTextures() {
+        if (this.contents && typeof this.contents.selectTextures === 'function') {
+            this.contents.selectTextures();
         } else {
-            console.warn('App does not have a showGameOptionsWithTextures method defined.');
+            console.warn('The selectTextures method is not available in MyContents.');
         }
     }
-    
 
     /**
      * Add or refresh camera controls

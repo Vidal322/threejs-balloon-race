@@ -23,6 +23,9 @@ class MyContents {
         this.pointer = new THREE.Vector2();
         this.raycaster = new THREE.Raycaster();
         this.buttons = {};
+
+        this.playerBalloonTexture = 'scene/textures/balloon.jpg'; // Default texture
+        this.opponentBalloonTexture = 'scene/textures/balloon.jpg'; // Default texture
     }
 
     init() {
@@ -32,6 +35,11 @@ class MyContents {
         }
 
         this.createButtons();
+
+        this.addPlayerBalloonButtonToScene();
+        this.addOpponentBalloonButtonToScene();
+
+        this.updateButtonVisibility();
         
         
         // Add pointer event listener
@@ -48,6 +56,21 @@ class MyContents {
         console.log("Scene parsed");
         this.sceneParsed = true;  
     }
+
+    selectTextures() {
+        if (this.gameLogic && this.gameLogic.state === "initial") {
+            if (typeof this.gameLogic.showGameOptionsWithTextures === 'function') {
+                this.gameLogic.showGameOptionsWithTextures(this.playerBalloonTexture, this.opponentBalloonTexture);
+                console.log('Game options displayed with textures:', {
+                    playerTexture: this.playerBalloonTexture,
+                    opponentTexture: this.opponentBalloonTexture,
+                });
+            }
+        } else {
+            console.warn('GameLogic or showGameOptionsWithTextures method is not available.');
+        }
+    }
+    
 
     createReaderWithTextures(textures) {
         if (!textures || !this.reader) {
@@ -163,20 +186,143 @@ class MyContents {
     }
 
     updateButtonVisibility() {
-        // Check and update button visibility based on game logic state
-        if (this.gameLogic.state === "initial") {
-            Object.values(this.buttons).forEach(button => {
-                button.visible = true; // Show buttons when in "initial" state
-            });
-        } else {
-            // Once the state is no longer "initial", hide buttons and stop further checks
-            Object.values(this.buttons).forEach(button => {
-                button.visible = false; // Hide buttons
-            });
-            return true; // Signal to stop checking
-        }
-        return false; // Signal to continue checking
+        const isInitialState = this.gameLogic.state === "initial";
+
+        Object.values(this.buttons).forEach(button => {
+            if (button) {
+                button.visible = isInitialState;
+            }
+        });
     }
+    
+    
+
+    createChangePlayerBalloon() {
+        const buttonGeometry = new THREE.CylinderGeometry(2.5, 2.5, 1, 32); // Horizontal button
+        const textureLoader = new THREE.TextureLoader();
+        const buttonTexture = textureLoader.load('scene/textures/red_button.jpg');
+        
+        const buttonMaterial = new THREE.MeshPhongMaterial({
+            map: buttonTexture, // Use the loaded texture as the material map
+        });
+    
+        const button = new THREE.Mesh(buttonGeometry, buttonMaterial);
+        if (!(button instanceof THREE.Object3D)) {
+            console.error("Failed to create horizontal button");
+            return null;
+        }
+    
+        const textureOptions = {
+            Red: 'scene/textures/red_balloon.jpg',
+            Green: 'scene/textures/green_balloon.jpg',
+            Blue: 'scene/textures/blue_balloon.jpg',
+            Flame: 'scene/textures/flame_balloon.jpg',
+            Cartoon: 'scene/textures/cartoon_balloon.jpg',
+            Grafitti: 'scene/textures/grafitti_balloon.jpg',
+            Abstract1: 'scene/textures/abstract_balloon.jpg',
+            Abstract2: 'scene/textures/abstract2_balloon.jpg',
+            Yellow: 'scene/textures/balloon.jpg',
+        };
+    
+        let textureKeys = Object.keys(textureOptions);
+        let currentTextureIndex = 0;
+    
+        button.name = "playerBalloonButton";
+        button.rotation.set(0, 0, Math.PI / 2); 
+        button.position.set(-35, -3, 15); 
+        button.userData = {
+            onClick: () => {
+                const nextTexture = textureOptions[textureKeys[currentTextureIndex]];
+                this.reader.updateBalloon({
+                    type: 'player',
+                    texture: nextTexture, 
+                    isPlayer: true,
+                });
+    
+                // Update the current player balloon texture
+                this.playerBalloonTexture = nextTexture;
+                console.log("Player balloon texture updated to:", nextTexture);
+    
+                currentTextureIndex = (currentTextureIndex + 1) % textureKeys.length;
+            },
+        };
+    
+        return button;
+    }
+    
+    createChangeOpponentBalloon() {
+        const buttonGeometry = new THREE.CylinderGeometry(2.5, 2.5, 1, 32); // Horizontal button
+        const textureLoader = new THREE.TextureLoader();
+        const buttonTexture = textureLoader.load('scene/textures/red_button.jpg'); 
+        
+        const buttonMaterial = new THREE.MeshPhongMaterial({
+            map: buttonTexture, 
+        });
+    
+        const button = new THREE.Mesh(buttonGeometry, buttonMaterial);
+        if (!(button instanceof THREE.Object3D)) {
+            console.error("Failed to create horizontal button for opponent");
+            return null;
+        }
+    
+        const textureOptions = {
+            Red: 'scene/textures/red_balloon.jpg',
+            Green: 'scene/textures/green_balloon.jpg',
+            Blue: 'scene/textures/blue_balloon.jpg',
+            Flame: 'scene/textures/flame_balloon.jpg',
+            Cartoon: 'scene/textures/cartoon_balloon.jpg',
+            Grafitti: 'scene/textures/grafitti_balloon.jpg',
+            Abstract1: 'scene/textures/abstract_balloon.jpg',
+            Abstract2: 'scene/textures/abstract2_balloon.jpg',
+            Yellow: 'scene/textures/balloon.jpg',
+        };
+    
+        let textureKeys = Object.keys(textureOptions);
+        let currentTextureIndex = 0;
+    
+        button.name = "opponentBalloonButton";
+        button.rotation.set(0, 0, Math.PI / 2); 
+        button.position.set(-35, -3, -15); 
+        button.userData = {
+            onClick: () => {
+                const nextTexture = textureOptions[textureKeys[currentTextureIndex]];
+                this.reader.updateBalloon({
+                    type: 'opponent',
+                    texture: nextTexture, 
+                    isPlayer: false,
+                });
+    
+                // Update the current opponent balloon texture
+                this.opponentBalloonTexture = nextTexture;
+                console.log("Opponent balloon texture updated to:", nextTexture);
+    
+                currentTextureIndex = (currentTextureIndex + 1) % textureKeys.length;
+            },
+        };
+    
+        return button;
+    }
+
+    addPlayerBalloonButtonToScene() {
+        const playerBalloonButton = this.createChangePlayerBalloon();
+        if (playerBalloonButton) {
+            this.app.scene.add(playerBalloonButton);
+            this.buttons.playerBalloon = playerBalloonButton; // Salve no objeto this.buttons
+            console.log("Player Balloon button added to the scene.");
+        }
+    }
+    
+    addOpponentBalloonButtonToScene() {
+        const opponentBalloonButton = this.createChangeOpponentBalloon();
+        if (opponentBalloonButton) {
+            this.app.scene.add(opponentBalloonButton);
+            this.buttons.opponentBalloon = opponentBalloonButton; // Salve no objeto this.buttons
+            console.log("Opponent Balloon button added to the scene.");
+        }
+    }
+    
+    
+    
 
     update() {
         if (!this.sceneParsed) {
