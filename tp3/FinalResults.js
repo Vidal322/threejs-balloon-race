@@ -1,0 +1,271 @@
+class FinalResults {
+    /**
+     * Creates the final results screen.
+     * @param {Object} options - Result options.
+     * @param {string} options.winner - Name of the winner.
+     * @param {string} options.loser - Name of the loser.
+     * @param {number} options.winnerTime - Time taken by the winner.
+     * @param {string} options.playerBalloon - URL of the player's balloon texture.
+     * @param {string} options.opponentBalloon - URL of the opponent's balloon texture.
+     */
+    constructor({ winner = '', loser = '', winnerTime = 0, playerBalloon = '', opponentBalloon = '' } = {}) {
+        // Dynamically add a font
+        const fontLink = document.createElement('link');
+        fontLink.href = 'https://fonts.googleapis.com/css2?family=Raleway:wght@400;600&display=swap';
+        fontLink.rel = 'stylesheet';
+        document.head.appendChild(fontLink);
+
+        // Create the main container for final results
+        this.resultsContainer = document.createElement('div');
+        this.resultsContainer.id = 'final-results';
+        this.resultsContainer.style.cssText = `
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.4);
+            font-family: 'Raleway', sans-serif;
+            z-index: 10;
+        `;
+
+        // Create the main results box
+        const resultsBox = document.createElement('div');
+        resultsBox.style.cssText = `
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            margin-top: 30px;
+            position: relative;
+            padding: 20px;
+            width: 40%;
+            max-width: 450px;
+            border-radius: 15px;
+            background-image: url('scene/textures/bottom.jpg');
+            background-size: cover;
+            background-position: center;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.8);
+        `;
+        this.resultsContainer.appendChild(resultsBox);
+
+        // Create a smaller internal box with a black background
+        const miniResultsBox = document.createElement('div');
+        miniResultsBox.style.cssText = `
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            margin: 0px 20px;
+            width: 90%;
+            border-radius: 12px;
+            background-color: rgb(0, 0, 0); /* Black background */
+        `;
+        resultsBox.appendChild(miniResultsBox);
+
+        // Add title
+        const title = document.createElement('h1');
+        title.innerText = 'FINAL RESULTS';
+        title.style.cssText = `
+            font-size: 28px;
+            font-weight: bold;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+            margin-bottom: 15px;
+        `;
+        miniResultsBox.appendChild(title);
+
+        // Add winner details
+        const winnerSection = this.createResultSection('Winner', winner);
+        miniResultsBox.appendChild(winnerSection);
+
+        // Add loser details
+        const loserSection = this.createResultSection('Loser', loser);
+        miniResultsBox.appendChild(loserSection);
+
+        // Add winner time
+        const timeSection = this.createResultSection('Winner Time', `${winnerTime} seconds`);
+        miniResultsBox.appendChild(timeSection);
+
+        // Add balloon textures
+        const balloonSection = document.createElement('div');
+        balloonSection.style.cssText = `
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            align-items: center;
+            margin-top: 20px;
+            width: 85%;
+        `;
+        miniResultsBox.appendChild(balloonSection);
+
+        const balloonBoldText = document.createElement('p');
+        balloonBoldText.innerHTML = '<b>BALLOON</b>';
+        balloonBoldText.style.cssText = `
+            font-size: 16px;
+            font-weight: 600;
+            color: white;
+            margin-bottom: 10px;
+            align-self: flex-start;
+        `;
+        balloonSection.appendChild(balloonBoldText);
+
+        // Add balloon labels and images
+        const yourBalloonRow = this.createBalloonRow('Your Balloon', playerBalloon);
+        const opponentBalloonRow = this.createBalloonRow("Opponent's Balloon", opponentBalloon);
+        balloonSection.appendChild(yourBalloonRow);
+        balloonSection.appendChild(opponentBalloonRow);
+
+        // Add back to menu button
+        const backButton = document.createElement('button');
+        backButton.innerText = 'Back to Menu';
+        backButton.style.cssText = `
+            width: 200px;
+            height: 70px;
+            margin: 25px;
+            cursor: pointer;
+            background-image: url('scene/textures/bottom.jpg');
+            background-size: cover; /* Ensure the image covers the button */
+            background-position: center;
+            border: none;
+            border-radius: 8px;
+            text-transform: uppercase;
+            font-family: 'Poppins', sans-serif;
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.8);
+            transition: transform 0.2s ease, opacity 0.3s ease;
+        `;
+
+        backButton.addEventListener('mouseover', () => {
+            backButton.style.opacity = '0.5';
+        });
+
+        backButton.addEventListener('mouseout', () => {
+            backButton.style.opacity = '1';
+        });
+
+        backButton.addEventListener('click', () => {
+            this.hide();
+            if (this.onBackToMenu) {
+                this.onBackToMenu();
+            }
+        });
+
+        this.resultsContainer.appendChild(backButton);
+
+        document.body.appendChild(this.resultsContainer);
+    }
+
+    /**
+     * Creates a section for displaying winner, loser, or time.
+     * @param {string} label - The label for the section.
+     * @param {string} value - The value to display.
+     * @returns {HTMLElement} The section element.
+     */
+    createResultSection(label, value) {
+
+        const section = document.createElement('div');
+        section.style.cssText = `
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 85%;
+            padding: 5px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        `;
+
+        const sectionLabel = document.createElement('p');
+        sectionLabel.innerText = label;
+        sectionLabel.style.cssText = `
+            font-size: 16px;
+            font-weight: 600;
+            color: white;
+        `;
+
+        const sectionValue = document.createElement('p');
+        sectionValue.innerText = value;
+        sectionValue.style.cssText = `
+            font-size: 16px;
+            font-weight: 400;
+            color: white;
+        `;
+
+        section.appendChild(sectionLabel);
+        section.appendChild(sectionValue);
+
+        return section;
+    }
+
+    /**
+     * Creates a row for displaying balloon textures.
+     * @param {string} label - The label for the row.
+     * @param {string} texture - The texture URL.
+     * @returns {HTMLElement} The row element.
+     */
+    createBalloonRow(label, texture) {
+        const row = document.createElement('div');
+        row.style.cssText = `
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            padding: 10px 0;
+        `;
+
+        const rowLabel = document.createElement('p');
+        rowLabel.innerText = label;
+        rowLabel.style.cssText = `
+            font-size: 16px;
+            font-weight: 600;
+            color: white;
+        `;
+        row.appendChild(rowLabel);
+
+        const textureDisplay = document.createElement('div');
+        textureDisplay.style.cssText = `
+            width: 100px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.2);
+            border: 2px solid white;
+            border-radius: 5px;
+        `;
+        if (texture) {
+            textureDisplay.style.backgroundImage = `url(${texture})`;
+            textureDisplay.style.backgroundSize = 'cover';
+            textureDisplay.style.backgroundPosition = 'center';
+        }
+        row.appendChild(textureDisplay);
+
+        return row;
+    }
+
+    /**
+     * Shows the final results screen.
+     */
+    show() {
+        this.resultsContainer.style.display = 'flex';
+    }
+
+    /**
+     * Hides the final results screen.
+     */
+    hide() {
+        this.resultsContainer.style.display = 'none';
+    }
+
+    /**
+     * Sets the callback for returning to the main menu.
+     * @param {Function} callback - The callback function.
+     */
+    setOnBackToMenu(callback) {
+        this.onBackToMenu = callback;
+    }
+}
+
+export { FinalResults };

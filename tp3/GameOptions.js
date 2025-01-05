@@ -39,7 +39,7 @@ class GameOptions {
             margin-top: 50px;
             position: relative;
             padding: 20px;
-            width: 50%;
+            width: 40%;
             max-width: 550px;
             border-radius: 15px;
             background-image: url('scene/textures/bottom.jpg');

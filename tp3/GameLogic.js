@@ -14,6 +14,7 @@ import { TextDisplay } from './TextDisplay.js';
 import { SpritesheetFont } from './SpritesheetFont.js';
 import { GameOptions } from './GameOptions.js';
 import { BasReliefDisplay } from './BasReliefDisplay.js';
+import { FinalResults } from './FinalResults.js';
 
 class GameLogic {
     /**
@@ -85,7 +86,7 @@ class GameLogic {
         this.lapCount = 0; // Track the number of laps completed
         this.opponentLapCount = 0; // Track the number of laps completed by the opponent
 
-        this.numberOfLaps = 2; // Number of laps to complete the game
+        this.numberOfLaps = 1; // Number of laps to complete the game
 
         this.elapsedTime = null; // Formated elapsed time
 
@@ -754,7 +755,20 @@ class GameLogic {
           console.log('Loser:', loser);
           console.log('You lose.');
       }
+
+      this.showFinalResults(winner, loser, winnerTime, playerBalloon, opponentBalloon);
   }  
+  showFinalResults(winner, loser, winnerTime, playerBalloon, opponentBalloon) {
+    console.log("Showing final results with data:", { winner, loser, winnerTime, playerBalloon, opponentBalloon });
+    const finalResults = new FinalResults({
+        winner: winner,
+        loser: loser,
+        winnerTime: winnerTime,
+        playerBalloon: playerBalloon,
+        opponentBalloon: opponentBalloon,
+    });
+    finalResults.show();
+  } 
 }
 
 export { GameLogic };

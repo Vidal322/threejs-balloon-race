@@ -320,9 +320,6 @@ class MyContents {
             console.log("Opponent Balloon button added to the scene.");
         }
     }
-    
-    
-    
 
     update() {
         if (!this.sceneParsed) {
@@ -342,6 +339,10 @@ class MyContents {
     }
 
     onPointerMove(event) {
+
+        if (this.gameLogic.state !== "initial") {
+            return; // Exit if the game is not in the initial state
+        }
         // Calculate pointer position in normalized device coordinates
         this.pointer.x = (event.clientX / window.innerWidth) * 2 - 1;
         this.pointer.y = -(event.clientY / window.innerHeight) * 2 + 1;
