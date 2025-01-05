@@ -88,7 +88,7 @@ class FinalResults {
         miniResultsBox.appendChild(loserSection);
 
         // Add winner time
-        const timeSection = this.createResultSection('Winner Time', `${winnerTime} seconds`);
+        const timeSection = this.createResultSection('Winner Time', `${winnerTime}`);
         miniResultsBox.appendChild(timeSection);
 
         // Add balloon textures
