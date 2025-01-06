@@ -108,8 +108,7 @@ class GameLogic {
             this.resetPlayerPosition(balloon, this.track, this.scene);
         });
 
-
-
+        window.addEventListener('keydown', (event) => this.handleKeyDown(event));
     }
 
     /**
@@ -832,10 +831,20 @@ class GameLogic {
         });
       }
 
-
-
-        
-
+      handleKeyDown(event) {
+        if (event.code === 'Space') {
+            this.togglePause();
+        }
+      }
+      
+      togglePause() {
+          if (this.state === 'playing') {
+              this.pause();
+          } else if (this.state === 'paused') {
+              this.state = 'playing';
+              console.log('Game resumed.');
+          }
+      }
             /**
        * Starts the game
        */
