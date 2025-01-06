@@ -145,6 +145,23 @@ class MyReader {
   }
 
   /**
+   * Updates the opponent balloon's velocity.
+   * This method ensures the new velocity is applied if the game is 
+   * in the initial state.
+   *
+   * @param {number} velocity - The new velocity for the opponent balloon.
+   */
+  changeOpponentVelocity(velocity) {
+    // Update the opponent balloon's velocity using the updateBalloon method
+    this.updateBalloon({
+        speed: velocity,
+    });
+
+    console.log("Reader updated with selected velocity:", velocity);
+  }
+
+
+  /**
    * Sets the track in the game logic.
    * @param {object} nodeData - Data for the track.
    */

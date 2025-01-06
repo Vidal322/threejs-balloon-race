@@ -70,7 +70,7 @@ class BasReliefDisplay {
         // Create the mesh and add it to the scene
         this.basRelief = new THREE.Mesh(planeGeometry, material);
         this.basRelief.position.set(this.position.x, this.position.y, this.position.z);
-        this.basRelief.rotation.y = this.rotation;
+        this.basRelief.rotation.y = Math.PI / this.rotation;
         this.scene.add(this.basRelief);
     }
 

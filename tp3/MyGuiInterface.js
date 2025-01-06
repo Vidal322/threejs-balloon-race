@@ -74,8 +74,8 @@ class MyGuiInterface {
      * @param {number} value - The new velocity value
      */
     changeOpponentVelocity(value) {
-        if (this.contents && typeof this.contents.changeOpponentVelocity === 'function') {
-            this.contents.changeOpponentVelocity(value);
+        if (this.contents.reader && typeof this.contents.reader.changeOpponentVelocity === 'function') {
+            this.contents.reader.changeOpponentVelocity(value);
         } else {
             console.warn('The changeOpponentVelocity method is not available in contentts.');
         }
