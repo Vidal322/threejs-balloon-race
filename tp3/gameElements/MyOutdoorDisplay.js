@@ -1,6 +1,6 @@
 import * as THREE from 'three';
-import { TextDisplay } from '../TextDisplay.js';
-import { BasReliefDisplay } from '../BasReliefDisplay.js';
+import { TextDisplay } from '../visuals/TextDisplay.js';
+import { BasReliefDisplay } from '../visuals/BasReliefDisplay.js';
 
 class MyOutdoorDisplay {
     constructor(scene, textDisplay) {

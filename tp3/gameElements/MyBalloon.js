@@ -1,6 +1,6 @@
 import * as THREE from 'three';
-import { GAME_CONSTANTS } from '../Constants.js';
-import { GameObject } from '../GameObject.js';
+import { GAME_CONSTANTS } from '../core/Constants.js';
+import { GameObject } from '../core/GameObject.js';
 import { MyPowerUp } from './MyPowerUp.js';
 import { MyObstacle } from './MyObstacle.js';
 

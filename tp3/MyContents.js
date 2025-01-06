@@ -1,7 +1,7 @@
 import { MyAxis } from './MyAxis.js';
 import { MyFileReader } from './parser/MyFileReader.js';
 import { Parser } from './parser/Parser.js';
-import { GameLogic } from './GameLogic.js';
+import { GameLogic } from './core/GameLogic.js';
 import { MyReader } from './MyReader.js';
 import * as THREE from 'three';
 

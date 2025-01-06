@@ -1,20 +1,20 @@
 import * as THREE from 'three';
 import { InputManager } from './InputManager.js';
 import { GameObject } from './GameObject.js';
-import { MyBalloon } from './gameElements/MyBalloon.js';
-import { MyPowerUp } from './gameElements/MyPowerUp.js';
-import { MyObstacle } from './gameElements/MyObstacle.js';
+import { MyBalloon } from '../gameElements/MyBalloon.js';
+import { MyPowerUp } from '../gameElements/MyPowerUp.js';
+import { MyObstacle } from '../gameElements/MyObstacle.js';
 import { EventEmitter } from './EventEmitter.js';
 import { WindSystem } from './WindSystem.js';
-import { WindVisualization } from './WindVisualization.js';
+import { WindVisualization } from '../visuals/WindVisualization.js';
 import { GAME_CONSTANTS } from './Constants.js';
-import { GameMenu } from './screens/GameMenu.js';
-import { MyOutdoorDisplay } from './gameElements/MyOutdoorDisplay.js';
-import { TextDisplay } from './TextDisplay.js';
-import { SpritesheetFont } from './assets/fonts/SpritesheetFont.js';
-import { GameOptions } from './screens/GameOptions.js';
-import { BasReliefDisplay } from './BasReliefDisplay.js';
-import { FinalResults } from './screens/FinalResults.js';
+import { GameMenu } from '../screens/GameMenu.js';
+import { MyOutdoorDisplay } from '../gameElements/MyOutdoorDisplay.js';
+import { TextDisplay } from '../visuals/TextDisplay.js';
+import { SpritesheetFont } from '../assets/fonts/SpritesheetFont.js';
+import { GameOptions } from '../screens/GameOptions.js';
+import { BasReliefDisplay } from '../visuals/BasReliefDisplay.js';
+import { FinalResults } from '../screens/FinalResults.js';
 
 /**
  * Handles all game logic, including object management, state transitions, and interactions.

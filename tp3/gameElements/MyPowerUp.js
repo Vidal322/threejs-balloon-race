@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { GameObject } from '../GameObject.js';
+import { GameObject } from '../core/GameObject.js';
 import { MyBalloon } from './MyBalloon.js';
 
 class MyPowerUp extends GameObject {
