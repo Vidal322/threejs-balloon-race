@@ -23,7 +23,7 @@ class MyTrack {
       this.material = options.material;
     } else {
       const textureLoader = new THREE.TextureLoader();
-      this.texture = textureLoader.load("scene/textures/wood_track.jpg"); // Load a texture
+      this.texture = textureLoader.load("assets/textures/wood_track.jpg"); // Load a texture
       this.material = new THREE.MeshStandardMaterial({
         map: this.texture,
         side: THREE.DoubleSide,

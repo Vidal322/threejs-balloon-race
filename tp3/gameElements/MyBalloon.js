@@ -1,6 +1,6 @@
 import * as THREE from 'three';
-import { GAME_CONSTANTS } from './Constants.js';
-import { GameObject } from './GameObject.js';
+import { GAME_CONSTANTS } from '../Constants.js';
+import { GameObject } from '../GameObject.js';
 import { MyPowerUp } from './MyPowerUp.js';
 import { MyObstacle } from './MyObstacle.js';
 
@@ -17,9 +17,9 @@ class MyBalloon extends GameObject {
     super();
     const {
       startPosition = 'positionA',
-      position = new THREE.Vector3(0, 0, 0),
+      position = new THREE.Vector3(0, 3, 0),
       size = 1,
-      texture = 'scene/textures/balloon.jpg',
+      texture = 'assets/textures/balloon.jpg',
       isPlayer = false,
     } = config;
 
@@ -147,7 +147,7 @@ class MyBalloon extends GameObject {
     group.add(balloonMesh);
   
     // Load basket texture
-    const basketTexture = textureLoader.load('scene/textures/basket.jpg');
+    const basketTexture = textureLoader.load('assets/textures/basket.jpg');
 
     // Balloon string 
     const stringLength = size * 2; 
@@ -257,7 +257,7 @@ class MyBalloon extends GameObject {
     const cylinderGeometry = new THREE.CylinderGeometry(0.07 * size, 0.07 * size, size * 1.7, 16);
 
     // Load the metal texture
-    const metalTexture = textureLoader.load('scene/textures/metal.jpg');
+    const metalTexture = textureLoader.load('assets/textures/metal.jpg');
     
     // Configure the metal material
     const cylinderMaterial = new THREE.MeshStandardMaterial({
@@ -288,7 +288,7 @@ class MyBalloon extends GameObject {
     basketGroup.add(flameSupportMesh);
 
     // Load the flame texture
-    const flameTexture = textureLoader.load('scene/textures/flame.jpg');
+    const flameTexture = textureLoader.load('assets/textures/flame.jpg');
 
     // Configure the flame material using the texture
     const flameMaterial = new THREE.MeshStandardMaterial({
@@ -375,7 +375,7 @@ class MyBalloon extends GameObject {
     group.add(balloonMesh);
   
     // Load basket texture
-    const basketTexture = textureLoader.load('scene/textures/basket.jpg');
+    const basketTexture = textureLoader.load('assets/textures/basket.jpg');
 
     // Balloon string 
     const stringLength = size * 2; 

@@ -1,20 +1,20 @@
 import * as THREE from 'three';
 import { InputManager } from './InputManager.js';
 import { GameObject } from './GameObject.js';
-import { MyBalloon } from './MyBalloon.js';
-import { MyPowerUp } from './MyPowerUp.js';
-import { MyObstacle } from './MyObstacle.js';
+import { MyBalloon } from './gameElements/MyBalloon.js';
+import { MyPowerUp } from './gameElements/MyPowerUp.js';
+import { MyObstacle } from './gameElements/MyObstacle.js';
 import { EventEmitter } from './EventEmitter.js';
 import { WindSystem } from './WindSystem.js';
 import { WindVisualization } from './WindVisualization.js';
 import { GAME_CONSTANTS } from './Constants.js';
-import { GameMenu } from './GameMenu.js';
-import { MyOutdoorDisplay } from './MyOutdoorDisplay.js';
+import { GameMenu } from './screens/GameMenu.js';
+import { MyOutdoorDisplay } from './gameElements/MyOutdoorDisplay.js';
 import { TextDisplay } from './TextDisplay.js';
-import { SpritesheetFont } from './SpritesheetFont.js';
-import { GameOptions } from './GameOptions.js';
+import { SpritesheetFont } from './assets/fonts/SpritesheetFont.js';
+import { GameOptions } from './screens/GameOptions.js';
 import { BasReliefDisplay } from './BasReliefDisplay.js';
-import { FinalResults } from './FinalResults.js';
+import { FinalResults } from './screens/FinalResults.js';
 
 class GameLogic {
     /**
@@ -93,8 +93,8 @@ class GameLogic {
 
         this.basReliefDisplay = new BasReliefDisplay(
           this.scene,
-          './rgb_image.jpg', 
-          './lgray_image.jpg' 
+          './assets/images/rgb_image.jpg', 
+          './assets/images/lgray_image.jpg' 
         );
 
         this.eventEmitter.on('remove', ({ object }) => {
@@ -153,7 +153,7 @@ class GameLogic {
      */
     createFont() {
       const textureLoader = new THREE.TextureLoader();
-      const spritesheetTexture = textureLoader.load('scene/textures/ss.jpg');
+      const spritesheetTexture = textureLoader.load('assets/fonts/ss.jpg');
       spritesheetTexture.magFilter = THREE.NearestFilter;
       spritesheetTexture.minFilter = THREE.NearestFilter;
 

@@ -339,7 +339,7 @@
                     "z": 0
                 },
                 "size": 1,
-                "texture": "scene/textures/balloon.jpg",
+                "texture": "assets/textures/balloon.jpg",
                 "isPlayer": true   
             },
             "autonomous_balloon": {
@@ -351,7 +351,7 @@
                     "z": 0
                 },
                 "size": 1,
-                "texture": "scene/textures/balloon.jpg",
+                "texture": "assets/textures/balloon.jpg",
                 "isPlayer": false  
             },
             "outdoor_display2": {

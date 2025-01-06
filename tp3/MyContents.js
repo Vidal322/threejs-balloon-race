@@ -24,8 +24,8 @@ class MyContents {
         this.raycaster = new THREE.Raycaster();
         this.buttons = {};
 
-        this.playerBalloonTexture = 'scene/textures/balloon.jpg'; // Default texture
-        this.opponentBalloonTexture = 'scene/textures/balloon.jpg'; // Default texture
+        this.playerBalloonTexture = 'assets/textures/balloon.jpg'; // Default texture
+        this.opponentBalloonTexture = 'assets/textures/balloon.jpg'; // Default texture
     }
 
     init() {
@@ -200,7 +200,7 @@ class MyContents {
     createChangePlayerBalloon() {
         const buttonGeometry = new THREE.CylinderGeometry(2.5, 2.5, 1, 32); // Horizontal button
         const textureLoader = new THREE.TextureLoader();
-        const buttonTexture = textureLoader.load('scene/textures/red_button.jpg');
+        const buttonTexture = textureLoader.load('assets/textures/balloons_button.jpg');
         
         const buttonMaterial = new THREE.MeshPhongMaterial({
             map: buttonTexture, // Use the loaded texture as the material map
@@ -213,15 +213,15 @@ class MyContents {
         }
     
         const textureOptions = {
-            Red: 'scene/textures/red_balloon.jpg',
-            Green: 'scene/textures/green_balloon.jpg',
-            Blue: 'scene/textures/blue_balloon.jpg',
-            Flame: 'scene/textures/flame_balloon.jpg',
-            Cartoon: 'scene/textures/cartoon_balloon.jpg',
-            Grafitti: 'scene/textures/grafitti_balloon.jpg',
-            Abstract1: 'scene/textures/abstract_balloon.jpg',
-            Abstract2: 'scene/textures/abstract2_balloon.jpg',
-            Yellow: 'scene/textures/balloon.jpg',
+            Red: 'assets/textures/red_balloon.jpg',
+            Green: 'assets/textures/green_balloon.jpg',
+            Blue: 'assets/textures/blue_balloon.jpg',
+            Flame: 'assets/textures/flame_balloon.jpg',
+            Cartoon: 'assets/textures/cartoon_balloon.jpg',
+            Grafitti: 'assets/textures/grafitti_balloon.jpg',
+            Abstract1: 'assets/textures/abstract_balloon.jpg',
+            Abstract2: 'assets/textures/abstract2_balloon.jpg',
+            Yellow: 'assets/textures/balloon.jpg',
         };
     
         let textureKeys = Object.keys(textureOptions);
@@ -253,7 +253,7 @@ class MyContents {
     createChangeOpponentBalloon() {
         const buttonGeometry = new THREE.CylinderGeometry(2.5, 2.5, 1, 32); // Horizontal button
         const textureLoader = new THREE.TextureLoader();
-        const buttonTexture = textureLoader.load('scene/textures/red_button.jpg'); 
+        const buttonTexture = textureLoader.load('assets/textures/balloons_button.jpg'); 
         
         const buttonMaterial = new THREE.MeshPhongMaterial({
             map: buttonTexture, 
@@ -266,15 +266,15 @@ class MyContents {
         }
     
         const textureOptions = {
-            Red: 'scene/textures/red_balloon.jpg',
-            Green: 'scene/textures/green_balloon.jpg',
-            Blue: 'scene/textures/blue_balloon.jpg',
-            Flame: 'scene/textures/flame_balloon.jpg',
-            Cartoon: 'scene/textures/cartoon_balloon.jpg',
-            Grafitti: 'scene/textures/grafitti_balloon.jpg',
-            Abstract1: 'scene/textures/abstract_balloon.jpg',
-            Abstract2: 'scene/textures/abstract2_balloon.jpg',
-            Yellow: 'scene/textures/balloon.jpg',
+            Red: 'assets/textures/red_balloon.jpg',
+            Green: 'assets/textures/green_balloon.jpg',
+            Blue: 'assets/textures/blue_balloon.jpg',
+            Flame: 'assets/textures/flame_balloon.jpg',
+            Cartoon: 'assets/textures/cartoon_balloon.jpg',
+            Grafitti: 'assets/textures/grafitti_balloon.jpg',
+            Abstract1: 'assets/textures/abstract_balloon.jpg',
+            Abstract2: 'assets/textures/abstract2_balloon.jpg',
+            Yellow: 'assets/textures/balloon.jpg',
         };
     
         let textureKeys = Object.keys(textureOptions);

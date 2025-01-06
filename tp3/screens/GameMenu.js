@@ -45,7 +45,7 @@ class GameMenu {
         this.menu.appendChild(title);
 
         // Path to the texture for all buttons
-        const buttonBackground = 'url("scene/textures/bottom.jpg")';
+        const buttonBackground = 'url("assets/images/button.jpg")';
 
         // Add buttons using the same background
         this.startButton = this.createButton('Play', buttonBackground);

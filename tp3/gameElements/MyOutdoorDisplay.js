@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { TextDisplay } from './TextDisplay.js';
+import { TextDisplay } from '../TextDisplay.js';
 
 class MyOutdoorDisplay {
     constructor(textDisplay) {

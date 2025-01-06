@@ -1,9 +1,9 @@
 import * as THREE from 'three';
-import { MyTrack } from './MyTrack.js';
-import { MyRoute } from './MyRoute.js';
-import { MyObstacle } from './MyObstacle.js';
-import { MyPowerUp } from './MyPowerUp.js';
-import { MyBalloon } from './MyBalloon.js';
+import { MyTrack } from './gameElements/MyTrack.js';
+import { MyRoute } from './gameElements/MyRoute.js';
+import { MyObstacle } from './gameElements/MyObstacle.js';
+import { MyPowerUp } from './gameElements/MyPowerUp.js';
+import { MyBalloon } from './gameElements/MyBalloon.js';
 
 class MyReader {
   /**
@@ -64,7 +64,7 @@ class MyReader {
         nodeData.position.z
       ),
       size: nodeData.size || 1,
-      texture: nodeData.texture || './scene/textures/balloon.png',
+      texture: nodeData.texture || './assets/textures/balloon.png',
       isPlayer: nodeData.isPlayer || false,
     });
   
@@ -117,7 +117,7 @@ class MyReader {
         texture:
           config.texture ||
           existingBalloon?.texture ||
-          './scene/textures/balloon.png',
+          './assets/textures/balloon.png',
         isPlayer: !!config.isPlayer,
       });
 

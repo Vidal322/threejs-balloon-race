@@ -39,7 +39,7 @@ class CreditsMenu {
             width: 50%;
             max-width: 550px;
             border-radius: 15px;
-            background-image: url('scene/textures/bottom.jpg');
+            background-image: url('assets/images/button.jpg');
             background-size: cover;
             background-position: center;
             box-shadow: 0 4px 10px rgba(0, 0, 0, 0.8);
@@ -182,7 +182,7 @@ class CreditsMenu {
 
         // Add FEUP image
         const feupImage = document.createElement('img');
-        feupImage.src = 'scene/textures/feup.jpg';
+        feupImage.src = 'assets/images/feup.jpg';
         feupImage.alt = 'FEUP Logo';
         feupImage.style.cssText = `
             margin-top: 16px;

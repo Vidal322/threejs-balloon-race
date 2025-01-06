@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { GameObject } from './GameObject.js';
+import { GameObject } from '../GameObject.js';
 import { MyBalloon } from './MyBalloon.js';
 
 class MyPowerUp extends GameObject {
@@ -27,7 +27,7 @@ class MyPowerUp extends GameObject {
 
     // Load the gold texture
     const textureLoader = new THREE.TextureLoader();
-    this.goldTexture = textureLoader.load('scene/textures/gold.jpg');
+    this.goldTexture = textureLoader.load('assets/textures/gold.jpg');
 
     // Create the 3D representation of the power-up.
     this.object = this.createPowerUpWithShader(size);

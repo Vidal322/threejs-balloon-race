@@ -42,7 +42,7 @@ class GameOptions {
             width: 40%;
             max-width: 550px;
             border-radius: 15px;
-            background-image: url('scene/textures/bottom.jpg');
+            background-image: url('assets/images/button.jpg');
             background-size: cover;
             background-position: center;
             box-shadow: 0 4px 10px rgba(0, 0, 0, 0.8);
@@ -263,7 +263,7 @@ class GameOptions {
             height: 70px;
             margin: 25px;
             cursor: pointer;
-            background-image: url('scene/textures/bottom.jpg');
+            background-image: url('assets/images/button.jpg');
             background-size: cover; /* Ensure the image covers the button */
             background-position: center;
             border: none;
