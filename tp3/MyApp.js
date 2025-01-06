@@ -46,7 +46,6 @@
             document.getElementById("ui-top").appendChild(this.stats.dom)
 
             this.initCameras();
-            this.setActiveCamera('Perspective')
 
             // Create a renderer with Antialiasing
             this.renderer = new THREE.WebGLRenderer({antialias:true});
@@ -56,6 +55,8 @@
             this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
             // Configure renderer size
             this.renderer.setSize( window.innerWidth, window.innerHeight );
+
+            this.setActiveCamera('Perspective')
 
             // Append Renderer to DOM
             document.getElementById("canvas").appendChild( this.renderer.domElement );
@@ -105,13 +106,17 @@
             this.cameras['Front'] = orthoFront
         }
 
-        /**
-         * sets the active camera by name
-         * @param {String} cameraName 
-         */
-        setActiveCamera(cameraName) {   
-            this.activeCameraName = cameraName
-            this.activeCamera = this.cameras[this.activeCameraName]
+        setActiveCamera(cameraName) {
+            this.activeCameraName = cameraName;
+            this.activeCamera = this.cameras[this.activeCameraName];
+        
+            if (this.activeCameraName === 'FirstPersonCamera') {
+                this.enableFirstPersonControls();
+            } else {
+                this.controls = new OrbitControls(this.activeCamera, this.renderer.domElement);
+            }
+        
+            console.log(`Active camera set to: ${this.activeCameraName}`);
         }
 
         setCameras(cameras) {
@@ -194,8 +199,9 @@
             if (this.activeCamera !== undefined && this.activeCamera !== null) {
                 this.contents.update()
             }
-
-            // required if controls.enableDamping or controls.autoRotate are set to true
+            if (this.activeCamera && this.activeCamera.userData.target) {
+                this.controls.target.copy(this.activeCamera.userData.target);
+            }
             this.controls.update();
 
             // render the scene

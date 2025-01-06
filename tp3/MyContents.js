@@ -11,7 +11,7 @@ class MyContents {
         this.axis = null;
         this.sceneParsed = false;
 
-        this.gameLogic = new GameLogic(this.app.scene); 
+        this.gameLogic = new GameLogic(this.app.scene, this.app); 
         this.reader = new MyReader(this.gameLogic);     // Instantiate game-related objects
 
         this.parser = new Parser(this.app, this.reader);

@@ -24,8 +24,9 @@ class GameLogic {
      * Constructs the game logic
      * @param {THREE.Scene} scene - The THREE.js scene to which objects will be added
      */
-    constructor(scene) {
+    constructor(scene, app) {
         this.scene = scene;
+        this.app = app;
         this.inputManager = new InputManager();
         this.eventEmitter = new EventEmitter();
 
@@ -66,7 +67,7 @@ class GameLogic {
         this.outdoorDisplay = new MyOutdoorDisplay(this.scene, this.textDisplay);
         this.addOutdoorDisplay();
         this.displayInfo = false; // Flag to display game info on the outdoor display
-    
+        
         // Initialize game objects and state
         this.track = null;
         this.route = null;
@@ -101,6 +102,15 @@ class GameLogic {
           new THREE.Vector3(-102, 17.5, -150.5),
           3
         );
+        
+        this.currentCameraIndex = 0;
+
+        this.followCamera = null;
+        this.firstPersonCamera = null;
+
+        this.createFirstPersonCamera();
+        this.createFollowCamera();
+        this.app.setActiveCamera('FollowCamera');
 
         this.eventEmitter.on('remove', ({ object }) => {
             this.removeGameObject(object);
@@ -111,6 +121,31 @@ class GameLogic {
         });
 
         window.addEventListener('keydown', (event) => this.handleKeyDown(event));
+
+    }
+
+    addCameraSwitchListener() {
+      // Track the current active camera index
+      window.addEventListener('keydown', (event) => {
+          if (event.key.toLowerCase() === 'c') { 
+              const cameraKeys = Object.keys(this.app.cameras); // Array of camera names
+
+              if (cameraKeys.length === 0) {
+                  console.error('No cameras available.');
+                  return;
+              }
+
+              this.currentCameraIndex = (this.currentCameraIndex + 1) % cameraKeys.length;
+
+              // Get the next camera name
+              const nextCameraName = cameraKeys[this.currentCameraIndex];
+
+              // Set the new active camera
+              this.app.setActiveCamera(nextCameraName);
+  
+              console.log(`Switched to camera: ${nextCameraName}`);
+          }
+      });
     }
 
     /**
@@ -165,6 +200,77 @@ class GameLogic {
 
         this.route = route;
         this.scene.add(route.object);
+    }
+
+      /**
+   * Creates a camera for following the player's balloon.
+   */
+    createFollowCamera() {
+      const aspect = window.innerWidth / window.innerHeight;
+      this.followCamera = new THREE.PerspectiveCamera(75, aspect, 0.1, 1000);
+
+      // Set initial position for the camera
+      this.followCamera.position.set(0, 5, -10);
+      this.followCamera.lookAt(new THREE.Vector3(30, 5, 30));
+      // Add it to the app's cameras collection
+      this.app.cameras['FollowCamera'] = this.followCamera;
+
+      console.log('Follow camera created and added to the scene.');
+    }
+
+
+    /**
+     * Updates the follow camera to track the player's balloon.
+     */
+    updateCameraFollow() {
+        if (!this.followCamera || !this.app) return;
+
+        const playerBalloon = this.gameObjects.find((obj) => obj.isPlayer);
+        if (!playerBalloon || !playerBalloon.object) return;
+        const balloonPosition = playerBalloon.object.position;
+
+        // Offset for the camera (behind and above the balloon)
+        const cameraOffset = new THREE.Vector3(0, 5, -10);
+        const targetPosition = balloonPosition.clone().add(cameraOffset);
+
+        // Smoothly move the camera toward the target position
+        this.followCamera.position.lerp(targetPosition, 0.1);
+        // Make the camera look at the balloon
+        this.followCamera.lookAt(balloonPosition.clone()); 
+        this.followCamera.userData.target = balloonPosition.clone(); // Store the target position
+
+        this.app.cameras['FollowCamera'] = this.followCamera;
+    }
+
+
+    /**
+     * Creates a first-person camera inside the player's balloon.
+     */
+    createFirstPersonCamera() {
+        const aspect = window.innerWidth / window.innerHeight;
+        this.firstPersonCamera = new THREE.PerspectiveCamera(75, aspect, 0.1, 1000);
+
+        this.firstPersonCamera.position.set(0, 2, 0); // Slightly above the basket
+        this.firstPersonCamera.lookAt(new THREE.Vector3(0, 2, 5)); // Look forward by default
+
+        this.app.cameras['FirstPersonCamera'] = this.firstPersonCamera;
+        console.log('First-person camera created.');
+    }
+
+    /**
+     * Updates the first-person camera to stay inside the player's balloon.
+     */
+    updateFirstPersonCamera() {
+        if (!this.firstPersonCamera || !this.app) return;
+
+        const playerBalloon = this.gameObjects.find((obj) => obj.isPlayer);
+        if (!playerBalloon || !playerBalloon.object) return;
+
+        // Position the camera inside the balloon (e.g., inside the basket)
+        const balloonPosition = playerBalloon.object.position;
+        const basketOffset = new THREE.Vector3(0, -0.8, 0); // Adjust for basket placement
+        this.firstPersonCamera.position.copy(balloonPosition.clone().add(basketOffset));
+        this.app.cameras['FirstPersonCamera'] = this.firstPersonCamera;
     }
 
     /**
@@ -836,6 +942,7 @@ class GameLogic {
         console.error("Track not initialized. Game cannot start.");
         return;
     }
+    this.addCameraSwitchListener();
 
     // Record the starting time
     this.startTime = performance.now();
@@ -993,6 +1100,10 @@ class GameLogic {
 
         // Check if the game is over
         this.checkGameOver();
+
+        // Update the camera to follow the player's balloon
+        this.updateCameraFollow();
+        //this.updateFirstPersonCamera();
     }
   }
 }
