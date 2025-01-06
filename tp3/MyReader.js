@@ -82,13 +82,15 @@ class MyReader {
       `Added ${nodeData.isPlayer ? 'player' : 'opponent'} balloon.`
     );
   }
-  
 
   /**
    * Updates a balloon, removing the existing one and adding a new one if necessary.
    * @param {object} config - Configuration of the balloon
    */
   updateBalloon(config) {
+
+    console.log('config', config);
+    
     if (this.gameLogic.state === 'initial') {
       // Find the balloon in gameObjects
       const existingBalloon = this.gameLogic.gameObjects.find(
@@ -119,6 +121,7 @@ class MyReader {
           existingBalloon?.texture ||
           './assets/textures/balloon.png',
         isPlayer: !!config.isPlayer,
+        speed: config.speed || existingBalloon?.speed || 0,
       });
 
       if (!config.isPlayer) {

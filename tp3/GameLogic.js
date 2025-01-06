@@ -230,6 +230,20 @@ class GameLogic {
       }
   }
 
+  /**
+   * Updates the number of laps required to complete the game.
+   * @param {number} laps - The new number of laps.
+   */
+  setNumberOfLaps(laps) {
+    if (typeof laps !== 'number' || laps <= 0) {
+        console.error('Invalid number of laps. It must be a positive number.');
+        return;
+    }
+    this.numberOfLaps = laps;
+    console.log(`Number of laps updated to: ${this.numberOfLaps}`);
+  }
+
+
   showGameOptionsWithTextures(playerTexture, opponentTexture) {
     this.gameOptions = new GameOptions({
         playerTexture,

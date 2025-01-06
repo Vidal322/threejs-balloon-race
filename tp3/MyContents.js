@@ -93,6 +93,15 @@ class MyContents {
         console.log("Reader updated with selected textures:", textures);
     }
 
+    changeOpponentVelocity(velocity) {
+
+        this.reader.updateBalloon({
+            speed: velocity,
+        });
+
+        console.log("Reader updated with selected velocity:", velocity);
+    }
+
     
     changeStartPositionA(startPosition) {
 

@@ -22,20 +22,81 @@ class MyGuiInterface {
     init() {
         this.addCameraControls();
         this.addWireframeToggle();
+        this.addGameOptions();
         this.addBalloonTextureSelectorButton();
         this.addLightControls();
     }
 
     /**
-         * Add a single button to select textures
-         */
+     * Add a Game Options folder with sliders for speed and number of laps
+     */
+    addGameOptions() {
+        const gameOptionsFolder = this.datgui.addFolder('Game Options');
+
+        const options = { 
+            speed: 1.0, // Default speed value
+            laps: 1,    // Default laps value
+        };
+
+        // Speed slider
+        gameOptionsFolder
+            .add(options, 'speed', 1, 50, 1) // Slider range: 1 to 25, step: 1
+            .name('Opponent Speed')
+            .onChange((value) => {
+                this.changeOpponentVelocity(value);
+            });
+
+        // Laps slider
+        gameOptionsFolder
+            .add(options, 'laps', 1, 7, 1) // Slider range: 1 to 7, step: 1
+            .name('Number of Laps')
+            .onChange((value) => {
+                this.changeNumberOfLaps(value);
+            });
+
+        gameOptionsFolder.open();
+    }
+
+
+    /**
+     * Change the opponent velocity
+     * @param {number} value - The new velocity value
+     */
+    changeOpponentVelocity(value) {
+        if (this.contents && typeof this.contents.changeOpponentVelocity === 'function') {
+            this.contents.changeOpponentVelocity(value);
+        } else {
+            console.warn('The changeOpponentVelocity method is not available in contentts.');
+        }
+    }
+
+    /**
+     * Change the number of laps in the game logic
+     * @param {number} value - The new number of laps
+     */
+    changeNumberOfLaps(value) {
+        if (this.contents.gameLogic && this.contents.gameLogic.state == 'initial') {
+            if (typeof this.contents.gameLogic.setNumberOfLaps === 'function') {
+                this.contents.gameLogic.setNumberOfLaps(value);
+                console.log(`Number of laps set to ${value}`);
+            } else {
+                console.warn('The setNumberOfLaps method is not available in gameLogic.');
+            }
+        } else {
+            console.warn('The setNumberOfLaps method is not available in gameLogic.');
+        }
+    }
+
+    /**
+     * Add a single button to select textures and open the Game Options menu
+     */
     addBalloonTextureSelectorButton() {
         if (this.textureFolder) {
             this.textureFolder.domElement.parentNode.removeChild(this.textureFolder.domElement);
             this.textureFolder = null;
         }
 
-        this.textureFolder = this.datgui.addFolder('Balloon Textures');
+        this.textureFolder = this.datgui.addFolder('Balloons');
 
         // Add a button that calls the selectTextures method from MyContents
         this.textureFolder
@@ -78,41 +139,39 @@ class MyGuiInterface {
         this.cameraFolder.open(); // Ensure the folder is expanded
     }
 
-        /**
+    /**
      * Add a toggle for the wireframe mode
      */
-        addWireframeToggle() {
-            this.datgui
-                .add({ wireframe: false }, 'wireframe')
-                .name('Wireframe')
-                .onChange((value) => {
-                    this.toggleWireframe(value);
-                });
-        }
+    addWireframeToggle() {
+        this.datgui
+            .add({ wireframe: false }, 'wireframe')
+            .name('Wireframe')
+            .onChange((value) => {
+                this.toggleWireframe(value);
+            });
+    }
 
     /**
      * Toggle the wireframe mode for all materials in the scene
      * @param {boolean} value - The desired wireframe state
      */
-   toggleWireframe(value) {
-    this.app.scene.traverse((object) => {
-        if (object.isMesh && object.material) {
-            if (Array.isArray(object.material)) {
-                // If the material is an array (e.g., multi-material), update all materials
-                object.material.forEach((mat) => {
-                    if (mat.isMaterial) {
-                        mat.wireframe = value;
-                    }
-                });
-            } else {
-                // Update a single material
-                object.material.wireframe = value;
+    toggleWireframe(value) {
+        this.app.scene.traverse((object) => {
+            if (object.isMesh && object.material) {
+                if (Array.isArray(object.material)) {
+                    // If the material is an array (e.g., multi-material), update all materials
+                    object.material.forEach((mat) => {
+                        if (mat.isMaterial) {
+                            mat.wireframe = value;
+                        }
+                    });
+                } else {
+                    // Update a single material
+                    object.material.wireframe = value;
+                }
             }
-        }
-    });
-}
-
-
+        });
+    }
 
     /**
      * Refresh the camera controls dynamically
@@ -123,7 +182,7 @@ class MyGuiInterface {
 
     addLightControls() {
         const lightFolder = this.datgui.addFolder('Lights');
-    
+
         const pointLightState = { enabled: true }; 
         lightFolder
             .add(pointLightState, 'enabled')
@@ -131,7 +190,7 @@ class MyGuiInterface {
             .onChange((value) => {
                 this.togglePointLights(value);
             });
-    
+
         lightFolder.open(); 
     }
 
@@ -145,8 +204,7 @@ class MyGuiInterface {
         } else {
             console.warn('Parser is not available in contents.');
         }
-    }    
-    
+    }
 }
 
 export { MyGuiInterface };

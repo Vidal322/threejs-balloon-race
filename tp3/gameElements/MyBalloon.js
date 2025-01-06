@@ -21,6 +21,7 @@ class MyBalloon extends GameObject {
       size = 1,
       texture = 'assets/textures/balloon.jpg',
       isPlayer = false,
+      speed = 15,
     } = config;
 
     this.velocity = new THREE.Vector3(0, 0, 0);
@@ -33,7 +34,7 @@ class MyBalloon extends GameObject {
     this.isPlayer = isPlayer; // Whether the balloon is player-controlled
     this.curve = null; // Curve for autonomous movement
     this.inputManager = null;
-    this.speed = 15; 
+    this.speed = speed; // Speed of autonomous movement
     this.elapsedTime = 0;
 
     this.windSystem = null
