@@ -120,7 +120,6 @@ class GameMenu {
     /**
      * Sets up event listeners for the menu buttons.
      * @param {Function} onStart - Callback for the Start button.
-     * @param {Function} onCredits - Callback for the Credits button.
      * @param {Function} onQuit - Callback for the Quit button.
      */
     setupListeners(onStart, onQuit) {

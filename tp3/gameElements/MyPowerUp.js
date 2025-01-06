@@ -103,7 +103,7 @@ class MyPowerUp extends GameObject {
    */
   addGlowEffect() {
     const glowMaterial = new THREE.MeshBasicMaterial({
-      color: 0xffffcc, // Amarelo esbranquiçado
+      color: 0xffffcc, 
       opacity: 0.4,
       transparent: true,
     });

@@ -14,9 +14,10 @@ class MyOutdoorDisplay {
             blackApp: blackApp,
             woodApp: woodApp
         };
-        this.textDisplay = textDisplay;
-        this.imagePlane = null;
 
+        this.textDisplay = textDisplay;  // Text rendering component
+
+        // Create the main object and set its position and rotation
         this.object = this.createObject();
         this.object.position.set(-90, -6.5, 130);
         this.object.rotation.set(0, Math.PI / 6, 0);
@@ -69,7 +70,7 @@ class MyOutdoorDisplay {
 
         // Support 5 (raised copy of Support 4)
         const support5 = support4.clone();
-        support5.position.set(-2, 32, 0); // Raise by an additional 15 units
+        support5.position.set(-2, 32, 0); 
         group.add(support5);
 
         // Screen
@@ -80,57 +81,44 @@ class MyOutdoorDisplay {
         screen.position.set(1, 24, 0);
         group.add(screen);
 
+        // Text display object
         const textDisplayObject = this.textDisplay.getObject();
         textDisplayObject.position.set(3, 32, 15);
         textDisplayObject.rotation.set(0, Math.PI / 2, 0);
         textDisplayObject.scale.set(2,2,2);
         group.add(textDisplayObject);
 
+        // Bas-relief display for enhanced visuals
         this.basReliefDisplay = new BasReliefDisplay(
             this.scene,
             'assets/images/logo.png', // RGB image path
             'assets/images/lgray_logo.png', // Depth image path
             { x: 4, y: 24, z: 0 }, // Position slightly in front of the screen
-            2 // Rotation divisor (Math.PI / 2 for facing front)
+            2 // Rotation factor (Math.PI / 2)
         );
 
         group.add(this.basReliefDisplay.basRelief);
-
-
-        // // Add the image to the front of the screen
-        // const imageTexture = new THREE.TextureLoader().load('assets/images/logo.png'); 
-        // const imageMaterial = new THREE.MeshBasicMaterial({ map: imageTexture });
-        // const imagePlane = new THREE.Mesh(
-        //     new THREE.PlaneGeometry(33, 25), // Match screen dimensions
-        //     imageMaterial
-        // );
-
-        // imagePlane.position.set(3, 24, 0); // Position slightly in front of the screen
-        // imagePlane.rotation.y = Math.PI / 2; // Rotate to face the front
-        // group.add(imagePlane);
-
-        // this.imagePlane = imagePlane;
-
 
         return group;
     }
 
 
-    /**
-     * Updates the text on the outdoor display.
-     * @param {string} text - The text to display.
+   /**
+     * Updates the text shown on the outdoor display.
+     * @param {string} text - The new text to display.
      */
     updateText(text) {
+        // Remove existing bas-relief if present
         if (this.basReliefDisplay) {
             this.object.remove(this.basReliefDisplay.basRelief); // Remover do grupo
             this.basReliefDisplay = null; // Limpar a referência
         }
-    
+        
+        // Update the text display
         if (this.textDisplay) {
             this.textDisplay.updateText(text);
         }
     }
-    
 }
 
 export { MyOutdoorDisplay };

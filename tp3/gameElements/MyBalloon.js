@@ -6,12 +6,14 @@ import { MyObstacle } from './MyObstacle.js';
 
 class MyBalloon extends GameObject {
   /**
-   * Constructs a balloon
-   * @param {object} config - Configuration for the balloon
-   * @param {THREE.Vector3} config.position - The initial position of the balloon
-   * @param {number} [config.size=1] - The size (radius) of the balloon
-   * @param {THREE.Color | number | string} [config.color=0xff0000] - The color of the balloon
-   * @param {boolean} [config.isPlayer=false] - Whether the balloon is player-controlled
+   * Constructs a balloon object with properties for player or AI control.
+   * @param {object} config - Configuration options for the balloon.
+   * @param {THREE.Vector3} config.position - The initial position of the balloon.
+   * @param {number} [config.size=1] - The size (radius) of the balloon.
+   * @param {string} [config.texture='assets/textures/balloon.jpg'] - The texture file for the balloon.
+   * @param {boolean} [config.isPlayer=false] - Indicates if the balloon is player-controlled.
+   * @param {string} [config.startPosition='positionA'] - Initial starting position identifier.
+   * @param {number} [config.speed=15] - Movement speed for the autonomous balloons.
    */
   constructor(config = {}) {
     super();
@@ -24,34 +26,45 @@ class MyBalloon extends GameObject {
       speed = 15,
     } = config;
 
+    // Balloon properties
     this.velocity = new THREE.Vector3(0, 0, 0);
     this.size = size; // Radius of the balloon
     this.texture = texture; // Texture of the balloon
     this.startPosition = startPosition;
     this.position = position; // Initial position of the balloon
+    this.curve = null; // Curve for autonomous movement
+
     this.playerDefaultPosition = new THREE.Vector3(-50, 13, 15);  // Default position outside the playing area
     this.oponentDefaultPosition = new THREE.Vector3(-50, 13, -15);  // Default position outside the playing area
+
     this.isPlayer = isPlayer; // Whether the balloon is player-controlled
-    this.curve = null; // Curve for autonomous movement
     this.inputManager = null;
     this.speed = speed; // Speed of autonomous movement
     this.elapsedTime = 0;
 
+    // Environment interactions
     this.windSystem = null
     this.currentLayer = 0;
 
     this.powerupsCollected = 0;
 
+    // Game state
+    this.currentGameState = 'initial';
+
+    // Balloon geometry
     this.object = this.createBalloonLOD(size, this.texture);
     this.object.position.copy(position);
 
-    this.currentGameState = 'initial';
-
-
+    // Input handling
     if (isPlayer) {
       this.input = { up: false, down: false};
     }
   }
+
+  /**
+   * Sets the game state for the balloon.
+   * @param {string} gameState - The current game state ('initial', 'playing', etc.).
+   */
   setGameState(gameState) {
     this.currentGameState = gameState;
 
@@ -64,7 +77,7 @@ class MyBalloon extends GameObject {
       }
       this.object.scale.set(1, 1, 1);
     } else if (gameState === 'initial') {
-        this.object.scale.set(2.8, 2.8, 2.8); // Enlarge for visibility if needed
+        this.object.scale.set(2.8, 2.8, 2.8); // Enlarge for visibility 
         if (this.isPlayer) {
             this.object.position.copy(this.playerDefaultPosition);
         }
@@ -73,29 +86,42 @@ class MyBalloon extends GameObject {
         }
     }
 
-    // Atualiza a hierarquia do LOD manualmente
     this.object.updateMatrixWorld(true);
-}
+  }
 
+  /**
+   * Assigns an input manager for player-controlled balloons.
+   * @param {object} inputManager - Input manager to handle user input.
+   */
   setInputManager(inputManager) {
     this.inputManager = inputManager;
   }
 
+  /**
+   * Assigns a wind system for environmental effects.
+   * @param {object} windSystem - Wind system affecting the balloon's movement.
+   */
   setWindSystem(windSystem) {
     this.windSystem = windSystem;
   }
 
   /**
-   * Calculates the current layer of the balloon based on its height.
+   * * Determines the current layer of the balloon based on its height.
    */
-    calculateLayer() {
-      const layerHeight = GAME_CONSTANTS.LAYER_HEIGHT; // Define the height of each layer
-      this.currentLayer = Math.min(
-        Math.floor(this.object.position.y / layerHeight),
-        4
-      );
-    }
+  calculateLayer() {
+    const layerHeight = GAME_CONSTANTS.LAYER_HEIGHT; // Define the height of each layer
+    this.currentLayer = Math.min(
+      Math.floor(this.object.position.y / layerHeight),
+      4
+    );
+  }
 
+  /**
+   * Creates a Level of Detail (LOD) model for the balloon.
+   * @param {number} size - The size of the balloon.
+   * @param {string} texture - The texture file for the balloon.
+   * @returns {THREE.LOD} - The LOD model.
+   */
   createBalloonLOD(size, texture) {
       const lod = new THREE.LOD();
   
@@ -112,6 +138,12 @@ class MyBalloon extends GameObject {
       return lod;
   }
   
+  /**
+   * Creates the high-quality 3D model for the balloon.
+   * @param {number} size - The size of the balloon.
+   * @param {string} texture - The texture file for the balloon.
+   * @returns {THREE.Group} - The high-quality model group.
+   */
   createHighQualityModel(size, texture) {
     const group = new THREE.Group();
   
@@ -325,9 +357,6 @@ class MyBalloon extends GameObject {
     // Add the flame to the basket group
     basketGroup.add(flameMesh);
 
-
-    
-
     basketGroup.scale.x = 1.3;
     basketGroup.scale.y = 1.3;
     basketGroup.scale.z = 1.3;
@@ -338,7 +367,13 @@ class MyBalloon extends GameObject {
     return group;
   }
   
-  // Método para criar o modelo de baixa qualidade
+  /**
+   * Creates the low-quality 3D model for the balloon.
+   * This model is used in the Level of Detail (LOD) system to improve performance when the balloon is farther from the camera.
+   * @param {number} size - The size (radius) of the balloon.
+   * @param {string} texture - The texture file for the balloon.
+   * @returns {THREE.Group} - A 3D group containing the low-quality model of the balloon.
+   */
   createLowQualityModel(size, texture) {
     const group = new THREE.Group();
   
@@ -470,7 +505,7 @@ class MyBalloon extends GameObject {
     rightMesh.position.set(basketSize / 2 - wallThickness / 2, -size * 1.5, 0);
     basketGroup.add(rightMesh);
 
-  // Spotlight with a small angle aiming downward
+    // Spotlight with a small angle aiming downward
     const spotlight = new THREE.SpotLight(0xffffff, 5);
     spotlight.castShadow = true;
     spotlight.position.set(0, -size * 1.5, 0); // Position above the basket
@@ -483,57 +518,68 @@ class MyBalloon extends GameObject {
     group.add(spotlight); // Add the spotlight to the group
     group.add(spotlight.target); // Add the spotlight target to the group
 
-
     basketGroup.scale.x = 1.3;
     basketGroup.scale.y = 1.3;
     basketGroup.scale.z = 1.3;
     
-        // Add the basket group to the main group
+    // Add the basket group to the main group
     group.add(basketGroup);
   
     return group;
   }
 
+  /**
+   * Updates the balloon's position based on its velocity.
+   * Ensures the balloon stays within defined Y-axis limits.
+   */
   changePosition() {
+    // Update position using current velocity
     this.object.position.x += this.velocity.x;
     this.object.position.y += this.velocity.y;
     this.object.position.z += this.velocity.z;
     
-
     // Y limits
+    // Enforce lower Y-axis limit
     if (this.object.position.y < (0 + 4.6 * this.size)) {
       this.object.position.y = (0 + 4.6 * this.size);
-      this.velocity.y = 0;
+      this.velocity.y = 0; // Stop downward movement
     }
+    // Enforce upper Y-axis limit
     if (this.object.position.y > GAME_CONSTANTS.BALLOON_Y_LIMIT) {
       this.object.position.y = GAME_CONSTANTS.BALLOON_Y_LIMIT;
       this.velocity.y = 0; 
-        }
-
+    } // Stop upward movement
   }
 
+  /**
+   * Updates the position of the balloon when it is moving autonomously along a curve.
+   * Uses the elapsed time to determine the position and orientation on the curve.
+   * @param {number} delta - Time since the last frame (in seconds).
+   */
   changeAutonomousPosition(delta) {
-          // Autonomous movement along the curve
-          this.elapsedTime += delta;
-          const curveLength = this.curve.getLength();
-          this.currentT = (this.elapsedTime * this.speed) / curveLength;
-    
-          // Keep T in range [0, 1]
-          this.currentT %= 1;
-    
-          // Get position and orientation along the curve
-          const position = this.curve.getPointAt(this.currentT);
-          const tangent = this.curve.getTangentAt(this.currentT);
-    
-          // Update position and rotation
-          this.object.position.copy(position);
-          const up = new THREE.Vector3(1, 0, 0);
-          const quaternion = new THREE.Quaternion().setFromUnitVectors(up, tangent);
-          this.object.rotation.setFromQuaternion(quaternion);
-          
+    // Autonomous movement along the curve
+    this.elapsedTime += delta;
+    const curveLength = this.curve.getLength();
+    this.currentT = (this.elapsedTime * this.speed) / curveLength;
+
+    // Keep T in range [0, 1]
+    this.currentT %= 1;
+
+    // Get position and orientation along the curve
+    const position = this.curve.getPointAt(this.currentT);
+    const tangent = this.curve.getTangentAt(this.currentT);
+
+    // Update position and rotation
+    this.object.position.copy(position);
+    const up = new THREE.Vector3(1, 0, 0);
+    const quaternion = new THREE.Quaternion().setFromUnitVectors(up, tangent);
+    this.object.rotation.setFromQuaternion(quaternion); 
   }
 
-
+  /**
+   * Updates the velocity of the balloon based on player input and wind effects.
+   * @param {number} delta - Time since the last frame (in seconds).
+   */
   changeVelocity(delta) {  
     
     const input = this.inputManager.getInput();
@@ -581,7 +627,6 @@ class MyBalloon extends GameObject {
     return distance <= this.size + threshold;
   }
 
-  
   /**
    * Handles collision with other objects
    * @param {GameObject} otherObject - The object the balloon collided with
@@ -611,7 +656,6 @@ class MyBalloon extends GameObject {
     }
   }
   
-
   /**
    * Activates 5 seconds of immunity after a collision.
    */
@@ -644,7 +688,5 @@ class MyBalloon extends GameObject {
     }, GAME_CONSTANTS.IMMUNITY_TIME * 1000);
   }
 }
-
-
 
 export { MyBalloon };

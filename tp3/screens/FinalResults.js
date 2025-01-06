@@ -1,12 +1,12 @@
 class FinalResults {
     /**
-     * Creates the final results screen.
-     * @param {Object} options - Result options.
+     * Creates the final results screen for the game.
+     * @param {Object} options - Configuration options for the final results screen.
      * @param {string} options.winner - Name of the winner.
      * @param {string} options.loser - Name of the loser.
-     * @param {number} options.winnerTime - Time taken by the winner.
-     * @param {string} options.playerBalloon - URL of the player's balloon texture.
-     * @param {string} options.opponentBalloon - URL of the opponent's balloon texture.
+     * @param {number} options.winnerTime - Time taken by the winner (in seconds).
+     * @param {string} options.playerBalloon - URL for the player's balloon texture.
+     * @param {string} options.opponentBalloon - URL for the opponent's balloon texture.
      */
     constructor({ winner = '', loser = '', winnerTime = 0, playerBalloon = '', opponentBalloon = '' } = {}) {
         // Dynamically add a font
@@ -164,8 +164,7 @@ class FinalResults {
         const opponentBalloonRow = this.createBalloonRow("Opponent's Balloon", opponentBalloon);
         balloonSection.appendChild(yourBalloonRow);
         balloonSection.appendChild(opponentBalloonRow);
-
-        // Contêiner dos botões
+        
         const buttonContainer = document.createElement('div');
         buttonContainer.style.cssText = `
             display: flex;
@@ -176,7 +175,7 @@ class FinalResults {
             margin-top: 20px;
         `;
 
-        // Botão "Back to Menu"
+        // Back to Menu Button
         const backToMenuButton = document.createElement('button');
         backToMenuButton.innerText = 'Back to Menu';
         backToMenuButton.style.cssText = `
@@ -198,7 +197,6 @@ class FinalResults {
             transition: transform 0.2s ease;
         `;
 
-        // Evento de clique para "Back to Menu"
         backToMenuButton.addEventListener('click', () => {
             this.hide();
             if (this.onBackToMenuCallback) {
@@ -206,7 +204,7 @@ class FinalResults {
             }
         });
 
-        // Botão "Restart"
+        // Restart button
         const restartButton = document.createElement('button');
         restartButton.innerText = 'Restart';
         restartButton.style.cssText = `
@@ -228,7 +226,6 @@ class FinalResults {
             transition: transform 0.2s ease;
         `;
 
-        // Evento de clique para "Restart"
         restartButton.addEventListener('click', () => {
             this.hide();
             if (this.onRestartCallback) {
@@ -236,11 +233,9 @@ class FinalResults {
             }
         });
 
-        // Adicionar botões ao contêiner
         buttonContainer.appendChild(backToMenuButton);
         buttonContainer.appendChild(restartButton);
 
-        // Adicionar o contêiner ao resultados
         this.resultsContainer.appendChild(buttonContainer);
 
 
@@ -345,14 +340,21 @@ class FinalResults {
         this.resultsContainer.style.display = 'none';
     }
 
+    /**
+     * Sets the callback function to be executed when the "Restart" button is clicked.
+     * @param {Function} onRestartCallback - The function to invoke on "Restart" button click.
+     */
     setupListeners(onRestartCallback) {
         this.onRestartCallback = onRestartCallback;
     }
-    
+
+    /**
+     * Sets the callback function to be executed when the "Back to Menu" button is clicked.
+     * @param {Function} onBackToMenuCallback - The function to invoke on "Back to Menu" button click.
+     */
     setupBackToMenuListener(onBackToMenuCallback) {
         this.onBackToMenuCallback = onBackToMenuCallback;
     }
-    
 }
 
 export { FinalResults };

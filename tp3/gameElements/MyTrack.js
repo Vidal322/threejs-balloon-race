@@ -88,12 +88,12 @@ class MyTrack {
     return this.curve;
   }
 
-   /**
+  /**
    * Finds the closest point on the track path to a given position.
    * @param {THREE.Vector3} position - The position to check.
    * @returns {THREE.Vector3} - The closest point on the track.
    */
-   getClosestPoint(position, scene) {
+  getClosestPoint(position, scene) {
     let closestPoint = null;
     let closestDistance = Infinity;
 
@@ -116,13 +116,9 @@ class MyTrack {
             closestDistance = distance;
             closestPoint = horizontalPoint;
         }
-
+      }
+      return closestPoint;
     }
-
-    return closestPoint;
-    }
-
-
-}
+  }
 
 export { MyTrack };
