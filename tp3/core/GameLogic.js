@@ -47,7 +47,6 @@ class GameLogic {
             this.playerName = playerName;
             this.startGame();
         });
-
         this.menu.show(); // Display the menu initially
 
         // Initialize systems
@@ -109,7 +108,7 @@ class GameLogic {
         this.firstPersonCamera = null;
 
         this.createFirstPersonCamera();
-        this.createFollowCamera();
+        this.createFollowCamera();     
 
         this.eventEmitter.on('remove', ({ object }) => {
             this.removeGameObject(object);
@@ -201,7 +200,7 @@ class GameLogic {
         this.scene.add(route.object);
     }
 
-      /**
+    /**
    * Creates a camera for following the player's balloon.
    */
     createFollowCamera() {
@@ -943,7 +942,10 @@ class GameLogic {
         return;
     }
     this.addCameraSwitchListener();
-
+    if (this.app.cameras['cam2']) {
+      this.app.setActiveCamera('cam2');
+    }
+    
     // Record the starting time
     this.startTime = performance.now();
 
@@ -1047,6 +1049,11 @@ class GameLogic {
     if (this.state === 'initial') {
         this.setGameState('initial');
         // Pause updates when in menu
+        if (this.app.cameras['SkinsCamera']) {
+          this.app.setActiveCamera('SkinsCamera');
+        }
+        
+
         return;
     }
 

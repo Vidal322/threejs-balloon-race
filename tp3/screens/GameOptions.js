@@ -248,6 +248,7 @@ class GameOptions {
             this.hide(); // Hide the options menu
 
             if (this.onSelectBalloons) {
+                console.log('Selecting balloons...');   
                 this.onSelectBalloons(); // Trigger callback if defined
             }
         });
@@ -379,6 +380,14 @@ class GameOptions {
      */
     setOnStartGame(callback) {
         this.onStartGame = callback;
+    }
+
+    /**
+     * Sets the callback for selecting balloon textures.
+     * @param {Function} callback - The callback function.
+     */
+    setOnSelectBalloons(callback) {
+        this.onSelectBalloons = callback;
     }
 }
 
