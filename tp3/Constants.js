@@ -1,3 +1,7 @@
+/**
+ * A collection of constants used throughout the game.
+ */
+
 export const GAME_CONSTANTS = {
     LAYER_HEIGHT: 10,
     BALLOON_Y_LIMIT: 50,

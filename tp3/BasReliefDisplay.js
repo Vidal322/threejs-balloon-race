@@ -1,11 +1,18 @@
 import * as THREE from 'three';
 
+/**
+ * A class to create and manage a bas-relief display in a 3D scene.
+ * The bas-relief effect uses a combination of RGB and depth (LGray) images
+ * to create a textured and displaced mesh.
+ */
 class BasReliefDisplay {
     /**
      * Constructs a bas-relief display.
      * @param {THREE.Scene} scene - The scene to which the bas-relief is added.
      * @param {string} rgbImagePath - Path to the RGB image.
      * @param {string} lgrayImagePath - Path to the LGray (depth) image.
+     * @param {THREE.Vector3} position - Position of the bas-relief in the scene.
+     * @param {number} rotation - Rotation angle (in radians) around the Y-axis.
      */
     constructor(scene, rgbImagePath, lgrayImagePath, position, rotation) {
         this.scene = scene;
@@ -62,10 +69,8 @@ class BasReliefDisplay {
 
         // Create the mesh and add it to the scene
         this.basRelief = new THREE.Mesh(planeGeometry, material);
-        this.basRelief.position.x = this.position.x;
-        this.basRelief.position.y = this.position.y; 
-        this.basRelief.position.z = this.position.z;
-        this.basRelief.rotation.y = Math.PI / this.rotation;
+        this.basRelief.position.set(this.position.x, this.position.y, this.position.z);
+        this.basRelief.rotation.y = this.rotation;
         this.scene.add(this.basRelief);
     }
 

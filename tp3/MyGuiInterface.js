@@ -1,5 +1,8 @@
 import { GUI } from 'three/addons/libs/lil-gui.module.min.js';
 
+/**
+ * Class responsible for managing the graphical user interface (GUI) for the application.
+ */
 class MyGuiInterface {
     constructor(app) {
         this.app = app;
@@ -28,7 +31,7 @@ class MyGuiInterface {
     }
 
     /**
-     * Add a Game Options folder with sliders for speed and number of laps
+     * Add a folder for game options, including controls for speed, laps, and display info.
      */
     addGameOptions() {
         const gameOptionsFolder = this.datgui.addFolder('Game Options');
@@ -65,7 +68,6 @@ class MyGuiInterface {
 
         gameOptionsFolder.open();
     }
-
 
     /**
      * Change the opponent velocity
@@ -206,6 +208,9 @@ class MyGuiInterface {
         this.addCameraControls(); // Recreate the folder with updated data
     }
 
+    /**
+     * Add controls for lights in the scene.
+     */
     addLightControls() {
         const lightFolder = this.datgui.addFolder('Lights');
 
@@ -220,6 +225,10 @@ class MyGuiInterface {
         lightFolder.open(); 
     }
 
+    /**
+     * Enable or disable all point lights in the scene.
+     * @param {boolean} isEnabled - Whether to enable or disable the lights.
+     */
     togglePointLights(isEnabled) {
         if (this.contents && this.contents.parser) {
             if (isEnabled) {

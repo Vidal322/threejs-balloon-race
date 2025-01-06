@@ -1,8 +1,13 @@
+/**
+ * InputManager handles keyboard input for the application.
+ * It tracks the state of specific keys (e.g., ArrowUp, ArrowDown, W, S)
+ * and provides a simple interface for querying the current input state.
+ */
 class InputManager {
     constructor() {
       this.keys = {
-        up: false,
-        down: false
+        up: false, // Tracks whether the "up" key is pressed
+        down: false // Tracks whether the "down" key is pressed
       };
   
       this.setupListeners();

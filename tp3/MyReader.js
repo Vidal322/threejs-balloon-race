@@ -5,6 +5,9 @@ import { MyObstacle } from './gameElements/MyObstacle.js';
 import { MyPowerUp } from './gameElements/MyPowerUp.js';
 import { MyBalloon } from './gameElements/MyBalloon.js';
 
+/**
+ * Class responsible for reading and interpreting node data to add elements to the game logic.
+ */
 class MyReader {
   /**
    * Constructs the reader
@@ -51,11 +54,10 @@ class MyReader {
   }
 
   /**
-   * Adiciona um balão à lógica do jogo e ao gerenciador de balões
-   * @param {object} nodeData - Dados do balão
+   * Adds a balloon to the game logic and manager.
+   * @param {object} nodeData - Data for the balloon.
    */
   addBalloon(nodeData) {
-    // Cria um novo balão com os dados fornecidos
     const balloon = new MyBalloon({
       startPosition: nodeData.startPosition || 'positionA',
       position: new THREE.Vector3(
@@ -68,14 +70,12 @@ class MyReader {
       isPlayer: nodeData.isPlayer || false,
     });
   
-    // Ajusta a curva do balão oponente, se aplicável
     if (!nodeData.isPlayer) {
       balloon.curve = this.gameLogic.changeRoutePointsY(
         this.gameLogic.track.curve
       );
     }
   
-    // Adiciona o balão diretamente ao gameLogic
     this.gameLogic.addGameObject(balloon);
   
     console.log(
@@ -144,9 +144,10 @@ class MyReader {
     }
   }
 
-  /**    * Sets the track in the game logic
-  * @param {object} nodeData - Data for the track
-  */
+  /**
+   * Sets the track in the game logic.
+   * @param {object} nodeData - Data for the track.
+   */
   setTrack(nodeData) {
     const controlPoints = nodeData.controlPoints.map(
       (p) => new THREE.Vector3(p.x, p.y, p.z)
