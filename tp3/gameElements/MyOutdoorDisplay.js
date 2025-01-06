@@ -1,8 +1,10 @@
 import * as THREE from 'three';
 import { TextDisplay } from '../TextDisplay.js';
+import { BasReliefDisplay } from '../BasReliefDisplay.js';
 
 class MyOutdoorDisplay {
-    constructor(textDisplay) {
+    constructor(scene, textDisplay) {
+        this.scene = scene;
         const blackTexture = new THREE.TextureLoader().load('scene/textures/black.jpg');
         const blackApp = new THREE.MeshPhongMaterial({ map: blackTexture });
 
@@ -13,6 +15,7 @@ class MyOutdoorDisplay {
             woodApp: woodApp
         };
         this.textDisplay = textDisplay;
+        this.imagePlane = null;
 
         this.object = this.createObject();
         this.object.position.set(-90, -6.5, 130);
@@ -83,20 +86,51 @@ class MyOutdoorDisplay {
         textDisplayObject.scale.set(2,2,2);
         group.add(textDisplayObject);
 
+        this.basReliefDisplay = new BasReliefDisplay(
+            this.scene,
+            'assets/images/logo.png', // RGB image path
+            'assets/images/lgray_logo.png', // Depth image path
+            { x: 4, y: 24, z: 0 }, // Position slightly in front of the screen
+            2 // Rotation divisor (Math.PI / 2 for facing front)
+        );
+
+        group.add(this.basReliefDisplay.basRelief);
+
+
+        // // Add the image to the front of the screen
+        // const imageTexture = new THREE.TextureLoader().load('assets/images/logo.png'); 
+        // const imageMaterial = new THREE.MeshBasicMaterial({ map: imageTexture });
+        // const imagePlane = new THREE.Mesh(
+        //     new THREE.PlaneGeometry(33, 25), // Match screen dimensions
+        //     imageMaterial
+        // );
+
+        // imagePlane.position.set(3, 24, 0); // Position slightly in front of the screen
+        // imagePlane.rotation.y = Math.PI / 2; // Rotate to face the front
+        // group.add(imagePlane);
+
+        // this.imagePlane = imagePlane;
+
 
         return group;
     }
 
 
-        /**
-         * Updates the text on the outdoor display.
-         * @param {string} text - The text to display.
-         */
-        updateText(text) {
-            if (this.textDisplay) {
-                this.textDisplay.updateText(text);
-            }
-            }
+    /**
+     * Updates the text on the outdoor display.
+     * @param {string} text - The text to display.
+     */
+    updateText(text) {
+        if (this.basReliefDisplay) {
+            this.object.remove(this.basReliefDisplay.basRelief); // Remover do grupo
+            this.basReliefDisplay = null; // Limpar a referência
+        }
+    
+        if (this.textDisplay) {
+            this.textDisplay.updateText(text);
+        }
+    }
+    
 }
 
 export { MyOutdoorDisplay };

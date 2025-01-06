@@ -7,10 +7,12 @@ class BasReliefDisplay {
      * @param {string} rgbImagePath - Path to the RGB image.
      * @param {string} lgrayImagePath - Path to the LGray (depth) image.
      */
-    constructor(scene, rgbImagePath, lgrayImagePath) {
+    constructor(scene, rgbImagePath, lgrayImagePath, position, rotation) {
         this.scene = scene;
         this.rgbImagePath = rgbImagePath;
         this.lgrayImagePath = lgrayImagePath;
+        this.position = position;
+        this.rotation = rotation;
 
         // Create the bas-relief display
         this.createBasRelief();
@@ -60,10 +62,10 @@ class BasReliefDisplay {
 
         // Create the mesh and add it to the scene
         this.basRelief = new THREE.Mesh(planeGeometry, material);
-        this.basRelief.position.x = -102;
-        this.basRelief.position.y = 17.5; 
-        this.basRelief.position.z = -150.5;
-        this.basRelief.rotation.y = Math.PI / 3;
+        this.basRelief.position.x = this.position.x;
+        this.basRelief.position.y = this.position.y; 
+        this.basRelief.position.z = this.position.z;
+        this.basRelief.rotation.y = Math.PI / this.rotation;
         this.scene.add(this.basRelief);
     }
 

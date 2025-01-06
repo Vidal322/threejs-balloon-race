@@ -60,7 +60,8 @@ class GameLogic {
         });
 
         this.textDisplay = new TextDisplay(this.createFont()); // Create a text renderer
-        this.outdoorDisplay = new MyOutdoorDisplay(this.textDisplay);
+
+        this.outdoorDisplay = new MyOutdoorDisplay(this.scene, this.textDisplay);
         this.addOutdoorDisplay();
     
         // Containers for game objects
@@ -94,7 +95,9 @@ class GameLogic {
         this.basReliefDisplay = new BasReliefDisplay(
           this.scene,
           './assets/images/rgb_image.jpg', 
-          './assets/images/lgray_image.jpg' 
+          './assets/images/lgray_image.jpg',
+          new THREE.Vector3(-102, 17.5, -150.5),
+          3
         );
 
         this.eventEmitter.on('remove', ({ object }) => {
@@ -306,7 +309,7 @@ class GameLogic {
         `status:${gameStatus}`;
 
         // Send the composed text to the outdoor display
-        //this.outdoorDisplay.updateText(displayText);
+        // this.outdoorDisplay.updateText(displayText);
     }
 
 
