@@ -1,20 +1,33 @@
 # SGI 2024/2025 - TP3
 
-## Group: T0xG0y
+## Group T05G09
 
 | Name             | Number    | E-Mail             |
 | ---------------- | --------- | ------------------ |
-| John Doe         | 201901010 | ...                |
-| Jane Doe         | 201901011 | ...                |
+| Inês Almeida         | 202004513 | up202004513@up.pt                |
+| Pedro Vidal Marcelino     | 202108754 | up202108754@up.pt                |
 
-----
-## Project information
+### Commands
+- W: go up
+- S: go down
+- C: Change Camera
 
-- (items describing main strong points)
-- Scene
-  - (Brief description of the created scene)
-  - (relative link to the scene)
-----
-## Issues/Problems
 
-- (items describing unimplemented features, bugs, problems, etc.)
+### How to run
+- Press Play
+- Press Select Balloons
+- Click on the buttons below the balloons to change their screen
+- Click on the starting position
+- Click on the select balloon button in the GUI to go back to the menu
+- Pick a name
+- Start the game
+
+### Screenshots
+
+![Screenshot](screenshots/screenshot0.jpg)
+![Screenshot](screenshots/screenshot1.jpg)
+![Screenshot](screenshots/screenshot2.jpg)
+![Screenshot](screenshots/screenshot3.jpg)
+![Screenshot](screenshots/screenshot4.jpg)
+![Screenshot](screenshots/screenshot5.jpg)
+![Screenshot](screenshots/screenshot6.jpg)
