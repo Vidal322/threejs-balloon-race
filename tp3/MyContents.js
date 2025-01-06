@@ -3,6 +3,7 @@ import { MyFileReader } from './parser/MyFileReader.js';
 import { Parser } from './parser/Parser.js';
 import { GameLogic } from './core/GameLogic.js';
 import { MyReader } from './MyReader.js';
+import { MyFirework } from './MyFirework.js';
 import * as THREE from 'three';
 
 class MyContents {
@@ -40,7 +41,8 @@ class MyContents {
         this.addOpponentBalloonButtonToScene();
 
         this.updateButtonVisibility();
-        
+
+        this.fireworks = [];
         
         // Add pointer event listener
         document.addEventListener("pointerdown", this.onPointerMove.bind(this));
@@ -203,8 +205,7 @@ class MyContents {
             }
         });
     }
-    
-    
+
 
     createChangePlayerBalloon() {
         const buttonGeometry = new THREE.CylinderGeometry(2.5, 2.5, 1, 32); // Horizontal button
@@ -345,6 +346,27 @@ class MyContents {
 
         // Continuously update button visibility based on game logic state
         this.updateButtonVisibility();
+
+        if (this.gameLogic.state === "finalResults") {
+            // Add new fireworks with a 5% probability
+            if (Math.random() < 0.05) {
+                this.fireworks.push(new MyFirework(this.app, this.app.scene));
+                console.log("Firework added");
+            }
+
+            // Update or remove fireworks
+            for (let i = 0; i < this.fireworks.length; i++) {
+                if (this.fireworks[i].done) {
+                    // Remove finished firework
+                    this.fireworks.splice(i, 1);
+                    console.log("Firework removed");
+                    i--; // Adjust index after removal
+                } else {
+                    // Update active firework
+                    this.fireworks[i].update();
+                }
+            }
+        }
     }
 
     onPointerMove(event) {
