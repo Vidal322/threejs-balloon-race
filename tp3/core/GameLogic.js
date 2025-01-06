@@ -110,7 +110,6 @@ class GameLogic {
 
         this.createFirstPersonCamera();
         this.createFollowCamera();
-        this.app.setActiveCamera('FollowCamera');
 
         this.eventEmitter.on('remove', ({ object }) => {
             this.removeGameObject(object);
@@ -254,6 +253,7 @@ class GameLogic {
         this.firstPersonCamera.lookAt(new THREE.Vector3(0, 2, 5)); // Look forward by default
 
         this.app.cameras['FirstPersonCamera'] = this.firstPersonCamera;
+
         console.log('First-person camera created.');
     }
 
@@ -1103,7 +1103,7 @@ class GameLogic {
 
         // Update the camera to follow the player's balloon
         this.updateCameraFollow();
-        //this.updateFirstPersonCamera();
+        this.updateFirstPersonCamera();
     }
   }
 }

@@ -1,6 +1,7 @@
 
     import * as THREE from 'three';
     import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+    import { PointerLockControls } from 'three/addons/controls/PointerLockControls.js';
     import { MyContents } from './MyContents.js';
     import { MyGuiInterface } from './MyGuiInterface.js'; 
     import Stats from 'three/addons/libs/stats.module.js'
@@ -29,6 +30,11 @@
             this.gui = null
             this.axis = null
             this.contents == null
+
+            this.firstPersonSmoothing = {
+                targetRotation: new THREE.Euler(0, 0, 0), // Target rotation for smoother updates
+            };
+            this.firstPersonSensitivity = 0.01;
         }
         /**
          * initializes the application
@@ -163,6 +169,24 @@
             }
         }
         
+        enableFirstPersonControls() {
+            if (!this.activeCamera) return;
+        
+            this.controls = new PointerLockControls(this.activeCamera, this.renderer.domElement);
+        
+            // Enable pointer lock on click
+            document.addEventListener('click', () => {
+                this.controls.lock();
+            });
+        
+            // Handle unlocking
+            this.controls.addEventListener('unlock', () => {
+                console.log('Pointer unlocked');
+            });
+    
+        
+        }
+        
         /**
          * the window resize handler
          */
@@ -202,7 +226,12 @@
             if (this.activeCamera && this.activeCamera.userData.target) {
                 this.controls.target.copy(this.activeCamera.userData.target);
             }
-            this.controls.update();
+
+
+            // Update OrbitControls if applicable
+            if (this.controls instanceof OrbitControls) {
+                this.controls.update(); // OrbitControls requires an update
+            }
 
             // render the scene
             this.renderer.render(this.scene, this.activeCamera);
