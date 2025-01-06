@@ -36,6 +36,7 @@ class MyGuiInterface {
         const options = { 
             speed: 1.0, // Default speed value
             laps: 1,    // Default laps value
+            displayInfo: false, // Default display info toggle
         };
 
         // Speed slider
@@ -52,6 +53,14 @@ class MyGuiInterface {
             .name('Number of Laps')
             .onChange((value) => {
                 this.changeNumberOfLaps(value);
+            });
+
+        // Display Info toggle
+        gameOptionsFolder
+            .add(options, 'displayInfo')
+            .name('Display Info')
+            .onChange((value) => {
+                this.setDisplayInfo(value);
             });
 
         gameOptionsFolder.open();
@@ -84,6 +93,23 @@ class MyGuiInterface {
             }
         } else {
             console.warn('The setNumberOfLaps method is not available in gameLogic.');
+        }
+    }
+
+    /**
+     * Set the display info flag
+     * @param {boolean} value - The new display info state
+     */
+    setDisplayInfo(value) {
+        if (this.contents.gameLogic && typeof this.contents.gameLogic.setDisplayInfo === 'function') {
+            if (this.contents.gameLogic.state !== 'initial') {
+                console.warn('Cannot change display info: game is not in the "initial" state.');
+                return;
+            }
+            this.contents.gameLogic.setDisplayInfo(value);
+            console.log(`Display info set to: ${value}`);
+        } else {
+            console.warn('The setDisplayInfo method is not available in app.');
         }
     }
 

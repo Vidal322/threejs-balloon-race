@@ -63,6 +63,8 @@ class GameLogic {
 
         this.outdoorDisplay = new MyOutdoorDisplay(this.scene, this.textDisplay);
         this.addOutdoorDisplay();
+
+        this.displayInfo = false; // Flag to display game info on the outdoor display
     
         // Containers for game objects
         this.track = null;
@@ -243,6 +245,11 @@ class GameLogic {
     console.log(`Number of laps updated to: ${this.numberOfLaps}`);
   }
 
+  setDisplayInfo(displayInfo) {
+    this.displayInfo = displayInfo;
+    console.log(`Display info set to: ${this.displayInfo}`);
+  }
+
 
   showGameOptionsWithTextures(playerTexture, opponentTexture) {
     this.gameOptions = new GameOptions({
@@ -322,7 +329,9 @@ class GameLogic {
         `status:${gameStatus}`;
 
         // Send the composed text to the outdoor display
-        // this.outdoorDisplay.updateText(displayText);
+        if (this.displayInfo) {
+          this.outdoorDisplay.updateText(displayText);
+        }
     }
 
 
