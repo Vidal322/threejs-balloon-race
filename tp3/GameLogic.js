@@ -89,6 +89,7 @@ class GameLogic {
         this.numberOfLaps = 1; // Number of laps to complete the game
 
         this.elapsedTime = null; // Formated elapsed time
+        this.setUpSpawner = true; // Flag to spawn power-ups
 
         this.basReliefDisplay = new BasReliefDisplay(
           this.scene,
@@ -313,6 +314,10 @@ class GameLogic {
     * Spawns a power-up at a random position on the track.
     */
     spawnPowerUp() {
+      if (this.state !== 'playing') {
+          console.log('Cannot spawn power-up. Game is not running.'); 
+          return;
+      }
       if (!this.track || !this.track.curve) {
           console.error('Track or curve is not defined. Cannot spawn power-up.');
           return;
@@ -351,6 +356,10 @@ class GameLogic {
      * Sets up a timer to spawn power-ups periodically.
      */
     setupPowerUpSpawner() {
+      if (this.setUpSpawner === false) {
+          return;
+      }
+      this.setUpSpawner = false;
       setInterval(() => {
           this.spawnPowerUp();
       }, GAME_CONSTANTS.POWERUP_RATE * 1000);

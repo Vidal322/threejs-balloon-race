@@ -12,7 +12,6 @@ class MyReader {
    */
   constructor(gameLogic) {
     this.gameLogic = gameLogic; // Reference to the game logic system
-    this.balloons = {};
   }
 
   /**
@@ -56,6 +55,7 @@ class MyReader {
    * @param {object} nodeData - Dados do balão
    */
   addBalloon(nodeData) {
+    // Cria um novo balão com os dados fornecidos
     const balloon = new MyBalloon({
       startPosition: nodeData.startPosition || 'positionA',
       position: new THREE.Vector3(
@@ -64,58 +64,82 @@ class MyReader {
         nodeData.position.z
       ),
       size: nodeData.size || 1,
-      texture: nodeData.texture || `./scene/textures/balloon.png`,
+      texture: nodeData.texture || './scene/textures/balloon.png',
       isPlayer: nodeData.isPlayer || false,
     });
-
+  
+    // Ajusta a curva do balão oponente, se aplicável
     if (!nodeData.isPlayer) {
-      balloon.curve = this.gameLogic.changeRoutePointsY(this.gameLogic.track.curve);
+      balloon.curve = this.gameLogic.changeRoutePointsY(
+        this.gameLogic.track.curve
+      );
     }
-
-    // Adiciona o balão à lógica do jogo
+  
+    // Adiciona o balão diretamente ao gameLogic
     this.gameLogic.addGameObject(balloon);
-
-    // Atualiza a lista de balões com base no tipo
-    const type = nodeData.isPlayer ? 'player' : 'opponent';
-    this.balloons[type] = balloon;
-
-    console.log(`Added ${type} balloon.`);
+  
+    console.log(
+      `Added ${nodeData.isPlayer ? 'player' : 'opponent'} balloon.`
+    );
   }
+  
 
   /**
-   * Atualiza um balão, removendo o existente e adicionando um novo
-   * @param {object} config - Configuração do balão
+   * Updates a balloon, removing the existing one and adding a new one if necessary.
+   * @param {object} config - Configuration of the balloon
    */
   updateBalloon(config) {
     if (this.gameLogic.state === 'initial') {
-        const type = config.isPlayer ? 'player' : 'opponent';
-        const existingBalloon = this.balloons[type];
+      // Find the balloon in gameObjects
+      const existingBalloon = this.gameLogic.gameObjects.find(
+        (obj) =>
+          obj instanceof MyBalloon &&
+          obj.isPlayer === !!config.isPlayer // Match based on isPlayer flag
+      );
 
-        if (existingBalloon) {
-            // Remover o balão existente da lógica do jogo
-            this.gameLogic.removeGameObject(existingBalloon);
-            console.log(`Removed existing ${type} balloon.`);
+      if (existingBalloon) {
+        // Remove the existing balloon from the game logic
+        this.gameLogic.removeGameObject(existingBalloon);
+        console.log(
+          `Removed existing ${config.isPlayer ? 'player' : 'opponent'} balloon.`
+        );
+      }
 
-            // Atualizar o balão no registro
-            delete this.balloons[type];
-        }
+      // Create the new balloon with the provided or default configuration
+      const newBalloon = new MyBalloon({
+        startPosition:
+          config.startPosition || existingBalloon?.startPosition || 'positionA',
+        position:
+          config.position ||
+          existingBalloon?.object?.position?.clone() ||
+          new THREE.Vector3(0, 0, 0),
+        size: config.size || existingBalloon?.size || 1,
+        texture:
+          config.texture ||
+          existingBalloon?.texture ||
+          './scene/textures/balloon.png',
+        isPlayer: !!config.isPlayer,
+      });
 
-        // Configurar os dados para o novo balão
-        const newBalloonData = {
-            startPosition: config.startPosition || existingBalloon?.startPosition || 'positionA',
-            position: config.position || existingBalloon?.object?.position?.clone() || new THREE.Vector3(0, 0, 0),
-            size: config.size || existingBalloon?.size || 1,
-            texture: config.texture || existingBalloon?.texture || `./scene/textures/balloon.png`,
-            isPlayer: config.isPlayer || false,
-        };
+      if (!config.isPlayer) {
+        newBalloon.curve = this.gameLogic.changeRoutePointsY(
+          this.gameLogic.track.curve
+        );
+      }
 
-        // Adicionar o novo balão
-        this.addBalloon(newBalloonData);
-        console.log(`Updated ${type} balloon.`);
+      // Add the new balloon to the game logic
+      this.gameLogic.addGameObject(newBalloon);
+      console.log(
+        `Updated ${
+          config.isPlayer ? 'player' : 'opponent'
+        } balloon with new data.`
+      );
     } else {
-        console.warn('Cannot update balloon: game is not in the "initial" state.');
+      console.warn(
+        'Cannot update balloon: game is not in the "initial" state.'
+      );
     }
-}
+  }
 
   /**    * Sets the track in the game logic
   * @param {object} nodeData - Data for the track
