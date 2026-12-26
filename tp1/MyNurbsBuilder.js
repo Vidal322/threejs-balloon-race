@@ -60,7 +60,7 @@ class MyNurbsBuilder  {
             console.log("NURBS Surface Created:", nurbsSurface);
     
             // Criar a geometria usando a superfície
-            const geometry = new THREE.ParametricGeometry((u, v, target) => {
+            const geometry = new ParametricGeometry((u, v, target) => {
                 nurbsSurface.getPoint(u, v, target);
             }, samples1, samples2);
             console.log("Generated Geometry:", geometry);
